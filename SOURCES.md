@@ -1,6 +1,6 @@
 # Sources
 
-Written by `tools/sync.py` on 2026-12-24. 40 files, 268,510 bytes.
+Written by `tools/sync.py` on 2026-12-24. 41 files, 274,111 bytes.
 
 ## Project repos at sync time
 
@@ -10,13 +10,13 @@ Written by `tools/sync.py` on 2026-12-24. 40 files, 268,510 bytes.
 | `dow4-daemons` | git@github.com:narfman0/dow4-daemons.git | 14a38f5 Stratagem and commander ability names (key form unverified in  | 1 |
 | `dow4-dark-eldar` | git@github.com:narfman0/dow4-dark-eldar.git | 240608a Stratagem and commander ability names (key form unverified in  | 1 |
 | `dow4-eldar` | git@github.com:narfman0/dow4-eldar.git | 896dbd3 Stratagem and commander ability names (key form unverified in  | 1 |
-| `dow4-factions` | git@github.com:narfman0/dow4-factions.git | 0ecb919 pack_all.sh: one command for every pack's art build; DRY=1 che | 1 |
+| `dow4-factions` | git@github.com:narfman0/dow4-factions.git | a816a49 README: current status, pack files, art build commands | 1 |
 | `dow4-inquisition` | git@github.com:narfman0/dow4-inquisition.git | 88b6633 Stratagem and commander ability names (key form unverified in  | 1 |
 | `dow4-map-editor` | git@github.com:narfman0/dow4-map-editor.git | 8607b4c Its own repository: layout, build and package scripts, README | 1 |
 | `dow4-mods` | git@github.com:narfman0/dow4-custom-maps.git | 25460ad Game Patch 2 (build 27447005): recipe fingerprints, tools read | 2 |
 | `dow4-sisters` | git@github.com:narfman0/dow4-sisters.git | 0309aee Stratagem and commander ability names (key form unverified in  | 1 |
 | `dow4-tau` | git@github.com:narfman0/dow4-tau.git | 6ad4270 Stratagem and commander ability names (key form unverified in  | 1 |
-| `dow4-tyranids` | git@github.com:narfman0/dow4-tyranids.git | 4be3bcc Local model overrides: models/override/<model>.tyrm (+ .json,  | 11 |
+| `dow4-tyranids` | git@github.com:narfman0/dow4-tyranids.git | 34e183c notes/modkit.md: what DoW4 ModKit 0.5.0 does and does not do,  | 12 |
 
 ## Files
 
@@ -27,11 +27,11 @@ Written by `tools/sync.py` on 2026-12-24. 40 files, 268,510 bytes.
 | `guide/where-the-game-is.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Where the game is"` | 1,073 |
 | `guide/engine-facts.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Engine facts"` | 9,712 |
 | `guide/factions-and-units.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Factions and units (probed Patch 2)"` | 17,308 |
-| `guide/native-faction-route.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Native faction route (probed Patch 2)"` | 3,002 |
+| `guide/native-faction-route.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Native faction route (probed Patch 2)"` | 3,224 |
 | `guide/models-and-animations.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Models and animations"` | 4,543 |
 | `guide/tyranid-prototype-art.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Tyranid prototype art (DoW1 Ultimate Apocalypse)"` | 2,407 |
 | `guide/other-ua-races.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Other UA races (survey done; shared pack plugin started)"` | 4,680 |
-| `guide/faction-packs-plugin.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Faction packs plugin (dow4-factions)"` | 4,913 |
+| `guide/faction-packs-plugin.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Faction packs plugin (dow4-factions)"` | 5,345 |
 | `guide/tooling-pitfalls.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Tooling pitfalls"` | 2,118 |
 | `guide/finding-mods-and-news.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Finding mods and news"` | 1,056 |
 | `guide/scenario-data.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Scenario data (dumped)"` | 11,324 |
@@ -44,7 +44,7 @@ Written by `tools/sync.py` on 2026-12-24. 40 files, 268,510 bytes.
 | `projects/dow4-daemons/README.md` | `~/workspace/dow4-daemons/README.md` | 3,206 |
 | `projects/dow4-dark-eldar/README.md` | `~/workspace/dow4-dark-eldar/README.md` | 3,209 |
 | `projects/dow4-eldar/README.md` | `~/workspace/dow4-eldar/README.md` | 3,228 |
-| `projects/dow4-factions/README.md` | `~/workspace/dow4-factions/README.md` | 2,918 |
+| `projects/dow4-factions/README.md` | `~/workspace/dow4-factions/README.md` | 4,319 |
 | `projects/dow4-inquisition/README.md` | `~/workspace/dow4-inquisition/README.md` | 3,290 |
 | `projects/dow4-map-editor/README.md` | `~/workspace/dow4-map-editor/README.md` | 5,420 |
 | `projects/dow4-mods/README.md` | `~/workspace/dow4-mods/README.md` | 12,825 |
@@ -56,6 +56,7 @@ Written by `tools/sync.py` on 2026-12-24. 40 files, 268,510 bytes.
 | `projects/dow4-tyranids/notes/faction_branches.tsv` | `~/workspace/dow4-tyranids/notes/faction_branches.tsv` | 3,455 |
 | `projects/dow4-tyranids/notes/model-injection.md` | `~/workspace/dow4-tyranids/notes/model-injection.md` | 31,200 |
 | `projects/dow4-tyranids/notes/model-sources.md` | `~/workspace/dow4-tyranids/notes/model-sources.md` | 3,584 |
+| `projects/dow4-tyranids/notes/modkit.md` | `~/workspace/dow4-tyranids/notes/modkit.md` | 3,546 |
 | `projects/dow4-tyranids/notes/native-faction.md` | `~/workspace/dow4-tyranids/notes/native-faction.md` | 9,965 |
 | `projects/dow4-tyranids/notes/roadmap.md` | `~/workspace/dow4-tyranids/notes/roadmap.md` | 3,564 |
 | `projects/dow4-tyranids/notes/slots.md` | `~/workspace/dow4-tyranids/notes/slots.md` | 6,787 |

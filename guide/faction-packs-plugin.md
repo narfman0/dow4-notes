@@ -11,9 +11,14 @@ donor faction. It installs beside `DoW4Tyranids`. Pack repos are siblings `~/wor
 fetches `factions/factions.log`, removes itself. Test keys: `Slots=1:eld` (donor-faction slot plays the
 pack, no lobby), `LobbySlots=1:eld`, `HiveSkip=<kinds>`, `HiveTrace`, `Census`, `DumpFaction=SpaceMarine`.
 
-- DoW4 ModKit 0.5.0 (source in scratch `modkit/src`) is not a base for this: every faction op needs an
+- DoW4 ModKit 0.5.0 (source in scratch `modkit/src`) is not a base for this. Full comparison and the
+  in-game check: `~/workspace/dow4-tyranids/notes/modkit.md`. Run on Patch 2 it skipped every pack
+  (default) and with `AllowUnknownBuild` its Guard pack failed to load. Every faction op needs an
   "audited" build (6938.118397 / 6968.118629; Patch 2 is 7153.120364, `AllowUnknownBuild` does not lift
-  it), models ride stock avatars and clips (no own skeleton), added factions are values 6-9 only.
+  it), models ride stock avatars and clips (no own skeleton, no clip loading at all), added factions are
+  values 6-9 only, no faction resource. It is ahead of us on team colours, normal/mask maps, LODs and
+  an F7 menu, and suits humanoid races; re-check Nexus (mod 12) for a newer version before repeating
+  any of this to the user.
 - Run a baseline WITHOUT the plugin before bisecting plugin toggles: a lobby start of vanilla
   `HiveCity_Manufactorum_HiveCity_01_Skirmish_6P_01` died during load with only the user's usual
   plugins (2026-12-24), which cost six bisect runs. Lobby tests go on

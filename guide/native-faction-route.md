@@ -5,7 +5,9 @@
 Testing the Tyranid plugin: `tools/testrun.sh`/`showcase.sh` delete the plugin folder on the host and
 remove it afterwards, which wipes the user's installed copy. Before a run move
 `plugins/DoW4Tyranids` to `BepInEx/DoW4Tyranids.aside` and copy its cfg, restore both in a shell
-`trap ... EXIT`, and compare the DLL's sha256 afterwards.
+`trap ... EXIT`, and compare the DLL's sha256 afterwards. A wrapper that calls `autorun.sh` directly
+must wake the screen first (the `kde-inhibit` + `kscreen-doctor --dpms on` line in `testrun.sh`), or
+Steam sits at `ShowInterstitials` and the run ends with "game never started".
 
 Read `~/workspace/dow4-tyranids/notes/native-faction.md` first (findings, ModKit's hook map, order of
 work). Probe plugin: `spikes/native` there; `spikes/native/run.sh <out dir> <secs> key=value...` installs
