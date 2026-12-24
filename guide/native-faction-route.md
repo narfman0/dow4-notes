@@ -2,6 +2,11 @@
 
 # Native faction route (probed Patch 2)
 
+Testing the Tyranid plugin: `tools/testrun.sh`/`showcase.sh` delete the plugin folder on the host and
+remove it afterwards, which wipes the user's installed copy. Before a run move
+`plugins/DoW4Tyranids` to `BepInEx/DoW4Tyranids.aside` and copy its cfg, restore both in a shell
+`trap ... EXIT`, and compare the DLL's sha256 afterwards.
+
 Read `~/workspace/dow4-tyranids/notes/native-faction.md` first (findings, ModKit's hook map, order of
 work). Probe plugin: `spikes/native` there; `spikes/native/run.sh <out dir> <secs> key=value...` installs
 it, runs Labyrinth, fetches `spike.log`, removes only itself (never use `testrun.sh` for probes: it deletes

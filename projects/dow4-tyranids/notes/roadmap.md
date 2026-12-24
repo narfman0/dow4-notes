@@ -35,11 +35,12 @@ colours on Tyranid models (UA Leviathan paint); VFX/sounds are Ork; single-playe
    `HeroAgent`). Own abilities: clone `AbilityData` from donors and swap in `UnitySystemData`.
 2. **Own buildings.** Clone `StructureData` (`bdg_tyr_*`) + `ConstructionOptions` for the Tyranid builder; base
    templates' `StartingStructures` need a Tyranid HQ (or swap the HQ at spawn for Tyranid slots). Production
-   then needs no per-slot filtering. Models: UA `bld_hq`, `bld_troophive` are converted; the rest from SM2 or
-   hand-made, upscaled per the user's plan. AI: building ids need the same translation as units.
+   then needs no per-slot filtering. Models: UA (all 17 `bld_*` converted). AI: building ids need the same translation as units.
 3. **Own research/upgrades** that name unit ids (clone or translate).
 4. **Own resource mechanic** (synapse / biomass) via a `ResourceSystem.CreateFactionBroker` prefix; broker classes
    are compiled IL2CPP types, so build from existing ones or emulate with buffs.
 5. **More factions side by side:** the Faction7 pattern takes any value >= 7 (8, 9 ...), each riding a donor
    faction's rules with its own clones; Imperial Guard can use its own enum value 5 the same way.
-6. **Art upgrade:** better sculpts (private notes, not in this repo), team colour via Army Painter baking, own VFX/sounds.
+6. **Art:** UA stays the default. Better models are local stand-ins a player converts from games they own
+   (`models/override/`, `notes/model-sources.md`); the work left is one converter per source game. Also: team
+   colour via Army Painter baking, own VFX/sounds.

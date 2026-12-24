@@ -36,9 +36,18 @@
 - Tyranid faction project: `~/workspace/dow4-tyranids` (public `narfman0/dow4-tyranids`;
   `src/`/`out/` hold third-party art, git-ignored, never publish). Read
   `notes/slots.md` first (enum use sites, options, spike packs), then
-  `notes/model-injection.md`, `ua-tyranids.md`. User's plan: prototype art from
-  Ultimate Apocalypse, buildings upscaled later; final art source: see the
-  `(private)` section at the end.
+  `notes/model-injection.md`, `ua-tyranids.md`, `model-sources.md`. Art policy
+  (user's decision): Ultimate Apocalypse models are the default and what a
+  release is built from; better models are local stand-ins a player converts
+  from games they own, never shipped. The plugin reads
+  `models/override/<model>.tyrm` (+ optional `<model>.json` with the mapping
+  fields that differ, `cards/override/<model>.png`) and falls back to the
+  packaged model when the file is broken or lacks idle/move clips (verified in
+  game; cards override untested). `tools/make_override.py <model> <glb>` makes
+  them into `out/override/models/`; `OVERRIDE=<dir>` on `testrun.sh` installs
+  them for a test. New art work = one converter per source game that emits a
+  GLB; do not plan art that has to be shipped. `dow4-factions` was copied
+  before this existed and needs the same change.
 - Slot facts: `FactionFlags` = `1 << faction`, Destructibles = 64, so a new
   enum value must be >= 7. Lobby dropdown = `BattleSlotConfig.
   GetAvailableFactionsAsList()` (Enum.GetValues filtered by the slot's

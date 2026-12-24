@@ -91,8 +91,18 @@ To remove the mod, delete `BepInEx/plugins/DoW4Tyranids/` and `BepInEx/config/na
 - Part of the unit bar's outer border stays Ork yellow, and the opening objective hint still says
   "Build a Boyz Fort!".
 - No team colours on Tyranid models: they keep the Leviathan paint of the original mod.
-- Prototype art: DoW1 models from 2004-2020, scaled up. The plan is better models later.
+- The art is DoW1 models from 2004-2020, scaled up. You can put better models of your own in their place
+  (below).
 - Single-player skirmish only. Campaign, Last Stand and multiplayer are untouched.
+
+## Your own models
+
+Any model can be replaced by a better one you made or converted from a game you own. Put
+`<model>.tyrm` into `BepInEx/plugins/DoW4Tyranids/models/override/` (model names are the file names in
+`models/`); the plugin uses it instead of the packaged one and falls back to the packaged one if the file is
+broken. `tools/make_override.py` in this repository makes the file from a GLB;
+[notes/model-sources.md](notes/model-sources.md) has the details. Do not share files converted from another
+game's assets.
 
 ## What is and is not tested
 
@@ -122,7 +132,7 @@ The art is not in this repository. `notes/ua-tyranids.md` describes the pipeline
 Apocalypse files -> Blender (`blender_dow`) -> GLB -> `tools/make_models.py` -> `out/tyrm/`; unit cards
 `tools/render_portraits.py` + `tools/make_cards.py`; voices `tools/make_audio.py` (vgmstream); interface
 `tools/make_hud.py`. `notes/` holds the research behind the plugin (`slots.md`, `model-injection.md`,
-`faction-gaps.md`, `roadmap.md`).
+`faction-gaps.md`, `roadmap.md`, `model-sources.md`, `native-faction.md`).
 
 ## Licence
 

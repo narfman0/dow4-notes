@@ -27,6 +27,7 @@ copies; `SOURCES.md` lists every file and its source. A few notes are kept in a 
 | A faction of its own without riding a donor (injected classes, own data) | `projects/dow4-tyranids/notes/native-faction.md`, `guide/native-faction-route.md` |
 | Tyranids: state, gaps, next steps | `projects/dow4-tyranids/notes/roadmap.md`, `projects/dow4-tyranids/notes/faction-gaps.md` |
 | Custom models and animation in battle | `projects/dow4-tyranids/notes/model-injection.md`, `guide/models-and-animations.md` |
+| Where models come from; replacing one with your own | `projects/dow4-tyranids/notes/model-sources.md` |
 | Converting DoW1 Ultimate Apocalypse models | `guide/tyranid-prototype-art.md`, `guide/other-ua-races.md`, `projects/dow4-tyranids/notes/ua-tyranids.md`, `projects/dow4-tyranids/notes/ua-races.md` |
 | Other mods, news, the Nexus API | `guide/finding-mods-and-news.md` |
 
