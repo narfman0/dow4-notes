@@ -1,6 +1,6 @@
 # Sources
 
-Written by `tools/sync.py` on 2026-12-24. 29 files, 226,765 bytes.
+Written by `tools/sync.py` on 2026-12-24. 29 files, 226,890 bytes.
 
 ## Project repos at sync time
 
@@ -15,7 +15,7 @@ Written by `tools/sync.py` on 2026-12-24. 29 files, 226,765 bytes.
 | File here | Source | Bytes |
 |---|---|---|
 | `guide/when-to-use.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "When to Use"` | 356 |
-| `guide/notes-archive.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Notes archive"` | 803 |
+| `guide/notes-archive.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Notes archive"` | 928 |
 | `guide/where-the-game-is.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Where the game is"` | 1,073 |
 | `guide/engine-facts.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Engine facts"` | 9,712 |
 | `guide/factions-and-units.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Factions and units (probed Patch 2)"` | 16,624 |
