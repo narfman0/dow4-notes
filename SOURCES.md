@@ -1,6 +1,6 @@
 # Sources
 
-Written by `tools/sync.py` on 2026-12-24. 41 files, 274,111 bytes.
+Written by `tools/sync.py` on 2026-12-24. 41 files, 275,274 bytes.
 
 ## Project repos at sync time
 
@@ -16,7 +16,7 @@ Written by `tools/sync.py` on 2026-12-24. 41 files, 274,111 bytes.
 | `dow4-mods` | git@github.com:narfman0/dow4-custom-maps.git | 25460ad Game Patch 2 (build 27447005): recipe fingerprints, tools read | 2 |
 | `dow4-sisters` | git@github.com:narfman0/dow4-sisters.git | 0309aee Stratagem and commander ability names (key form unverified in  | 1 |
 | `dow4-tau` | git@github.com:narfman0/dow4-tau.git | 6ad4270 Stratagem and commander ability names (key form unverified in  | 1 |
-| `dow4-tyranids` | git@github.com:narfman0/dow4-tyranids.git | 34e183c notes/modkit.md: what DoW4 ModKit 0.5.0 does and does not do,  | 12 |
+| `dow4-tyranids` | git@github.com:narfman0/dow4-tyranids.git | f0d0ab9 roadmap: resource step follows the broker finding; where thing | 12 |
 
 ## Files
 
@@ -58,7 +58,7 @@ Written by `tools/sync.py` on 2026-12-24. 41 files, 274,111 bytes.
 | `projects/dow4-tyranids/notes/model-sources.md` | `~/workspace/dow4-tyranids/notes/model-sources.md` | 3,584 |
 | `projects/dow4-tyranids/notes/modkit.md` | `~/workspace/dow4-tyranids/notes/modkit.md` | 3,546 |
 | `projects/dow4-tyranids/notes/native-faction.md` | `~/workspace/dow4-tyranids/notes/native-faction.md` | 9,965 |
-| `projects/dow4-tyranids/notes/roadmap.md` | `~/workspace/dow4-tyranids/notes/roadmap.md` | 3,564 |
+| `projects/dow4-tyranids/notes/roadmap.md` | `~/workspace/dow4-tyranids/notes/roadmap.md` | 4,727 |
 | `projects/dow4-tyranids/notes/slots.md` | `~/workspace/dow4-tyranids/notes/slots.md` | 6,787 |
 | `projects/dow4-tyranids/notes/ua-races.md` | `~/workspace/dow4-tyranids/notes/ua-races.md` | 14,444 |
 | `projects/dow4-tyranids/notes/ua-tyranids.md` | `~/workspace/dow4-tyranids/notes/ua-tyranids.md` | 47,440 |
