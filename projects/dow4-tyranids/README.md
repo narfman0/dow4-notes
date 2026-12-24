@@ -1,0 +1,129 @@
+<!-- Copy of ~/workspace/dow4-tyranids/README.md. Edit the source, then run tools/sync.py. -->
+
+# DoW4 Tyranids
+
+A BepInEx plugin for Warhammer 40,000: Dawn of War IV that adds **Tyranids** as a faction in single-player
+skirmish. They have their own units, heroes, buildings, resource (Biomass), voices and interface. The art comes from
+the Dawn of War (2004) fan mods Tyranid Mod and Ultimate Apocalypse (see [Credits](CREDITS.md)).
+
+**Status: experimental prototype.** Made and tested on one machine, on Linux (Proton), against game Patch 2
+(build 27447005). Single-player skirmish only; the plugin switches itself off in multiplayer. See
+[What is and is not tested](#what-is-and-is-not-tested).
+
+![Tyranid base in battle: Hive Node, Evolution Chamber, Regeneration Sac, purple interface](docs/hud.jpg)
+
+## What you get
+
+- **Tyranids in the lobby.** Every skirmish slot that may play Orks also offers Tyranids (yours or an AI's), with
+  four commanders: Hive Tyrant, Broodlord, Swarmlord and Neurothrope.
+- **Own units and heroes** with Tyranid models and animations: Termagants, Hormagaunts, Rippers, Genestealers,
+  Tyranid Warriors, Gargoyles, Raveners, Lictor, Zoanthrope, Spore Mines, Carnifex, Biovore, Trygon, and the four
+  heroes. Each has its own numbers (squad size, health, speed, damage, cost); swarms are bigger and frailer.
+- **Own buildings**: Hive Node, Spawning Pool, Brood Nest, Hive Cyst, Evolution Chamber, Ripper Burrow, Synapse Spire,
+  Capillary Tower, Bio-Artillery Node, Regeneration Sac, Trygon Tunnel. Tyranid structures cost 10 % less, grow
+  20 % faster and have 15 % less health than the Ork ones.
+- **Biomass instead of Waaagh!** The meter fills from enemies killed (model, vehicle, building, hero), not from
+  damage dealt or capturing points.
+
+  ![The Biomass meter](docs/biomass.jpg)
+- **Voices**: units speak with the Tyranid Mod's voice lines; the advisor is the Hive Tyrant.
+- **Interface**: purple frames and the BIOMASS meter, Tyranid unit cards and stratagem icons, Tyranid names
+  everywhere (Mycetic Spore Drop, Spore Mines, Synaptic Surge stratagems).
+- **The skirmish AI plays Tyranids too.**
+
+Under the hood the Tyranids still use the Ork rules: the same tech tree shape, research, abilities and weapons (with
+Tyranid numbers). See [Known limits](#known-limits).
+
+## Screenshots
+
+### Lobby
+
+![Skirmish lobby with two Tyranid slots](docs/lobby.jpg)
+
+### Heroes and units
+
+<!-- units -->
+| | |
+|---|---|
+| ![Hive Tyrant (hero; the Swarmlord uses this model too)](docs/units/hive_tyrant.jpg)<br>Hive Tyrant (hero; the Swarmlord uses this model too) | ![Broodlord (hero)](docs/units/broodlord.jpg)<br>Broodlord (hero) |
+| ![Neurothrope (hero) / Zoanthrope](docs/units/zoanthrope.jpg)<br>Neurothrope (hero) / Zoanthrope | ![Termagants](docs/units/termagant.jpg)<br>Termagants |
+| ![Hormagaunts](docs/units/hormagaunt.jpg)<br>Hormagaunts | ![Rippers](docs/units/ripper_swarm.jpg)<br>Rippers |
+| ![Genestealers](docs/units/genestealer.jpg)<br>Genestealers | ![Tyranid Warriors](docs/units/tyranid_warrior.jpg)<br>Tyranid Warriors |
+| ![Gargoyles](docs/units/gargoyle_tm05.jpg)<br>Gargoyles | ![Raveners](docs/units/ravener.jpg)<br>Raveners |
+| ![Lictor (builder)](docs/units/lictor.jpg)<br>Lictor (builder) | ![Spore Mines](docs/units/spore_mines.jpg)<br>Spore Mines |
+| ![Carnifex](docs/units/carnifex.jpg)<br>Carnifex | ![Biovore](docs/units/biovore.jpg)<br>Biovore |
+| ![Trygon](docs/units/trygon.jpg)<br>Trygon |  |
+<!-- /units -->
+
+### Buildings
+
+<!-- buildings -->
+| | |
+|---|---|
+| ![Hive Node (headquarters)](docs/buildings/bld_hq.jpg)<br>Hive Node (headquarters) | ![Spawning Pool](docs/buildings/bld_troophive.jpg)<br>Spawning Pool |
+| ![Brood Nest](docs/buildings/bld_stealerhive.jpg)<br>Brood Nest | ![Hive Cyst](docs/buildings/bld_heavyhive.jpg)<br>Hive Cyst |
+| ![Evolution Chamber](docs/buildings/bld_warriorhive.jpg)<br>Evolution Chamber | ![Ripper Burrow](docs/buildings/bld_elitehive.jpg)<br>Ripper Burrow |
+| ![Synapse Spire](docs/buildings/bld_capillary_vein.jpg)<br>Synapse Spire | ![Capillary Tower](docs/buildings/bld_capillarytower.jpg)<br>Capillary Tower |
+| ![Bio-Artillery Node](docs/buildings/bld_improved_nest.jpg)<br>Bio-Artillery Node | ![Regeneration Sac](docs/buildings/bld_sporechimney.jpg)<br>Regeneration Sac |
+| ![Trygon Tunnel](docs/buildings/trygon_tunnel.jpg)<br>Trygon Tunnel |  |
+<!-- /buildings -->
+
+## Install
+
+1. Install the **DoW4 BepInEx Pack** from Nexus Mods (the stock BepInEx build does not work with this game) and
+   start the game once so it finishes its first-run setup.
+2. Download `DoW4Tyranids-<version>.zip` from this repository's Releases page and unpack it into the game folder,
+   next to `DawnOfWar4.exe`. It adds one folder: `BepInEx/plugins/DoW4Tyranids/`.
+3. In a skirmish lobby, pick **Tyranids** in a slot's faction list.
+
+On Linux/Proton the BepInEx pack needs the Steam launch option `WINEDLLOVERRIDES="winhttp=n,b" %command%`.
+
+To remove the mod, delete `BepInEx/plugins/DoW4Tyranids/` and `BepInEx/config/narfman0.dow4.tyranids.cfg`.
+
+## Known limits
+
+- **Ork rules underneath.** Research, upgrades, abilities and weapons are the Ork ones with Tyranid names and
+  numbers. Weapon and impact sounds are still Ork.
+- **Synaptic Surge** (the buff stratagem) works but has no visual on your units: the Ork green fire is switched
+  off and there is no Tyranid effect yet. Weapon effects are the Ork ones, tinted purple.
+- The Digestion Pool, Chitin Barricade and Chitin Gate have Tyranid models in the data but have not shown up
+  in a test; they probably still look like Ork structures.
+- Part of the unit bar's outer border stays Ork yellow, and the opening objective hint still says
+  "Build a Boyz Fort!".
+- No team colours on Tyranid models: they keep the Leviathan paint of the original mod.
+- Prototype art: DoW1 models from 2004-2020, scaled up. The plan is better models later.
+- Single-player skirmish only. Campaign, Last Stand and multiplayer are untouched.
+
+## What is and is not tested
+
+Tested on Linux (Proton), game Patch 2, by scripted 5-minute matches that spawn every Tyranid building and unit and
+send Ork units at them:
+
+- Tyranid slots chosen in the real lobby; the AI builds and fights with Tyranid units.
+- Every unit and building pictured above, drawn in battle (the pictures come from these runs, taken by the
+  plugin's own test camera: `tools/gallery.sh`).
+- Biomass from kills, Ork income switched off for Tyranid slots, Ork slots in the same match unaffected.
+- Voices, interface swap, stratagems (Mycetic Spore Drop brings Tyranid units).
+
+Not tested: Windows; a full match played to the end by a person; other game versions (an update that renames the
+game's methods will break the plugin).
+
+## Building from source
+
+You need a .NET SDK (8 or newer) and a copy of the game's `BepInEx/core` and `BepInEx/interop` folders (they appear
+once the game has been started with BepInEx installed).
+
+```sh
+tools/build.sh                  # plugin into build/DoW4Tyranids/
+tools/package.sh                # release zip into dist/ (needs the converted art in out/, below)
+```
+
+The art is not in this repository. `notes/ua-tyranids.md` describes the pipeline: Tyranid Mod and Ultimate
+Apocalypse files -> Blender (`blender_dow`) -> GLB -> `tools/make_models.py` -> `out/tyrm/`; unit cards
+`tools/render_portraits.py` + `tools/make_cards.py`; voices `tools/make_audio.py` (vgmstream); interface
+`tools/make_hud.py`. `notes/` holds the research behind the plugin (`slots.md`, `model-injection.md`,
+`faction-gaps.md`, `roadmap.md`).
+
+## Licence
+
+Code: MIT (`LICENSE`). The Tyranid art and voices belong to their authors; see [CREDITS.md](CREDITS.md).

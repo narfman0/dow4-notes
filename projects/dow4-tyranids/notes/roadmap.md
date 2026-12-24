@@ -1,0 +1,45 @@
+<!-- Copy of ~/workspace/dow4-tyranids/notes/roadmap.md. Edit the source, then run tools/sync.py. -->
+
+# Roadmap: from reskin MVP to a real Tyranid faction
+
+## Now: "Tyranids" lobby faction, own units, Ork rules underneath
+
+How it works (plugin `plugin/`, data `data/`, art `out/tyrm`, `out/cards`):
+
+- Lobby (`Faction7.cs`, `Lobby.cs`): the faction list of any slot that may play Orks gets **Tyranids** (enum value 7,
+  name + icon ours; hidden in multiplayer). Its commander list is Hive Tyrant / Broodlord. `Game.SetupBattle`
+  prefix turns 7 into Orks, the commander into its Ork twin, and remembers the slot as Tyranid.
+- Units (`Units.cs`, `data/units.json`): 10 Tyranid units are clones of Ork units with own ids (`unit_tyr_*`,
+  models `md_tyr_*`) and own numbers (squad size, HP, speed, damage, cost, build time as multipliers). Tyranid
+  slots get the clone in every production building, Ork slots the original (`RegisterProducer` prefix). The
+  skirmish AI keeps planning in Ork ids; its questions are translated per slot. Starting units by tag likewise.
+  Unchanged donors (builder Mekboy, Nobz, Weirdboyz, Bomb Squigs, heroes ...) are still Ork units, drawn as
+  Tyranids.
+- Battle visuals (`Overlay.cs`): every unit model of a Tyranid slot gets its renderers switched off and a Tyranid
+  model (own skeleton, UA clips) drawn in its place. Animation state from the donor (`WalkCycle`, `CombatLayer`).
+  Deaths leave a dying "ghost"; the Ork corpse is hidden.
+- Text and pictures: `unit_tyr_*` keys and (while the local player is Tyranid) Ork unit/building keys answer with
+  Tyranid names (`data/names.json`); unit cards and lobby pictures from `out/cards` (`Cards.cs`, ImageBinding and
+  DropdownImageBinding prefixes).
+
+Verified by AI-vs-AI runs (f01, u04, f05): Tyranid slots chosen in the lobby, build `unit_tyr_*` with a mix like a
+vanilla Ork AI, Ork slot in the same match unaffected.
+
+Limits: Ork buildings, research, abilities, Waaagh! and heroes; weapons are Ork weapons with scaled damage; no team
+colours on Tyranid models (UA Leviathan paint); VFX/sounds are Ork; single-player skirmish only.
+
+## Next steps toward a real faction
+
+1. **More own units / heroes.** Clone the rest of the roster (builder, Nobz, Weirdboyz, Bomb Squigs) and the heroes
+   (`unit_tyr_hivetyrant` as a real UnitData; hero respawn options use `IsHeroUnspawnedConditionData`, AI
+   `HeroAgent`). Own abilities: clone `AbilityData` from donors and swap in `UnitySystemData`.
+2. **Own buildings.** Clone `StructureData` (`bdg_tyr_*`) + `ConstructionOptions` for the Tyranid builder; base
+   templates' `StartingStructures` need a Tyranid HQ (or swap the HQ at spawn for Tyranid slots). Production
+   then needs no per-slot filtering. Models: UA `bld_hq`, `bld_troophive` are converted; the rest from SM2 or
+   hand-made, upscaled per the user's plan. AI: building ids need the same translation as units.
+3. **Own research/upgrades** that name unit ids (clone or translate).
+4. **Own resource mechanic** (synapse / biomass) via a `ResourceSystem.CreateFactionBroker` prefix; broker classes
+   are compiled IL2CPP types, so build from existing ones or emulate with buffs.
+5. **More factions side by side:** the Faction7 pattern takes any value >= 7 (8, 9 ...), each riding a donor
+   faction's rules with its own clones; Imperial Guard can use its own enum value 5 the same way.
+6. **Art upgrade:** better sculpts (private notes, not in this repo), team colour via Army Painter baking, own VFX/sounds.

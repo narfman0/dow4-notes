@@ -1,0 +1,33 @@
+<!-- Copy of ~/.hermes/skills/software-development/dow4-modding/SKILL.md. Edit the source, then run tools/sync.py. -->
+
+# Tooling pitfalls
+
+- Stock Cpp2IL (2022.1.0-pre-release.21) fails with "Failed to find code
+  registration or metadata registration" because the game has ~870k generic
+  method entries, over a sanity limit. Fix: clone Cpp2IL at that tag, change
+  `mrWords[i] < 0xC_0000` to `0x40_0000` in `LibCpp2IL/BinarySearcher.cs`,
+  build with a .NET 9 SDK (`dotnet-install.sh --install-dir <scratch>`, no
+  sudo), then run with `--force-binary-path GameAssembly.dll
+  --force-metadata-path global-metadata.dat --force-unity-version 6000.3.23f1
+  --output-as diffable-cs`. Takes ~12 s and gives every type, field, enum
+  value and method signature (no method bodies). Redirect stdin from
+  /dev/null or it waits for Enter on failure.
+- Stock BepInEx fails for the same reason. The only loader that works is
+  "DoW4 BepInEx Pack Be.793" (Nexus mod 2, ~34 MB zip, contains `winhttp.dll`
+  and a `dotnet` folder). `BepInEx_linux_x64_5.x.zip` from GitHub is the
+  wrong thing: Mono-only and for native Linux games. Extract the pack next to
+  `DawnOfWar4.exe` (the inner folder); the first run generates
+  `BepInEx/interop` assemblies to compile against.
+- To see what a method actually does, run the patched Cpp2IL with
+  `--output-as isil` (~20 s, ~850 MB): one text file per type with x86 and
+  ISIL per method; `Call <Type.Method>` lines and field offsets (match them
+  against `//Field offset` in the diffable-cs dump) are enough to follow logic.
+- Interop assemblies add a managed-array convenience overload for methods
+  with array parameters, so `AccessTools.Method` throws AmbiguousMatch;
+  pick the overload without a managed array parameter.
+- For quick static answers, run `strings` on `global-metadata.dat`. Lines
+  under ~110 chars are identifiers; the long lines are the string-literal
+  blob, so `grep -o` with bounded context or the output floods.
+- Scene and scenario names: `strings` on `catalog_*.bin`.
+- Under Proton, BepInEx needs launch option
+  `WINEDLLOVERRIDES="winhttp=n,b" %command%`.
