@@ -100,6 +100,8 @@ def main():
     for repo in sorted(WORK.glob("dow4-*")):
         if not repo.is_dir() or repo.resolve() in (ROOT, PRIV.resolve()):
             continue
+        if (repo / ".git").is_file():      # a git worktree of another checkout: the same files twice
+            continue
         remote = git(repo, "remote", "get-url", "origin")
         tracked = set(git(repo, "ls-files").splitlines()) if is_public(remote) else set()
         files = [repo / "README.md"]

@@ -1,6 +1,6 @@
 # Sources
 
-Written by `tools/sync.py` on 2026-12-25. 64 files, 589,544 bytes.
+Written by `tools/sync.py` on 2026-12-25. 46 files, 373,529 bytes.
 
 ## Project repos at sync time
 
@@ -11,9 +11,6 @@ Written by `tools/sync.py` on 2026-12-25. 64 files, 589,544 bytes.
 | `dow4-dark-eldar` | git@github.com:narfman0/dow4-dark-eldar.git | 3760184 Stage 3 review of the first art build: building part lists wit | 1 |
 | `dow4-eldar` | git@github.com:narfman0/dow4-eldar.git | ae6875c Eldar stage 3 review: Wraithlords from the wraithlord_d2 model | 1 |
 | `dow4-factions` | git@github.com:narfman0/dow4-factions.git | 9447ea1 pack_convert.sh: the team colour path in a stamp no longer dep | 6 |
-| `dow4-factions-build` | git@github.com:narfman0/dow4-factions.git | 9447ea1 pack_convert.sh: the team colour path in a stamp no longer dep | 6 |
-| `dow4-factions-engine` | git@github.com:narfman0/dow4-factions.git | 9447ea1 pack_convert.sh: the team colour path in a stamp no longer dep | 6 |
-| `dow4-factions-tools4` | git@github.com:narfman0/dow4-factions.git | 9447ea1 pack_convert.sh: the team colour path in a stamp no longer dep | 6 |
 | `dow4-inquisition` | git@github.com:narfman0/dow4-inquisition.git | 68867ec Stage 3 review of the first art build: building part lists fro | 1 |
 | `dow4-map-editor` | git@github.com:narfman0/dow4-map-editor.git | 8607b4c Its own repository: layout, build and package scripts, README | 1 |
 | `dow4-mods` | git@github.com:narfman0/dow4-custom-maps.git | c188bc6 propose.py: economy rules of thumb, drafts scale the Dominion  | 2 |
@@ -55,24 +52,6 @@ Written by `tools/sync.py` on 2026-12-25. 64 files, 589,544 bytes.
 | `projects/dow4-factions/docs/modkit.md` | `~/workspace/dow4-factions/docs/modkit.md` | 3,964 |
 | `projects/dow4-factions/docs/native-faction.md` | `~/workspace/dow4-factions/docs/native-faction.md` | 10,276 |
 | `projects/dow4-factions/docs/requests.md` | `~/workspace/dow4-factions/docs/requests.md` | 15,351 |
-| `projects/dow4-factions-build/README.md` | `~/workspace/dow4-factions-build/README.md` | 17,588 |
-| `projects/dow4-factions-build/docs/faction-plan.md` | `~/workspace/dow4-factions-build/docs/faction-plan.md` | 8,785 |
-| `projects/dow4-factions-build/docs/game-mechanics.md` | `~/workspace/dow4-factions-build/docs/game-mechanics.md` | 16,019 |
-| `projects/dow4-factions-build/docs/modkit.md` | `~/workspace/dow4-factions-build/docs/modkit.md` | 3,970 |
-| `projects/dow4-factions-build/docs/native-faction.md` | `~/workspace/dow4-factions-build/docs/native-faction.md` | 10,282 |
-| `projects/dow4-factions-build/docs/requests.md` | `~/workspace/dow4-factions-build/docs/requests.md` | 15,357 |
-| `projects/dow4-factions-engine/README.md` | `~/workspace/dow4-factions-engine/README.md` | 17,589 |
-| `projects/dow4-factions-engine/docs/faction-plan.md` | `~/workspace/dow4-factions-engine/docs/faction-plan.md` | 8,786 |
-| `projects/dow4-factions-engine/docs/game-mechanics.md` | `~/workspace/dow4-factions-engine/docs/game-mechanics.md` | 16,020 |
-| `projects/dow4-factions-engine/docs/modkit.md` | `~/workspace/dow4-factions-engine/docs/modkit.md` | 3,971 |
-| `projects/dow4-factions-engine/docs/native-faction.md` | `~/workspace/dow4-factions-engine/docs/native-faction.md` | 10,283 |
-| `projects/dow4-factions-engine/docs/requests.md` | `~/workspace/dow4-factions-engine/docs/requests.md` | 15,358 |
-| `projects/dow4-factions-tools4/README.md` | `~/workspace/dow4-factions-tools4/README.md` | 17,589 |
-| `projects/dow4-factions-tools4/docs/faction-plan.md` | `~/workspace/dow4-factions-tools4/docs/faction-plan.md` | 8,786 |
-| `projects/dow4-factions-tools4/docs/game-mechanics.md` | `~/workspace/dow4-factions-tools4/docs/game-mechanics.md` | 16,020 |
-| `projects/dow4-factions-tools4/docs/modkit.md` | `~/workspace/dow4-factions-tools4/docs/modkit.md` | 3,971 |
-| `projects/dow4-factions-tools4/docs/native-faction.md` | `~/workspace/dow4-factions-tools4/docs/native-faction.md` | 10,283 |
-| `projects/dow4-factions-tools4/docs/requests.md` | `~/workspace/dow4-factions-tools4/docs/requests.md` | 15,358 |
 | `projects/dow4-inquisition/README.md` | `~/workspace/dow4-inquisition/README.md` | 3,804 |
 | `projects/dow4-map-editor/README.md` | `~/workspace/dow4-map-editor/README.md` | 5,420 |
 | `projects/dow4-mods/README.md` | `~/workspace/dow4-mods/README.md` | 13,675 |
