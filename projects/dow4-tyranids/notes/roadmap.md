@@ -65,6 +65,30 @@ Next, in order:
 5. Later, if wanted: find why a `ResourceType` value above 7 stalls the simulation; a hand-built value-type
    class for an own faction tag.
 
+Faction mechanics to borrow (facts and confidence in
+[game-mechanics.md](https://github.com/narfman0/dow4-factions/blob/main/docs/game-mechanics.md); none run yet):
+
+- **Synapse** as a network like the AdMech Noosphere on twin structures: range nodes link up, creatures inside get a
+  buff. The network code has no faction check, so Noosphere system data on Tyranid twins may run on an Ork slot.
+  Needs one probe first.
+- **Biomass broker** (step 4) should scale income by `1 + BattleSlot.ScenarioModifiers.AllWaaaghIncomeValue` like
+  `OrkResourceBroker`, so the scenario income setting still works for Tyranid slots.
+- **Per-unit Biomass rates** as data: the Ork broker only counts damage from entities with the
+  `WaaaghGenerationMultiplier` stat (buff `WaaaghGenerationMultiplierBuff`). Our kill-based broker can read the same
+  stat (or a buff of ours) on the killer instead of a fixed table.
+- **Reclamation pool**: twin the Necron resurrection gallery (`UnitRestorationOptionSimulationData`) and prefix
+  `RestorationProductionSystem.OnUnitRemoved` (it acts only for faction 3) so Tyranid slots count. Warning for
+  Direction 1: a Necron-donor faction that keeps its own faction value loses resurrection unless that check is
+  handled.
+- **Stat flavour** through the units.json keys coming in dow4-factions engine batch 3: `armor`, `invuln`, `ap`,
+  `melee` (melee specialist), `tag` = Monster for Carnifex/Tyrant-sized bugs, `concealed` for the Lictor. Port them
+  here once proven there.
+- **Todo, `plugin/Units.cs`:** same gaps as the pack plugin. `damage` scales only `WeaponSharedData.Damage`, not
+  `AreaBlastDamage`/`BlastDamage`, `DamagePerSec` or the projectile; `RatingForSkirmish` (AI strength) is not
+  scaled, so a 1.5x-HP clone is rated like its Ork donor.
+- **AI build orders:** copy the Ork phase data per Tyranid blackboard with ids remapped (ModKit `AiProfiles.cs`
+  pattern) instead of only translating questions; research/upgrade purchases are not translated today.
+
 Open decisions:
 
 - Release 0.1.1 with local model overrides (in the code, not in the 0.1.0 download).

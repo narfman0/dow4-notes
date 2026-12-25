@@ -5,7 +5,7 @@
 A faction pack for [DoW4 Factions](https://github.com/narfman0/dow4-factions): **Chaos Space Marines** as its own entry in the
 skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 
-**Status:** Names and commanders only so far: units and buildings still look and play like the donor's.
+**Status:** Reviewed against a first art build (38 of 39 models) and one showcase run in the game (29 models photographed). The corrections from that review are in the tables but have not been rebuilt or run again; one commander model does not convert yet and two buildings have black areas. See docs/stage3-review.md.
 
 ## Commanders
 
@@ -13,7 +13,7 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 |---|---|---|
 | Chaos Lord | `unit_spm_termcptuniq_default` | Warlord of the traitor legions (Terminator Captain rules). |
 | Sorcerer | `unit_spm_chflibruniq_default` | Master of the warp (Chief Librarian rules). |
-| Dark Apostle | `unit_spm_chaplainuniq_default` | Preacher of the ruinous powers (Chaplain rules). |
+| Icon Bearer | `unit_spm_chaplainuniq_default` | Carries the warband's icon into battle (Chaplain rules). |
 | Aspiring Champion | `unit_spm_phoboscptuniq_default` | Raider captain (Phobos Captain rules). |
 
 ## Units
@@ -25,12 +25,12 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 | Plague Marines | `unit_spm_infernus*` |
 | Khorne Berzerkers | `unit_spm_asintercessor*` |
 | Raptors | `unit_spm_asintjumppack*` |
-| Chosen | `unit_spm_bladeguard*` |
+| Possessed Marines | `unit_spm_bladeguard*` |
 | Noise Marines | `unit_spm_eliminator*` |
 | Havocs | `unit_spm_eradic*` |
 | Chaos Terminators | `unit_spm_terminator*` |
 | Chaos Bikers | `unit_spm_outrider*` |
-| Hellbrute | `unit_spm_dreadnoughtrdm*` |
+| Chaos Dreadnought | `unit_spm_dreadnoughtrdm*` |
 | Defiler | `unit_spm_invictor*` |
 | Chaos Predator | `unit_spm_gladiator_reaper*` |
 | Chaos Vindicator | `unit_spm_gladiator_valiant*` |
@@ -38,7 +38,7 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 | Daemon Prince | `unit_spm_primarch*` |
 | Chaos Lord | `unit_spm_termcptuniq*` |
 | Sorcerer | `unit_spm_chflibruniq*` |
-| Dark Apostle | `unit_spm_chaplainuniq*` |
+| Icon Bearer | `unit_spm_chaplainuniq*` |
 | Aspiring Champion | `unit_spm_phoboscptuniq*` |
 
 ## Buildings
@@ -56,7 +56,7 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 | Plasma Generator | `bdg_spm_powergenerator*` |
 | Power Node | `bdg_spm_powernode*` |
 | Heavy Bolter Turret | `bdg_spm_turretsmall*` |
-| Hellfire Turret | `bdg_spm_turretlarge*` |
+| Hellfire Tower | `bdg_spm_turretlarge*` |
 
 ## Install
 

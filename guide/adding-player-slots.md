@@ -65,7 +65,10 @@
 - Trust `spawns.tsv` and the `teams:` lines, not camera views: the camera
   rig height is not the floor height, so a spot lands anywhere from centre
   to off-screen, the rig will not go south of z ~ -220 on Labyrinth, and
-  early-game shots are fog-dark. Map coordinates equal Unity world x/z.
+  early-game shots are fog-dark. Map coordinates are NOT Unity world x/z as they stand: world x = map x,
+  world z = -map y (a building spawned at map 98,-296 has its transform at x 98, z +296). Anything that mixes a
+  camera/transform direction with map positions must flip z: AutoPlay's and the showcase tour's "aim 26 short"
+  offset had the wrong sign in y, which is why camera views landed on fogged ground.
 - Harmony cannot patch IL2CPP constructors here ("Failed to init IL2CPP
   patch backend"); capture an instance by prefixing a cheap instance method
   (`BattleParticipantSystem.DoesBattleSlotHaveValidOperator`).

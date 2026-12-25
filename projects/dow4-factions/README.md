@@ -21,9 +21,9 @@ A pack is a folder `BepInEx/plugins/DoW4Factions/packs/<id>/`:
 | file | what it holds |
 |---|---|
 | `pack.json` | `id` (2-8 letters, used in identifiers), `name`, `value` (lobby faction value, 8-30, unique), `donor` (`SpaceMarine`, `Ork`, `Necron`, `AdeptusMechanicus`), `heroes` (own id, donor commander, name, blurb, card), optional `subfaction`, optional `hud` (donor HUD sprite name parts, the hue band to replace and the hue it becomes) |
-| `units.json` | own units: `id`, `donor` unit, multipliers `squad`, `hp`, `speed`, `damage`, `cost`, `time`; `stats`: the same multipliers for every donor unit whose id starts with a prefix; `buildings` multipliers |
+| `units.json` | own units: `id`, `donor` unit, multipliers `squad`, `hp`, `speed`, `damage`, `cost`, `time` and combat keys `armor`, `invuln`, `ap`, `melee`, `tag`, `concealed`, `aoc` (see "Unit numbers" below); `stats`: the same keys for every donor unit whose id starts with a prefix (longest prefix wins, a `units` entry wins over both); `buildings` multipliers |
 | `names.json` | `names`: text key -> text; `prefixes`: id prefix -> name for every `_name` key starting with it; `words`: replacements applied to donor texts the pack has no text for |
-| `mapping.json` | which model (`models/*.tyrm`, own skeleton and clips) is drawn over which donor unit or building, and which clip plays when; models that are not built are skipped |
+| `mapping.json` | which model (`models/*.tyrm`, own skeleton and clips) is drawn over which donor unit or building, and which clip plays when; a key whose model is not built gives way to the next longest key that fits, and only when none is built does the unit keep its donor look. Wrecks (`..._wreck`) are only dressed by a key that names them whole. Per model: clip lists `idle`, `move`, `melee`, `fire`, `die`; `yaw`, `lift`, `moveSpeed`; size: by default the model is drawn as tall as the donor unit or building it stands on (measured in the game), `fit` multiplies that (default 1.0), and `height` (metres) sets the size outright instead |
 | `voices.json` | which voice set (a folder of `audio/speech/`) answers for which units |
 | `sources.json` | for the art tools only: which of your source files each model is built from |
 | `models/`, `cards/`, `audio/` | built locally by the tools from art you own; never part of this repository |
@@ -34,7 +34,104 @@ builds, researches and fields only its twins; the skirmish AI keeps planning in 
 per slot. Nothing of the donor faction changes, so stock and pack players of the same donor can share a match.
 
 `tools/new_pack.py` starts a pack; `tools/testrun.sh` installs the plugin and packs on the game host, plays a
-scenario unattended and fetches the logs.
+scenario unattended and fetches the logs. `tools/showcase.sh <pack id> <out dir>` is the one-run check of a pack's
+art: its commanders, one unit per model and its buildings are spawned at slot 1's base and photographed one by one
+(config key `Showcase=<pack id>`; pictures and a list of what was and was not drawn land in the plugin's `debug/`
+folder). The game only draws what its camera sees, so the plugin then takes the camera to every spawned entry that
+has no picture yet, and says for each one it could not photograph why not, down to what became of its puppets
+(drawn as which model, appeared with no model mapped to it, or never appeared). A model is photographed from its
+front as soon as it stands ready; one that will not stand still is taken moving (`..._Move.png`) and once more when
+it does. Each `photo` line of the log ends with the model's `yaw`, the camera's heading off its front and the clip
+it was playing. Structures that are no buildings (a construction site that drops a unit and goes) are left out and
+named. The game's AI plays slot 1 and walks the spawned units off; `ShowcaseNoAI=true` takes it off that slot (not
+yet tried in the game).
+
+Donor status effects that are drawn from the donor's own (hidden) mesh, such as the Ork Waaagh! fire, are taken
+off units that have a pack model (`HideDonorEffects` in the plugin's config, on by default). A pack without
+`cards/faction.png` shows its donor's faction icon in the lobby.
+
+### Unit numbers (`units.json`)
+
+Keys a `units` entry or a `stats` rule may carry; a key left out keeps the donor's value, so a pack without the
+combat keys behaves as before. Every twin gets one `stats <unit id> from <donor>: ...` line in `factions.log` that
+lists each field it changed as `old->new` (skirmish overrides in brackets), its weapons, projectiles and rating
+included. `tools/pack_check.py <pack repo>` reports values the plugin would refuse (section 6).
+
+| key | kind | what it changes in the game data |
+|---|---|---|
+| `squad` | multiplier | member count of each model line that has more than one member |
+| `hp` | multiplier | `ModelSimulationData` / `VehicleSimulationData._maxHealth` and `OVERRIDE_KEY_Health` |
+| `speed` | multiplier | run, charge and combat speed of models, motion speed of vehicles |
+| `damage` | multiplier | everything the twin's weapons deal: `WeaponSharedData.Damage` (`OVERRIDE_KEY_Damage`), `AreaBlastDamage` (`OVERRIDE_KEY_BlastDamage`), `DamagePerSec` (and `DamageDecreasePerSec`, so the fall-off lasts as long), the weapon's projectile (`ProjectileSimulationData` impact and blast damage, `OVERRIDE_KEY_ImpactDamage` / `_BlastDamage`), the explosion that projectile names (`ExplosionSimulationData` and its `AreaOfEffect`), adaptive projectile sets and the attached combi (alternate fire) weapon |
+| `cost` | multiplier | requisition upkeep only (the purchase price sits in the build option data, which the plugin does not change for units) |
+| `time` | multiplier | read but not applied to units yet (the build time is build option data too); `buildings` `time` works |
+| `armor` | points added | `UnitSimulationData._armor` and `OVERRIDE_KEY_Armor`, kept within 0-10; -10 to 10 |
+| `invuln` | set, 0-1 | `UnitSimulationData._invulnerabilitySave` and `OVERRIDE_KEY_InvulnerabilitySave` |
+| `ap` | points added | `ArmorPenetration` (`OVERRIDE_KEY_ArmorPenetration`) of every weapon, projectile and explosion of the twin, never below 0; -10 to 10 |
+| `melee` | true / false | `UnitSimulationData.IsMeleeSpecialist` |
+| `tag` | name | `CombatSimulationData.Tag`, the damage model class: `LightInfantry`, `Infantry`, `HeavyInfantry`, `LightVehicle`, `Vehicle`, `HeavyVehicle`, `Monster`, `Hero`, `Structure` |
+| `concealed` | metres, 0 = none | `CombatSimulationData.ConcealedRange` (`InvisibleRange` stays the donor's and is logged beside it) |
+| `aoc` | multiplier, 0 = none | Armour of Contempt: `ModelSimulationData` / `VehicleSimulationData._armourOfContempt` with `OVERRIDE_KEY_ArmourOfContempt`, and `CombatSimulationData.ArmorOfContemptMultiplierPerModelKill`; 0 also clears `GainArmorOfContemptPerKill` |
+
+Projectiles, explosions and combi weapons are assets shared by every unit that fires them, so a twin whose `damage`
+is not 1 or whose `ap` is not 0 gets its own copies (`prj_`, `exp_`, `apj_`, `wpc_<pack>_<unit>_<n>`, weapons
+`wpn_<pack>_<unit>_<n>` as before) and its weapons point at them. Config key `StatsNoProjectiles=true` (test) leaves
+projectiles, explosions and combi weapons alone, to tell a problem with the copies apart from the rest.
+
+The skirmish AI weighs a unit by its rating times its current health share (`UnitSimulationData.Rating`, read by
+`AiUtils` and `SkirmishUnitStatus`). A twin's rating (`_rating`, `OVERRIDE_KEY_Rating`, and `RatingForSkirmish`
+where it is set) is multiplied by **squad ratio x sqrt(hp x damage)**: a squad's fighting value grows with its total
+health (squad x hp) times its output (squad x damage), and the square root of that product keeps the rating in step
+with the squad: twice the members count double, twice the health alone counts 1.41, and `hp` 2 with `damage` 0.5
+leaves it as it was. The combat keys do not enter the rating.
+
+What the combat keys do, from the combat code as read by DoW-study (MIT, `NewbornAI/DoW-study`,
+`notes/hidden-bonuses.md`; field names and the enum checked against our own Patch 2 dump, the formulas not
+tested in the game by us):
+
+- Armour: a hit does `1 - 0.08 x max(0, armor - AP)` of its damage; armour counts up to 10 (80 % less) and a hit
+  never does less than 10 %. AP above the target's armour adds nothing.
+- Invulnerable save and armour do not stack: the better of the two applies (damage-per-second weapons take the
+  save off as a share, signature weapons and direct hits of area weapons roll it).
+- Splash damage has no falloff and every member inside the blast takes all of it. `squad` 2 with `hp` 0.5 is as
+  tough as the donor against single shots but half as tough against flamers, grenades and artillery.
+- Melee specialists take 0.7 x melee damage.
+- Shots at a concealed unit hit with accuracy 0.7 (`StealthUnitsVisualHitAccuracyModifier`), and the unit gets the
+  `buff_stealth_incoming_damage_multiplier`.
+- `tag` picks the entry of each attacking weapon's `DamageEfficiencies` list (a multiplier per target class), so it
+  changes what kills the unit without touching its health. In our dump the game first sets the class from
+  `UnitSimulationData.DetermineDamageModelTag` (Monster for one tag, Vehicle with vehicles, else Infantry) and then
+  `CombatSystem.RegisterCombatData` overwrites it with `CombatSimulationData.Tag`.
+- Stealth ranges reach the damage model as stats only when it has visibility stats (`DamageModel.HasVisibilityStats`).
+- Armour of Contempt is an absorb shield charged by kills (Space Marine rules); packs on the Space Marine donor
+  carry it unless `aoc` is 0.
+
+With `Census=true` the first puppet of each twin that has combat keys adds a `combat <unit id> (<model>) entity
+<n>: tag ... size ... armor ... melee ... invuln ... aoc ... visibility stats ... concealed ... invisible ... max hp
+...; unit data: ...; want ...` line: what the live damage model and the registered unit data hold, next to what
+the plugin wrote.
+
+Example (a made-up pack `tst` on Ork rules):
+
+```json
+{
+  "units": [
+    { "id": "unit_tst_warboss", "donor": "unit_ork_warboss", "hp": 1.3, "armor": 2, "invuln": 0.3, "tag": "Monster" }
+  ],
+  "stats": {
+    "unit_ork_boyz": { "squad": 1.5, "hp": 0.7, "damage": 0.8, "armor": -1, "melee": true, "tag": "LightInfantry" },
+    "unit_ork_kommando": { "concealed": 25, "ap": 1 }
+  }
+}
+```
+
+### Your own models over a pack's
+
+`packs/<id>/models/override/<model>.tyrm` stands in for the pack's model of that name: a better model you converted
+yourself from a game you own. An optional `<model>.json` beside it holds the `mapping.json` fields that differ
+(`fit`, `height`, `yaw`, `lift`, `moveSpeed`, clip lists); `packs/<id>/cards/override/<model>.png` replaces its
+picture. If the file is broken or has none of the idle or move clips it names, the pack's own model is used.
+`tools/pack_override.py <pack repo> <model> <your.glb>` makes the files. They are never part of a release.
 
 ## Build
 
@@ -50,14 +147,61 @@ pack's `out/` folder on your machine (git-ignored) and `tools/package.sh` refuse
 
 ```bash
 DRY=1 tools/pack_all.sh     # check that every model job finds its source files; builds nothing
-tools/pack_all.sh           # models, voices and unit pictures for every sibling pack repo (hours)
+tools/pack_all.sh           # models, contact sheets, voices and unit pictures for every sibling pack repo (hours)
 ```
 
-Per pack the same three steps are `tools/pack_convert.sh <pack repo>` (models, from `pack/sources.json`),
-`tools/pack_audio.py <pack repo>` (voices, from `pack/voices.json`) and `tools/pack_cards.sh <pack repo>`
-(unit pictures from the converted models). `tools/draft_art.py` drafts a pack's `mapping.json` from a survey
-of your source files. The tables in the pack repos are drafts made from file and clip names: look at every
-converted model and adjust.
+Per pack the same steps are `tools/pack_convert.sh <pack repo> [model ...]` (models, from `pack/sources.json`),
+`tools/pack_sheet.sh <pack repo>` (contact sheets `out/sheet-units.png` and `out/sheet-buildings.png` of what was
+converted), `tools/pack_audio.py <pack repo>` (voices, from `pack/voices.json`; needs `ffmpeg` and `vgmstream-cli`, which
+`tools/vgmstream_setup.sh` builds; speech files made without the FileBurnInfo chunk, which vgmstream refuses, are
+handled, and a failure says what kind of file it was)
+and `tools/pack_cards.sh <pack repo>` (unit pictures from the converted models, and a lobby icon from the first
+commander's picture unless you supplied `out/cards/faction.png`). `tools/draft_art.py` drafts a pack's
+`mapping.json` from a survey of your source files. The tables in the pack repos are drafts made from file and clip
+names: look at every converted model and adjust.
+
+The model step is incremental: a model converts again only when its source file is newer than the result, its
+job (source, team colour, options, name lists) changed, or the converter itself changed (`CONVERTER_VERSION` in
+`tools/ua_convert.py`; `TYRM_VERSION` in `tools/glb2tyrm.py` does the same for the runtime files). `FORCE=1`
+converts everything, and `ADOPT=1` once takes over models converted before this was tracked. `DRY=1` builds
+nothing and writes its lists to `out/dry-<step>.log`.
+
+### Which parts of a source model, which clips
+
+A source model carries every wargear option at once. Per model, `pack/sources.json` says what to export:
+
+```json
+"wych": { "source": "wych", "donor": ["choppaboy"],
+          "show": ["wych body", "wych cult arena"],        // exactly these meshes
+          "hide": ["banner pole"],                         // or: everything but these ([] = hide nothing)
+          "vis": ["vis_splinter_pistol"],                  // or: the look these vis_* animations switch on
+          "clips": ["idle_1", "melee 2"],                  // the animations to export ([] = none, "all" = every one)
+          "keys": ["tls_bdg_dke_mekgun*"],                 // extra mapping keys, written as given
+          "args": "--allparts 0",                          // any other converter option
+          "mapping": { "fit": 1.1, "move": ["run_1"] } }   // hand corrections to the drafted mapping entry
+```
+
+The lists are JSON arrays of whole names, spelled as the model spells them, so names with spaces or commas work;
+`tools/whm_info.py <model.whm>` lists a model's meshes, their sizes and what each animation shows or hides, without
+Blender. Without a `clips` list a model exports the clips its mapping entry plays. `tools/draft_art.py` turns
+`sources.json` into `mapping.json`, `art.tsv` and one small job file per model (`pack/art/<model>.json`, generated,
+ignored by git), and reports every name the source model does not have. The older comma lists inside `args`
+(`--show a,b --clips a,b`) still work for names without blanks.
+
+What the converter leaves out or flags by itself: the shadow copy of a mesh (`<mesh>_shadow`) is never exported
+unless `show` names it, and a line starting `UA_CONVERT_WARN` in a model's log says that something asked for did
+not happen: a name that is not in the model, a list that matched nothing, the default look replaced by "every
+mesh" because it kept under a quarter of the triangles, a clip that does not exist, a material that baked black.
+`pack_convert.sh` prints the number of such warnings per model. `pack_models.py` prints how many clips it wrote
+per model and names the ones it did not find.
+
+`tools/pack_check.py <pack repo>` checks a pack's tables without any art: donor units and buildings that no
+mapping key matches, keys that match nothing, commander pictures, voice sets and name prefixes that point nowhere.
+It reads a donor dump (`DumpFaction=<donor>`) and a twin list (`Census=true`) from an earlier test run when there
+is one. `tools/selftest.py` runs the art tools' own checks on made-up files.
+
+A voice set from another race's speech folder is written `race/set` in `voices.json`
+(`"chaos_marines/brass_scorpion"`); an empty list (`"_servitor": []`) makes those units silent.
 
 ## Findings
 
@@ -68,6 +212,8 @@ converted model and adjust.
   faction tag type do not. Plus how the game loads data, and the probe plugin in `spikes/native`.
 - [docs/modkit.md](docs/modkit.md): what DoW4 ModKit already covers, feature by feature, and what it did on
   the current game build.
+- [docs/game-mechanics.md](docs/game-mechanics.md): combat math, the 31 skirmish override keys, faction mechanics a
+  pack can borrow, faction-value checks outside ModKit's list, skirmish AI facts.
 
 Unofficial fan project. Warhammer 40,000 and Dawn of War are trademarks of Games Workshop; Dawn of War IV
 is by KING Art Games. See `CREDITS.md`.

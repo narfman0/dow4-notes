@@ -2,11 +2,14 @@
 
 # Faction packs plugin (dow4-factions)
 
-`~/workspace/dow4-factions` (local git, plugin id `narfman0.dow4.factions`, DLL `DoW4Factions`) is the
+`~/workspace/dow4-factions` (public, plugin id `narfman0.dow4.factions`, DLL `DoW4Factions`) is the
 Tyranid plugin generalised: any number of packs, each a lobby faction value (8-30; 7 is Tyranids) on a
-donor faction. It installs beside `DoW4Tyranids`. Pack repos are siblings `~/workspace/dow4-<race>/pack/`
-(`pack.json`, `units.json`, `names.json` with `names`/`prefixes`/`words`, `mapping.json`); art goes to
-`<repo>/out/{models,cards}`, git-ignored. `tools/new_pack.py` starts one; `tools/testrun.sh <scenario>
+donor faction. It installs beside `DoW4Tyranids` (a match mixing a Tyranid slot with pack slots is
+untested; both plugins hook the same methods). Pack repos are siblings `~/workspace/dow4-<race>/pack/`
+(`pack.json`, `units.json`, `names.json` with `names`/`prefixes`/`words`, `mapping.json`, `voices.json`,
+`sources.json`); art goes to `<repo>/out/{glb,models,cards,audio}`, git-ignored. Working a race end to
+end (worker coordination, the art build and review loop, what the tables must hold):
+`references/faction-packs.md`. `tools/new_pack.py` starts one; `tools/testrun.sh <scenario>
 <secs> <out> key=value...` installs plugin + every sibling pack (`PACKS=` overrides), runs AutoPlay,
 fetches `factions/factions.log`, removes itself. Test keys: `Slots=1:eld` (donor-faction slot plays the
 pack, no lobby), `LobbySlots=1:eld`, `HiveSkip=<kinds>`, `HiveTrace`, `Census`, `DumpFaction=SpaceMarine`.
@@ -45,16 +48,141 @@ pack, no lobby), `LobbySlots=1:eld`, `HiveSkip=<kinds>`, `HiveTrace`, `Census`, 
   LOCAL slot only, so list SpaceMarine/AdMech sprite names with a Census run whose slot 1 rides that
   donor). A mapping.json naming unbuilt models is skipped quietly.
 - Pack AIs on Ork and AdMech donors produce units within 7 min on OrkTest; SpaceMarine-donor packs and
-  the stock SpaceMarine AI both sit on two squads there, so that map cannot judge them.
-- Art is user-run, never by the agent, also when the user asks the agent to do it: `tools/pack_all.sh`
-  (every pack; `DRY=1` only checks inputs: all 188 model jobs resolve) or per pack
-  `tools/pack_convert.sh`, `pack_audio.py`, `pack_cards.sh <repo>`
-  from `pack/sources.json` + `voices.json` (drafts via `draft_art.py`). Soulstorm (Steam app 9450, owned)
+  the stock SpaceMarine AI both sit on two squads there. Likely cause (shipped AI phase data, bundle
+  `e240065b...`, unconfirmed in game): the SM AI wants only 2/2/3 units in its first three phases (others
+  4-7) and advancing a phase needs income (~req 570 / power 30), so on power-poor maps it stalls; not
+  the map as such. Per-pack AI build orders = copy the donor's phase data per AI player with ids
+  remapped (ModKit `AiProfiles.cs`). Our id translation does not cover AI research/upgrade/stratagem
+  buys. AI-vs-AI matches end sooner with one team VeryHard and the other VeryEasy (Medium makes one
+  attack at a time, no base attacks in the first two phases).
+- Art build: the user starts it himself in a tmux window on `ai`
+  (`STEPS="models sheet cards" tools/pack_all.sh ~/workspace/dow4-<race>`; per pack `pack_convert.sh`,
+  `pack_audio.py`, `pack_cards.sh <repo>`, reading `pack/sources.json` + `voices.json`). The agent and its
+  workers do not start conversions, renders or audio decodes of the source art: they prepare and
+  dry-check the tables (`DRY=1`), watch the build, review its logs, cards and sheets, fix tables and
+  tools, and hand back the exact rebuild command. Built art never enters a repo or release.
+  He does not want to assemble steps: hand him ONE paste-able command for everything pending (all repos
+  after one `tools/pack_all.sh`, independent parts chained with `;` so a failed copy does not stop the
+  builds), dry-checked first, and say what in it has never been run. Give it from the frozen tools
+  worktree `~/workspace/dow4-factions-build`, so merging engine work into main cannot kill his run; move
+  that worktree to main (`git -C ~/workspace/dow4-factions-build checkout --detach main`) only when no
+  build is running.
+  A 28-model race converts in ~12 min. Soulstorm (Steam app 9450, owned)
   installs on 9900x without a dialog via `steam +app_install 9450` sent to the running client (session
   env from the steam process); Steam suspends the download while a game runs. UA's speech folders for Eldar,
-  Dark Eldar, Tau and Sisters hold only `.rat` files: the lines are in base Soulstorm's sound archive
-  (`SPEECH_ROOTS=`); Inquisition, Daemons and Chaos speech is in UA itself.
+  Dark Eldar, Tau and Sisters hold only `.rat` files: the lines are in base Soulstorm's two speech archives
+  on 9900x (`W40k/Locale/English/W40kData-Sound-Speech.sga`: chaos_marines, eldar, orks, space_marines;
+  `DXP2/Locale/English/DXP2Data-Sound-Speech.sga`: dark_eldar, sisters, tau and more), paths inside are
+  `sound/speech/races/<race>/<set>/<event>/*.fda`; unpacked with `tools/sga_tool.py <blender_dow sga.py>
+  extract <archive> <dir> sound/speech/races` the folder is a `SPEECH_ROOTS=` root. Inquisition, Daemons
+  and Chaos speech is in UA itself.
+- Faction packs, user's standing rules (2026-12-24): no more pre-releases (package or publish nothing
+  until he asks); every completed step is reported with a screenshot from the game; he wants subagents
+  coordinated per faction with `9900x` treated as one shared, queued resource (only the coordinator
+  launches the game). Plan: `dow4-factions/docs/faction-plan.md`. Once he approves a plan he expects it
+  executed to completion without a question per step; decisions he left open take the recommended
+  option, stated in the report.
+- Anything visual needs `tools/showcase.sh <pack id> <out dir>`: in a plain lobby run AutoPlay's camera
+  is not on the base (every screenshot is empty ground) and `lobby.png` is dimmed by an "Unsaved
+  Changes" dialog. In plain runs judge model loading from the `loaded model` and census lines only.
+- `mapping.json` `height` is metres in the game. Survey/automap heights are source-model units with
+  banners included (infantry reads 4.3, twice too tall): leave `height` out so the donor fit applies,
+  or set it by class (infantry ~2, walkers 5-5.5, tanks ~3). Census `size` of a skinned donor is padded
+  (an Infiltrator reads 3.29 high), so tune `fit` from photos; donor HQ is 27x16x34.
+- Mapping keys match donor MODEL ids (`Models[...]` in a `DumpFaction` dump), not unit stems: the
+  Infernus squad's puppet is `spm_intercessor_pyreblaster`, so a key `infernus` matches nothing. Hero
+  twins are `unit_<id>_<hero name>` and do not contain the donor stem: voice rules need those ids too,
+  and a hero `card` must equal a model name.
+- Count running builds or runs in a command of their own: `ps | grep -c '[p]ack_convert.sh'` also counts
+  the calling shell when the same command line mentions the script anywhere else.
+- Text keys (from `DumpFaction` unit data and Census runs): units/buildings/upgrades/research use
+  `<id>_name`; abilities use `tooltip_abi_<word>_<ability>_title` (`ToolTipLocaKeyName`, twins get the
+  pack word) and `tooltip_abi_com_*` for shared orders; the plugin matches names.json prefixes against
+  both forms. Stratagem key form still unknown: AI-only runs never ask for it (needs a hover or a
+  stratagem data dump).
+- Space Marine HUD (`InGameHud`): sprites `SM_HUD_*`/`SPM_*` carry no tint (colour is in the pixels,
+  stone grey with gold trim); colour comes from tints on `Generic_*` sprites, hue 43 sat 0.56 (gold
+  frames) and hue 356 sat 0.80 (red build tiles and buttons). A pack `hud` block for that donor:
+  sprites `SM_`,`SPM_`, band 340-15 (wraps) or 30-55.
 - The terminal guard blocks long inline heredocs ("command parser limit"): edit with patch/write_file
   and keep shell commands short.
-- The assistant does not run the UA art/voice/icon conversion for these packs; it supplies tooling and
-  the user runs it on his copy. Repos and releases hold code and data tables only.
+- Plugin and tool work goes on branch `engine` in the worktree `~/workspace/dow4-factions-engine`; the
+  coordinator merges it to main only when no art build or game run is using the main checkout. `tools/showcase.sh` has run for a pack and returned
+  photos of its models (they came back soft; sharper photos were asked of the engine worker). Merged and
+  compiled, the rest not yet proven in the game:
+  `Showcase=<pack id>` + `tools/showcase.sh <pack id> <out dir>` (commanders, one unit per pack model, buildings
+  at slot 1's base on OrkTest, one photo each, `showcase ...` lines in factions.log say what was drawn),
+  `packs/<id>/models/override/` + `cards/override/` (`tools/pack_override.py`), `HideDonorEffects` ([General];
+  drops `_effectConfigs` entries with `UseSkinnedMeshrenderer` or the Waaagh types), model size = donor's
+  measured height x mapping `fit` unless `height` is given, donor faction icon when `cards/faction.png` is
+  absent. Tools: `pack_convert.sh` is incremental (`.job` stamps; `ADOPT=1` once for GLBs made before, `FORCE=1`),
+  `pack_sheet.sh`, `pack_icon.py`; `DRY=1 pack_all.sh` now logs to `out/dry-<step>.log` (it used to overwrite a
+  running build's `build-<step>.log`). Edit a worktree, never the checkout a run or art build is using.
+- Engine batch 2 (merged to main; compiled and `tools/selftest.py` green on made-up files; NOT run in Blender
+  or the game until someone does; status per request in `docs/requests.md`): `sources.json` model entries take
+  `show`/`hide`/`vis`/`clips` JSON arrays (whole names, spaces and commas fine; `draft_art.py` writes
+  `pack/art/<model>.json` and passes `--job`), `keys` (raw mapping keys), top-level `cards`; clips are derived
+  from the mapping when not listed, `"clips": []` = no animation; `ua_convert.py` leaves out `<mesh>_shadow`
+  copies and prints `UA_CONVERT_WARN` lines (bad names, empty selections, the "export everything" fallback, black
+  bakes); stamps carry `CONVERTER_VERSION` / `TYRM_VERSION` (`CONVERTER_VERSION=1` in the env keeps GLBs made
+  before). `tools/whm_info.py <whm>` lists meshes, bounds and per-animation visibility without Blender;
+  `tools/pack_check.py <repo>` checks a pack's tables against `out/runs/*/factions/dump_<Donor>.txt` and
+  `twins_<id>.tsv`.
+- Art and showcase facts behind that batch: blender_dow makes the `<mesh>_shadow` objects from each mesh's
+  shadow volume (they are not meshes of the `.whm`), while some real parts are named `non_shadow` /
+  `generator_no_shadow`. A model's size box is every vertex in its GLB, so a banner pole exported by the default
+  look (`vis_flag`) halves the model: give `show` lists. The game only makes puppets for what its camera sees and
+  parks pooled ones far away, so showcase entries off screen read "never drawn"; the game camera moves with
+  `ServiceLocator.GetService<KingArt.RTSCamera.Public.ICameraManager>().LerpToPosition(new Vector2D(x, y), 0f,
+  null, true, false)` (map coordinates; proven in AutoPlay). Building overlays only ever get idle: attack states
+  come from a unit's `VisualPuppetController`. `mod_<word>_*` UnitData are one-model test squads (`vet_debug`)
+  and never get `stats`.
+- Python for the art tools: the scratch `unitypy-venv` was pruned in the middle of an art build (the
+  runtime-model step of that race died with exit 127, its GLBs were fine). The tools now take
+  `/usr/bin/python3` first (it has numpy and Pillow; the Hermes shell's own `python3` does not). Never
+  point a long job at something under scratch that the system already provides.
+- Soulstorm's speech is unpacked on `ai` at `~/soulstorm-speech` (`SPEECH_ROOTS=~/soulstorm-speech`).
+  `pack_audio.py` runs clean there (838 Dark Eldar, 692 Eldar, 840 Tau clips, 0 failed); no pack voice
+  has been heard in the game yet.
+- Game tests while tables or art are changing: install from a snapshot through `PACKS=`, not from the
+  live repos (scratch `packs-art/dow4-<race>` = copy of `pack/` plus a symlink to the repo's `out`;
+  `packs-noart/dow4-<race>` = `pack/` only, for runs that must not pick up half-built art).
+- vgmstream build that works: `cmake -S . -B build -DUSE_MPEG=OFF -DUSE_VORBIS=OFF -DUSE_FFMPEG=OFF
+  -DUSE_G7221=OFF -DUSE_G719=OFF -DUSE_ATRAC9=OFF -DUSE_CELT=OFF -DUSE_SPEEX=OFF -DBUILD_V123=OFF
+  -DBUILD_AUDACIOUS=OFF`, then `cmake --build build --target vgmstream_cli` -> `build/cli/vgmstream-cli` (seconds);
+  `tools/vgmstream_setup.sh` in dow4-factions does it. No optional codec is ever needed for `.fda`.
+- `.fda` that vgmstream answers with "failed opening": check the first chunk (`xxd -l 40`). Relic's own files
+  are `Relic Chunky` + `DATAFBIF` (FileBurnInfo) + `FOLDFDA `; community-encoded ones (the whole Daemons mod, a
+  few UA files) start with `FOLDFDA ` directly, and vgmstream's `fda.c` skips the first chunk unseen. Fix =
+  a temp copy with an empty `DATAFBIF` chunk inserted at byte 24 (`pack_audio.py` does this); same codec.
+- blender_dow's `CH_FOLDANIM` keys a clip's cameras without a None check: a clip borrowed by `--xref` that
+  moves the lender's camera (`sync_kill_*` + `killcam_1`) kills the conversion of a model without that
+  camera. `ua_convert.py` wraps the reader with a stand-in; `tools/whm_info.py` lists cameras per model and clip.
+  Test such converter fixes without game files: Blender `--factory-startup`, a copy of the addon folder on
+  `sys.path` as a bare package (stub `PIL`), a made-up chunk fed to `WhmLoader.CH_FOLDANIM`.
+- Showcase run facts (read `Player.log` before blaming the camera): a `SimulationException` on the simulation
+  thread disposes the battle and afterwards NOTHING of any slot is in the scene (`local slot -100`, 0 overlays).
+  Cause seen: `Game.SpawnStructure(..., FinishedStructure, ...)` of a structure with no finished phase
+  (`bdg_adm_katadelivery_s1`, a construction site that drops a unit): `has no valid SpatialModel`, then the
+  skirmish AI throws in `StructureSystem.GetIdentifier`. Check `StructureSimPhases` for a
+  `FinishedStructurePhaseSimulationData` before spawning. In lobby runs the skirmish AI plays slot 1 too and
+  walks spawned units off within seconds (puppets were still drawn 180 m from the base, so "only what the
+  camera sees" is not strict). A code path that returns early when no overlay exists must not also be the one
+  that drives the camera on.
+- The `engine` worktree and branch can be shared by two workers at once: `git status` before every commit,
+  stage only your own files, and expect the other's edits to a file you both touch (selftest.py, requests.md)
+  to ride in your commit; say so in the report. Better: give each new worker its own worktree and branch
+  (`git worktree add -b <name> ../dow4-factions-<name> main`), because another session of the user's may be
+  committing and running game tests from `dow4-factions-engine`.
+- Before any game launch check BOTH `ps` on `ai` for `testrun.sh|showcase.sh|autorun.sh` and 9900x for
+  `[D]awnOfWar4.exe`: another session may have a run going, and a second launch would wreck both.
+- Art review by workers (stage 3): the image tool loads one file at most 3 times, so a tall contact sheet
+  cannot be reviewed row by row; point reviewers at `out/portraits/<model>.png` (512 px, same render as the
+  card) and the showcase photos. Review lessons: a raised weapon, wings or an icon pole inside the shown
+  parts still inflates the size box, so set `height` = wanted scale x the shown box height; a model's own
+  finished-look animation (`idle`, `vis_*`) hides placement markers, landing anchors and under-ground spire
+  pieces that a default export keeps, so write `show` lists from what that animation shows; a renamed or
+  dropped model leaves its old files in `out/` (stale sheet rows): put the `rm` in the owner's command.
+- `pack_convert.sh` stamps hold the team-colour path; it is now canonical (`realpath`), and old stamps
+  spelled through `<checkout>/../` are normalised on read, so a rebuild from any tools checkout only
+  converts what is stale.

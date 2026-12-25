@@ -25,6 +25,13 @@
 - Interop assemblies add a managed-array convenience overload for methods
   with array parameters, so `AccessTools.Method` throws AmbiguousMatch;
   pick the overload without a managed array parameter.
+- Method addresses (neither diffable-cs nor ISIL has them): DoW-study's `scripts/il2cpp-dump`
+  links the `LibCpp2IL.dll` in the BepInEx pack's `BepInEx/core` (already carries the sanity-limit
+  patch); built against `dow4-mods/ref/core` on net9.0 it lists ~298k methods in 4 s and names ~23 %
+  of ISIL's unresolved `Call 0x...`. ~110k methods share addresses (folded), so a name from an address
+  can be wrong. Its Ghidra step (untyped pseudo-C) is optional; ask before installing Ghidra.
+- The game's ~17 command-line flags are only read when the `CommandLineArguments` feature flag is on
+  (probably off in retail), like the dead `-debugport`.
 - For quick static answers, run `strings` on `global-metadata.dat`. Lines
   under ~110 chars are identifiers; the long lines are the string-literal
   blob, so `grep -o` with bounded context or the output floods.

@@ -5,7 +5,7 @@
 A faction pack for [DoW4 Factions](https://github.com/narfman0/dow4-factions): **Sisters of Battle** as its own entry in the
 skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 
-**Status:** Names and commanders only so far: units and buildings still look and play like the donor's.
+**Status:** Art for all 36 models has been built once and reviewed (build logs, contact sheets, unit pictures, one in-game showcase that photographed 25 of them). Seven models wait for a rebuild after table fixes; the large turret is untextured until a converter fix; three buildings and four unit models have not been seen in the game yet. Names and sizes follow what is actually drawn. Voices are built but not yet listened to in the game.
 
 ## Commanders
 
@@ -22,20 +22,20 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 |---|---|
 | Dominion Squad | `unit_spm_infiltrat*` |
 | Battle Sister Squad | `unit_spm_intercessor*` |
-| Celestian Flamers | `unit_spm_infernus*` |
+| Flamer Sisters | `unit_spm_infernus*` |
 | Sisters Repentia | `unit_spm_asintercessor*` |
 | Seraphim Squad | `unit_spm_asintjumppack*` |
 | Celestian Squad | `unit_spm_bladeguard*` |
 | Heavy Bolter Retributors | `unit_spm_eliminator*` |
 | Melta Retributors | `unit_spm_eradic*` |
-| Paragon Warsuits | `unit_spm_terminator*` |
+| Legatines | `unit_spm_terminator*` |
 | Arco-flagellants | `unit_spm_outrider*` |
 | Penitent Engine | `unit_spm_dreadnoughtrdm*` |
-| Mortifier | `unit_spm_invictor*` |
+| Vanguard Penitent Engine | `unit_spm_invictor*` |
 | Immolator | `unit_spm_gladiator_reaper*` |
 | Exorcist | `unit_spm_gladiator_valiant*` |
-| Castigator | `unit_spm_repulsorexec*` |
-| Arch-Confessor | `unit_spm_primarch*` |
+| Incarcerator | `unit_spm_repulsorexec*` |
+| Archangel | `unit_spm_primarch*` |
 | Canoness | `unit_spm_phoboscptuniq*` |
 | Confessor | `unit_spm_chaplainuniq*` |
 | Living Saint | `unit_spm_chflibruniq*` |
@@ -50,12 +50,12 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 | Mechanised Bay | `bdg_spm_production2*` |
 | Holy Reliquary | `bdg_spm_production3*` |
 | Sanctuary | `bdg_spm_researchcenter*` |
-| Shrine to the Emperor | `bdg_spm_redeployment*` |
+| Shrine of the Saint | `bdg_spm_redeployment*` |
 | Listening Post | `bdg_spm_listeningpost*` |
 | Plasma Generator | `bdg_spm_powergenerator*` |
 | Power Node | `bdg_spm_powernode*` |
-| Heavy Bolter Turret | `bdg_spm_turretsmall*` |
-| Inferno Turret | `bdg_spm_turretlarge*` |
+| Inferno Turret | `bdg_spm_turretsmall*` |
+| Heavy Flamer Emplacement | `bdg_spm_turretlarge*` |
 
 ## Install
 

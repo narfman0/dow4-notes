@@ -104,6 +104,9 @@
   (`Color value is not valid ... Color Palette` for recipe colours,
   `Blueprint value [bp_...] is not a valid Identifier`) and shows an
   Errors modal: not fixed. Mouse/keyboard inside it still needs the user.
+- AutoPlay `"tickStats": true` times `KingArt.BattleLib.Battle.ComputeTick` (simulation thread) and
+  writes `autoplay/ticks.tsv` every 30 s (median/p95/max ms, ticks over the 62.5 ms budget);
+  `tools/ticks.py <run dir>` or runcheck.py prints it.
 - AutoPlay `"untilFinished": true` quits 25 s after
   `GameResultService.HandleGameFinished` (logged `finished: <result>,
   <type>, teams [...]`); `tools/batchrun.sh <log dir> match:<id>:<run

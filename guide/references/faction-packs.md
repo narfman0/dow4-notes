@@ -2,52 +2,54 @@
 
 # Faction packs: more races through one shared plugin
 
-For adding the Ultimate Apocalypse races DoW4 lacks, after Tyranids. Read with
+For the Ultimate Apocalypse races DoW4 lacks, after Tyranids. Read with
+`~/workspace/dow4-factions/docs/faction-plan.md` (stages, who does what),
 `~/workspace/dow4-tyranids/notes/ua-races.md` (survey, donor proposals) and
 `~/workspace/dow4-factions/docs/native-faction.md`.
 
 ## User's plan
 
-- Mirror the Tyranid work for every remaining race. Order: Eldar first, Imperial Guard skipped
-  (a ModKit Guard pack exists on Nexus), Chaos last (he expects official Chaos soonest).
-- Third-party art, icons and voices stay out of git and out of anything published.
-- Split of work told to the user: the agent writes the plugin, pack data and converter tooling;
-  running the art conversion is handed to him as one batch command per race on his own copy.
-  Do not silently change that arrangement; ask if it should change.
+- Every remaining race becomes a complete faction documented in its own repo like the Tyranid
+  one: own models and animations for every unit, commander and building, unit and lobby
+  pictures, HUD colour, voices, names, numbers, README with in-game screenshots. Order: Eldar
+  first, Imperial Guard skipped (a ModKit Guard pack exists on Nexus), Chaos Space Marines last.
+- One shared plugin, not a plugin copy per race: seven copies would be ~30,000 duplicated lines,
+  every fix applied seven times, and seven sets of hooks on the same hot methods. A faction repo
+  stays self-contained for a reader (its pack, docs, screenshots) and uses the shared plugin.
+- Third-party art, pictures and voices stay out of git and out of anything published.
+- Split of work: the agent and its workers write the plugin, pack tables and tooling, review
+  results and run the game tests; the user starts the art build himself. Do not silently change
+  that arrangement.
+- Rules that stay the donor's and should be said so: weapons and ability mechanics, effects and
+  weapon sounds, no team colours on pack models, tank turrets do not aim, single player only.
 
 ## Repos
 
 - `~/workspace/dow4-factions`: shared plugin (`DoW4Factions.dll`, id `narfman0.dow4.factions`,
-  config `narfman0.dow4.factions.cfg`), started as a copy of the Tyranid plugin at its public
-  release with the Tyranid-only parts removed (resource, HUD, voices, tint). It is built to sit
-  beside the installed Tyranid plugin, not replace it. `tools/build.sh`, `tools/testrun.sh`.
-- `~/workspace/dow4-<race>` (first: `dow4-eldar`): one pack per race. `pack/` holds the
-  publishable JSON, `out/models` and `out/cards` the private art.
-- Check `git status`/`git log` in both before relying on any of this: they were new and
-  uncommitted when this was written.
+  config `narfman0.dow4.factions.cfg`), art and test tools, `docs/`. Sits beside the installed
+  Tyranid plugin.
+- `~/workspace/dow4-<race>` (`eldar`, `dark-eldar`, `tau`, `sisters`, `inquisition`, `daemons`,
+  `chaos`): `pack/` holds the publishable JSON, `out/` the private built art.
+- Pack ids and donors: `eld`, `sob`, `inq`, `csm` on SpaceMarine; `dke`, `dae` on Ork; `tau` on
+  AdeptusMechanicus. Lobby values 8-14.
 
-## Pack format (`pack/`)
+## Pack files (`pack/`)
 
-- `pack.json`: `id` (2-8 lower-case chars, becomes the infix `_<id>_`), `name`, `value` (lobby
-  faction value, 8-30; 7 is the Tyranid plugin), `donor` (`SpaceMarine`, `Ork`, `Necron`,
-  `AdeptusMechanicus`), `heroes` [{`id` `unit_<id>_x`, `donor` stock hero unit id, `name`,
-  `blurb`, `card`}]. `//` comments allowed.
-- `units.json`: `units` [{`id`, `donor`, optional `squad`/`hp`/`speed`/`damage`/`cost`/`time`
-  multipliers, `card`}], optional `buildings` {`hp`,`cost`,`time`}.
-- `mapping.json`: same shape as the Tyranid `data/mapping.json` (donor model -> own model, clips).
-- `names.json`: `names` {text key: text}, optional `words` [[from, to]] to reword donor texts.
-- `models/*.tyrm`, `cards/<model>.png` (`faction.png` = lobby icon).
-
-## How the plugin generalises the Tyranid one
-
-- Every pack is its own lobby entry; `Game.SetupBattle` turns the value into the donor faction
-  and assigns the slot to the pack (`Packs.ForSlot`). `FactionExtensions` helpers are patched
-  only while the lobby is open, as in the Tyranid plugin.
-- Twins are made per pack the first time it is used: donor infix -> pack infix (or the
-  `units.json` id). One translation function serves all packs: an id asked in donor terms or in
-  any pack's terms becomes the asking slot's id, and falls back to the donor id for other slots.
-- Selection of donor data is by `SimulationData.Faction == donor` for units, structures,
-  construction options and upgrades, and by infix for research, stratagems and abilities.
+- `pack.json`: `id`, `name`, `value`, `donor`, `heroes` [{`id` `unit_<id>_x`, `donor` stock hero
+  unit id, `name`, `blurb`, `card` = a model name}], optional `subfaction`, optional `hud`
+  {`sprites` name parts, `from` hue band, `to` hue, `sat`, `val`}. `//` comments allowed.
+- `units.json`: `units` (commanders and other explicit twins; an explicit entry overrides a
+  `stats` rule for that donor) and `stats`: donor unit id prefix -> multipliers `squad`, `hp`,
+  `speed`, `damage`, `cost`, `time` (longest prefix wins).
+- `names.json`: `names` (exact key -> text), `prefixes` (id prefix -> display name, matched
+  against `<id>_name` and ability keys `tooltip_<id>_title`), `words` (donor word -> pack word in
+  borrowed texts, one pass, longest first; `tools/pack_words.py` fills it from
+  `tools/donor_names.json`, which lacks AdMech names).
+- `sources.json` (art tools only): `race`, optional `speech`, `teamcolour`, `models`: name ->
+  {`source` model basename, `donor` [donor model stems], `building`, `args` (converter options),
+  `mapping` (hand corrections merged into the draft)}. `mapping.json` and `art.tsv` are GENERATED
+  from it by `tools/draft_art.py <survey dir> <repo> --force`: never hand-edit them.
+- `voices.json`: `ids` (part of a twin unit id -> voice set folders), `default`, `buildings`.
 
 ## Test runs
 
@@ -55,43 +57,120 @@ For adding the Ultimate Apocalypse races DoW4 lacks, after Tyranids. Read with
 runs AutoPlay, fetches `debug/` into `<out>/factions/`, removes only its own plugin.
 
 - env `PACKS="<pack repo> ..."` (default every `../dow4-*/pack/pack.json`), `EXTRA` (AutoPlay
-  fields, e.g. `{"mode": "lobby"}`), `WAIT` (seconds to wait for a busy host), `KEEP=1`.
-- keys: `LobbySlots=1:eld,4:eld` (pick the pack in the lobby list), `Slots=3:eld` (a slot already
-  playing the donor faction plays the pack, no lobby value), `HiveTrace=true`,
-  `HiveSkip=unit,structure,construction,upgrade,research,stratagem,ability` (kinds that get no
-  twins), `DumpFaction=SpaceMarine` (writes `debug/dump_<faction>.txt`, the donor's ids: read it
-  before mapping a pack), `Census=true` (twin table `debug/twins_<id>.tsv`, text/image keys).
-- To rule the user's installed Tyranid plugin in or out, move `plugins/DoW4Tyranids` to
-  `BepInEx/DoW4Tyranids.aside` for the run and move it back in a shell `trap ... EXIT`; never
-  delete it.
+  fields, e.g. `{"mode": "lobby"}`), `WAIT`, `KEEP=1`, `OVERRIDE=1`.
+- keys: `LobbySlots=1:eld,4:eld`, `Slots=3:eld` (a donor-faction slot plays the pack, no lobby),
+  `HiveTrace=true`, `HiveSkip=<kinds>`, `DumpFaction=SpaceMarine` (writes `debug/dump_<faction>.txt`:
+  read it for donor model ids and text keys before mapping a pack; only the SpaceMarine dump
+  exists so far), `Census=true` (twin table `debug/twins_<id>.tsv`, text/image keys, HUD sprite
+  names of the LOCAL slot's donor, object sizes).
+- Test from a snapshot, not the live repo, whenever a build or a worker may touch the pack: copy
+  `pack/` to a scratch dir and symlink `out` beside it (`scratch/packs-art/dow4-<race>`), or copy
+  `pack/` alone for an art-free run (`scratch/packs-noart/`), and pass it in `PACKS`. The run
+  rsyncs the pack at start, and a half-written model or a regenerated mapping without its rebuilt
+  models makes the result meaningless.
+- A unit's production by the pack AI shows in `Player.log` (`Trying to spawn Unit ... Identifier:`).
+
+## Coordinating workers
+
+The user wants subagents per faction and one engine worker, with the coordinator owning `9900x`.
+
+1. Give every worker the plan file, this skill's path, its repo, its stage and a hard rule list:
+   work only in its own repo (engine worker: only the worktree), no game, no ssh to `9900x`, no
+   conversion/render/audio decode of source art, commit locally with explicit paths, never push,
+   no releases. Workers inherit the coordinator's model unless `delegation.model` is set.
+2. Faction workers run in parallel (tables need no game) and BEFORE that race's first art build: a
+   race converted from the drafted table needed a full rebuild (unmatched keys, wrong sizes,
+   props in the scale box), while a race converted after its worker set explicit part lists came
+   out with one loadout per model on the first pass. Do not start a faction's worker while
+   that pack's art build is running: the build reads `art.tsv` line by line and `mapping.json` at
+   the end.
+3. The engine worker edits `~/workspace/dow4-factions-engine` (branch `engine`), never the main
+   checkout: builds and runs use the main checkout's scripts and DLL, and bash dies on a script
+   edited mid-run. The user's art builds run from a third, frozen worktree
+   `~/workspace/dow4-factions-build` for the same reason. A running worker takes added tasks
+   through `delegate_task` `steer`: send it new findings as they appear instead of waiting for its
+   report and starting another batch.
+4. A worker's report is a claim. Before pushing its commit check: every `pack/*.json` parses (strip `//` comment
+   lines first: `pack.json` may carry them and a strict `json.load` then reports a false failure),
+   `git ls-files` holds no art, no home paths in tracked files, `DRY=1 tools/pack_convert.sh
+   <repo>` reports every job ready. Then push and collect its tool/plugin requests for the next
+   engine batch.
+5. Merge `engine` to main, rebuild, syntax-check the scripts, and only then start runs that need
+   it. Fast-forward the worktree to main before the next engine batch.
+6. Game runs: one at a time, merged across factions (six packs per lobby run), started with
+   `background=true` + notify; put a `tail --pid=<build pid> -f /dev/null; <summary>` watcher on
+   the user's build the same way instead of polling.
+
+Worker requests that recur and are worth checking before a new race: mesh or clip names with
+spaces cannot go in `args` (split on whitespace); a 'no clips' export; `_shadow` mesh copies on
+base-game buildings; `tls_` (Last Stand) ids and `_wreck` puppets in key matching; voice sets
+that live under another race's speech folder.
+
+## Art build and review loop
+
+1. Tables ready and dry-checked, then the user runs `tools/pack_all.sh <repo>` (steps `models`,
+   `sheet`, `audio`, `cards`; logs in `<repo>/out/build-<step>.log`). The tools default to the
+   scratch `unitypy-venv` python (numpy, Pillow); audio needs `vgmstream-cli` in scratch.
+2. Read `build-models.log` (`ok <model> <bones> <tris> <clips>`, then `built N, missing GLB,
+   failed`), each `out/glb/<model>.log`, and look at `out/cards/*.png` and the sheets: success
+   lines say nothing about missing parts, doubled wargear or black materials. Checks that caught
+   real faults on the first builds:
+   - clip count inside each `.tyrm` against the mapping: the model builder matched clip names
+     case-sensitively and dropped the rest while logging the count it was asked for;
+   - visible against total triangles in the per-model conversion report: it shows whether a
+     part list took effect or the automatic look (everything at once) was exported;
+   - baked textures that are all black (base-game buildings), and buildings that exported only
+     their `_shadow` mesh copies. The fix for the black bake is not confirmed;
+   - the bind-pose box used for scaling: with a banner pole or a dropped prop in it the model is
+     drawn at half or double size.
+   Contact sheets are ~1800 px wide and 10,000+ px tall: crop them into strips of a few rows
+   before viewing, or every tile is too small to judge.
+3. Fix through `sources.json` only, redraft, dry-check, and hand the user the rebuild command for
+   the changed models (`tools/pack_convert.sh <repo> <model> ...`; it is incremental, `ADOPT=1`
+   once for GLBs built before stamps existed).
+4. Game check with `tools/showcase.sh <pack id> <out dir>` from a snapshot; then heights/`fit`,
+   facing, lift and clip choices from the photos. Before showing the user anything, look at the
+   photos yourself (sharp, subject filling the frame) and check `factions.log` for models that
+   were never drawn: a run that photographs most of a roster still is not a presentable
+   screenshot set.
+
+## Facts about the source data
+
+- A table drafted from names is wrong in predictable ways: fly clips as idle, grenade clips as
+  fire, per-part idle clips on vehicles, a draft naming clips the lender does not have (nested
+  borrowing). Check every mapped clip against the model's or lender's probe.
+- Squad leaders are separate donor models (`*sgt`, `*alpha`); weapon upgrades are separate donor
+  models too (`intercessor_pyreblaster`, `skivanguard_plasmacaliv`): one source model with
+  different loadouts serves them.
+- Tau has two commanders: the third AdMech commander is not in the skirmish roster.
+  `adm_servoskull_base` is the infoslave skull's puppet, not a unit.
+- Source models that fail to load (use a sibling): sisters `sentinel`, `lightning_strike`; tau
+  `riptide`, `malo_gunship`; inquisition `grey_knight_psyker`, `shrine_to_the_emperor`; daemons
+  `sacrifice_slab`, `maledictum`; chaos `chaos_lord_tgd`.
+- UA-added races keep team colour files in their own module folder (`inquisition_daemonhunt_race`,
+  `deamons_race` (sic)), not with the base game's.
+- Roster hit points and costs give relative stats only; keep multipliers within 0.5-2.0 and raise
+  damage where squad size falls so squad output stays level. Splash has no falloff (every model in
+  the blast takes full damage), so more models at lower HP is weaker against blast weapons than the
+  totals suggest; armour is additive (0-10), not a multiplier. Math: `dow4-factions/docs/game-mechanics.md`.
 
 ## State of evidence
 
-- Seen working: pack loading, two slots picking value 8 through the real lobby with the pack's
-  commanders, Space Marine twins registering (115 units, 24 structures, 9 construction options,
-  118 upgrades, 49 research, 8 stratagems, 80 abilities; no shared sub-objects; ~0.4 s).
-- Not yet seen: a battle that starts with a pack on any donor other than Ork. The first test
-  series died during load, and so did the same start without the plugin, so it proved nothing
-  about the twins. Get a passing baseline first (see the crash rule in SKILL.md).
-- `tools/ua_convert.py` in this repo has extra options `--show a,b` / `--hide a,b` (explicit
-  mesh lists instead of the `vis_*` heuristics), `--clips a,b` (export only these clips) and
-  `--allparts 0`: written, never run.
+- Proven in game: all seven packs load and play AI matches from the lobby (six in one match);
+  stats on all three donors; word swaps; HUD recolour on the Ork donor; a pack's own models
+  load and replace the donor's (Eldar: ranger, platform, HQ, aspect portal) with no load failure.
+- Showcase has run for a pack (Eldar) and returned photos with no load failure; the photos were
+  not sharp enough to publish, and a sharper pass is pending.
+- Not yet proven: model overrides, donor-effect hiding, donor-fit
+  height, HUD recolour on SpaceMarine/AdMech donors, pack voices with real audio, stratagem and
+  ability names on screen, how any converted model actually looks in the game.
+- `tools/ua_convert.py` options `--show`, `--hide`, `--clips` and the clipless-building export:
+  went through a 36-model build (Dark Eldar) with no failure and clean contact sheets.
+  `--allparts 0` is in the tables and still unexercised.
 
-## DoW4 ModKit 0.5.0 (Nexus 12), read from source
+## DoW4 ModKit 0.5.0 (Nexus 12)
 
-Source and the UA Guard pack are unpacked in scratch `modkit/` (zips in 9900x `~/Downloads`).
-
-- It is a config loader: JSON packs of ops (`addFaction`, `cloneUnit`, `cloneStructure`,
-  `setRecruits`, `setResearch`, `addConstructionOption`, `aiProfile` with an id remap, `setText`,
-  `setUnitMesh`, `setUnitVisual`, `setStructureVisual`, starting units/structures).
-- Build lock: faction and clone ops check `GameBuild.IsCurrentAudited`, true only for
-  `6938.118397` and `6968.118629` (from `version.txt`). `Compat/AllowUnknownBuild` bypasses only a
-  pack's own `gameBuilds` list, and one part compares a native function address per build. On a
-  later game build expect its faction packs not to apply; check Nexus for a newer ModKit before
-  concluding either way.
-- Models: infantry are meshes bound to a stock avatar by bone path hashes and play stock clips;
-  vehicles are hull/turret/barrel meshes on a stock vehicle. No own skeleton or own clips, so it
-  cannot carry non-humanoid or DoW1-animated models. Its infantry skinning is the better route
-  for humanoids later.
-- `addFaction` takes values 6-9 only (four factions) and gives them no faction resource.
-- Use it as a hook map and a pack-format reference, not as the runtime for this work.
+Not the runtime for this work: its faction ops are locked to two older game builds, models ride
+stock avatars and clips (no own skeleton or clips), and added factions are values 6-9 only with
+no faction resource. Use it as a hook map and pack-format reference. Full comparison and the
+in-game check: `~/workspace/dow4-factions/docs/modkit.md`.

@@ -12,6 +12,12 @@ walking in at 22 s), decompiled code, `~/workspace/dow4-assets/index.jsonl`.
   0-5-10-18-28-40-55-70); gained from damage dealt (`WaaaghDamageThresholds` 500/800/1100/1400/1700/
   200 -> +1 each, then +0.3 per 600 recurring), reinforced models +0.05, veterancy, capturing points;
   spent/granted by abilities (`GrantResourceActionConfigData` Type Waaagh) and upgrades.
+- Inputs (dow4-factions `docs/game-mechanics.md`): the damage income counts entities with the ECS stat
+  `WaaaghGenerationMultiplier` (query `CollectModifiedWaaaghDamage` in our dump; "only those" is DoW-study's
+  claim; buff `WaaaghGenerationMultiplierBuff`); income is scaled per slot by `GetWaaaghIncomeModifier()` = `1 +
+  BattleSlot.ScenarioModifiers.AllWaaaghIncomeValue` (checked in ISIL); veterancy grants come from
+  `_additionalWaaaghRewards` (`WaaaghReward[]` matched by unit tags). Biomass skips these methods, so it honours
+  none of them yet.
 
 ## Done
 - **Biomass** (`plugin/Biomass.cs`): the Waaagh! slot (same meter/levels/costs). For Tyranid slots

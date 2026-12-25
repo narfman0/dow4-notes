@@ -95,10 +95,18 @@
   `data/units.json`): in the `Game.SetupBattle` prefix `Instantiate` the donor
   `UnitData` plus each `Models[i].Model` (infantry, `ModelData`) or
   `Vehicles[i].Vehicle` (vehicles; infantry have an EMPTY `Vehicles` list),
-  rename (`unit_tyr_*`, `md_tyr_*`), scale stats, `Register()`. Skirmish
-  balance lives in `_skirmishOverrides` (keys `OVERRIDE_KEY_Health`,
-  `_Damage`, `_Duration`, `_ResourceCost`, `_RequisitionUpkeep`): scale the
-  override AND the raw field. Model speeds (`RunSpeed`/`ChargeSpeed`/
+  rename (`unit_tyr_*`, `md_tyr_*`), scale stats, `Register()`.  Skirmish
+  balance lives in `_skirmishOverrides` (31 `OVERRIDE_KEY_*` keys, e.g. `Health`,
+  `Damage`, `BlastDamage`, `ImpactDamage`, `Armor`, `InvulnerabilitySave`, `ArmorPenetration`,
+  `Rating`, `ArmourOfContempt`, `ResourceCost`, `RequisitionUpkeep`): scale the
+  override AND the raw field. Weapon damage also sits in `AreaBlastDamage`, damage-per-second and
+  shared projectile configs (clone before scaling); the AI judges units by `Rating`. Combat math
+  and the full key list: `dow4-factions/docs/game-mechanics.md`. Clone pitfalls (Patch 2 dump):
+  `WeaponSharedData.Register` copies `Damage`/`AreaBlastDamage`/`DamagePerSec` into its sim, but
+  `ProjectileIdentifier`/`AdaptiveProjectileIdentifier`/combi id are serialized sim strings (`prjctl_*`) and a
+  projectile names its explosion by `ExplosionIdentifier`: repoint them at the copies. `CombatSystem.
+  RegisterCombatData` overwrites the spawn-time damage tag with `CombatData.SimulationData.Tag`; stealth ranges
+  apply only when `DamageModel.HasVisibilityStats`. Engine batch 3 does all this (README "Unit numbers"). Model speeds (`RunSpeed`/`ChargeSpeed`/
   `CombatSpeed`) are filled by `Register()`: scale after it. Clear the
   clone's `UnitData.SpawnlordTags` (else tag spawns hand it to every slot).
   Per-slot rosters: add cloned `UnitBuildOptionData` to the shared

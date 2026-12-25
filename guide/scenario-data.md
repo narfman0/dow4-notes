@@ -19,8 +19,9 @@
     `SpawnStructureByTag` starter fortifications and one `SpawnChosenHero`;
     neutral `SpawnStructure` entries are the resource points),
     `BattleSlotBaseTemplates`, `BattleSlotScriptGroups`, `Triggers`
-    (`BaseSpawn_PlayerNN`), `ResourceConfig`, `BuffConfig.GlobalBuffs`
-    (`buff_6p_collection` on 6-player maps), `GameModesData`.
+    (`BaseSpawn_PlayerNN`), `ResourceConfig`,    `BuffConfig.GlobalBuffs`
+    (`buff_6p_collection` only on the Labyrinth source: an income CUT, req -50 % / power -67 % per
+    slot; a `buff_4p_collection` -33/-50 exists unused), `GameModesData`.
 - Four 6-player scenarios exist: `DesertWasteland_BarrenFrontline_BarrenFrontline_Skirmish_6p`,
   `Highlands_PrismSite_mp_6p_01` (+ `_domination`),
   `HiveCity_Manufactorum_HiveCity_01_Skirmish_6P_01` (= "Labyrinth of Steel",
@@ -62,6 +63,17 @@
   every map. Necron AI logs 68 `ConstructionOption ... gaussexterminator`
   errors per Necron slot, original slots included. Resource points on that
   map sit >= 88 apart, >= 25 from plots.
+- Economy (code-checked, DoW-study + our Cpp2IL): income tax is per slot, only when the slot's
+  `PayResourceTaxes` is set (all shipped skirmish slots; the hidden FFA/annihilation maps have taxes
+  and upkeep off), in brackets on point income per minute: req 0-300 free, -10 % to 500, -33 % to 800,
+  -66 % above; power free to 90, then -10/-30/-50 % at 90/105/120 (`BattleSlotResourceTaxHandler`).
+  A fully upgraded post gives 260 req/min, so 1.5-2.5 requisition points per player, ~2 near each new
+  base; our shipped 8P counts (1.25-2.75) are in the vanilla range. `DominionMaxIncomeModifier` is the
+  Necron scarab coverage at which Dominion income stops rising (target = base x (1 + m); coverage =
+  team scarab area / battlefield box area / team size), so a map whose teams grow needs (1 + m) scaled
+  by old/new team size: recipe field `"dominionMaxIncomeModifier": "scale"` (or a number) does it in
+  MapBuilder.cs and make_pack.py; every shipped recipe uses `"scale"`. AI phase targets need power
+  income, so power-poor maps slow AIs (SM most).
 - Making the next map: `tools/propose.py <source id> <Name> "<Title>" [new
   players] [--free] [--pairs N] [--spacing 60] [--power 22] [--write]`
   drafts the whole recipe (deep HQ sites, plots to remove, muster, turret
