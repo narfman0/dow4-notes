@@ -50,8 +50,9 @@ pack, no lobby), `LobbySlots=1:eld`, `HiveSkip=<kinds>`, `HiveTrace`, `Census`, 
 - Pack AIs on Ork and AdMech donors produce units within 7 min on OrkTest; SpaceMarine-donor packs and
   the stock SpaceMarine AI both sit on two squads there. Likely cause (shipped AI phase data, bundle
   `e240065b...`, unconfirmed in game): the SM AI wants only 2/2/3 units in its first three phases (others
-  4-7) and advancing a phase needs income (~req 570 / power 30), so on power-poor maps it stalls; not
-  the map as such. Per-pack AI build orders = copy the donor's phase data per AI player with ids
+  4-7) and advancing a phase needs income (~req 570 / power 30). Tested (run38, OrkTest with its
+  Labyrinth income cut removed): every other AI doubled its units in 7 min, the SM slot still made 2 and
+  built no listening post, so power income alone does not explain it; still open. Per-pack AI build orders = copy the donor's phase data per AI player with ids
   remapped (ModKit `AiProfiles.cs`). Our id translation does not cover AI research/upgrade/stratagem
   buys. AI-vs-AI matches end sooner with one team VeryHard and the other VeryEasy (Medium makes one
   attack at a time, no base attacks in the first two phases).
@@ -76,6 +77,11 @@ pack, no lobby), `LobbySlots=1:eld`, `HiveSkip=<kinds>`, `HiveTrace`, `Census`, 
   `sound/speech/races/<race>/<set>/<event>/*.fda`; unpacked with `tools/sga_tool.py <blender_dow sga.py>
   extract <archive> <dir> sound/speech/races` the folder is a `SPEECH_ROOTS=` root. Inquisition, Daemons
   and Chaos speech is in UA itself.
+- units.json combat keys (engine batch 3; math in `docs/game-mechanics.md`; one `stats` line per twin,
+  Census `combat` lines read back from the live damage model). Proven in game (showcase b3): the
+  units.json combat keys `armor`/`invuln`/`melee`/`tag`/`concealed`/`aoc` and the AI `rating` scaling reach
+  the simulation; weapon `Damage`/`AreaBlastDamage` scale. Projectile/explosion/combi copies are NOT used:
+  every weapon's link-id read returned '' (open in `docs/requests.md`).
 - Faction packs, user's standing rules (2026-12-24): no more pre-releases (package or publish nothing
   until he asks); every completed step is reported with a screenshot from the game; he wants subagents
   coordinated per faction with `9900x` treated as one shared, queued resource (only the coordinator

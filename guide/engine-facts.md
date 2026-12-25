@@ -106,7 +106,8 @@
   Errors modal: not fixed. Mouse/keyboard inside it still needs the user.
 - AutoPlay `"tickStats": true` times `KingArt.BattleLib.Battle.ComputeTick` (simulation thread) and
   writes `autoplay/ticks.tsv` every 30 s (median/p95/max ms, ticks over the 62.5 ms budget);
-  `tools/ticks.py <run dir>` or runcheck.py prints it.
+  `tools/ticks.py <run dir>` or runcheck.py prints it. Measured: Labyrinth 8P (8 AIs, 3 min) median
+  8 ms, p95 9.5 ms; OrkTest 6 slots over 7 min rises to ~11 ms median: far under budget.
 - AutoPlay `"untilFinished": true` quits 25 s after
   `GameResultService.HandleGameFinished` (logged `finished: <result>,
   <type>, teams [...]`); `tools/batchrun.sh <log dir> match:<id>:<run
