@@ -14,8 +14,8 @@ index.jsonl` -> `tools/catalog.py` (units.json: 157 variants) ->
 clips move the whole body far away: that is root motion (paired-kill
 victims thrown, ui talking head offset), not corruption.
 The exported pack is also served on the LAN (see the `(private)` section at the
-end). Python = scratch
-`unitypy-venv` (UnityPy + numpy); Blender via `tools/blender.sh` (strips
+end). Python =
+`~/.cache/unitypy-venv` (UnityPy, numpy, pillow; keep it out of scratch, which is pruned); Blender via `tools/blender.sh` (strips
 the Hermes venv, else Fedora Blender cannot import numpy).
 
 Why a custom exporter (AssetStudio/AssetRipper give empty rigs):

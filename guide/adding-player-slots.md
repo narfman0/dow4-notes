@@ -78,7 +78,7 @@
   `autoplay/status.json` on the host, then rsync `autoplay/` by hand. If a launch ever sits in
   the menu (bad request), kill `DawnOfWar4.exe` on 9900x; never leave it up.
 - No xdotool/ydotool and the user is not in the `input` group, so skip
-  mouse/keyboard injection. `gamescope` headless is untested.
+  mouse/keyboard injection. Launch time, 5x speed, headless: `references/test-speed.md`.
 - Finer lobby control (untested):
   `LoadingManager.StartSingleplayerScenario(id, BattleSetup, ...)` where
   each `BattleSetup.Slot` has `BattleSlotId`, `ChosenFaction`, `ChosenTeam`,
@@ -89,8 +89,8 @@
   CaptureConquerable, Select...). Prior art: Nexus mod 29 "MCP - Offline AI
   Bridge" (open source, Windows, pinned to an older build).
 - Seeing the game: `UnityEngine.ScreenCaptureModule` is in the interop set;
-  `spectacle` is installed on the host. Match result: `player_match_outcome`
-  in Player.log.
+  `spectacle` is installed on the host. Match result: the `player_match_outcome` line in Player.log with the LATEST
+  `MissionGameTime` (one written at ~0.06 s always says `loss`).
 - The game's HTTP debug endpoint (`WebDebugCommandService`, `-debugport`,
   binds all interfaces) is never constructed in the shipped build; prefer a
   file-based command queue in our own plugin.

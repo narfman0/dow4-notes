@@ -12,7 +12,8 @@ How it works (plugin `plugin/`, data `data/`, art `out/tyrm`, `out/cards`):
 - Units (`Units.cs`, `data/units.json`): 10 Tyranid units are clones of Ork units with own ids (`unit_tyr_*`,
   models `md_tyr_*`) and own numbers (squad size, HP, speed, damage, cost, build time as multipliers). Tyranid
   slots get the clone in every production building, Ork slots the original (`RegisterProducer` prefix). The
-  skirmish AI keeps planning in Ork ids; its questions are translated per slot. Starting units by tag likewise.
+  skirmish AI planned in Ork ids with its questions translated per slot (0.1.0); since branch `ai-fix` it gets the
+  Ork build order in Tyranid ids (Known issues below). Starting units by tag likewise.
   Unchanged donors (builder Mekboy, Nobz, Weirdboyz, Bomb Squigs, heroes ...) are still Ork units, drawn as
   Tyranids.
 - Battle visuals (`Overlay.cs`): every unit model of a Tyranid slot gets its renderers switched off and a Tyranid
@@ -32,6 +33,39 @@ Known issue (2026-12-25, not investigated): with this plugin installed, a lobby 
 while the match loads (dow4-mods `diag/run42`, `run45`, last log line from `PrewarmPoolsTask`); without the plugin
 it starts (`run44`). Lobby starts of OrkTest with the plugin work (`run38`, `run43`), and direct starts are not
 affected. Details: dow4-factions `docs/dow-study.md`.
+
+### Known issues: upgrades and the skirmish AI (found 2026-12-25 in dow4-factions)
+
+Four faults were found and fixed in dow4-factions (`0c4b73f`; audit and reasoning in its `docs/ai-ids.md`, table in
+`docs/requests.md` "Batch 6 (AI)"). This plugin has the same code paths, so they were ported. **Status: fixed after 0.1.0 and run once
+in the game** (one AI match on 2026-12-25, its logs were not kept, Tyranids on slot 1 of OrkTest, VeryHard: 3 kinds of production building
+instead of 26 of one, 4 listening post upgrade stages, 8 power generators, 17 squads, no whitelist warning, match
+won in 10.3 min). In that run the AI was on the fallback of fix 2 (books under both ids): the build order copy in
+Tyranid ids did not pass its own read-back check (`a CompositionItem put into a list reads back x0`), as in
+dow4-factions. Fix 3 never triggered (no Ork weapon aimed with a sibling). 0.1.0 (the download) has faults 1 and 2.
+
+| # | Fault | Seen in this plugin's own runs (`out/runs`) | Fix on `ai-fix` |
+|---|---|---|---|
+| 1 | Nothing a Tyranid slot owns can be upgraded, for a player and for the AI: no listening post stage 2 or 3, no power generator upgrade, no production building tier, no weapon upgrade. Cause: every scenario slot carries whitelists of stock ids, and a slot whose upgrade list is not empty gets exactly the listed upgrades registered (`UpgradeSystem..ctor`), so a twin has none | 34 `bdg_tyr_listeningpost_s1` spawned over 32 runs, not one `_s2` or `_s3`; `Could not find Whitelist entry for con_tyr_*` in Player.log (33 lines each in `v14`, `v15`). `u03`, from before the building twins, has Ork-id listening posts at stage 2 and 3 on the same slots | `plugin/Whitelists.cs`: at `Game.SetupBattle` every Tyranid slot's construction, production, research and upgrade lists get an entry per twin with its donor's status; stock slots get the construction entries (silences the warning). `[Test] Whitelists=false` = as before |
+| 2 | The Tyranid AI buys the same building over and over and does not advance. Cause: its data (build order phases, army compositions, base template build spots, unit settings, compiled-in id lists) is in Ork ids, its books and everything it reads from the battle are in Tyranid ids, and the two are compared by inlined string equality | `h03`, `h04` (360 s of play): 27 and 26 `bdg_tyr_production1_s1` | `plugin/Ai.cs` (+ `Pack.cs`, the shape dow4-factions gives a pack): the AI of a Tyranid slot gets its own copy of the Ork phase data and army compositions in Tyranid ids, its build spots rewritten, twin keys in the unit settings, the Tyranid stratagem and cover ids in the agents' lists. Fallback when a copy cannot be made or does not read back, and with `[Test] AiPhases=false`: the AI stays on Ork ids and the blackboard files its books under the Ork ids too (`Book*` postfixes in `Units.cs`; `AiBooks=true` forces the double filing) |
+| 3 | A copied weapon that aims with a sibling weapon's bone still names the donor's sibling: the weapon's view throws (`failed to find its SharedAimBoneWeapon`) and the game disposes the battle when such a unit spawns | never seen here (in dow4-factions it was an AdeptusMechanicus tank; no Ork weapon is known to aim that way). The path exists: 12 of the 14 units in `data/units.json` have a damage multiplier and so get copied weapons | `Units.CloneWeapons`: each copy is pointed at the copy of its sibling (object reference and `SharedAimBoneWeaponIdentifier`); one `units: wpn_tyr_...: aims with ...` line per case |
+| 4 | Camera moves went to the wrong side of the map (`ICameraManager.LerpToPosition` takes world x,z; plugin map positions have y = -world z) | not in this plugin: it never moves the game's camera (no `LerpToPosition` call; gallery and showcase pictures come from the plugin's own photo camera placed from world transforms) | nothing to fix |
+
+The test for 1 and 2 is one AI match: `tools/aside.sh bash tools/matchrun.sh out/runs/<name>` (Tyranids on slot 1
+of OrkTest from the lobby, team 1 VeryHard, team 2 VeryEasy, stock Ork AIs on slots 4 and 6; `CONTROL=4` puts the
+stock Ork of slot 4 on VeryHard too). `tools/match_summary.py` writes `match.md`: every slot's structures side by
+side and the AI census. With `Census=true` (always on in `tools/testrun.sh`) `tyranids.log` gets a line a minute per
+Tyranid slot and per stock Ork AI slot: `ai tyr slot 1: phase <i> <name>, army ..., income ..., owns structures
+{...}, units {...}, ..., purchases N, last [...]` and `ai stock Ork slot 4: ...`. Fixed looks like: `whitelists:
+slot 1 (tyr): ... added for the pack's twins: N constructions, N units, N research, N upgrades` with N upgrades > 0
+and `ai tyr slot 1: N of N upgrades of the pack are registered for the slot`; `ai tyr: 7 phases of the Ork build
+order copied with the pack's ids`; `ai tyr slot 1: planning in the pack's ids`; the phase index of slot 1 climbs
+like the stock Ork's; `owns structures` has `bdg_tyr_listeningpost_s2/_s3`; no building kind is bought more than a
+few times. ("pack" in those lines is the Tyranid faction: the lines are dow4-factions' word for word.)
+`AiPhases=false Whitelists=false` on the same command is the plugin as it was.
+
+Not covered by the port, as in dow4-factions: the AI's cost estimate for a building keeps the Ork option's cost
+(`units.json` `buildings.cost` is not in it); a saved game made with 0.1.0 has books in mixed ids.
 
 ## Next steps toward a real faction
 

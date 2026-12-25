@@ -27,83 +27,10 @@
 - Leftover dev commands (reachable through `IDebugCommandsService`):
   `Start_Scenario`, `Get_Relevant_Scenarios`, `DumpScenarioConfig`,
   `Start_Dev_Sandbox`, `KAOS.Lobby.*`.
-- The developers' in-game Scripting Editor (ImGui; `KingArt.ScriptingEditor`,
-  ~750 classes, native cimgui/cimnodes/cimguizmo and its style/icon assets
-  all shipped) is alive in the retail build: `UIManager.Init` creates it on
-  object `---UI---`. In a running battle
-  `ScriptingEditor.Instance.Open(ScriptingEditorTarget.Default)` opens it
-  (verified by screenshot: menus BattlePlan/View/Documentation/Wizards/
-  Tools/Modes; Hierarchy with Battlefield, Players, Units/Structures, Game
-  Modes, Outcomes, Events, Scripted Behaviours, AI, Base Blueprints, Base
-  Templates; Inspector; log). AutoPlay request `"editor": 30` does this and
-  saves `shots/editor_*.png`. Code present but untested by hand:
-  `BattlefieldZoneEditorMode` (pick a variant per zone), `BaseTemplateEditorMode`
-  (plots), `BaseBlueprintEditorMode`, playable-area widgets,
-  `ScriptingEditor.GenerateMinimap` (`MiniMapBaker`), `BattleEditor.
-  UpdateBattlefieldConfig/UpdateNavigationMesh`, undo/redo, save system.
-  Pitfall: `Open` itself (not quit) strips deprecated whitelist entries from
-  the live configs and calls `SaveChanges` twice (`Wrote battle plan config
-  to \\config\BattlePlans\<id>.json`, same for the scenario); under Proton
-  nothing reached disk (config.dat untouched) but it leaves `imgui.ini`
-  beside the exe. Never open it without the MapEditor plugin's guards.
-  Facts from the ISIL: every editor save goes through
-  `FileUtil.WriteAllText` on `\\config\...` paths (only `GenerateMinimap`
-  bypasses it: `File.WriteAllBytes` to `<dataPath>/ScenarioImages/<id>.png`);
-  opening disposes the battle; the game's own input handler
-  `ToggleScriptingEditor(true, false)` opens only when `Game.State ==
-  LocalPlaying` and on close shows a Save Changes modal if unsaved; `Close`
-  reloads from files without cache (`LoadScenarioConfig(id, true, false)`,
-  `LoadBattlefieldConfigAtPath`, `LoadBattlePlanConfig`) and restarts the
-  match; scenario/battlefield/plan all load as `.json` via `ReadAllText`.
-- The map editor plugin (`DoW4MapEditor.dll`, id `narfman0.dow4.mapeditor`)
-  is its own mod and repo: `~/workspace/dow4-map-editor`, public
-  `narfman0/dow4-map-editor` (main, push direct; `ref` is a symlink to
-  `../dow4-mods/ref`; `tools/build.sh`, `tools/editorcheck`,
-  `DLL=<tested dll> tools/package.sh`). v0.1.0 is out as a GitHub
-  pre-release (DLL sha256 `c8ba4239...`, the one tested on 9900x). The
-  custom-maps repo keeps `tools/editor_import.py` and AutoPlay's editor
-  test; `autorun.sh WITH_EDITOR=1` takes the DLL from the sibling checkout
-  (`DOW4_MAPEDITOR_DLL` overrides). The user opened the editor by hand and
-  says it responds; a hand edit saved and played is still untested. Nexus
-  upload forms sit behind Cloudflare's bot check in the automation
-  browser: hand the user the zip and page text instead. What it does:
-  F9 was the first hotkey, now Ctrl+Shift+E (config `Hotkey`) calls the game's toggle;
-  a prefix on `ScriptingEditor.Open` arms guards (prefixes on FileUtil
-  WriteAllText/WriteAllBytes/WriteAllLines/Delete/CreateDirectory +
-  GenerateMinimap) and refuses to open if any hook is missing; writes are
-  kept in `BepInEx/mapeditor/sessions/<stamp>/{opened,saved}/config/...`
-  (opened = automatic writes at open, saved = later saves; plus a
-  battlefield snapshot) and served back on reads for that run. Own log
-  `BepInEx/mapeditor/mapeditor.log`. `tools/editor_import.py <id> --name X
-  [--host 9900x]` makes `packs/<new id>/` from a session (tested on fake
-  sessions built from the dump). `tools/editorcheck` tests the plugin's
-  logic outside the game. Verified in the game (run28, vanilla Frost
-  Complex): all hooks install; open writes plan+scenario (kept in opened/),
-  `SaveAll` writes plan, scenario, battlefield and a
-  `BattlePlans/<id>/<id>_preferences.json` (kept in saved/, identical to
-  opened/ when nothing was edited; vs the dump only `Data.NextSUID`
-  differs); the toggle closes it, the three files are read back from the
-  kept copies, `-- Editor Disposed --` then `-- Local Game Started --`
-  (UI state `ScriptingEditor` -> `InGame`); only `imgui.ini` is left in the
-  game folder. `editor_import.py` works on that real session. Hotkey
-  default is Ctrl+Shift+E: F9 is the game's quick load (F5 quick save) and
-  the game acts on the key too (a real F9 press loaded the user's
-  QuickSave0 campaign save under the editor). Delete
-  `BepInEx/config/narfman0.dow4.mapeditor.cfg` when the default changes
-  (BepInEx keeps the old value). Test command:
-  `WITH_EDITOR=1 DOW4_HOST=9900x EXTRA='{"editor": 30, "editorSave": true,
-  "editorClose": true}' tools/autorun.sh <id> 150 diag/runNN 0` (or a
-  `tools/batchrun.sh` `editor:` step). On a CustomMaps id (run36, Cold
-  Haven 8P): `ServiceGame.SetupEditor` loads through
-  `IConfigService.TryGet*(id, out, useCache: false)`, i.e. from files, so
-  the plugin makes the missing scenario/battlefield/plan files from
-  `BattleSerializationUtil.Load*` (which CustomMaps answers) and puts
-  Priority.First prefixes on those three loaders so a saved edit wins over
-  CustomMaps' copy (verified with AutoPlay `"editorEdit"`). Open and save
-  work; the toggle then returns false because `ValidateConfigs` fails
-  (`Color value is not valid ... Color Palette` for recipe colours,
-  `Blueprint value [bp_...] is not a valid Identifier`) and shows an
-  Errors modal: not fixed. Mouse/keyboard inside it still needs the user.
+- The developers' in-game Scripting Editor (ImGui, `KingArt.ScriptingEditor`) is alive in the retail build,
+  and our map editor plugin (`~/workspace/dow4-map-editor`, public, id `narfman0.dow4.mapeditor`,
+  Ctrl+Shift+E) opens it with its writes redirected. Never open it without that plugin's guards: opening
+  alone rewrites the live configs. Details, test command, known faults: `references/map-editor.md`.
 - AutoPlay `"tickStats": true` times `KingArt.BattleLib.Battle.ComputeTick` (simulation thread) and
   writes `autoplay/ticks.tsv` every 30 s (median/p95/max ms, ticks over the 62.5 ms budget);
   `tools/ticks.py <run dir>` or runcheck.py prints it. Measured: Labyrinth 8P (8 AIs, 3 min) median

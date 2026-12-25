@@ -21,7 +21,15 @@
 - Vanilla IG content: guardsman squads (5 weapons) + sgt, commander,
   veteran, governor, sentinel x3, Rogal Dorn, buildings production1 /
   ordnance bombast / gate. No HQ, construction options, research or AI.
-- Prior art on Nexus (check before building plumbing): DoW4 ModKit (mod 12,
+- Prior art on Nexus: list the current mods (recipe under "Finding mods and news") and read the page of
+  anything overlapping BEFORE proposing a faction, unit, sculpt or plumbing work, and lead the answer
+  with it: the user does not want to duplicate a mod that exists, and new faction mods appear weekly.
+  Say what the mod lacks, and offer that gap (or other work) instead of a rival version.
+  Mod 126 Chaos Rises (zorelmo; read from its page, never run here): Chaos Space Marines faction with its
+  own `Addressables/ChaosRises` folder, god picked at the HQ in the match; Khorne gives a Lord,
+  Terminators, Dreadnoughts and blessings, Berzerkers are in the roster; no separate World Eaters
+  faction, no Angron, Eightbound or Jakhals listed, its AI always plays Undivided. It overlaps `dow4-chaos`.
+  DoW4 ModKit (mod 12,
   ToasterOven0714, source zip on its Files tab, login needed): JSON+model
   packs for new factions, units, buildings, research, skinned infantry,
   turrets, AI build orders, single-player only; 0.5.0 is locked to two

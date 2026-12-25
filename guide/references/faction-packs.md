@@ -32,6 +32,13 @@ For the Ultimate Apocalypse races DoW4 lacks, after Tyranids. Read with
   `chaos`): `pack/` holds the publishable JSON, `out/` the private built art.
 - Pack ids and donors: `eld`, `sob`, `inq`, `csm` on SpaceMarine; `dke`, `dae` on Ork; `tau` on
   AdeptusMechanicus. Lobby values 8-14.
+- Tyranids as a pack (the user approved this route to parity; the standalone plugin and its
+  download stay untouched until he says otherwise): dow4-tyranids branch `pack`, id `tyr`, Ork
+  donor, value 15, Biomass as a `resource` block. Its built art works unchanged (`out/tyrm` ->
+  `models`, `out/hud/tyr` -> `pack/hud`); snapshot recipe and the list of standalone-only
+  behaviours still to port (effect tint, hero selection circle, two HUD rules) in its
+  `notes/pack-port.md`. Showcase as a pack: every roster model drawn, purple frames and the
+  BIOMASS art in place. Merge the branch only after a match of the pack.
 
 ## Pack files (`pack/`)
 
@@ -49,9 +56,33 @@ For the Ultimate Apocalypse races DoW4 lacks, after Tyranids. Read with
   {`source` model basename, `donor` [donor model stems], `building`, `args` (converter options),
   `mapping` (hand corrections merged into the draft)}. `mapping.json` and `art.tsv` are GENERATED
   from it by `tools/draft_art.py <survey dir> <repo> --force`: never hand-edit them.
-- `voices.json`: `ids` (part of a twin unit id -> voice set folders), `default`, `buildings`.
+- `voices.json`: `ids` (part of a twin unit id -> voice set folders), `default`, `buildings`,
+  `advisor`.
+- `pack.json` `resource` (optional; `plugin/Resource.cs`, audit in `docs/resources.md`): `name`,
+  `blurb`, `donorIncome` (false = the donor broker's income is skipped for this pack's slots
+  only), `income` {`kill`/`loss` per `model`/`vehicle`/`structure`/`manable`/`hero`, `time`
+  {`perMinute`, `perStructure` by twin stem}, `damage` {`per1000`}, `capture`}. It lives in the
+  donor's resource slot (a new resource type stalls the simulation), so what it pays for stays
+  the donor's. Say these limits whenever a resource is discussed: on SpaceMarine and
+  AdeptusMechanicus donors the resource is command points (no meter; the rule changes how fast
+  stratagems come); the Noosphere is a building network, not a resource, and no income rule
+  feeds or renames it; the Ork meter's word WAAAGH! is sprites, so a pack shows its own word only
+  with PNGs named after those sprites. First tables for all packs: `tools/resource_tables.json`
+  (estimates scaled to a guessed fighting minute; retune from the `resource stock slot` census
+  line, the first real measurement of donor income). `tools/pack_snapshot.py <dest> <repos>`
+  makes test copies with the blocks added and prints the `PACKS` value; pack repos get the block
+  only after a match shows it working. `[Test] Resources=false` for the comparison run.
+- `pack/hud/<sprite name>.png`: replacement HUD sprites (own frame art, meter word), read with or
+  without a `hud` recolour block. `testrun.sh` installs `pack/` only, so a test snapshot copies
+  the art into its `pack/hud/`; art derived from game sprites stays out of the public repos.
+- Lobby `value` must be 8-30: the loader refuses lower ones.
 
 ## Test runs
+
+FASTEST FIRST: for anything read from logs use `tools/boxmatch.sh <pack id> <out dir>` on `ai` (sandbox, no
+window, speed 5, ~6 min a match, runs beside a 9900x queue); 9900x only when pictures matter. Rules, limits and
+the Steam trap: `references/test-speed.md`. A launch that "never started" (no autoplay.log, exit 1 after 5 min)
+is a Steam matter, not the mod: a Steam with a network open on `ai`, or Steam restarting.
 
 `tools/testrun.sh <scenario id> <seconds> <out dir> key=value...` installs the DLL and packs,
 runs AutoPlay, fetches `debug/` into `<out>/factions/`, removes only its own plugin.
@@ -85,11 +116,44 @@ runs AutoPlay, fetches `debug/` into `<out>/factions/`, removes only its own plu
 - AI-vs-AI matches that end: one team VeryHard, the other VeryEasy (lobby `difficulty` per slot,
   `untilFinished`). SpaceMarine-donor packs need VeryHard to build an army at all; Medium sits
   on two squads.
+- Before reporting any run, prove it is THIS run: `autoplay.log` exists and `request.taken.json`
+  carries the run's start time. `autorun.sh` copies `Player.log` from the host whether or not the
+  game started, so a launch that never happened leaves the PREVIOUS match's log in the folder and
+  a summary of it reads like a result (same line numbers and ids of another pack give it away).
+  `matchrun.sh` now exits 4 and writes "the game never started" in that case; retry once.
+- A launch Steam swallows: `console_log.txt` shows `ExecuteSteamURL: steam://rungameid/...` with
+  no `GameAction ... LaunchApp` after it. Seen when the Steam client restarted itself for an
+  update (`bootstrap_log.txt`: `Found pending update`, `Installing update`): two runs in a row
+  were lost, the third started. Wait a minute and run again; it is not a plugin fault.
+- The match result is the `player_match_outcome` line with the LATEST `MissionGameTime`. The game
+  also writes one at ~0.06 s that always says `loss`: reading the first one reported every won
+  match as lost. A VeryHard team "losing" to VeryEasy is a reason to recheck the reading.
+- Run logs live in git-ignored `out/runs/` of whichever checkout ran them. Before
+  `git worktree remove --force` on a worker's worktree, move its `out/runs/<name>` into the main
+  checkout: the remove deletes the only evidence of a run you have already reported.
 
 ## Judging a pack's AI
 
 A pack is not playable against the computer until its AI builds a normal base. Check it with a full
 match, not a showcase and not a unit count.
+
+Rules learned while fixing it (details: `dow4-factions/docs/ai-ids.md`, "Batch 7"):
+
+- Change a by-value argument in a Harmony prefix with `ref <type> __N` only. HarmonyX (the
+  game's BepInEx) copies `object[] __args` back for by-ref parameters alone, so `__args[i] = x`
+  on a by-value parameter changes nothing and no error says so.
+- Do not hook a method whose `out`/`ref` parameter is a struct with a text field
+  (`PurchaseOption<T>`, `CompositionItem`): the interop layer hands those out boxed. Read or
+  write such structs in a list through the list's array memory with offsets from the dump.
+- A ghost building that never gets built on a builder faction (AdeptusMechanicus, Necron) means
+  the AI's build request was not confirmed: `ConstructionScheduler.HandleStructureSpawned`
+  compares the request's construction option's structure id with the spawned structure's id.
+  The census fields `build requests` and `build sites confirmed` show it.
+- A slot stuck in its first phase with `production buildings N (0 upgraded)` or `noosphere 0`
+  is an id mismatch between the phase data (donor ids) and the slot's options (pack ids), not a
+  balance problem. Compare with the stock slot's census line of the same match first.
+- Run `tools/match_summary.py` only from the repo that owns the run folder: it rewrites the
+  run's `match.md`.
 
 1. `tools/matchrun.sh <pack id> <out dir>` (or `scripts/match_queue.sh`): pack on slot 1 with two
    stock allies on VeryHard against VeryEasy, about 10-12 minutes, writes `<out dir>/match.md`.
@@ -129,21 +193,43 @@ match, not a showcase and not a unit count.
    status; a missing id is allowed (`Could not find Whitelist entry for con_...` is only a warning,
    twice per twin when a stock donor slot is in the match). Fix: add an entry per twin to the pack
    slot's lists in the `Game.SetupBattle` prefix (`__1` = ScenarioConfig; `Battle` keeps
-   `scenarioConfig.BattleSlotsConfig` as it is). dow4-factions `plugin/Whitelists.cs` (branch
-   `eng6`, compiled, unrun when written); dow4-tyranids has the same fault.
-6. Engine batch 6 (branch `eng6`, unrun when written) moves a pack slot's AI to the pack's own ids
+   `scenarioConfig.BattleSlotsConfig` as it is). `plugin/Whitelists.cs` in both plugins. Proven in
+   matches: pack slots then upgrade listening posts and build generators like the stock ally
+   (Chaos 8 upgrade stages against the control's 2; before the fix every pack had 0).
+6. Engine batch 6 tries to move a pack slot's AI to the pack's own ids
    instead of translating: copies of the donor's `GamePhaseSimulationData` swapped into each
    `GamePhase._config` (postfix on `Blackboard.SetupGamePhases`), registered copies of the army
    compositions, plot options rewritten after `PurchaseScheduler.SetupTemplate`, twin keys in the
    unit settings, the id constants answered (`NoosphereNetworkAgent.WantToBuild`, stratagem agent
    lists, fortification exclude list). Audit table, what the old hooks got wrong and the log lines
    that prove it: `dow4-factions/docs/ai-ids.md`. Switches: `AiPhases=false`, `Whitelists=false`.
+   In every match so far it did NOT switch on: its read-back check fails (`the phase data could not
+   be copied (... a CompositionItem put into a list reads back x0 priority 0)`) and the pack stays
+   on the fallback (donor ids, books under both ids). That fallback plus the whitelist fix is what
+   plays today: SpaceMarine- and Ork-donor packs and the Tyranids build a normal base and win;
+   what still lags the control is production-building upgrades (0 against 3) and unit variety.
+   When judging a match, grep that line first so a result is credited to the right mechanism.
 7. Reading AI code: `tools/isil.py <Type> <method>` (calls named from a LibCpp2IL address list)
    and `tools/isil_calls.py <dir>` (per method the calls and id constants) in dow4-factions. Id
    compares are inlined string equality (`0x1804F6CA0`), so a prefix on a method rarely catches
    them; `grep` the ISIL for `"bdg_`/`"strat_` literals to list the constants compiled into the AI.
 8. Never run `tools/matchrun.sh` or `testrun.sh` to "see the command" without `DRY=1`: without it
-   they install the plugin on the game host and launch the game.
+   they install the plugin on the game host and launch the game. Only `matchrun.sh` (and
+   `pack_all.sh` / `pack_convert.sh`) read `DRY`: `showcase.sh`, `testrun.sh` and dow4-tyranids'
+   `aside.sh` ignore it and launch the game even with `DRY=1`, in both repos. Tell workers "never
+   run them at all", not "never without DRY=1". A later engine branch teaches `testrun.sh` and
+   `showcase.sh` to stop on `DRY=1` and makes the default pack list skip worktrees: `grep -n DRY
+   tools/testrun.sh` in the checkout you run from before relying on either.
+9. The default `PACKS` (and `pack_all.sh`'s default repo list) is a glob over `../dow4-*/pack/`:
+   a sibling WORKTREE with a `pack/` folder (`dow4-tyranids-pack`) is installed into every run
+   that does not set `PACKS`, without its art, under its pack id. Pass `PACKS` explicitly while
+   such a worktree exists. A pack only makes twins when a slot plays it, so an unused one adds
+   just a lobby entry.
+10. Pack `tyr` (Tyranids as a pack, dow4-tyranids branch `pack`) must never run with the
+   standalone `DoW4Tyranids` plugin installed: both make `_tyr_` ids and answer `tyr_card_` /
+   `_tyr_` keys. `testrun.sh` removes only `DoW4Factions`; wrap the run in dow4-tyranids
+   `tools/aside.sh` with absolute paths (it changes directory). Recipe and the list of what a
+   pack cannot ask for yet: dow4-tyranids `notes/pack-port.md`.
 
 The match camera: `Follow=<pack id>` keeps the game camera on the pack's army so models get
 drawn and screenshots show them. Early in a battle the simulation's positions throw (`SystemActors
@@ -210,7 +296,14 @@ The user wants subagents per faction and one engine worker, with the coordinator
    `git log main..<branch>`, the pending diff (its `docs/requests.md` rows say what it found) and
    the tail of its transcript; run the self-test and build; commit and merge it yourself rather
    than dispatching the task again.
-9. Another session's unmerged commits sit on branch `engine` with the test they want in
+9. A worker's branch that finishes while a queue of runs is using the main checkout: merge
+   main INTO the worker's worktree, resolve, build and self-test there, and merge it to main
+   (then rebuild) only when the queue has ended. The check costs no host time, and the runs
+   in the queue stay on one DLL and one set of scripts, so their results compare.
+10. When a new mechanism lands while confirmation runs are still queued, fold its first test into
+   those runs (snapshot packs with the feature on) and keep its off-switch for one comparison
+   run if a match breaks, rather than running every race twice.
+11. Another session's unmerged commits sit on branch `engine` with the test they want in
    `docs/requests.md`. Merge them before editing the same file on main (a fix on main to code
    that branch rewrote conflicts), and say in the report that unproven work rode along.
 
@@ -259,7 +352,38 @@ that live under another race's speech folder.
    changed key lookup dropped every squad-leader model in six packs, and only that comparison
    showed it.
 
+## Raising model quality
+
+When the user asks which faction needs art work, or wants new sculpts, go in this order:
+
+1. Measure, do not guess: `tris_visible`, `materials_baked` sizes and `clips_exported` in each
+   `out/glb/<model>.json`, `tools/glb_black.py <repo>`, then a montage of `out/portraits/*.png` for the eye.
+   Yardstick: DoW4's own infantry is ~15,000-17,000 triangles with normal and mask maps (Space Marine
+   median 23,000). Packs, unit median: Tau 2,500, Dark Eldar 2,800, Daemons 3,200, Chaos 3,200, Eldar
+   3,250, Inquisition 3,350, Sisters 4,300; mostly 512 px colour maps. Weakest single models are
+   Daemons: Lost Soul (356 triangles, 128 px), Screamer, Plaguebearer and the Horrors (~1,000-1,200;
+   Horrors 256 px).
+2. Look for a mod that already covers the faction, then for better art in games the user owns, and only then
+   propose sculpting: a sculpt proposed first was rejected as duplicate work.
+3. Plugin first: `TyrModel.cs` sets only `_BaseColorMap`. Without normal and mask/roughness maps any better
+   model looks flat, so that support comes before new art, whatever its source.
+4. Reuse a rig instead of making one. Marine-shaped units: weight new armour to a DoW4 donor skeleton
+   (`dow4-assets/out/glb/spacemarines/spm_asintercessor_chainswd.glb`: 117 joints, 440 clips). Other bodies:
+   fit the new mesh to the pack model's own skeleton and clips, which exist already; only a body with
+   neither needs a new rig.
+5. One test unit, beside the current model and then in the game, before any batch.
+
+Tool: when he says "blender mcp", scripted headless Blender on `ai` (the monster-forge build kits) is the
+default, and say so; the MCP server needs an open Blender window, so it pays only when he wants to watch and
+adjust live on `9900x`.
+
 ## Facts about the source data
+
+- Khorne / World Eaters material in UA (no pack of its own; `dow4-chaos` uses the first three, in Black
+  Legion colours): `khorne_bezerker` (sic), `berzerker_champion`, `chaos_lord_khorne`,
+  `khorne_terminator_codex`, `bezerker_terminator`, `brass_scorpion`; from Daemons `demon_primarch_angron`
+  (16,400 triangles, 29 clips), `daemon_prince_khorne`, `daemon_juggernaut`, `daemon_bloodthirster`,
+  `daemon_flesh_hound`; colours `chaos_marine_race/world_eaters.teamcolour`. No Eightbound or Jakhals.
 
 - A table drafted from names is wrong in predictable ways: fly clips as idle, grenade clips as
   fire, per-part idle clips on vehicles, a draft naming clips the lender does not have (nested
@@ -294,11 +418,18 @@ that live under another race's speech folder.
   slot 1's yard, `ShowcaseNoAI`, the hero-with-escort fix and `"none"` for the escort, the
   Noosphere effect removed, no photo from inside a neighbour's box (two units spawned against the
   yard wall still show the map edge), projectile damage scaling in the `stats` lines.
-- Full match (Eldar, Tau): runs to its result without a crash; voices play (47 lines over five
-  sets in one match; shouts with no line are mostly clips still decoding or events a set lacks);
-  every pack text key asked was answered; the SpaceMarine HUD takes a pack's hue. The pack AI
-  did NOT play properly in those matches (see "Judging a pack's AI").
-- Not yet proven: the AI ledger fix, the Follow camera, model overrides, HUD recolour on the
+- Full match: every pack's match runs to its result without a crash and is won; voices play (47
+  lines over five sets in one match; shouts with no line are mostly clips still decoding or
+  events a set lacks); every pack text key asked was answered; the SpaceMarine HUD takes a
+  pack's hue. With the ledger and whitelist fixes the AI of Eldar, Inquisition, Chaos, Daemons
+  and the Tyranids builds a normal base (upgrades, three production buildings, research, squad
+  counts in the control's range). The Follow camera works since the axis fix (lands within ~25 m
+  of its aim; screenshots show the pack's army and HUD).
+- Open: the AdeptusMechanicus-donor pack (Tau) stays in its first AI phase: its relay and
+  production sites remain `_preview` ghosts because the build request is never confirmed (see
+  the rules above); a fix exists on an engine branch, unrun. Pack AIs never upgrade production
+  buildings. The resource mechanism is merged and unrun.
+- Not yet proven: model overrides, HUD recolour on the
   AdMech donor, unit card pictures in the HUD (the summary's picture check reported nothing),
   stratagem and ability names on screen, objective texts (an Eldar match still said "Build a
   Thunderhawk Relay"), unit `cost`/`time` on build options, animations judged in motion.

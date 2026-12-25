@@ -84,6 +84,11 @@ To remove the mod, delete `BepInEx/plugins/DoW4Tyranids/` and `BepInEx/config/na
 
 - **Ork rules underneath.** Research, upgrades, abilities and weapons are the Ork ones with Tyranid names and
   numbers. Weapon and impact sounds are still Ork.
+- **Upgrades and the computer player (0.1.0).** In the 0.1.0 download nothing a Tyranid player owns can be
+  upgraded (no listening post stage 2 or 3, no power generator upgrade, no building tier, no weapon upgrade),
+  for you and for a Tyranid AI alike, and a Tyranid AI keeps buying its first production building instead of
+  advancing. Both are fixed in the source after 0.1.0; the fixes have not been run in the game yet
+  ([notes/roadmap.md](notes/roadmap.md), "Known issues").
 - **Synaptic Surge** (the buff stratagem) works but has no visual on your units: the Ork green fire is switched
   off and there is no Tyranid effect yet. Weapon effects are the Ork ones, tinted purple.
 - The Digestion Pool, Chitin Barricade and Chitin Gate have Tyranid models in the data but have not shown up
@@ -110,14 +115,16 @@ game's assets.
 Tested on Linux (Proton), game Patch 2, by scripted 5-minute matches that spawn every Tyranid building and unit and
 send Ork units at them:
 
-- Tyranid slots chosen in the real lobby; the AI builds and fights with Tyranid units.
+- Tyranid slots chosen in the real lobby; the AI builds Tyranid units and fights with them (short runs only:
+  over a longer match the 0.1.0 AI does not advance, see Known limits).
 - Every unit and building pictured above, drawn in battle (the pictures come from these runs, taken by the
   plugin's own test camera: `tools/gallery.sh`).
 - Biomass from kills, Ork income switched off for Tyranid slots, Ork slots in the same match unaffected.
 - Voices, interface swap, stratagems (Mycetic Spore Drop brings Tyranid units).
 
-Not tested: Windows; a full match played to the end by a person; other game versions (an update that renames the
-game's methods will break the plugin).
+Not tested: Windows; a full match played to the end by a person; upgrades of Tyranid buildings and units by a
+person (after 0.1.0 a Tyranid AI upgraded listening posts and built a normal base over one whole match); other
+game versions (an update that renames the game's methods will break the plugin).
 
 ## Building from source
 

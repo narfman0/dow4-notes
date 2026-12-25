@@ -6,7 +6,11 @@
   instead: POST `https://api.nexusmods.com/v2/graphql`, game domain
   `warhammer40000dawnofwariv`, game id 10934. `mods(filter, count, offset)`
   caps at 20 per page when `description` is requested; `modFiles(modId, gameId)`
-  lists files. Downloads need a login.
+  lists files. Downloads need a login. To search, page through ALL mods with only
+  `filter: {gameDomainName: [{value: "warhammer40000dawnofwariv", op: "EQUALS"}]}`
+  (`count` 20, `offset` += 20 until `totalCount`) and match name + summary locally: a `name`
+  WILDCARD filter returned 0 for mods that exist, which reads as "nobody made this".
+  Then `mod(modId, gameId){description createdAt downloads}` for the full page text.
 - Write curl output to a file and parse the file; terminal output truncation
   breaks large JSON.
 - Official announcements: Steam `ISteamNews/GetNewsForApp` and

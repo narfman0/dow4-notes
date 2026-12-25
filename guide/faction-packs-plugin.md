@@ -129,6 +129,8 @@ pack, no lobby), `LobbySlots=1:eld`, `HiveSkip=<kinds>`, `HiveTrace`, `Census`, 
   using the main checkout. Edit a worktree, never the checkout a run or art build is using. What the
   plugin and tools offer (showcase, overrides, effect hiding, sizing, incremental convert, part lists,
   table and model checks): `references/faction-packs.md` "Plugin and tool features".
+- Which faction needs art work, better models or new sculpts: `references/faction-packs.md` "Raising model
+  quality" (measure, existing mods, owned games, then sculpt).
 - Art and showcase facts: blender_dow makes the `<mesh>_shadow` objects from each mesh's
   shadow volume (they are not meshes of the `.whm`), while some real parts are named `non_shadow` /
   `generator_no_shadow`. A model's size box is every vertex in its GLB, so a banner pole exported by the default
@@ -138,8 +140,7 @@ pack, no lobby), `LobbySlots=1:eld`, `HiveSkip=<kinds>`, `HiveTrace`, `Census`, 
   null, true, false)`. Its 2D position is world x,z, so a plugin "map" position (spawn coordinates, y = -world z)
   must go in as `(x, -y)`: sent unturned, every place in slot 1's half of OrkTest lay past the far edge, the
   screen's middle stuck at map y +220 whatever was asked and screenshots showed fogged ground (showcase tour and
-  Follow logs, 2026-12-25; fix `cafef21` in `SpawnTest.Look`, not yet seen working in a run: check that the
-  `screen's middle was N m from the place asked` corrections shrink). Building overlays only ever get idle: attack states
+  Follow logs; fixed in `SpawnTest.Look`, seen working: it then lands within ~25 m of the place asked). Building overlays only ever get idle: attack states
   come from a unit's `VisualPuppetController`. `mod_<word>_*` UnitData are one-model test squads (`vet_debug`)
   and never get `stats`.
 - Python for the art tools is `/usr/bin/python3` (numpy, Pillow; the Hermes shell's own `python3` has
@@ -173,10 +174,8 @@ pack, no lobby), `LobbySlots=1:eld`, `HiveSkip=<kinds>`, `HiveTrace`, `Census`, 
   walks spawned units off within seconds (puppets were still drawn 180 m from the base, so "only what the
   camera sees" is not strict). A code path that returns early when no overlay exists must not also be the one
   that drives the camera on.
-- The `engine` worktree and branch can be shared by two workers at once: `git status` before every commit,
-  stage only your own files, and expect the other's edits to a file you both touch (selftest.py, requests.md)
-  to ride in your commit; say so in the report. Better: give each new worker its own worktree and branch
-  (`git worktree add -b <name> ../dow4-factions-<name> main`), because another session of the user's may be
+- Give each new worker its own worktree and branch (`git worktree add -b <name> ../dow4-factions-<name> main`):
+  in a shared one a worker's edits ride in the other's commit, and another session of the user's may be
   committing and running game tests from `dow4-factions-engine`.
 - Before any game launch check BOTH `ps` on `ai` for `testrun.sh|showcase.sh|autorun.sh` and 9900x for
   `[D]awnOfWar4.exe`: another session may have a run going, and a second launch would wreck both.
@@ -190,6 +189,13 @@ pack, no lobby), `LobbySlots=1:eld`, `HiveSkip=<kinds>`, `HiveTrace`, `Census`, 
 - `pack_convert.sh` stamps hold the team-colour path; it is now canonical (`realpath`), and old stamps
   spelled through `<checkout>/../` are normalised on read, so a rebuild from any tools checkout only
   converts what is stale.
+- Owner's direction: after the open faults, every new faction gets a resource of its own, and Tyranids and
+  the seven packs are brought to parity both ways (`dow4-factions/docs/parity-plan.md`). He approved the
+  Tyranids becoming a pack of dow4-factions (dow4-tyranids branch `pack`; merge after a match of the pack;
+  standalone plugin and download untouched until he says). Resource names and rules are first guesses:
+  present them as changeable. State and limits: `references/faction-packs.md` ("Pack files", "Repos").
+- A parity or "does X have Y" question: verdict first, a side-by-side table, then what nobody has seen on
+  screen yet, and the next step with its cost.
 - Owner's request for the END of the faction work (not before): one paste (skill `paste`) summarising
   everything, with a link to the repo of every custom faction (dow4-eldar, -dark-eldar, -tau, -sisters,
   -inquisition, -daemons, -chaos, plus dow4-tyranids and the shared dow4-factions).
@@ -198,7 +204,8 @@ pack, no lobby), `LobbySlots=1:eld`, `HiveSkip=<kinds>`, `HiveTrace`, `Census`, 
   not raised for bake fixes, so nothing else reconverts.
 - Queuing game runs on a contested host, a showcase that returns no photos, judging a pack's AI and
   recovering a dead worker's branch: `references/faction-packs.md` ("Test runs", "Showcase with no
-  photos", "Judging a pack's AI", "Coordinating workers"). Ready-made in this skill's `scripts/`:
+  photos", "Judging a pack's AI", "Coordinating workers"). Check a tool-made verdict against the raw log
+  before reporting it (this run's log? the last outcome line? which mechanism was active?). Ready-made in this skill's `scripts/`:
   `showcase_queue.sh <prefix> <pack id>...`, `match_queue.sh <prefix> <pack id>...` (queued runs that yield
   to other sessions and print the lines to compare between batches) and `photo_pages.py <run dir>...`
   (12 labelled photos per page: a pack's showcase is 3-4 images to review).

@@ -25,6 +25,12 @@
 - Interop assemblies add a managed-array convenience overload for methods
   with array parameters, so `AccessTools.Method` throws AmbiguousMatch;
   pick the overload without a managed array parameter.
+- Before hooking the "same" method on two game classes, compare their addresses in the il2dump list
+  (`<scratch>/il2dump/out/addr.pickle`, VA -> names): the linker folds identical code, so one native function
+  can serve several classes and a second Harmony patch would put two detours on it. Hook one class and decide
+  by instance data. Seen: the SpaceMarine, AdeptusMechanicus and Necron resource brokers share every income
+  handler (only `Plan` is per class); the hook's `__instance` may then be any of the three, read base fields only.
+  Resource brokers audited in `dow4-factions/docs/resources.md` (pack.json `resource`, `plugin/Resource.cs`).
 - Method addresses (neither diffable-cs nor ISIL has them): DoW-study's `scripts/il2cpp-dump`
   links the `LibCpp2IL.dll` in the BepInEx pack's `BepInEx/core` (already carries the sanity-limit
   patch); built against `dow4-mods/ref/core` on net9.0 it lists ~298k methods in 4 s and names ~23 %
