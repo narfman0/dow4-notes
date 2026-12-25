@@ -28,6 +28,11 @@ vanilla Ork AI, Ork slot in the same match unaffected.
 Limits: Ork buildings, research, abilities, Waaagh! and heroes; weapons are Ork weapons with scaled damage; no team
 colours on Tyranid models (UA Leviathan paint); VFX/sounds are Ork; single-player skirmish only.
 
+Known issue (2026-12-25, not investigated): with this plugin installed, a lobby start of vanilla Labyrinth 6P dies
+while the match loads (dow4-mods `diag/run42`, `run45`, last log line from `PrewarmPoolsTask`); without the plugin
+it starts (`run44`). Lobby starts of OrkTest with the plugin work (`run38`, `run43`), and direct starts are not
+affected. Details: dow4-factions `docs/dow-study.md`.
+
 ## Next steps toward a real faction
 
 1. **More own units / heroes.** Clone the rest of the roster (builder, Nobz, Weirdboyz, Bomb Squigs) and the heroes

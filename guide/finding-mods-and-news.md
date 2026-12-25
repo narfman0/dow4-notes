@@ -14,8 +14,11 @@
 - Community wiki with datamined map stats: `dawnofwar4.wikitactics.com`.
 - `github.com/NewbornAI/DoW-study` (MIT, Patch 2): code-read notes on combat math, AI, economy,
   pathfinding, performance, with class/method names (addresses go stale per patch; mostly untested
-  in game, partly AI-written: spot-check against our dump). Reviewed 2026-12-25; what we took is in
-  `dow4-factions/docs/game-mechanics.md`. Its retreat-fix and AI designs were not adopted.
+  in game, partly AI-written: spot-check against our dump). Reviewed 2026-12-25; what we took, where it
+  went and what is tested: `dow4-factions/docs/dow-study.md`. Its retreat-fix and AI designs were not adopted.
+- Lobby starts crash with `DoW4Tyranids` installed (vanilla Labyrinth 6P dies in loading, `PrewarmPoolsTask`
+  last; fine without it; OrkTest lobby and direct starts fine). Move the plugin aside for lobby tests of other
+  maps until fixed (dow4-tyranids roadmap "Known issue").
 - Open-source plugins worth reading for hook points: `ajfdv/DoW4-debug-UI`,
   `Uriel1339/dow4-schemepicker`, `skandranon89/dow4-tactical-pause`.
 - Several GitHub "trainer" / "mod menu" / "ping guard" repos look like

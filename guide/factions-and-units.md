@@ -102,9 +102,11 @@
   override AND the raw field. Weapon damage also sits in `AreaBlastDamage`, damage-per-second and
   shared projectile configs (clone before scaling); the AI judges units by `Rating`. Combat math
   and the full key list: `dow4-factions/docs/game-mechanics.md`. Clone pitfalls (Patch 2 dump):
-  `WeaponSharedData.Register` copies `Damage`/`AreaBlastDamage`/`DamagePerSec` into its sim, but
-  `ProjectileIdentifier`/`AdaptiveProjectileIdentifier`/combi id are serialized sim strings (`prjctl_*`) and a
-  projectile names its explosion by `ExplosionIdentifier`: repoint them at the copies. `CombatSystem.
+  `WeaponSharedData.Register` fills its fresh sim from the SO: damage fields, and projectile/adaptive/combi ids
+  from the OBJECT fields `Projectile`/`AdaptiveProjectile`/`AttachedCombiWeaponSharedData`: swap those before
+  `Register`, read the ids back after (before it they are always ''). `ProjectileData.Register` builds its own
+  explosion `aoe_<projectile id>` from the projectile's numbers: never copy explosions. ISIL truncates long methods:
+  `objdump -d -M intel --start-address=..` on GameAssembly.dll shows the rest. `CombatSystem.
   RegisterCombatData` overwrites the spawn-time damage tag with `CombatData.SimulationData.Tag`; stealth ranges
   apply only when `DamageModel.HasVisibilityStats`. Engine batch 3 does all this (README "Unit numbers"). Model speeds (`RunSpeed`/`ChargeSpeed`/
   `CombatSpeed`) are filled by `Register()`: scale after it. Clear the
