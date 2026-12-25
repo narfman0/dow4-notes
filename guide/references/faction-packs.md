@@ -69,6 +69,108 @@ runs AutoPlay, fetches `debug/` into `<out>/factions/`, removes only its own plu
   rsyncs the pack at start, and a half-written model or a regenerated mapping without its rebuilt
   models makes the result meaningless.
 - A unit's production by the pack AI shows in `Player.log` (`Trying to spawn Unit ... Identifier:`).
+- The host is shared with the user's other sessions. Their runs show as `autorun.sh ... diag/runNN`
+  (dow4-mods) or `testrun.sh` from `dow4-factions-engine`. `tools/testrun.sh` waits for the host
+  itself (`WAIT` seconds) and exits 3 with `host busy again` when another launch won the gap: a
+  queued run that ends with no `factions.log` and that line in `showcase.log` lost a race, it is
+  not a game fault.
+- Queue runs from a script file, never an inline guard: an inline `ps | grep "[s]howcase.sh"`
+  matches the launching shell's own command line and always says busy (use `pgrep -f` in a file).
+  The queue loop: wait until no `autorun.sh`/`testrun.sh` on `ai` and no `DawnOfWar4.exe` on
+  9900x, sleep 25-45 s more, look again, launch with a short `WAIT`, retry on exit 3. That way
+  the other session always goes first. Tell the user the host is contested and how much host
+  time is needed instead of waiting silently. That loop is `scripts/showcase_queue.sh <prefix>
+  <pack id>...` and `scripts/match_queue.sh <prefix> <pack id>...` in this skill (start with
+  `background=true` + notify; `MAXWAIT` minutes per pack).
+- AI-vs-AI matches that end: one team VeryHard, the other VeryEasy (lobby `difficulty` per slot,
+  `untilFinished`). SpaceMarine-donor packs need VeryHard to build an army at all; Medium sits
+  on two squads.
+
+## Judging a pack's AI
+
+A pack is not playable against the computer until its AI builds a normal base. Check it with a full
+match, not a showcase and not a unit count.
+
+1. `tools/matchrun.sh <pack id> <out dir>` (or `scripts/match_queue.sh`): pack on slot 1 with two
+   stock allies on VeryHard against VeryEasy, about 10-12 minutes, writes `<out dir>/match.md`.
+2. Count what the pack's slot asked for, per id: `Trying to spawn Structure ... Identifier:` and
+   `Trying to spawn Unit ...` in `Player.log` (the queue script prints both). A stock ally of the
+   same donor in that match is the control: a VeryHard stock AI builds listening posts, upgrades
+   them, several production buildings and research.
+3. One building repeated (10 to 49 of `bdg_<id>_production1_s1`) with a handful of squads, and a
+   VeryHard team losing to VeryEasy, means the AI cannot see what it owns:
+   - The AI plans in donor ids and the plugin translates at the spawn and in the blackboard's
+     question methods. But `Blackboard._ownedStructureIdentifiers` (0xA8), `_ownedUnitIdentifiers`
+     (0x88) and the two `EntityConversion` lists are filled from the spawned entities, so on a pack
+     slot they hold twin ids, and the buying agents do not ask the blackboard: they read those
+     tables themselves with the donor id of the option they are weighing
+     (`ProductionBuildingAgent.ComputeUtilityValue`: `GetValueOrDefault([blackboard+168], option id)`,
+     then `TryFindConvertedEntity` for the upgraded tier). The answer is always 0.
+   - Fix (`Units.cs` `Book*` postfixes): `AddToOwnedStructuresIdentifiers(string)`,
+     `RemoveFromOwnedStructureIdentifiers`, `AddToOwnedUnitIdentifiers(string)`,
+     `RemoveFromOwnedUnitIdentifiers`, `AddToConversions`, `RemoveFromConversions` file every twin
+     entry of a pack slot under the donor id as well (the int overloads and the message handlers
+     call the string ones, so those six are enough). Compiled when written; the building count of
+     the next match is the proof. Both keys in one table is the least change; if an AI total ever
+     reads double, move the books to donor ids only and drop the `OwnsUnit`/`OwnsStructure`
+     argument translation (mind `OwnsUnit`'s active-production check, which compares with ids
+     posted through translated calls).
+   - The Tyranid plugin translates the same way: run the same count there.
+4. How to find such a reader: in the agent's ISIL look for `CollectionExtensions.GetValueOrDefault`
+   or enumerator calls whose first argument is loaded from a blackboard offset, and match the
+   offset against `//Field offset` in the diffable-cs `Blackboard.cs`. A prefix on a blackboard
+   METHOD cannot catch a field read.
+5. A pack slot that never upgrades anything (no listening post stage 2/3, no power generator, no
+   `production*_s2`, no unit upgrade) is NOT an AI fault: check the scenario's per-slot
+   `UpgradesWhitelist` first. `UpgradeSystem..ctor` registers for a slot exactly the listed upgrades
+   when the list is not empty (all shipped skirmish maps list 425 stock ids), and
+   `RegisterUpgradeOptionsOnSlot` skips what is not registered, so copies (twins) have no upgrade
+   options, for a human player too. The construction / research / production lists only set a
+   status; a missing id is allowed (`Could not find Whitelist entry for con_...` is only a warning,
+   twice per twin when a stock donor slot is in the match). Fix: add an entry per twin to the pack
+   slot's lists in the `Game.SetupBattle` prefix (`__1` = ScenarioConfig; `Battle` keeps
+   `scenarioConfig.BattleSlotsConfig` as it is). dow4-factions `plugin/Whitelists.cs` (branch
+   `eng6`, compiled, unrun when written); dow4-tyranids has the same fault.
+6. Engine batch 6 (branch `eng6`, unrun when written) moves a pack slot's AI to the pack's own ids
+   instead of translating: copies of the donor's `GamePhaseSimulationData` swapped into each
+   `GamePhase._config` (postfix on `Blackboard.SetupGamePhases`), registered copies of the army
+   compositions, plot options rewritten after `PurchaseScheduler.SetupTemplate`, twin keys in the
+   unit settings, the id constants answered (`NoosphereNetworkAgent.WantToBuild`, stratagem agent
+   lists, fortification exclude list). Audit table, what the old hooks got wrong and the log lines
+   that prove it: `dow4-factions/docs/ai-ids.md`. Switches: `AiPhases=false`, `Whitelists=false`.
+7. Reading AI code: `tools/isil.py <Type> <method>` (calls named from a LibCpp2IL address list)
+   and `tools/isil_calls.py <dir>` (per method the calls and id constants) in dow4-factions. Id
+   compares are inlined string equality (`0x1804F6CA0`), so a prefix on a method rarely catches
+   them; `grep` the ISIL for `"bdg_`/`"strat_` literals to list the constants compiled into the AI.
+8. Never run `tools/matchrun.sh` or `testrun.sh` to "see the command" without `DRY=1`: without it
+   they install the plugin on the game host and launch the game.
+
+The match camera: `Follow=<pack id>` keeps the game camera on the pack's army so models get
+drawn and screenshots show them. Early in a battle the simulation's positions throw (`SystemActors
+are not ready yet`): ask again at the next look, never give up on the first refusal; and when
+falling back to puppets in the scene, drop positions beyond a few thousand metres (pooled puppets
+are parked at x = -100,000,000 and drag the camera off the map).
+
+## Showcase with no photos
+
+Read `Player.log` before blaming the camera: find the first `-- Battle Disposed --` and read the
+`<Error>` lines just above it. After a disposal nothing of any slot is in the scene, and the log
+says `3s after the spawn 0 of N structures have an entity` and `NOTHING of slot 1`.
+
+- With a `SimulationException`: a structure spawned finished that has no finished phase (an
+  AdeptusMechanicus construction site that drops a unit). The showcase leaves those out.
+- Without one: a view-side exception. Seen: weapon copies made for a `damage`/`ap` stat kept
+  `WeaponSharedData.SharedAimBoneWeaponSharedData` pointing at the DONOR's sibling weapon (the
+  AdMech Skorpius' cannon and artillery mode aim through each other). The game looks the sibling
+  up by id among the weapons of the same entity, logs `failed to find its SharedAimBoneWeapon`,
+  the weapon view throws `Index was out of range` in `SimulationBasedVisualWeaponAimModule.Init`,
+  and the match ends a second after that unit spawns. It would do the same in a normal match the
+  moment anyone builds the unit. `Units.CloneWeapons` re-points each copy at its sibling's copy
+  and sets `SharedAimBoneWeaponIdentifier` (confirmed: the unit then spawns, the match goes on and
+  the run returns its photos).
+- Rule for any copied asset family: grep its diffable-cs class for fields of its own type and
+  `*Identifier` strings that name a sibling, and remap each. Short AI runs never build the rare
+  units that carry such links; only a showcase, which spawns every unit, finds them.
 
 ## Coordinating workers
 
@@ -100,6 +202,17 @@ The user wants subagents per faction and one engine worker, with the coordinator
 6. Game runs: one at a time, merged across factions (six packs per lobby run), started with
    `background=true` + notify; put a `tail --pid=<build pid> -f /dev/null; <summary>` watcher on
    the user's build the same way instead of polling.
+7. Give each worker its own worktree and branch (`git worktree add -b <name>
+   ../dow4-factions-<name> main`) when another session may be using `dow4-factions-engine`. Fan
+   out in waves: eight workers at once, with another session also working, used up the account's
+   rate limit and killed a worker mid-task.
+8. A worker that dies (rate limit, stop) leaves commits plus a dirty tree in its worktree. Read
+   `git log main..<branch>`, the pending diff (its `docs/requests.md` rows say what it found) and
+   the tail of its transcript; run the self-test and build; commit and merge it yourself rather
+   than dispatching the task again.
+9. Another session's unmerged commits sit on branch `engine` with the test they want in
+   `docs/requests.md`. Merge them before editing the same file on main (a fix on main to code
+   that branch rewrote conflicts), and say in the report that unproven work rode along.
 
 Worker requests that recur and are worth checking before a new race: mesh or clip names with
 spaces cannot go in `args` (split on whitespace); a 'no clips' export; `_shadow` mesh copies on
@@ -109,8 +222,9 @@ that live under another race's speech folder.
 ## Art build and review loop
 
 1. Tables ready and dry-checked, then the user runs `tools/pack_all.sh <repo>` (steps `models`,
-   `sheet`, `audio`, `cards`; logs in `<repo>/out/build-<step>.log`). The tools default to the
-   scratch `unitypy-venv` python (numpy, Pillow); audio needs `vgmstream-cli` in scratch.
+   `sheet`, `audio`, `cards`; logs in `<repo>/out/build-<step>.log`). The tools take
+   `/usr/bin/python3` first (numpy, Pillow); audio needs `vgmstream-cli` in scratch
+   (`tools/vgmstream_setup.sh`). A second pass over a built race only converts stale models.
 2. Read `build-models.log` (`ok <model> <bones> <tris> <clips>`, then `built N, missing GLB,
    failed`), each `out/glb/<model>.log`, and look at `out/cards/*.png` and the sheets: success
    lines say nothing about missing parts, doubled wargear or black materials. Checks that caught
@@ -119,12 +233,19 @@ that live under another race's speech folder.
      case-sensitively and dropped the rest while logging the count it was asked for;
    - visible against total triangles in the per-model conversion report: it shows whether a
      part list took effect or the automatic look (everything at once) was exported;
-   - baked textures that are all black (base-game buildings), and buildings that exported only
-     their `_shadow` mesh copies. The fix for the black bake is not confirmed;
+   - black parts. Causes measured on the built GLBs: faces whose UVs lie outside the texture's
+     0..1 square (tiled or offset coordinates; the bake never wrote them), a hidden mesh that the
+     last animation fades baked over a shown one, one faceless mesh failing the whole bake, a
+     material with no source picture. `tools/glb_black.py <repo>` lists affected models by shown
+     surface (the converter's own warning used to count image pixels and missed most), and
+     `tools/pack_rebake.sh <repo>...` reconverts only those. The new bake has run on a made-up
+     Blender scene only until a real re-bake is reviewed. Dark is not always a bake fault: a weak
+     team-colour mask under a dark pack colour gives near-black bodies (per-model `teamcolour`);
    - the bind-pose box used for scaling: with a banner pole or a dropped prop in it the model is
      drawn at half or double size.
-   Contact sheets are ~1800 px wide and 10,000+ px tall: crop them into strips of a few rows
-   before viewing, or every tile is too small to judge.
+   Contact sheets are ~1800 px wide and 10,000+ px tall and the image tool loads one file at
+   most three times: review from the three-row pages (`out/sheet-units-01.png`, ...) or
+   `out/portraits/<model>.png`, never the tall sheet.
 3. Fix through `sources.json` only, redraft, dry-check, and hand the user the rebuild command for
    the changed models (`tools/pack_convert.sh <repo> <model> ...`; it is incremental, `ADOPT=1`
    once for GLBs built before stamps existed).
@@ -132,7 +253,11 @@ that live under another race's speech folder.
    facing, lift and clip choices from the photos. Before showing the user anything, look at the
    photos yourself (sharp, subject filling the frame) and check `factions.log` for models that
    were never drawn: a run that photographs most of a roster still is not a presentable
-   screenshot set.
+   screenshot set. `scripts/photo_pages.py <run dir>...` makes labelled 4x3 pages, so a pack is
+   3-4 images instead of 40. After EVERY plugin merge compare each pack's `photographed N of M`
+   and `never drawn [...]` with the previous batch (the queue script prints them): a merge that
+   changed key lookup dropped every squad-leader model in six packs, and only that comparison
+   showed it.
 
 ## Facts about the source data
 
@@ -159,14 +284,87 @@ that live under another race's speech folder.
 - Proven in game: all seven packs load and play AI matches from the lobby (six in one match);
   stats on all three donors; word swaps; HUD recolour on the Ork donor; a pack's own models
   load and replace the donor's (Eldar: ranger, platform, HQ, aspect portal) with no load failure.
-- Showcase has run for a pack (Eldar) and returned photos with no load failure; the photos were
-  not sharp enough to publish, and a sharper pass is pending.
-- Not yet proven: model overrides, donor-effect hiding, donor-fit
-  height, HUD recolour on SpaceMarine/AdMech donors, pack voices with real audio, stratagem and
-  ability names on screen, how any converted model actually looks in the game.
+- Art is built for all seven packs (about 260 models, voices decoded for every race), then
+  re-baked for black parts: 30 of 36 flagged models came out fixed; the rest are small parts
+  (a banner, a back icon, a hammer, gate pieces). Converter fixes confirmed by real builds: clip
+  names matched without case, the borrowed-camera crash, speech files without a FileBurnInfo
+  chunk, `show`/`hide`/`clips` arrays, the bake of faces outside the 0..1 square.
+- Showcase, all seven packs: every spawned unit and building gets its model's picture, no load
+  failure, no early end. Seen working there: squad-leader and upgrade entries, spawn spots inside
+  slot 1's yard, `ShowcaseNoAI`, the hero-with-escort fix and `"none"` for the escort, the
+  Noosphere effect removed, no photo from inside a neighbour's box (two units spawned against the
+  yard wall still show the map edge), projectile damage scaling in the `stats` lines.
+- Full match (Eldar, Tau): runs to its result without a crash; voices play (47 lines over five
+  sets in one match; shouts with no line are mostly clips still decoding or events a set lacks);
+  every pack text key asked was answered; the SpaceMarine HUD takes a pack's hue. The pack AI
+  did NOT play properly in those matches (see "Judging a pack's AI").
+- Not yet proven: the AI ledger fix, the Follow camera, model overrides, HUD recolour on the
+  AdMech donor, unit card pictures in the HUD (the summary's picture check reported nothing),
+  stratagem and ability names on screen, objective texts (an Eldar match still said "Build a
+  Thunderhawk Relay"), unit `cost`/`time` on build options, animations judged in motion.
 - `tools/ua_convert.py` options `--show`, `--hide`, `--clips` and the clipless-building export:
   went through a 36-model build (Dark Eldar) with no failure and clean contact sheets.
   `--allparts 0` is in the tables and still unexercised.
+
+## Effects, escorts, key lookup
+
+- Key lookup order for a clone's puppet: the DONOR model's keys decide. The clone's own name
+  (`md_<pack>_<unit stem>...`, a squad leader is `..._1`) is looked at first only to say `"none"`,
+  and otherwise last. Unit-stem keys (`<pack>_<stem>*`, which `draft_art.py` writes for every model)
+  match a leader's clone name, so trying them first hands every leader the trooper's model before
+  its own donor key (`spm_intercessorsgt*`) is read. Hand-written puppet keys go in `sources.json`
+  top-level `"units": {"<key>": "<model>" | "none"}` (mapping.json is generated).
+- A status effect can be ONE shared VFX graph under the effect pool that is handed every model's
+  target-bone position (`VisualEffectPooledVFX` texture / single-instance binding), so hiding the donor
+  never hides it. The AdMech Noosphere buff is one (`StatusEffectType.NoosphereBuff` 16, cyan glyph column
+  at `spline03_JNT`; on infantry the entry is misnamed `StatusEffect_Anihilith_Corrupted`: match by
+  status, not name). Take such entries off `_effectConfigs`: pack.json `hideEffects` / `keepEffects`,
+  per-donor defaults in `DonorEffects.cs`. To name an effect from pictures, compare models whose effect
+  lists differ (a model with three entries, a model without the status).
+- The blue dome around AdMech shield buildings is the game's own `ShieldedAreaData.VisualEffect`
+  (`ShieldingSystemService`), not a pack mesh: run `whm_info.py` and read the GLB's mesh list before
+  blaming a model.
+- Squad members are spaced by the donor's `BodyRadius` / `BodyToSpacing`, so an escort stands inside a wide
+  commander model. Mapping value `"none"` hides a puppet; escort clone puppets are `md_<unit stem>_escort`.
+- A photo camera test that skips boxes containing the camera ("a shell") puts the camera inside
+  neighbouring buildings: count it as the worst fault instead.
+- In a lobby start on OrkTest slot 1 has a skirmish AI and takes a difficulty (run43), so
+  `tools/matchrun.sh <pack> <out>` puts the pack on slot 1 (VeryHard team against VeryEasy, `untilFinished`).
+  AutoPlay logs no `finished:` line there: read `screen: InGame -> IngameSequence at N s of play` and
+  `phase Quitting: the match is over`.
+- Simulation positions without puppets: `EntityService.GetBattleSlotEntities(slot, type)` plus
+  `es.SpatialService.TryGetFloorPosition(id, out Vector3)` (compiles against the interop set).
+- SM and AdMech HUD frames are grey (stone with pale gold trim / steel): a hue band shifts little, hence
+  `hud.wash`. Tint shifts hit EVERY image under the HUD root, so keep bands off hue 182 (HP bar) and 356
+  (warnings).
+
+## Plugin and tool features
+
+Status per request, with cause and commit: `dow4-factions/docs/requests.md`. Usage: its README.
+
+- Plugin: `Showcase=<pack id>` + `tools/showcase.sh <pack id> <out dir>` (commanders, one unit per
+  pack model incl. leaders and upgrade weapons, every building, at slot 1's base on OrkTest, one
+  photo each; `showcase ...` lines in `factions.log` say what was spawned, drawn, photographed and
+  why not); `packs/<id>/models/override/` + `cards/override/` (`tools/pack_override.py`);
+  `HideDonorEffects` plus pack.json `hideEffects`/`keepEffects`; model size = the donor's measured
+  height x mapping `fit` unless `height` is given; donor faction icon when `cards/faction.png` is
+  absent; mapping value `"none"`; `Follow=<pack id>`; pack.json `hud` with `wash`/`minSat`.
+- Tables: `sources.json` model entries take `show`/`hide`/`vis`/`clips` JSON arrays (whole names,
+  spaces and commas fine; `draft_art.py` writes `pack/art/<model>.json` and passes `--job`), `keys`
+  (raw mapping keys for that model), `teamcolour` (per model), top-level `cards` and `units`; clips
+  are derived from the mapping when not listed, `"clips": []` = no animation.
+- Converter: `pack_convert.sh` is incremental (`.job` stamps carrying `CONVERTER_VERSION`; `ADOPT=1`
+  once for GLBs made before stamps, `FORCE=1`); `ua_convert.py` leaves out `<mesh>_shadow` copies
+  and prints `UA_CONVERT_WARN` lines (bad names, empty selections, the export-everything fallback,
+  black bakes); `DRY=1 pack_all.sh` logs to `out/dry-<step>.log`, never over a running build's log.
+- Checks without Blender or the game: `tools/whm_info.py <whm>` (meshes, bounds, cameras,
+  per-animation visibility), `tools/pack_check.py <repo>` (tables against
+  `out/runs/*/factions/dump_<Donor>.txt` and `twins_<id>.tsv`; set `SPEECH_ROOTS` for the voice
+  check), `tools/glb_black.py`, `tools/selftest.py`.
+- blender_dow makes the `<mesh>_shadow` objects from each mesh's shadow volume (they are not meshes
+  of the `.whm`), while some real parts are named `non_shadow` / `generator_no_shadow`. Building
+  overlays only ever get idle: attack states come from a unit's `VisualPuppetController`.
+  `mod_<word>_*` UnitData are one-model test squads and never get `stats`.
 
 ## DoW4 ModKit 0.5.0 (Nexus 12)
 

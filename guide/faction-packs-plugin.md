@@ -58,6 +58,10 @@ pack, no lobby), `LobbySlots=1:eld`, `HiveSkip=<kinds>`, `HiveTrace`, `Census`, 
   remapped (ModKit `AiProfiles.cs`). Our id translation does not cover AI research/upgrade/stratagem
   buys. AI-vs-AI matches end sooner with one team VeryHard and the other VeryEasy (Medium makes one
   attack at a time, no base attacks in the first two phases).
+- A pack AI that buys one building over and over (49 barracks, 5 squads) does not see what it owns: the
+  AI's books hold twin ids and its buying agents read them with donor ids. After ANY AI match count
+  `Trying to spawn Structure` per id for the pack's slot; counting units alone hid this from the first
+  pack runs on. Cause, fix and the check: `references/faction-packs.md` "Judging a pack's AI".
 - Art build: the user starts it himself in a tmux window on `ai`
   (`STEPS="models sheet cards" tools/pack_all.sh ~/workspace/dow4-<race>`; per pack `pack_convert.sh`,
   `pack_audio.py`, `pack_cards.sh <repo>`, reading `pack/sources.json` + `voices.json`). The agent and its
@@ -70,6 +74,11 @@ pack, no lobby), `LobbySlots=1:eld`, `HiveSkip=<kinds>`, `HiveTrace`, `Census`, 
   worktree `~/workspace/dow4-factions-build`, so merging engine work into main cannot kill his run; move
   that worktree to main (`git -C ~/workspace/dow4-factions-build checkout --detach main`) only when no
   build is running.
+  While a command is waiting on him, print it again in full in EVERY status and report until he has run
+  it ("the command from my earlier message" makes him ask for it), and look for its logs
+  (`out/build-*.log`, `out/rebake-*.log`) before saying whether it has run. He asks "Status?" often
+  during long runs: answer with what finished, what is running and how long it has left, and what is
+  waiting on him.
   A 28-model race converts in ~12 min. Soulstorm (Steam app 9450, owned)
   installs on 9900x without a dialog via `steam +app_install 9450` sent to the running client (session
   env from the steam process); Steam suspends the download while a game runs. UA's speech folders for Eldar,
@@ -109,45 +118,33 @@ pack, no lobby), `LobbySlots=1:eld`, `HiveSkip=<kinds>`, `HiveTrace`, `Census`, 
   stratagem data dump).
 - Space Marine HUD (`InGameHud`): sprites `SM_HUD_*`/`SPM_*` carry no tint (colour is in the pixels,
   stone grey with gold trim); colour comes from tints on `Generic_*` sprites, hue 43 sat 0.56 (gold
-  frames) and hue 356 sat 0.80 (red build tiles and buttons). A pack `hud` block for that donor:
-  sprites `SM_`,`SPM_`, band 340-15 (wraps) or 30-55.
+  frames) and hue 356 sat 0.80 (red build tiles and buttons). Measured (Census
+  `hud sprite ...; pixels:` lines): the `SM_HUD_*` sprites' coloured pixels sit at hue 20-50, saturation
+  0.3-0.45, and 25-95 % of each sprite is grey. Block for that donor: sprites `SM_HUD_`,`SPM_`, band 25-65
+  with `minSat` 0.12, plus `wash` for the grey; frames and minimap border then took the pack's hue in a match.
 - The terminal guard blocks long inline heredocs ("command parser limit"): edit with patch/write_file
   and keep shell commands short.
-- Plugin and tool work goes on branch `engine` in the worktree `~/workspace/dow4-factions-engine`; the
-  coordinator merges it to main only when no art build or game run is using the main checkout. `tools/showcase.sh` has run for a pack and returned
-  photos of its models (they came back soft; sharper photos were asked of the engine worker). Merged and
-  compiled, the rest not yet proven in the game:
-  `Showcase=<pack id>` + `tools/showcase.sh <pack id> <out dir>` (commanders, one unit per pack model, buildings
-  at slot 1's base on OrkTest, one photo each, `showcase ...` lines in factions.log say what was drawn),
-  `packs/<id>/models/override/` + `cards/override/` (`tools/pack_override.py`), `HideDonorEffects` ([General];
-  drops `_effectConfigs` entries with `UseSkinnedMeshrenderer` or the Waaagh types), model size = donor's
-  measured height x mapping `fit` unless `height` is given, donor faction icon when `cards/faction.png` is
-  absent. Tools: `pack_convert.sh` is incremental (`.job` stamps; `ADOPT=1` once for GLBs made before, `FORCE=1`),
-  `pack_sheet.sh`, `pack_icon.py`; `DRY=1 pack_all.sh` now logs to `out/dry-<step>.log` (it used to overwrite a
-  running build's `build-<step>.log`). Edit a worktree, never the checkout a run or art build is using.
-- Engine batch 2 (merged to main; compiled and `tools/selftest.py` green on made-up files; NOT run in Blender
-  or the game until someone does; status per request in `docs/requests.md`): `sources.json` model entries take
-  `show`/`hide`/`vis`/`clips` JSON arrays (whole names, spaces and commas fine; `draft_art.py` writes
-  `pack/art/<model>.json` and passes `--job`), `keys` (raw mapping keys), top-level `cards`; clips are derived
-  from the mapping when not listed, `"clips": []` = no animation; `ua_convert.py` leaves out `<mesh>_shadow`
-  copies and prints `UA_CONVERT_WARN` lines (bad names, empty selections, the "export everything" fallback, black
-  bakes); stamps carry `CONVERTER_VERSION` / `TYRM_VERSION` (`CONVERTER_VERSION=1` in the env keeps GLBs made
-  before). `tools/whm_info.py <whm>` lists meshes, bounds and per-animation visibility without Blender;
-  `tools/pack_check.py <repo>` checks a pack's tables against `out/runs/*/factions/dump_<Donor>.txt` and
-  `twins_<id>.tsv`.
-- Art and showcase facts behind that batch: blender_dow makes the `<mesh>_shadow` objects from each mesh's
+- Plugin and tool work goes in a worktree on its own branch (`git worktree add -b <name>
+  ../dow4-factions-<name> main`); the coordinator merges it to main only when no art build or game run is
+  using the main checkout. Edit a worktree, never the checkout a run or art build is using. What the
+  plugin and tools offer (showcase, overrides, effect hiding, sizing, incremental convert, part lists,
+  table and model checks): `references/faction-packs.md` "Plugin and tool features".
+- Art and showcase facts: blender_dow makes the `<mesh>_shadow` objects from each mesh's
   shadow volume (they are not meshes of the `.whm`), while some real parts are named `non_shadow` /
   `generator_no_shadow`. A model's size box is every vertex in its GLB, so a banner pole exported by the default
   look (`vis_flag`) halves the model: give `show` lists. The game only makes puppets for what its camera sees and
   parks pooled ones far away, so showcase entries off screen read "never drawn"; the game camera moves with
   `ServiceLocator.GetService<KingArt.RTSCamera.Public.ICameraManager>().LerpToPosition(new Vector2D(x, y), 0f,
-  null, true, false)` (map coordinates; proven in AutoPlay). Building overlays only ever get idle: attack states
+  null, true, false)`. Its 2D position is world x,z, so a plugin "map" position (spawn coordinates, y = -world z)
+  must go in as `(x, -y)`: sent unturned, every place in slot 1's half of OrkTest lay past the far edge, the
+  screen's middle stuck at map y +220 whatever was asked and screenshots showed fogged ground (showcase tour and
+  Follow logs, 2026-12-25; fix `cafef21` in `SpawnTest.Look`, not yet seen working in a run: check that the
+  `screen's middle was N m from the place asked` corrections shrink). Building overlays only ever get idle: attack states
   come from a unit's `VisualPuppetController`. `mod_<word>_*` UnitData are one-model test squads (`vet_debug`)
   and never get `stats`.
-- Python for the art tools: the scratch `unitypy-venv` was pruned in the middle of an art build (the
-  runtime-model step of that race died with exit 127, its GLBs were fine). The tools now take
-  `/usr/bin/python3` first (it has numpy and Pillow; the Hermes shell's own `python3` does not). Never
-  point a long job at something under scratch that the system already provides.
+- Python for the art tools is `/usr/bin/python3` (numpy, Pillow; the Hermes shell's own `python3` has
+  neither). Never point a long job at something under scratch that the system provides: scratch is
+  pruned while the job runs.
 - Soulstorm's speech is unpacked on `ai` at `~/soulstorm-speech` (`SPEECH_ROOTS=~/soulstorm-speech`).
   `pack_audio.py` runs clean there (838 Dark Eldar, 692 Eldar, 840 Tau clips, 0 failed); no pack voice
   has been heard in the game yet.
@@ -193,11 +190,15 @@ pack, no lobby), `LobbySlots=1:eld`, `HiveSkip=<kinds>`, `HiveTrace`, `Census`, 
 - `pack_convert.sh` stamps hold the team-colour path; it is now canonical (`realpath`), and old stamps
   spelled through `<checkout>/../` are normalised on read, so a rebuild from any tools checkout only
   converts what is stale.
+- Owner's request for the END of the faction work (not before): one paste (skill `paste`) summarising
+  everything, with a link to the repo of every custom faction (dow4-eldar, -dark-eldar, -tau, -sisters,
+  -inquisition, -daemons, -chaos, plus dow4-tyranids and the shared dow4-factions).
 - Black parts after a build: `tools/glb_black.py <pack repo>` lists the models, `tools/pack_rebake.sh <pack
   repo>...` (owner runs it; `DRY=1` to list) converts only those again. `CONVERTER_VERSION` is deliberately
   not raised for bake fixes, so nothing else reconverts.
-- A game-host guard must live in a script file using `pgrep -f`, not inline in the launch command: an inline
-  `ps | grep "[s]howcase.sh"` matches the launching shell's own command line and always says busy.
-  A subagent that dies on a provider rate limit leaves committed work plus a dirty tree in its worktree:
-  read `git log main..<branch>`, the pending diff and the tail of its transcript, run the self-test and
-  build, commit and merge yourself rather than re-dispatching.
+- Queuing game runs on a contested host, a showcase that returns no photos, judging a pack's AI and
+  recovering a dead worker's branch: `references/faction-packs.md` ("Test runs", "Showcase with no
+  photos", "Judging a pack's AI", "Coordinating workers"). Ready-made in this skill's `scripts/`:
+  `showcase_queue.sh <prefix> <pack id>...`, `match_queue.sh <prefix> <pack id>...` (queued runs that yield
+  to other sessions and print the lines to compare between batches) and `photo_pages.py <run dir>...`
+  (12 labelled photos per page: a pack's showcase is 3-4 images to review).

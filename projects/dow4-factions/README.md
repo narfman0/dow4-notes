@@ -20,10 +20,10 @@ A pack is a folder `BepInEx/plugins/DoW4Factions/packs/<id>/`:
 
 | file | what it holds |
 |---|---|
-| `pack.json` | `id` (2-8 letters, used in identifiers), `name`, `value` (lobby faction value, 8-30, unique), `donor` (`SpaceMarine`, `Ork`, `Necron`, `AdeptusMechanicus`), `heroes` (own id, donor commander, name, blurb, card), optional `subfaction`, optional `hud` (donor HUD sprite name parts, the hue band to replace and the hue it becomes) |
+| `pack.json` | `id` (2-8 letters, used in identifiers), `name`, `value` (lobby faction value, 8-30, unique), `donor` (`SpaceMarine`, `Ork`, `Necron`, `AdeptusMechanicus`), `heroes` (own id, donor commander, name, blurb, card), optional `subfaction`, optional `hud` (donor HUD sprite name parts, the hue band to replace and the hue it becomes; `minSat` and `wash` for donor HUDs that are grey, see below), optional `hideEffects` / `keepEffects` (donor status effects, see below) |
 | `units.json` | own units: `id`, `donor` unit, multipliers `squad`, `hp`, `speed`, `damage`, `cost`, `time` and combat keys `armor`, `invuln`, `ap`, `melee`, `tag`, `concealed`, `aoc` (see "Unit numbers" below); `stats`: the same keys for every donor unit whose id starts with a prefix (longest prefix wins, a `units` entry wins over both); `buildings` multipliers |
 | `names.json` | `names`: text key -> text; `prefixes`: id prefix -> name for every `_name` key starting with it; `words`: replacements applied to donor texts the pack has no text for |
-| `mapping.json` | which model (`models/*.tyrm`, own skeleton and clips) is drawn over which donor unit or building, and which clip plays when; a key whose model is not built gives way to the next longest key that fits, and only when none is built does the unit keep its donor look. Wrecks (`..._wreck`) are only dressed by a key that names them whole. Per model: clip lists `idle`, `move`, `melee`, `fire`, `die`; `yaw`, `lift`, `moveSpeed`; size: by default the model is drawn as tall as the donor unit or building it stands on (measured in the game), `fit` multiplies that (default 1.0), and `height` (metres) sets the size outright instead |
+| `mapping.json` | which model (`models/*.tyrm`, own skeleton and clips) is drawn over which donor unit or building, and which clip plays when; a key whose model is not built gives way to the next longest key that fits, and only when none is built does the unit keep its donor look. Wrecks (`..._wreck`) are only dressed by a key that names them whole. A key may give `"none"` instead of a model: that puppet is hidden and nothing is drawn in its place (`"tau_commander_escort*": "none"`: the two escort models of a commander cloned from a vehicle-with-escort unit, whose puppets are called `md_<unit id without unit_>_escort`). Keys are tried against a clone's own puppet name first, then against the donor model it was cloned from. Per model: clip lists `idle`, `move`, `melee`, `fire`, `die`; `yaw`, `lift`, `moveSpeed`; size: by default the model is drawn as tall as the donor unit or building it stands on (measured in the game), `fit` multiplies that (default 1.0), and `height` (metres) sets the size outright instead |
 | `voices.json` | which voice set (a folder of `audio/speech/`) answers for which units |
 | `sources.json` | for the art tools only: which of your source files each model is built from |
 | `models/`, `cards/`, `audio/` | built locally by the tools from art you own; never part of this repository |
@@ -48,9 +48,44 @@ that is shown gets no skirmish AI, so its units stay where they are put (`Showca
 `tools/showcase.sh` keeps the AI). The camera tests its line of sight and names a picture it had to take through
 something (`view blocked`), and the log says which spawned structures the game really made.
 
-Donor status effects that are drawn from the donor's own (hidden) mesh, such as the Ork Waaagh! fire, are taken
-off units that have a pack model (`HideDonorEffects` in the plugin's config, on by default). A pack without
-`cards/faction.png` shows its donor's faction icon in the lobby.
+The photo camera never stands closer than the sphere around the model's own drawn box plus a margin, and a place
+inside another model's or a piece of scenery's box, or under the ground, is refused unless every one of its 39
+views has that fault (then a `view blocked: ... every one of ... camera places is inside something` line says so).
+Each `photo` line also gives the box, the camera's distance and what it is inside of. With `Census=true` a
+`photo effects:` line names the donor effects playing at that moment, and `facing <pack>/<model>: ...` lines say
+whether a model travels along its own front (a model that `moves BACKWARDS` wants `"yaw": 180` more).
+
+`tools/matchrun.sh <pack id> <out dir>` is the whole-match check: one skirmish from the lobby on the test map with
+the pack on slot 1, played by the AI (slots 1-3 VeryHard, 4-6 VeryEasy, until the match is decided or `SECS`
+seconds of play, default 900), the game's camera kept on the pack's army and base (`Follow=<pack id>`), a
+screenshot every 60 s, `Census=true`. Afterwards `tools/match_summary.py <out dir> <pack id>` prints a summary and
+writes `<out dir>/match.md`: result and length; what every slot's AI built, side by side (structures per kind with
+their upgrade stages, production buildings, generators, research centres, units; a stock slot of the pack's donor
+faction is the control) and the plugin's AI lines; units the pack's AI produced per unit id; pack models drawn at
+least once and never; buildings; voice lines per voice set and shouts that got no line (with the reason); texts by
+source and name keys left without one; unit card pictures served and missed; the HUD's sprite names with their
+tints and what their pixels are made of; every `<Error>` class and exception type with a count; `Battle Disposed`
+before the end; `failed to find its SharedAimBoneWeapon`. `DRY=1` prints the request and the config without
+running anything; `SUMMARY_ONLY=1` reads a finished run again.
+
+Donor status effects that nothing under the donor object draws stay visible when the donor is hidden: effects that
+sample the donor's mesh (the Ork Waaagh! fire), and effects played by one shared effect graph that is handed the
+place of every model's target bone (the AdeptusMechanicus Noosphere buff: a column of cyan glyphs above the chest
+of every model standing in its own network). They are taken off the effect list of units that have a pack model
+(`HideDonorEffects` in the plugin's config, on by default): the mesh samplers, the three Waaagh statuses, per donor
+what is plainly that faction's own look (AdeptusMechanicus: `NoosphereBuff`), and what the pack names in
+`pack.json` `"hideEffects": ["<status or effect name>"]` (a `StatusEffectType` name as the `donor effects:` log
+lines print it after `status`, or the effect's own name in quotes there). `"keepEffects"` takes a donor default
+back out. Every removal is one `donor effects: ... -> removed (<reason>)` line.
+
+A `hud` block recolours the donor's in-game HUD for the pack's player: `"sprites"` (parts of sprite or atlas
+names), `"from": [lo, hi]` (hue band of the donor's colour, degrees; may wrap), `"to"` (the hue it becomes),
+`"sat"` and `"val"` (multipliers), `"minSat"` (how saturated a pixel must be to count, default 0.25), and
+`"wash": {"to": hue, "sat": s, "val": v, "below": 0.2}` for the grey pixels of the named sprites (the Space Marine
+HUD is stone with pale gold trim, the AdeptusMechanicus one steel: there is little colour to shift). Tints on
+shared `Generic_*` sprites inside the band are shifted too. A run with `Census=true` lists every sprite of the local
+player's HUD (`hud sprite <name> tex <atlas> tint hue .. sat .. at ..; pixels: grey ..%, coloured ..% around hue ..`).
+A pack without `cards/faction.png` shows its donor's faction icon in the lobby.
 
 ### Unit numbers (`units.json`)
 
@@ -64,9 +99,9 @@ included. `tools/pack_check.py <pack repo>` reports values the plugin would refu
 | `squad` | multiplier | member count of each model line that has more than one member |
 | `hp` | multiplier | `ModelSimulationData` / `VehicleSimulationData._maxHealth` and `OVERRIDE_KEY_Health` |
 | `speed` | multiplier | run, charge and combat speed of models, motion speed of vehicles |
-| `damage` | multiplier | everything the twin's weapons deal: `WeaponSharedData.Damage` (`OVERRIDE_KEY_Damage`), `AreaBlastDamage` (`OVERRIDE_KEY_BlastDamage`), `DamagePerSec` (and `DamageDecreasePerSec`, so the fall-off lasts as long), the weapon's projectile (`ProjectileSimulationData` impact and blast damage, `OVERRIDE_KEY_ImpactDamage` / `_BlastDamage`), the explosion that projectile names (`ExplosionSimulationData` and its `AreaOfEffect`), adaptive projectile sets and the attached combi (alternate fire) weapon |
-| `cost` | multiplier | requisition upkeep only (the purchase price sits in the build option data, which the plugin does not change for units) |
-| `time` | multiplier | read but not applied to units yet (the build time is build option data too); `buildings` `time` works |
+| `damage` | multiplier | everything the twin's weapons deal: `WeaponSharedData.Damage` (`OVERRIDE_KEY_Damage`), `AreaBlastDamage` (`OVERRIDE_KEY_BlastDamage`), `DamagePerSec` (and `DamageDecreasePerSec`, so the fall-off lasts as long), the weapon's projectile (`ProjectileSimulationData` impact and blast damage, `OVERRIDE_KEY_ImpactDamage` / `_BlastDamage`) and through it the projectile's explosion (the game builds that from the projectile's own numbers, see below), adaptive projectile sets and the attached combi (alternate fire) weapon |
+| `cost` | multiplier | purchase price: every resource of `UnitBuildOptionSimulationData._buildCost` and of `OVERRIDE_KEY_ResourceCost` in the build options of the pack's own buildings that make this unit (and the same fields of `ReserveBuildOptionSimulationData`), rounded to whole numbers like the game's; plus requisition upkeep (`UnitSimulationData._requisitionUpkeep`, override dropped as before) |
+| `time` | multiplier | build time: `UnitBuildOptionSimulationData._buildTime` and `OVERRIDE_KEY_Duration` (same in `ReserveBuildOptionSimulationData`), and `UnitRestorationOptionSimulationData.RestorationTime` (bringing a fallen unit back) |
 | `armor` | points added | `UnitSimulationData._armor` and `OVERRIDE_KEY_Armor`, kept within 0-10; -10 to 10 |
 | `invuln` | set, 0-1 | `UnitSimulationData._invulnerabilitySave` and `OVERRIDE_KEY_InvulnerabilitySave` |
 | `ap` | points added | `ArmorPenetration` (`OVERRIDE_KEY_ArmorPenetration`) of every weapon, projectile and explosion of the twin, never below 0; -10 to 10 |
@@ -75,10 +110,28 @@ included. `tools/pack_check.py <pack repo>` reports values the plugin would refu
 | `concealed` | metres, 0 = none | `CombatSimulationData.ConcealedRange` (`InvisibleRange` stays the donor's and is logged beside it) |
 | `aoc` | multiplier, 0 = none | Armour of Contempt: `ModelSimulationData` / `VehicleSimulationData._armourOfContempt` with `OVERRIDE_KEY_ArmourOfContempt`, and `CombatSimulationData.ArmorOfContemptMultiplierPerModelKill`; 0 also clears `GainArmorOfContemptPerKill` |
 
-Projectiles, explosions and combi weapons are assets shared by every unit that fires them, so a twin whose `damage`
-is not 1 or whose `ap` is not 0 gets its own copies (`prj_`, `exp_`, `apj_`, `wpc_<pack>_<unit>_<n>`, weapons
-`wpn_<pack>_<unit>_<n>` as before) and its weapons point at them. Config key `StatsNoProjectiles=true` (test) leaves
-projectiles, explosions and combi weapons alone, to tell a problem with the copies apart from the rest.
+Projectiles and combi weapons are assets shared by every unit that fires them, so a twin whose `damage` is not 1 or
+whose `ap` is not 0 gets its own copies (`prj_`, `apj_`, `wpc_<pack>_<unit>_<n>`, weapons `wpn_<pack>_<unit>_<n>` as
+before). The link is the object field on the weapon asset (`WeaponSharedData.Projectile`, `AdaptiveProjectile`,
+`AttachedCombiWeaponSharedData`); `Register()` (`WeaponSharedData.ModifySimulationData`) writes the simulation's
+`ProjectileIdentifier` / `AdaptiveProjectileIdentifier` / `AttachedCombiWeaponSimulationDataIdentifier` from those
+fields, and the battle looks the projectile up by that string. The plugin swaps the fields, registers, and reads the
+strings back: each weapon's part of the stats line says `projectile <copy> linked` (or `NOT linked`), and
+`hive <pack>: ... projectile links read back after registration: N linked, M not linked` counts them. Explosions are
+not copied: `ProjectileData.ModifySimulationData` makes a fresh `aoe_<projectile id>` explosion from the projectile's
+own (already scaled) numbers whenever a projectile registers, so the copy's line names its `explosion aoe_prj_...`
+with the values it got. Config key `StatsNoProjectiles=true` (test) leaves projectiles and combi weapons alone.
+With `Census=true`, `census fire: slot <n> (<pack>) fired projectile <id> from weapon <id> (the twin's own copy | a
+donor projectile)` is logged the first time a pack slot fires each projectile id; ability actions that throw a
+projectile by id (Ork stikkbombz) still name the donor's projectile and show up as donor projectiles.
+
+Price and build time live in the build options (`UnitBuildOptionData` in a building's `UnitySystemData`), not in the
+unit. Every pack building is a copy with its own build options, so the plugin changes those copies (never the donor
+building's) after the twin rewrite, when their `Unit` field already names the twin. The `stats` line is written after
+that and adds `price <old> -> <new> (override ...)` and `build time <old>-><new>` (with the number of build options when
+several buildings make the unit), or says that no pack building makes the unit (commanders). After registration one
+`price read back <unit> in <building>: <cost>, build time <s>` line per twin shows what the game's own getters give.
+A multiplier that is not a positive number is refused with a note and stays 1.
 
 The skirmish AI weighs a unit by its rating times its current health share (`UnitSimulationData.Rating`, read by
 `AiUtils` and `SkirmishUnitStatus`). A twin's rating (`_rating`, `OVERRIDE_KEY_Rating`, and `RatingForSkirmish`
@@ -210,6 +263,15 @@ mapping key matches, keys that match nothing, commander pictures, voice sets and
 It reads a donor dump (`DumpFaction=<donor>`) and a twin list (`Census=true`) from an earlier test run when there
 is one. `tools/selftest.py` runs the art tools' own checks on made-up files.
 
+The skirmish AI of a pack slot plans in the pack's own ids: at battle start the plugin copies the donor's build
+order (the seven phases, the army compositions they name) with every id swapped for the pack's, rewrites the base
+template's build spots for the slot, and adds the pack's ids to the scenario's per-slot whitelists (without that a
+pack slot has no upgrades at all on the shipped maps). `Census=true` writes a line a minute per pack slot and for
+one stock slot of the same donor faction: `ai <pack> slot N: phase ..., army ..., income ..., owns structures {...},
+units {...}, wants ..., purchases N, last [...]`. For comparison runs: `AiPhases=false` (the AI plans in the donor's
+ids, translated at the hooks), `Whitelists=false` (lists left alone), `AiBooks=true`. What was read from the game's
+code for this: [docs/ai-ids.md](docs/ai-ids.md).
+
 A voice set from another race's speech folder is written `race/set` in `voices.json`
 (`"chaos_marines/brass_scorpion"`); an empty list (`"_servitor": []`) makes those units silent.
 
@@ -222,6 +284,8 @@ A voice set from another race's speech folder is written `race/set` in `voices.j
   faction tag type do not. Plus how the game loads data, and the probe plugin in `spikes/native`.
 - [docs/modkit.md](docs/modkit.md): what DoW4 ModKit already covers, feature by feature, and what it did on
   the current game build.
+- [docs/ai-ids.md](docs/ai-ids.md): every place the skirmish AI compares identifiers and which side of a pack slot
+  each value comes from; the per-slot whitelists and what a missing entry means.
 - [docs/game-mechanics.md](docs/game-mechanics.md): combat math, the 31 skirmish override keys, faction mechanics a
   pack can borrow, faction-value checks outside ModKit's list, skirmish AI facts.
 - [docs/dow-study.md](docs/dow-study.md): what we took from DoW-study, where it went, what is tested, what was not
