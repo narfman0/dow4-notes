@@ -2,9 +2,10 @@
 
 # Faster test runs
 
-Code: branch `fast`, worktree `~/workspace/dow4-mods-fast` (local). AutoPlay request fields `"fast"` / `"speed"`.
+Code: dow4-mods main (the `fast` branch is merged and pushed; `~/workspace/dow4-mods-fast` is its old worktree).
+AutoPlay request fields `"fast"` / `"speed"`.
 
-## Which machine for which test (the default way to test since 2026-12-25)
+## Which machine for which test (the default way to test)
 
 - Anything read from LOGS (what a pack's AI builds, resources, errors, texts, voices counted, crashes): the
   sandbox on `ai`, `dow4-factions/tools/boxmatch.sh <pack id> <out dir> [key=value...]`. Same arguments, same
@@ -23,12 +24,20 @@ Code: branch `fast`, worktree `~/workspace/dow4-mods-fast` (local). AutoPlay req
   merge to main first. Give an ABSOLUTE out dir under the main checkout's `out/runs/`: a worktree has no `out/`,
   (a relative path fails at once), and results written inside a worktree are deleted with it (one Tyranid match's
   logs were lost that way).
-- One sandbox = one run at a time; `boxmatch.sh` waits for a running one. Queue several from a script file
-  (`scratch/box_queue.sh` pattern: loop over pack ids, one digest per pack) with `background=true` + notify.
+- One sandbox = one run at a time; `boxmatch.sh` waits for a running one. Queue several with this skill's
+  `scripts/box_queue.sh <checkout> <prefix> <pack id>...` (`background=true` + notify; one digest per pack).
+  Never slip a single `boxmatch.sh` in beside a running queue: both see the sandbox free in the seconds between
+  two matches and install over each other. Add the pack to the next queue or use the other machine.
 - Do not edit a script a queue is running (bash reads it as it goes): leave a worktree's `tools/` alone while a
   queue started from it runs, and merge it afterwards.
-- 9900x fast: `FAST=1 SPEED=5 tools/matchrun.sh ...` (env passes through `testrun.sh` to `autorun.sh`) once
-  dow4-mods main has the `fast` branch and its AutoPlay build.
+- AutoPlay is installed from `dow4-mods/build/AutoPlay` at the start of EVERY run on either machine (`autorun.sh`
+  and `boxrun.sh` copy it; `boxmatch.sh` takes its tools from `../dow4-mods` when that has `boxrun.sh`). Rebuilding
+  AutoPlay therefore changes what a running queue's next match gets: say so when reporting, or wait.
+- 9900x fast: `FAST=1 SPEED=5 tools/matchrun.sh ...` (env passes through `testrun.sh` to `autorun.sh`; BepInEx's
+  preload setting is switched off for the run and put back).
+- After starting any background run, look once before telling the user it is running: the `launch HH:MM:SS` line
+  in the run log and `status.json` with a phase. A start that dies in its first second (missing out dir, busy
+  host, wrong path) otherwise gets reported as a run in progress.
 
 ## On ai, without a window (works)
 
@@ -46,9 +55,29 @@ Battle maps: only what is in `~/dow4-test/game/biomes`.
   the network namespace does. A plain `steam -applaunch` misses the isolated Steam and starts a second, visible one:
   use `steam-isolated.sh launch`. Check: `ss -lnup | grep 27036` on ai must be empty.
 - A stuck Steam prompt on 9900x clears with a Steam restart; look with a spectacle screenshot over ssh.
-- Offline, the lobby makes its player rows only when the match starts, so the factions plugin's LobbySlots switch
-  comes late and the slot keeps the old faction's clan: crash while loading. Use a slot whose recipe faction is the
-  pack's donor (Space Marine donor: `LobbySlots = 3:eld`; Ork donor: slot 1).
+- After a FAST start the lobby makes its player rows only when the match starts, on BOTH machines (online 9900x
+  too, so it is not Steam's offline mode): `lobby screen rows: 0` in autoplay.log right before `asked the lobby to
+  start`, and the factions plugin's `lobby: slot N switched to faction ...` line comes ~3 s AFTER the start. The
+  pack's faction pick happens when its row is made, so a slot of another faction keeps the old faction's clan and
+  the game dies ~40 s into loading (run over after ~2 min, `match decided: NO`, Player.log just stops). Waiting
+  does not help: AutoPlay was made to wait 30 s for the rows on 9900x and they never came (f02-csm; reverted).
+  The way round: the pack on the slot whose recipe faction is its donor (OrkTest: Ork 1, AdeptusMechanicus 2,
+  SpaceMarine 3). `boxmatch.sh` always does that and `matchrun.sh` does with `FAST=1` (`SLOT=<n>` overrides).
+  Cost: with a fast start the pack is not the local player (no pack HUD in the shots) and a slot 2/3 pack has no
+  stock slot of its own faction beside it. For HUD pictures use `SPEED=5` WITHOUT `FAST=1` on 9900x (normal start,
+  pack on slot 1). Real fixes, neither done: the plugin picks the faction on the lobby setup instead of on row
+  creation (`Lobby.cs`), or the fast start waits for the real main menu before it opens the lobby (the normal
+  start, which waits for `main menu: ok`, gets its rows at once).
+- A theory about WHY a run failed that rests on one machine's runs is a guess: before writing it down as a rule,
+  reproduce it on the other machine or name it a guess (the "offline" reading stood as a rule for a day, and its
+  replacement, "the rows come after 15 s, wait longer", was told to the user and refuted by the next run).
+- A fast match can STALL late on: autoplay.log `speed: 0 s of game time in 30 s = 0.0x` with the frame rate falling
+  (16, 12, 5 fps), the run ends at the real-time limit with `match decided: NO`, Player.log grows to 100,000+
+  lines of one engine error (`[SpatialGrid] Rejected spatial-grid bounds outlier` 22,000 times, or `failed to mark
+  Member ... already marked for death`). Seen in 2 of 12 fast matches on ai (Eldar and Sisters, back to back) and
+  probably once on 9900x; the same packs, build and speed ran clean on the rerun, and a speed-1 sandbox match had
+  149 of the spatial-grid errors without stalling. Cause unknown (not tied to a pack, to resources or to the AI
+  upgrade fix). Rule: a fast match without a result is rerun once before anything is read into it; count stalls.
 - Eldar matches sometimes end without a result screen, at normal speed too (m03-eld); AutoPlay takes 25 s of ending
   sequence as finished.
 - Speed 5 is about 3.8x early and 2x late in a match: one simulation tick per frame at most. The `speed:` lines in
@@ -59,7 +88,9 @@ Battle maps: only what is in `~/dow4-test/game/biomes`.
 
 Steam's launch option there is `WINEDLLOVERRIDES="winhttp=n,b" $(ls ~/.local/share/dow4-test/steam-wrap.sh 2>/dev/null)
 %command%`: normal game unless `~/.config/dow4-test/next` names a sandbox. Sandbox `~/dow4-test/box1` is set up.
-`FAST=1 SPEED=5 tools/autorun.sh` and the sandbox have NOT been run there yet. At the player's settings the game fills
+`FAST=1 SPEED=5` through `matchrun.sh` starts there and reaches the match start about 45 s after the plugins
+load (the first two tries died on the lobby-row fault above; see the run log for whether a whole fast match has
+been seen since). The sandbox has NOT been run there yet. At the player's settings the game fills
 all 16 GB of VRAM, so two copies need low settings for both. `testrun.sh` resends ~415 MB of packs per run over Wi-Fi.
 
 ## Where a launch spends its time (9900x, ~190 s to the battle, not disk-bound)

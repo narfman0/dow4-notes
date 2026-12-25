@@ -37,8 +37,11 @@ For the Ultimate Apocalypse races DoW4 lacks, after Tyranids. Read with
   donor, value 15, Biomass as a `resource` block. Its built art works unchanged (`out/tyrm` ->
   `models`, `out/hud/tyr` -> `pack/hud`); snapshot recipe and the list of standalone-only
   behaviours still to port (effect tint, hero selection circle, two HUD rules) in its
-  `notes/pack-port.md`. Showcase as a pack: every roster model drawn, purple frames and the
-  BIOMASS art in place. Merge the branch only after a match of the pack.
+  `notes/pack-port.md`. Seen as a pack: showcase with every roster model drawn, purple frames and
+  the BIOMASS art in place; one AI match won with a normal base (3 kinds of production building,
+  upgrade stages, 17 squads) and Biomass granted from kills by the shared resource mechanism.
+  The branch can be merged once the user has had that report; the port of the remaining
+  standalone-only behaviours is the next engine batch.
 
 ## Pack files (`pack/`)
 
@@ -122,9 +125,17 @@ runs AutoPlay, fetches `debug/` into `<out>/factions/`, removes only its own plu
   a summary of it reads like a result (same line numbers and ids of another pack give it away).
   `matchrun.sh` now exits 4 and writes "the game never started" in that case; retry once.
 - A launch Steam swallows: `console_log.txt` shows `ExecuteSteamURL: steam://rungameid/...` with
-  no `GameAction ... LaunchApp` after it. Seen when the Steam client restarted itself for an
-  update (`bootstrap_log.txt`: `Found pending update`, `Installing update`): two runs in a row
-  were lost, the third started. Wait a minute and run again; it is not a plugin fault.
+  no `GameAction ... LaunchApp` after it. Cause when it happened: another session had a normal
+  Steam open on `ai`, so 9900x answered each launch with a "stream it from ai" prompt, and that
+  session then restarted Steam on 9900x to clear it (the restart also installed a pending client
+  update, which is all the Steam logs show). It is not a plugin fault; run again once no Steam
+  with a network runs on `ai` (`ss -lnup | grep 27036` empty there).
+- Before telling the user WHY a run failed, look at what else was using the machines: `ps` on
+  `ai` and 9900x, and the user's other sessions (`session_search`; they also write into this
+  skill's references). A cause read from one log is a guess and is reported as one: "Steam
+  updated itself" was said with confidence and was wrong.
+- Say a run is "running" only after seeing it start (run log has its launch line, `status.json`
+  has a phase). Starting a background command is not evidence.
 - The match result is the `player_match_outcome` line with the LATEST `MissionGameTime`. The game
   also writes one at ~0.06 s that always says `loss`: reading the first one reported every won
   match as lost. A VeryHard team "losing" to VeryEasy is a reason to recheck the reading.
@@ -206,8 +217,8 @@ Rules learned while fixing it (details: `dow4-factions/docs/ai-ids.md`, "Batch 7
    In every match so far it did NOT switch on: its read-back check fails (`the phase data could not
    be copied (... a CompositionItem put into a list reads back x0 priority 0)`) and the pack stays
    on the fallback (donor ids, books under both ids). That fallback plus the whitelist fix is what
-   plays today: SpaceMarine- and Ork-donor packs and the Tyranids build a normal base and win;
-   what still lags the control is production-building upgrades (0 against 3) and unit variety.
+   plays today: packs on all three donors and the Tyranids build a normal base and win;
+   what still lags the control is production-building upgrades (0-1 against 3) and unit variety.
    When judging a match, grep that line first so a result is credited to the right mechanism.
 7. Reading AI code: `tools/isil.py <Type> <method>` (calls named from a LibCpp2IL address list)
    and `tools/isil_calls.py <dir>` (per method the calls and id constants) in dow4-factions. Id
@@ -425,10 +436,17 @@ adjust live on `9900x`.
   and the Tyranids builds a normal base (upgrades, three production buildings, research, squad
   counts in the control's range). The Follow camera works since the axis fix (lands within ~25 m
   of its aim; screenshots show the pack's army and HUD).
-- Open: the AdeptusMechanicus-donor pack (Tau) stays in its first AI phase: its relay and
-  production sites remain `_preview` ghosts because the build request is never confirmed (see
-  the rules above); a fix exists on an engine branch, unrun. Pack AIs never upgrade production
-  buildings. The resource mechanism is merged and unrun.
+- The AdeptusMechanicus-donor pack (Tau) plays since the slot-lookup and build-confirm fixes
+  (one fast match: Late Game phase, network level 9, 45 structures, three kinds of production
+  building, 12 squads of 6 kinds; `build sites confirmed 20 ..., 6 not` and the six are
+  unexplained). Production-building upgrades by pack AIs work only in part (Chaos 1 of 3
+  upgraded against the stock AI's 3 of 3).
+- Resource per pack, seen in matches: Ork donor (Dark Eldar, Tyranid pack) and SpaceMarine donor
+  (Sisters, Eldar) grant by their tables with the donor's income skipped and no plugin fault;
+  the AdeptusMechanicus donor is not yet seen. Reading the numbers: a command point grant is
+  multiplied by the skirmish bonus (meter = grants x 1.6, measured), and the Ork meter rises
+  about twice as fast as the grants (cause not found; the data-driven grants such as banners
+  are not cut). Retune tables from the meter, not from the grant totals.
 - Not yet proven: model overrides, HUD recolour on the
   AdMech donor, unit card pictures in the HUD (the summary's picture check reported nothing),
   stratagem and ability names on screen, objective texts (an Eldar match still said "Build a

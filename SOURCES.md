@@ -1,6 +1,6 @@
 # Sources
 
-Written by `tools/sync.py` on 2026-12-25. 52 files, 548,106 bytes.
+Written by `tools/sync.py` on 2026-12-25. 52 files, 552,947 bytes.
 
 ## Project repos at sync time
 
@@ -10,10 +10,10 @@ Written by `tools/sync.py` on 2026-12-25. 52 files, 548,106 bytes.
 | `dow4-daemons` | git@github.com:narfman0/dow4-daemons.git | e3196ba HUD colour (first guess), showcase findings: escort hidden, No | 1 |
 | `dow4-dark-eldar` | git@github.com:narfman0/dow4-dark-eldar.git | 3760184 Stage 3 review of the first art build: building part lists wit | 1 |
 | `dow4-eldar` | git@github.com:narfman0/dow4-eldar.git | 6ab0865 HUD colour (first guess), showcase findings: escort hidden, No | 1 |
-| `dow4-factions` | git@github.com:narfman0/dow4-factions.git | 242c8eb Merge engine batch 7 (AI): slot lookups that really translate  | 10 |
+| `dow4-factions` | git@github.com:narfman0/dow4-factions.git | 3d61017 boxmatch.sh: a run at SPEED=1 has no speed lines; the summary  | 10 |
 | `dow4-inquisition` | git@github.com:narfman0/dow4-inquisition.git | dcbf33f HUD colour (first guess), showcase findings: escort hidden, No | 1 |
 | `dow4-map-editor` | git@github.com:narfman0/dow4-map-editor.git | 8607b4c Its own repository: layout, build and package scripts, README | 1 |
-| `dow4-mods` | git@github.com:narfman0/dow4-custom-maps.git | 5d15a48 Merge fast: AutoPlay "fast" and "speed", autorun FAST=1 / SPEE | 2 |
+| `dow4-mods` | git@github.com:narfman0/dow4-custom-maps.git | 1dd1f26 AutoPlay: the fast start's late lobby rows are not an offline  | 2 |
 | `dow4-sisters` | git@github.com:narfman0/dow4-sisters.git | d3b555f HUD colour (first guess), showcase findings: escort hidden, No | 1 |
 | `dow4-tau` | git@github.com:narfman0/dow4-tau.git | 97dcdc6 HUD colour (first guess), showcase findings: escort hidden, No | 1 |
 | `dow4-tyranids` | git@github.com:narfman0/dow4-tyranids.git | 0fccfe7 Roadmap: the test match's logs were not kept | 10 |
@@ -39,9 +39,9 @@ Written by `tools/sync.py` on 2026-12-25. 52 files, 548,106 bytes.
 | `guide/driving-the-game-without-the-user.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Driving the game without the user (works)"` | 2,554 |
 | `guide/adding-player-slots.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Adding player slots (8-player Labyrinth works)"` | 6,772 |
 | `guide/multiplayer-constraint.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Multiplayer constraint"` | 1,525 |
-| `guide/references/faction-packs.md` | `~/.hermes/skills/software-development/dow4-modding/references/faction-packs.md` | 39,763 |
+| `guide/references/faction-packs.md` | `~/.hermes/skills/software-development/dow4-modding/references/faction-packs.md` | 41,311 |
 | `guide/references/map-editor.md` | `~/.hermes/skills/software-development/dow4-modding/references/map-editor.md` | 5,303 |
-| `guide/references/test-speed.md` | `~/.hermes/skills/software-development/dow4-modding/references/test-speed.md` | 5,650 |
+| `guide/references/test-speed.md` | `~/.hermes/skills/software-development/dow4-modding/references/test-speed.md` | 8,943 |
 | `projects/dow4-chaos/README.md` | `~/workspace/dow4-chaos/README.md` | 3,440 |
 | `projects/dow4-chaos/docs/stage1-notes.md` | `~/workspace/dow4-chaos/docs/stage1-notes.md` | 6,203 |
 | `projects/dow4-chaos/docs/stage3-review.md` | `~/workspace/dow4-chaos/docs/stage3-review.md` | 7,550 |
