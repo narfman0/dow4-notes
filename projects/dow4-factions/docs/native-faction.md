@@ -1,9 +1,11 @@
-<!-- Copy of ~/workspace/dow4-tyranids/notes/native-faction.md. Edit the source, then run tools/sync.py. -->
+<!-- Copy of ~/workspace/dow4-factions/docs/native-faction.md. Edit the source, then run tools/sync.py. -->
 
 # A faction of its own: what it takes, and whether we need a decompile/recompile
 
 Game Patch 2 (build 27447005). Evidence: Cpp2IL `diffable-cs` / `isil` / `dummydll` dumps, `Player.log`,
-DoW4 ModKit 0.5.0 read with ilspycmd, and three probe runs with `spikes/native` (`out/runs/n01..n03`).
+DoW4 ModKit 0.5.0 read with ilspycmd, and three probe runs with `spikes/native` (`out/runs/n01..n03`). Written
+during the Tyranid plugin work ([dow4-tyranids](https://github.com/narfman0/dow4-tyranids)); "today" in the
+table below is that plugin at v0.1, which this plugin was copied from.
 
 ## Short answer
 
@@ -11,7 +13,7 @@ Recompiling the game is not on the table and not needed. `GameAssembly.dll` is n
 types, fields and signatures but no method bodies that compile (its `dll_il_recovery` output is a reading aid).
 What "native" needs is reachable three other ways, two of them proven in the game today:
 
-| Piece | Today (v0.1) | Native route | State |
+| Piece | Tyranid plugin today (v0.1) | Native route | State |
 |---|---|---|---|
 | Faction resource logic | Ork broker with five methods skipped per slot | Our own broker class, injected into IL2CPP as a subclass of the game's `AbstractFactionResourceBroker` | **Works in game** (n02) |
 | Faction value | 7 in the lobby, turned into Ork before the battle | Keep 7 through the battle, donor only for lookups | Done by ModKit ("faction-six"); not yet run by us |
@@ -33,15 +35,16 @@ game class, virtual overrides included. `spikes/native/Spike.cs` does it for the
   own income rule granted the resource (0.6 -> 6.4), the match ran normally, no `OrkResourceBroker` existed
   for that slot.
 
-So Biomass can be a class of ours with its own state and rules instead of five skipped Ork methods. The same
+So a faction resource (the Tyranids' Biomass) can be a class of ours with its own state and rules instead of
+five skipped Ork methods. The same
 mechanism should carry other subclass points (ability actions, conditions); each base class needs its own
 check, because the injector is limited in the parameter types it can marshal.
 
 Not tested: save/load. The game writes the broker's runtime type into the save and recreates it by type on
 load; the injected type's name is `DoW4NativeSpike.SpikeBroker, InjectedMonoTypes`.
 
-ModKit also injects classes (two MonoBehaviours), so our old note "injecting a MonoBehaviour crashes
-coreclr" is about something we did wrong then, not a limit of the loader.
+ModKit also injects classes (two MonoBehaviours), so an earlier crash of ours when injecting a MonoBehaviour
+was something we did wrong then, not a limit of the loader.
 
 ## 2. Limits found by the probes
 
@@ -77,8 +80,8 @@ list is the map of everything that keys on the enum:
   `ArmyPainterSchemeService`, `ArmyPainterViewModel`, `ArmyPainterDecalCollection`, `SpriteAtlas.GetSprite`
 
 It does nothing about brokers: its factions get `DefaultResourceBroker`, no faction resource. With the value
-kept, `CreateFactionBroker(7, slot)` is where our broker goes in, and most of `Hive.cs`'s per-slot id
-translation goes away (a Tyranid slot only ever sees Tyranid ids).
+kept, `CreateFactionBroker(<value>, slot)` is where our broker goes in, and most of `Hive.cs`'s per-slot id
+translation goes away (a pack's slot only ever sees that pack's ids). More on ModKit: [modkit.md](modkit.md).
 
 HUD: `UiHudUtil.GetCurrentHUDGameObjectId()` picks `InGameHud`, `InGameHud_ADM`, `InGameHud_NEC` or
 `InGameHud_ORK`.
@@ -113,23 +116,20 @@ Three ways to make such data, cheapest first:
    (Addressables, HDRP, Entities) so the stubs load, and materials pointing at the game's shaders (a rebuilt
    project has no working shader source; re-point at load or patch the bundle's external reference).
 
-## 5. Order of work
+## 5. What to do with it
 
-1. Keep value 7 through the battle (ModKit's hook list) with Ork as donor for lookups only; own broker
-   class via `CreateFactionBroker`; Biomass moves into it. One showcase run proves it.
-2. Probe the content path with the smallest thing possible: one renamed `UnitData` in a hand-made catalog
-   under `Addressables/Tyranids/`, check it shows up in `UnitData.AllEntries()` with no plugin help.
-3. Decide data authoring (2 or 3 above) on the result; replace the Ork graph clone faction-piece by piece.
-4. Native models: one unit (Hormagaunt) as prefab + `AnimationSet` from the Unity project; compare with
-   the overlay before converting the rest.
-5. Later, if wanted: locate the `ResourceType` 8 stall; a hand-built value-type class for an own tag.
+The order of work for the Tyranid faction is in its roadmap: [roadmap.md](https://github.com/narfman0/dow4-tyranids/blob/main/notes/roadmap.md). For the faction
+packs here the same two pieces apply to every pack at once: keeping the pack's faction value through the battle
+removes the per-slot id translation, and a broker class per pack gives it a faction resource.
 
 Multiplayer is unchanged by any of this: lockstep, every client needs the same plugin and data.
 
 ## Probe runs
 
 `spikes/native/run.sh <out dir> <seconds> key=value...` installs the probe plugin, plays Labyrinth with
-AutoPlay, fetches `spike.log`, removes the plugin again.
+AutoPlay (from [dow4-custom-maps](https://github.com/narfman0/dow4-custom-maps), checked out beside this repo as
+`dow4-mods`), fetches `spike.log`, removes the plugin again. `spikes/isil.sh <type> <method regex>` prints a
+method from the Cpp2IL ISIL dump.
 
 | Run | Flags | Result |
 |---|---|---|

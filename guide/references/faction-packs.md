@@ -3,7 +3,8 @@
 # Faction packs: more races through one shared plugin
 
 For adding the Ultimate Apocalypse races DoW4 lacks, after Tyranids. Read with
-`~/workspace/dow4-tyranids/notes/ua-races.md` (survey, donor proposals) and `native-faction.md`.
+`~/workspace/dow4-tyranids/notes/ua-races.md` (survey, donor proposals) and
+`~/workspace/dow4-factions/docs/native-faction.md`.
 
 ## User's plan
 

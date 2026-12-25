@@ -24,12 +24,12 @@ copies; `SOURCES.md` lists every file and its source. A few notes are kept in a 
 | 8-player maps and the lobby | `guide/adding-player-slots.md`, `guide/multiplayer-constraint.md` |
 | The in-game map editor | `guide/engine-facts.md`, `projects/dow4-map-editor/README.md` |
 | Factions: what the engine hard-codes, what works | `guide/factions-and-units.md`, `projects/dow4-tyranids/notes/slots.md` |
-| A faction of its own without riding a donor (injected classes, own data) | `projects/dow4-tyranids/notes/native-faction.md`, `guide/native-faction-route.md` |
+| A faction of its own without riding a donor (injected classes, own data) | `projects/dow4-factions/docs/native-faction.md`, `guide/native-faction-route.md` |
 | Tyranids: state, gaps, next steps | `projects/dow4-tyranids/notes/roadmap.md`, `projects/dow4-tyranids/notes/faction-gaps.md` |
 | Custom models and animation in battle | `projects/dow4-tyranids/notes/model-injection.md`, `guide/models-and-animations.md` |
 | Where models come from; replacing one with your own | `projects/dow4-tyranids/notes/model-sources.md` |
 | Converting DoW1 Ultimate Apocalypse models | `guide/tyranid-prototype-art.md`, `guide/other-ua-races.md`, `projects/dow4-tyranids/notes/ua-tyranids.md`, `projects/dow4-tyranids/notes/ua-races.md` |
-| DoW4 ModKit: what it does, why the faction work is not built on it | `projects/dow4-tyranids/notes/modkit.md` |
+| DoW4 ModKit: what it does, why the faction work is not built on it | `projects/dow4-factions/docs/modkit.md` |
 | Other mods, news, the Nexus API | `guide/finding-mods-and-news.md` |
 
 ## The mods

@@ -12,7 +12,7 @@ fetches `factions/factions.log`, removes itself. Test keys: `Slots=1:eld` (donor
 pack, no lobby), `LobbySlots=1:eld`, `HiveSkip=<kinds>`, `HiveTrace`, `Census`, `DumpFaction=SpaceMarine`.
 
 - DoW4 ModKit 0.5.0 (source in scratch `modkit/src`) is not a base for this. Full comparison and the
-  in-game check: `~/workspace/dow4-tyranids/notes/modkit.md`. Run on Patch 2 it skipped every pack
+  in-game check: `~/workspace/dow4-factions/docs/modkit.md` (`spikes/modkit_run.sh` repeats it). Run on Patch 2 it skipped every pack
   (default) and with `AllowUnknownBuild` its Guard pack failed to load. Every faction op needs an
   "audited" build (6938.118397 / 6968.118629; Patch 2 is 7153.120364, `AllowUnknownBuild` does not lift
   it), models ride stock avatars and clips (no own skeleton, no clip loading at all), added factions are

@@ -3,14 +3,15 @@
 # Native faction route (probed Patch 2)
 
 Testing the Tyranid plugin: `tools/testrun.sh`/`showcase.sh` delete the plugin folder on the host and
-remove it afterwards, which wipes the user's installed copy. Before a run move
-`plugins/DoW4Tyranids` to `BepInEx/DoW4Tyranids.aside` and copy its cfg, restore both in a shell
-`trap ... EXIT`, and compare the DLL's sha256 afterwards. A wrapper that calls `autorun.sh` directly
+remove it afterwards, which wipes the user's installed copy. Run them through `tools/aside.sh`
+(`tools/aside.sh tools/showcase.sh <name>`): it moves `plugins/DoW4Tyranids` and its cfg aside and
+restores both on exit. A wrapper that calls `autorun.sh` directly
 must wake the screen first (the `kde-inhibit` + `kscreen-doctor --dpms on` line in `testrun.sh`), or
 Steam sits at `ShowInterstitials` and the run ends with "game never started".
 
-Read `~/workspace/dow4-tyranids/notes/native-faction.md` first (findings, ModKit's hook map, order of
-work). Probe plugin: `spikes/native` there; `spikes/native/run.sh <out dir> <secs> key=value...` installs
+Read `~/workspace/dow4-factions/docs/native-faction.md` first (findings, ModKit's hook map); the order
+of work is in `~/workspace/dow4-tyranids/notes/roadmap.md` (Direction). Probe plugin: `spikes/native` in
+dow4-factions; `spikes/native/run.sh <out dir> <secs> key=value...` installs
 it, runs Labyrinth, fetches `spike.log`, removes only itself (never use `testrun.sh` for probes: it deletes
 the user's installed Tyranids plugin).
 
