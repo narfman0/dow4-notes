@@ -5,7 +5,7 @@
 A faction pack for [DoW4 Factions](https://github.com/narfman0/dow4-factions): **Chaos Daemons** as its own entry in the
 skirmish lobby, playing on the Orks rules. Single-player skirmish only.
 
-**Status:** Art built once and reviewed (33 models; 22 photographed in the game); tables corrected from that review, 5 models to rebuild. Open: black or near-black bakes on four models, one team colour scheme for all four gods' daemons, 8 buildings keep the Ork look, most voice clips not decoded yet.
+**Status:** experimental. It loads, shows its own models, and its AI plays whole matches; nobody has played it by hand yet. See [State on 2026-12-25](#state-on-2026-12-25).
 
 ## Commanders
 
@@ -63,16 +63,49 @@ skirmish lobby, playing on the Orks rules. Single-player skirmish only.
 | Bone Barricade | `bdg_ork_cover*` |
 | Brass Gate | `bdg_ork_gate*` |
 
+## State on 2026-12-25
+
+![An AI match](docs/match.jpg)
+
+![Showcase photos of the models](docs/models.jpg)
+
+*In-game captures: an AI match, and the first page of showcase photos (every model spawned and photographed by an automatic camera, so some tiles are badly framed).*
+
+- **Models:** 30 of 33 shown in the last showcase run (never drawn: `bld_gateway`, `daemonette`).
+- **Skirmish AI:** last test match **won** (the pack on VeryHard with two stock allies against three VeryEasy opponents, one map, about ten minutes): 28 structures, 3 production buildings, 4 upgrade stages, 15 units of 4 kinds.
+- **Resource:** **Warp Favour** (in the Ork meter's slot; its levels work as the Ork meter's do). Earned from enemies killed and from the pack's own losses: per kill 0.09 a model, 0.6 a vehicle, 0.6 a building, 0.2 a manned building, 1.2 a hero; per loss 0.09 a model, 0.6 a vehicle, 1.2 a hero. The donor's own income is off for this faction. The numbers live in `pack/pack.json` (`resource`) and nowhere else. They were scaled so the faction lands where its donor does after ten minutes; the last check match ended at 40 of 70. One match is a range check, not proof of balance.
+- **Lobby number:** `value` in `pack/pack.json` is a wish. The plugin hands the numbers out when the game starts and moves the faction to a free one if another mod holds it.
+
+Open:
+
+- Nobody has played this faction by hand yet: everything here is from AI matches and showcase runs.
+- Black parts on: `bld_icon`.
+- The meter's word is a picture and still reads "WAAAGH!", in the pack's colours.
+- The building `bld_gateway` never appears in the game, and some Daemons buildings have no donor building to stand on.
+- The AI upgrades its production buildings only in some matches, which thins its unit variety.
+- Not judged yet: animations in motion, voices by ear, unit pictures in the HUD, stratagem and ability names on screen.
+
 ## Install
 
 1. Install the DoW4 Factions plugin (see its README).
 2. Copy this repository's `pack/` folder to `BepInEx/plugins/DoW4Factions/packs/dae/`.
 3. Pick **Chaos Daemons** in the skirmish lobby's faction list.
 
+## Better models, if you own Battlesector
+
+`python better_models.py` replaces the six Khorne models: Bloodletter, Flesh Hound, Alpha Hound, Juggernaut, Soul Grinder, Bloodthirster
+with models made from your own copy of Warhammer 40,000: Battlesector and its Daemons of Khorne DLC. It finds both games through
+Steam (and offers to open Steam's install window if Battlesector is missing), asks before it does anything, and puts the
+models into this pack's `models/override/` folder in the game. `--check` only looks, `--remove` brings the pack's own models
+back. It needs Python 3 and [dow4-factions](https://github.com/narfman0/dow4-factions) cloned next to this repository.
+
+Nothing of Battlesector is in this repository. Its licence (section 3.4 of the End Users Agreement in its folder) does not
+allow copying or reusing its content, so using this is your decision; do not pass the converted models on.
+
 ## What is in this repository
 
-Data tables only: identifiers, donor links, names and numbers (`pack/*.json`), MIT licence. No models,
-pictures or audio are included or distributed. `mapping.json` and `voices.json` describe which model and
+Data tables (identifiers, donor links, names and numbers, `pack/*.json`) and one script, MIT licence. No models,
+pictures or audio are included or distributed (the two screenshots in `docs/` are captures of the running game). `mapping.json` and `voices.json` describe which model and
 voice set go with which unit; the files themselves are built locally with the DoW4 Factions tools from art
 you already have and stay on your machine.
 

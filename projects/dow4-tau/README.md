@@ -5,7 +5,7 @@
 A faction pack for [DoW4 Factions](https://github.com/narfman0/dow4-factions): **Tau Empire** as its own entry in the
 skirmish lobby, playing on the Adeptus Mechanicus rules. Single-player skirmish only.
 
-**Status:** Stage 3 review of the first art build. All 38 models were built and looked at on contact sheets and unit pictures; none has been seen in the game yet (the showcase run returned no photos). 26 look right; 7 have parts that baked black (Cadre Headquarters, Mont'ka Shrine, Drone Beacon, Tau Commander, Broadside, Hammerhead, Sky Ray: a converter fault, open); 5 had stray, missing or untextured parts and are corrected in the tables (Kroot, Krootox, Earth Caste Overseer, Vehicle Beacon, Listening Post). 9 model jobs wait for a rebuild: those 5, the headquarters and generator, and two new loadouts that have never been built (ion cannon Hammerhead, plasma turret). Known in-game fault: the Tau Commander is drawn as one of his escorts. Heights are estimates, checked against four measured donor buildings only; facing, hover height and voices are unchecked, and the HUD colour is not set.
+**Status:** experimental. It loads, shows its own models, and its AI plays whole matches; nobody has played it by hand yet. See [State on 2026-12-25](#state-on-2026-12-25).
 
 ## Commanders
 
@@ -56,16 +56,48 @@ skirmish lobby, playing on the Adeptus Mechanicus rules. Single-player skirmish 
 | Missile Drone Turret | `bdg_adm_turretsmall_cognislascannon*` |
 | Plasma Drone Turret | `bdg_adm_turretsmall_plasmaculverin*` |
 
+## State on 2026-12-25
+
+![An AI match](docs/match.jpg)
+
+![Showcase photos of the models](docs/models.jpg)
+
+*In-game captures: an AI match, and the first page of showcase photos (every model spawned and photographed by an automatic camera, so some tiles are badly framed).*
+
+- **Models:** 36 of 40 shown in the last showcase run (never drawn: `bld_delivery`, `kroot_shaper`, `overseer`, `shasui`).
+- **Skirmish AI:** last test match **won** (the pack on VeryHard with two stock allies against three VeryEasy opponents, one map, about ten minutes): 39 structures, 3 production buildings, 8 upgrade stages, 7 units of 4 kinds.
+- **Resource:** **Unity** (in the command point slot; pays for stratagems). Earned from time and the network's buildings: 0.1 a minute; per minute 0.05 for each headquarters, 0.06 for each relay, 0.03 for each production building. The donor's own income is off for this faction. The numbers live in `pack/pack.json` (`resource`) and nowhere else. They were scaled so the faction lands where its donor does after ten minutes; the last check match ended at 7.9 command points. One match is a range check, not proof of balance.
+- **Lobby number:** `value` in `pack/pack.json` is a wish. The plugin hands the numbers out when the game starts and moves the faction to a free one if another mod holds it.
+
+Open:
+
+- Nobody has played this faction by hand yet: everything here is from AI matches and showcase runs.
+- 6 to 9 of the AI's building sites per match are not confirmed by the game's build scheduler; not looked into.
+- Two commanders only.
+- The AI upgrades its production buildings only in some matches, which thins its unit variety.
+- Not judged yet: animations in motion, voices by ear, unit pictures in the HUD, stratagem and ability names on screen.
+
 ## Install
 
 1. Install the DoW4 Factions plugin (see its README).
 2. Copy this repository's `pack/` folder to `BepInEx/plugins/DoW4Factions/packs/tau/`.
 3. Pick **Tau Empire** in the skirmish lobby's faction list.
 
+## Better models, if you own Battlesector
+
+`python better_models.py` replaces 16 of the 23 unit models (Kroot, Krootox, Vespid, the builders, the Sky Ray and the buildings keep the pack's models)
+with models made from your own copy of Warhammer 40,000: Battlesector and its T'au DLC. It finds both games through
+Steam (and offers to open Steam's install window if Battlesector is missing), asks before it does anything, and puts the
+models into this pack's `models/override/` folder in the game. `--check` only looks, `--remove` brings the pack's own models
+back. It needs Python 3 and [dow4-factions](https://github.com/narfman0/dow4-factions) cloned next to this repository.
+
+Nothing of Battlesector is in this repository. Its licence (section 3.4 of the End Users Agreement in its folder) does not
+allow copying or reusing its content, so using this is your decision; do not pass the converted models on.
+
 ## What is in this repository
 
-Data tables only: identifiers, donor links, names and numbers (`pack/*.json`), MIT licence. No models,
-pictures or audio are included or distributed. `mapping.json` and `voices.json` describe which model and
+Data tables (identifiers, donor links, names and numbers, `pack/*.json`) and one script, MIT licence. No models,
+pictures or audio are included or distributed (the two screenshots in `docs/` are captures of the running game). `mapping.json` and `voices.json` describe which model and
 voice set go with which unit; the files themselves are built locally with the DoW4 Factions tools from art
 you already have and stay on your machine.
 

@@ -2,6 +2,9 @@
 
 # Faster test runs
 
+The no-launch rule at the top of SKILL.md beats this whole file: nothing here is run until the user lifts it, the
+windowless sandbox included. Until then check offline (Blender renders, table checks, plugin build) and hand him the command.
+
 Code: dow4-mods main (the `fast` branch is merged and pushed; `~/workspace/dow4-mods-fast` is its old worktree).
 AutoPlay request fields `"fast"` / `"speed"`.
 
@@ -35,6 +38,15 @@ AutoPlay request fields `"fast"` / `"speed"`.
   AutoPlay therefore changes what a running queue's next match gets: say so when reporting, or wait.
 - 9900x fast: `FAST=1 SPEED=5 tools/matchrun.sh ...` (env passes through `testrun.sh` to `autorun.sh`; BepInEx's
   preload setting is switched off for the run and put back).
+- A digest over several runs (one block per run: result, pack row, AI line, resource line, fault counts) goes in
+  a script file, as `scripts/box_queue.sh` does at the end of each match. A long inline loop with nested quotes
+  and command substitutions is refused by the terminal's command guard, and the refusal costs the turn.
+- If the game host stops answering mid-run (`Connection closed`, then `No route to host`; the fetch rsync hangs:
+  kill that one pid and the run script ends), the run could not clean up: the test plugin, its config with
+  `LobbySlots`, `PreloadIL2CPPInteropAssemblies = false` (FAST runs) and a set-aside Tyranid plugin stay on the
+  host. Start `scripts/host_restore.sh` (background + notify; it waits for the host, never stops a running game)
+  and TELL THE USER the host is not as he left it until it has run: his rule is that the game stays playable.
+  The run's `match.md` then says "the game never started", which is false: rewrite it to what happened.
 - After starting any background run, look once before telling the user it is running: the `launch HH:MM:SS` line
   in the run log and `status.json` with a phase. A start that dies in its first second (missing out dir, busy
   host, wrong path) otherwise gets reported as a run in progress.
@@ -77,7 +89,8 @@ Battle maps: only what is in `~/dow4-test/game/biomes`.
   Member ... already marked for death`). Seen in 2 of 12 fast matches on ai (Eldar and Sisters, back to back) and
   probably once on 9900x; the same packs, build and speed ran clean on the rerun, and a speed-1 sandbox match had
   149 of the spatial-grid errors without stalling. Cause unknown (not tied to a pack, to resources or to the AI
-  upgrade fix). Rule: a fast match without a result is rerun once before anything is read into it; count stalls.
+  upgrade fix). Rule: a fast match without a result is rerun once before anything is read into it; count stalls
+  (`scripts/box_queue.sh` prints a `STALLED` line). A run with `SPEED=1 MAXREAL=1500` is the normal-speed check.
 - Eldar matches sometimes end without a result screen, at normal speed too (m03-eld); AutoPlay takes 25 s of ending
   sequence as finished.
 - Speed 5 is about 3.8x early and 2x late in a match: one simulation tick per frame at most. The `speed:` lines in
@@ -89,8 +102,10 @@ Battle maps: only what is in `~/dow4-test/game/biomes`.
 Steam's launch option there is `WINEDLLOVERRIDES="winhttp=n,b" $(ls ~/.local/share/dow4-test/steam-wrap.sh 2>/dev/null)
 %command%`: normal game unless `~/.config/dow4-test/next` names a sandbox. Sandbox `~/dow4-test/box1` is set up.
 `FAST=1 SPEED=5` through `matchrun.sh` starts there and reaches the match start about 45 s after the plugins
-load (the first two tries died on the lobby-row fault above; see the run log for whether a whole fast match has
-been seen since). The sandbox has NOT been run there yet. At the player's settings the game fills
+load. A whole fast match there is still UNSEEN after three tries: two died on the lobby-row fault above, the
+third (pack on its donor's slot) was in the battle far longer than a fast match takes when the host dropped off
+the network, so nothing was fetched. Do not quote a 9900x fast-match time until one has finished. The sandbox
+has NOT been run there yet. At the player's settings the game fills
 all 16 GB of VRAM, so two copies need low settings for both. `testrun.sh` resends ~415 MB of packs per run over Wi-Fi.
 
 ## Where a launch spends its time (9900x, ~190 s to the battle, not disk-bound)

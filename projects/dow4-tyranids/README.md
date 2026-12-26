@@ -100,6 +100,17 @@ To remove the mod, delete `BepInEx/plugins/DoW4Tyranids/` and `BepInEx/config/na
   (below).
 - Single-player skirmish only. Campaign, Last Stand and multiplayer are untouched.
 
+## Better models, if you own Battlesector
+
+`python better_models.py` replaces 11 units (Zoanthrope, Lictor, Ravener, Rippers and the buildings keep the pack's models)
+with models made from your own copy of Warhammer 40,000: Battlesector. It finds both games through
+Steam (and offers to open Steam's install window if Battlesector is missing), asks before it does anything, and puts the
+models into this pack's `models/override/` folder in the game. `--check` only looks, `--remove` brings the pack's own models
+back. It needs Python 3 and [dow4-factions](https://github.com/narfman0/dow4-factions) cloned next to this repository.
+
+Nothing of Battlesector is in this repository. Its licence (section 3.4 of the End Users Agreement in its folder) does not
+allow copying or reusing its content, so using this is your decision; do not pass the converted models on.
+
 ## Your own models
 
 *In the source now; not in the 0.1.0 download.* Any model can be replaced by a better one you made or converted
@@ -109,6 +120,44 @@ from a game you own. Put
 broken. `tools/make_override.py` in this repository makes the file from a GLB;
 [notes/model-sources.md](notes/model-sources.md) has the details. Do not share files converted from another
 game's assets.
+
+## As a pack of dow4-factions
+
+*Run on 2026-12-25 with dow4-factions `3d61017`: one showcase (29 of 32 models photographed, the three others are spares no unit uses; purple HUD and BIOMASS meter art shown) and three AI matches (won; a normal base, 17-23 squads, Biomass granted from kills with the Ork income off). Not yet played by a person.* The same faction is also written as a faction pack
+for the shared plugin [dow4-factions](https://github.com/narfman0/dow4-factions), which loads any number of extra
+factions (Eldar, Tau, Chaos Daemons ...) into one lobby, so Tyranids can share a match with them. The standalone
+plugin above and its 0.1.0 download are unchanged; use one or the other, never both at once (both would make
+the same Tyranid identifiers).
+
+How to install it that way: install dow4-factions, then make the folder
+`BepInEx/plugins/DoW4Factions/packs/tyr/` and put in it
+
+- the files of [`pack/`](pack/) (`pack.json`, `units.json`, `names.json`, `mapping.json`, `voices.json`),
+- the art you built (see Building from source), under the names the shared plugin reads: `out/tyrm/` as
+  `models/`, `out/cards/` as `cards/`, `out/audio/` as `audio/`, `out/hud/tyr/` as `hud/`. The files are the same
+  ones the standalone plugin uses; nothing has to be converted again.
+
+What is the same: the 14 units and four commanders with the same numbers, every name and word swap, the same
+models, sizes and animations (`pack/mapping.json` is generated and compared with `data/mapping.json` by
+`tools/pack_draft.py`), unit pictures, voices, the purple interface and its pictures.
+
+What differs:
+
+- The lobby entry's number is not 7: the shared plugin hands the numbers out when the game starts (`"value": 23` in
+  `pack.json` is a wish) and moves a faction to a free one if another mod holds it.
+- **Biomass needs dow4-factions from 2026-12-25 or later** (faction resources, `"resource"` in `pack.json`). With an
+  older one a Tyranid player has the Ork Waaagh! income under the Biomass name.
+- Not available to a pack yet: purple shots and effects, the purple hero selection circle, the replaced screen
+  effect of the buff stratagem. The list, with what each needs: [notes/pack-port.md](notes/pack-port.md).
+- More than the standalone plugin does, going by what the shared plugin does for its other packs: the numbers
+  also hold for squads that took an upgrade, damage scales blast and projectile damage too, prices and build times
+  act on the build options, and the computer player rates Tyranid units by their own numbers. The crash seen when
+  a stock map is started from the lobby with the standalone plugin installed has not been seen with the shared
+  plugin. Carnifex and Trygon count as monsters and Hormagaunts, Genestealers and the Broodlord as melee
+  specialists (new numbers, see the notes).
+
+Tested: the tables only, without the game (`tools/pack_draft.py`, dow4-factions `tools/pack_check.py` and its
+dry runs). Not tested: everything in the game.
 
 ## What is and is not tested
 

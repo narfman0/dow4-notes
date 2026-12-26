@@ -2,7 +2,10 @@
 
 # Where the game is
 
-- Installed on host `9900x` (ssh alias works, Fedora, Proton), not on `ai`.
+- Two installs: host `9900x` (Fedora, Proton; the player's machine) and a test copy on `ai` (`~/dow4-test`, see
+  `references/test-speed.md`). `9900x` is off the network and the owner does not expect it back: check that it
+  answers before planning anything on it, and do the work on `ai` instead of waiting for it. Every `9900x` path or
+  recipe below assumes it is up.
 - Game root: `~/.local/share/Steam/steamapps/common/DawnOfWar4` (Steam app 2272360);
   the exe, `GameAssembly.dll` and `DawnOfWar4_Data/il2cpp_data/Metadata/global-metadata.dat`
   sit one level down in `DawnOfWar4/DawnOfWar4/`. Scratch prunes the patched Cpp2IL

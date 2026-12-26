@@ -5,7 +5,7 @@
 A faction pack for [DoW4 Factions](https://github.com/narfman0/dow4-factions): **Inquisition** as its own entry in the
 skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 
-**Status:** Art was built once from these tables and one showcase run was reviewed: 27 of 36 models were photographed in the game and most look right; the listening post showed four placement markers, the small turret's base converts black, the Dreadknight stood too tall and the Inquisitor Lord was hidden behind a building. Not yet seen in the game: the four Terminator models, barracks, dreadnought, interceptors, land raider, razorback. The corrections made since (six building part lists, three sizes, three names) are not rebuilt or run yet; drop pods keep the donor look; voices are built but not judged by ear.
+**Status:** experimental. It loads, shows its own models, and its AI plays whole matches; nobody has played it by hand yet. See [State on 2026-12-25](#state-on-2026-12-25).
 
 ## Commanders
 
@@ -57,6 +57,26 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 | Heavy Bolter Turret | `bdg_spm_turretsmall*` |
 | Inquisitorial Bunker | `bdg_spm_turretlarge*` |
 
+## State on 2026-12-25
+
+![An AI match](docs/match.jpg)
+
+![Showcase photos of the models](docs/models.jpg)
+
+*In-game captures: an AI match, and the first page of showcase photos (every model spawned and photographed by an automatic camera, so some tiles are badly framed).*
+
+- **Models:** 33 of 36 shown in the last showcase run (never drawn: `justicar`, `storm_sergeant`, `terminator_justicar`).
+- **Skirmish AI:** last test match **won** (the pack on VeryHard with two stock allies against three VeryEasy opponents, one map, about ten minutes): 22 structures, 3 production buildings, 6 upgrade stages, 7 units of 4 kinds.
+- **Resource:** **Sanction** (in the command point slot; pays for stratagems). Earned from purges and research: per kill 0.03 a model, 1 a vehicle, 0.3 a building, 0.2 a manned building, 1.5 a hero; 0.3 a minute for each research centre. The donor's own income is off for this faction. The numbers live in `pack/pack.json` (`resource`) and nowhere else. They were scaled so the faction lands where its donor does after ten minutes; the last check match ended at 6.3 command points. One match is a range check, not proof of balance.
+- **Lobby number:** `value` in `pack/pack.json` is a wish. The plugin hands the numbers out when the game starts and moves the faction to a free one if another mod holds it.
+
+Open:
+
+- Nobody has played this faction by hand yet: everything here is from AI matches and showcase runs.
+- Black parts on: `supreme_grand_master`.
+- The AI upgrades its production buildings only in some matches, which thins its unit variety.
+- Not judged yet: animations in motion, voices by ear, unit pictures in the HUD, stratagem and ability names on screen.
+
 ## Install
 
 1. Install the DoW4 Factions plugin (see its README).
@@ -66,7 +86,7 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 ## What is in this repository
 
 Data tables only: identifiers, donor links, names and numbers (`pack/*.json`), MIT licence. No models,
-pictures or audio are included or distributed. `mapping.json` and `voices.json` describe which model and
+pictures or audio are included or distributed (the two screenshots in `docs/` are captures of the running game). `mapping.json` and `voices.json` describe which model and
 voice set go with which unit; the files themselves are built locally with the DoW4 Factions tools from art
 you already have and stay on your machine.
 

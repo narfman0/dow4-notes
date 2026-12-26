@@ -20,7 +20,7 @@ A pack is a folder `BepInEx/plugins/DoW4Factions/packs/<id>/`:
 
 | file | what it holds |
 |---|---|
-| `pack.json` | `id` (2-8 letters, used in identifiers), `name`, `value` (lobby faction value, 8-30, unique), `donor` (`SpaceMarine`, `Ork`, `Necron`, `AdeptusMechanicus`), `heroes` (own id, donor commander, name, blurb, card), optional `subfaction`, optional `hud` (donor HUD sprite name parts, the hue band to replace and the hue it becomes; `minSat` and `wash` for donor HUDs that are grey, see below), optional `hideEffects` / `keepEffects` (donor status effects, see below), optional `resource` (the pack's own name and income rule for the donor's faction resource, see "A resource of its own" below) |
+| `pack.json` | `id` (2-8 letters, used in identifiers), `name`, `value` (optional: the lobby faction value the pack would like, 10-30; it gets that one when no other pack or mod has it, else the highest free one, see "Lobby faction values"), `donor` (`SpaceMarine`, `Ork`, `Necron`, `AdeptusMechanicus`), `heroes` (own id, donor commander, name, blurb, card), optional `subfaction`, optional `hud` (donor HUD sprite name parts, the hue band to replace and the hue it becomes; `minSat` and `wash` for donor HUDs that are grey, see below), optional `hideEffects` / `keepEffects` (donor status effects, see below), optional `resource` (the pack's own name and income rule for the donor's faction resource, see "A resource of its own" below) |
 | `units.json` | own units: `id`, `donor` unit, multipliers `squad`, `hp`, `speed`, `damage`, `cost`, `time` and combat keys `armor`, `invuln`, `ap`, `melee`, `tag`, `concealed`, `aoc` (see "Unit numbers" below); `stats`: the same keys for every donor unit whose id starts with a prefix (longest prefix wins, a `units` entry wins over both); `buildings` multipliers |
 | `names.json` | `names`: text key -> text; `prefixes`: id prefix -> name for every `_name` key starting with it; `words`: replacements applied to donor texts the pack has no text for |
 | `mapping.json` | which model (`models/*.tyrm`, own skeleton and clips) is drawn over which donor unit or building, and which clip plays when; a key whose model is not built gives way to the next longest key that fits, and only when none is built does the unit keep its donor look. Wrecks (`..._wreck`) are only dressed by a key that names them whole. A key may give `"none"` instead of a model: that puppet is hidden and nothing is drawn in its place (`"tau_commander_escort*": "none"`: the two escort models of a commander cloned from a vehicle-with-escort unit, whose puppets are called `md_<unit id without unit_>_escort`). Keys are tried against a clone's own puppet name first, then against the donor model it was cloned from. Per model: clip lists `idle`, `move`, `melee`, `fire`, `die`; `yaw`, `lift`, `moveSpeed`; size: by default the model is drawn as tall as the donor unit or building it stands on (measured in the game), `fit` multiplies that (default 1.0), and `height` (metres) sets the size outright instead |
@@ -94,9 +94,27 @@ names), `"from": [lo, hi]` (hue band of the donor's colour, degrees; may wrap), 
 `"sat"` and `"val"` (multipliers), `"minSat"` (how saturated a pixel must be to count, default 0.25), and
 `"wash": {"to": hue, "sat": s, "val": v, "below": 0.2}` for the grey pixels of the named sprites (the Space Marine
 HUD is stone with pale gold trim, the AdeptusMechanicus one steel: there is little colour to shift). Tints on
-shared `Generic_*` sprites inside the band are shifted too. A run with `Census=true` lists every sprite of the local
+shared `Generic_*` sprites inside the band are shifted too. The tint shift only touches the game's own pictures:
+sprites from the game's atlases (texture names starting `sactx-`), sprites named in the block, the plugin's own,
+and plain coloured panels inside the donor's own HUD object. An image another mod puts under the HUD with a picture
+of its own keeps its colour (`hud tint left alone: ...` lines, counted in the status line). It cannot tell a mod's
+element that uses one of the game's sprites from the game's; `[Test] HudForeign = true` plants three such images
+and logs what became of them. A run with `Census=true` lists every sprite of the local
 player's HUD (`hud sprite <name> tex <atlas> tint hue .. sat .. at ..; pixels: grey ..%, coloured ..% around hue ..`).
 A pack without `cards/faction.png` shows its donor's faction icon in the lobby.
+
+### Lobby faction values
+
+A faction in the lobby is a number. The game keeps sets of factions as bits of a 32-bit number (stock factions 0-5,
+the map's destructibles on bit 6), so a mod's faction has to be below 31 and there are few to go round: numbers
+written into mods collide (the ModKit hands out 6-9; this plugin used 8-15 until 2026-12-25). So `value` in
+`pack.json` is only a wish. At load each pack gets the value it asked for when no other pack has it, else the
+highest free one from 30 down to 10. When the lobby builds its faction list the plugin runs after other mods'
+hooks, and a value in that list that it did not put there itself is another mod's: a pack holding the same value
+moves to a free one before it is offered (`pack <id>: lobby faction value N (...)` lines in `factions.log`). The
+value only lives in the lobby; when the battle is set up the slot becomes the donor faction. What cannot be seen:
+a mod that adds its faction after this plugin has added its own. `[Test] ForeignFactionValues = 30,29` treats those
+values as another mod's, to try it.
 
 ### Unit numbers (`units.json`)
 
@@ -243,6 +261,24 @@ yourself from a game you own. An optional `<model>.json` beside it holds the `ma
 (`fit`, `height`, `yaw`, `lift`, `moveSpeed`, clip lists); `packs/<id>/cards/override/<model>.png` replaces its
 picture. If the file is broken or has none of the idle or move clips it names, the pack's own model is used.
 `tools/pack_override.py <pack repo> <model> <your.glb>` makes the files. They are never part of a release.
+A GLB material's normal, metallic-roughness and occlusion pictures are used too (`--maxmap 0` leaves them out).
+
+If you own Warhammer 40,000: Battlesector, the Tyranid, Tau, Sisters, Daemon and Chaos repositories each have a
+`better_models.py` that does this for every model with a match in that game (11, 16, 17, 6 and 1; the list is
+`tools/battlesector.json`):
+
+```bash
+python ../dow4-tau/better_models.py            # find both games through Steam, ask, convert, install
+python ../dow4-tau/better_models.py --check    # only say what is there
+python ../dow4-tau/better_models.py --remove   # back to the pack's own models
+```
+
+The work is in `tools/better_models.py <pack repo>`. The pack's own models stay the default, overrides you made yourself are
+left alone, and the Python packages it needs go into a folder of their own. Tau, Sisters and Daemons of Khorne are DLC
+there: the files are installed either way, so the script asks whether you own them. Nothing of that game is in this
+repository or in a release, and what the script makes must not be passed on. That game's licence (`End Users
+Agreement.pdf` in its folder, section 3.4) does not allow copying or reusing its content: read it and decide for
+yourself. `tools/pack_battlesector.py` only converts, and `tools/battlesector2glb.py list|show|convert` handles single units.
 
 ## Build
 

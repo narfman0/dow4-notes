@@ -2,8 +2,9 @@
 
 # Driving the game without the user (works)
 
-The user allows self-driven test runs; the game opens on his monitor
-(KDE Wayland, 3440x1440), so keep runs short and always let it quit.
+Reference only while the no-launch rule under "When to Use" stands: the user withdrew his permission for
+self-driven runs. Should he lift it: the game opens on his monitor (KDE Wayland, 3440x1440), so keep
+runs short and always let it quit.
 
 - `AutoPlay` plugin: inert unless `BepInEx/autoplay/request.json` exists at
   launch (`{"scenario": id, "seconds": 75, "maxSeconds": 900,

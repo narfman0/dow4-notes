@@ -2,6 +2,30 @@
 
 # Roadmap: from reskin MVP to a real Tyranid faction
 
+## Decision (2026-12-25): the Tyranids become a pack of dow4-factions
+
+The owner decided that the Tyranids ship as a faction pack of the shared plugin
+([dow4-factions](https://github.com/narfman0/dow4-factions), plan in its `docs/parity-plan.md` sections 1 and 3):
+this repository, its art, README and screenshots stay; the faction's tables move to `pack/`; what only this plugin
+has moves into the shared plugin as pack options. One plugin then carries Tyranids and the seven other packs, at
+the same level and in one match. The standalone plugin (`plugin/`, `data/`) and the 0.1.0 download stay untouched
+until he says otherwise.
+
+State (branch `pack`, not merged):
+
+- Written: `pack/pack.json`, `units.json`, `names.json`, `sources.json`, generated `mapping.json`, `voices.json`;
+  `tools/pack_draft.py` regenerates the mapping and compares it with `data/mapping.json` (0 differences).
+- Art: the built models, pictures, voices and interface sprites are used as they are (same formats in both
+  plugins); only folder names differ. No rebuild.
+- Checked without the game: dow4-factions `tools/pack_check.py` and `DRY=1 tools/pack_all.sh` pass.
+- **Not run in the game.** The merge waits for one showcase and one AI match of the pack that match what the
+  standalone plugin shows today.
+- Waiting on dow4-factions: faction resources (Biomass as `pack.json` `resource`), installing a pack's interface
+  pictures, and the list in [pack-port.md](pack-port.md) section 5 (lobby value 7, effect tint, selection circle,
+  unit bar, stratagem effect).
+
+Everything below describes the standalone plugin.
+
 ## Now: "Tyranids" lobby faction, own units, Ork rules underneath
 
 How it works (plugin `plugin/`, data `data/`, art `out/tyrm`, `out/cards`):

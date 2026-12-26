@@ -5,7 +5,7 @@
 A faction pack for [DoW4 Factions](https://github.com/narfman0/dow4-factions): **Dark Eldar** as its own entry in the
 skirmish lobby, playing on the Orks rules. Single-player skirmish only.
 
-**Status:** Stage 3 review of the first art build. The tables hold 38 models (21 units, 17 buildings); 36 were built and looked at, and 16 building jobs now wait for a rebuild (14 with new part lists: pieces that sat under the ground are out and the gun tower no longer shows three tiers at once; 2 new tower tiers). One showcase run in the game photographed 29 of the 36 built models; Incubi, Mandrakes, Scourges and the Dais build site were drawn but left before a picture; Sybarite, Slave Chamber and Haemonculus Laboratory were never drawn; the Hellion, Raider and beast pack photos are blocked by scenery. Voices are decoded but not judged by ear. Nothing here is a finished look.
+**Status:** experimental. It loads, shows its own models, and its AI plays whole matches; nobody has played it by hand yet. See [State on 2026-12-25](#state-on-2026-12-25).
 
 ## Commanders
 
@@ -62,6 +62,27 @@ skirmish lobby, playing on the Orks rules. Single-player skirmish only.
 | Kabal Gate | `bdg_ork_gate*` |
 | Dais of Destruction | `bdg_ork_gorkanaut*` |
 
+## State on 2026-12-25
+
+![An AI match](docs/match.jpg)
+
+![Showcase photos of the models](docs/models.jpg)
+
+*In-game captures: an AI match, and the first page of showcase photos (every model spawned and photographed by an automatic camera, so some tiles are badly framed).*
+
+- **Models:** 36 of 38 shown in the last showcase run (never drawn: `bld_dais`, `sybarite`).
+- **Skirmish AI:** last test match **won** (the pack on VeryHard with two stock allies against three VeryEasy opponents, one map, about ten minutes): 27 structures, 3 production buildings, 1 upgrade stages, 21 units of 7 kinds.
+- **Resource:** **Soul Essence** (in the Ork meter's slot; its levels work as the Ork meter's do). Earned only from enemies killed: model 0.2, vehicle 1.5, building 0.5, manned building 0.25, hero 4. The donor's own income is off for this faction. The numbers live in `pack/pack.json` (`resource`) and nowhere else. They were scaled so the faction lands where its donor does after ten minutes; the last check match ended at 52 of 70. One match is a range check, not proof of balance.
+- **Lobby number:** `value` in `pack/pack.json` is a wish. The plugin hands the numbers out when the game starts and moves the faction to a free one if another mod holds it.
+
+Open:
+
+- Nobody has played this faction by hand yet: everything here is from AI matches and showcase runs.
+- The meter's word is a picture and still reads "WAAAGH!", in the pack's colours.
+- The building `bld_dais` never appears in the game.
+- The AI upgrades its production buildings only in some matches, which thins its unit variety.
+- Not judged yet: animations in motion, voices by ear, unit pictures in the HUD, stratagem and ability names on screen.
+
 ## Install
 
 1. Install the DoW4 Factions plugin (see its README).
@@ -71,7 +92,7 @@ skirmish lobby, playing on the Orks rules. Single-player skirmish only.
 ## What is in this repository
 
 Data tables only: identifiers, donor links, names and numbers (`pack/*.json`), MIT licence. No models,
-pictures or audio are included or distributed. `mapping.json` and `voices.json` describe which model and
+pictures or audio are included or distributed (the two screenshots in `docs/` are captures of the running game). `mapping.json` and `voices.json` describe which model and
 voice set go with which unit; the files themselves are built locally with the DoW4 Factions tools from art
 you already have and stay on your machine.
 

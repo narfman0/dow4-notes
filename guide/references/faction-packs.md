@@ -31,17 +31,41 @@ For the Ultimate Apocalypse races DoW4 lacks, after Tyranids. Read with
 - `~/workspace/dow4-<race>` (`eldar`, `dark-eldar`, `tau`, `sisters`, `inquisition`, `daemons`,
   `chaos`): `pack/` holds the publishable JSON, `out/` the private built art.
 - Pack ids and donors: `eld`, `sob`, `inq`, `csm` on SpaceMarine; `dke`, `dae` on Ork; `tau` on
-  AdeptusMechanicus. Lobby values 8-14.
+  AdeptusMechanicus; `tyr` (the pack in `dow4-tyranids/pack/`) on Ork.
+- Lobby faction values are handed out at run time (`Packs.Assign`): pack.json `value` is a wish, 10-30
+  (Eldar 30 down to Tyranids 23). Ceiling 30 because the game keeps faction sets as bits of an int
+  (`FactionFlags`; stock 0-5, Destructibles on bit 6); the ModKit hands out 6-9. A pack moves off a value
+  another mod's faction shows in the lobby list (our postfix on `GetAvailableFactionsAsList` runs
+  `Priority.Last`); `[Test] ForeignFactionValues=30,29` simulates one. Never write a fixed faction number
+  into code or docs as a pack's identity: read `factions.log` `pack <id>: lobby faction value N`.
+- A pack's resource numbers live ONLY in its own `pack/pack.json` `resource` block (no table copy in
+  dow4-factions). The user wants one authoritative value per thing and no parked branches: merge or drop.
+- Resume point: `dow4-factions/docs/status.md` (done, seen in game, open in order). Update it at the end of a
+  session instead of leaving state in chat; each pack repo's README carries its own "State on <date>" section
+  with `docs/match.jpg` and `docs/models.jpg` (in-game captures are fine in git, source art is not). Pack
+  READMEs are hand-edited since generation: do NOT rerun `tools/pack_readme.py` over them (it drops the
+  "Better models" and state sections).
+- HUD tint shift (`Hud.GameArt`): only images whose sprite texture starts `sactx-` (the game's atlases), is
+  named in the pack's `hud.sprites`, or is the plugin's own; a sprite-less panel only inside the donor's own
+  HUD object. So another mod's element keeps its colour. Cannot tell a mod element that reuses a game sprite.
+  `[Test] HudForeign=true` plants three fake images and logs `hud foreign test: ... kept its colour`.
+  Read `hud tint left alone:` lines (distinct images) to see whether a game image lost its tint; the
+  tinted counter is per scan and grows with match length, so never compare it across runs.
+- On the `ai` sandbox only Ork-donor packs sit on the local player's slot (slot 1), so HUD code runs there only
+  for dke, dae, tyr. SpaceMarine and AdeptusMechanicus HUDs need the game PC.
+- `boxmatch.sh` refuses to start while an online Steam is open on `ai` (another session may have opened it to
+  install a game): wait for it to close, never close a Steam you did not start.
 - Tyranids as a pack (the user approved this route to parity; the standalone plugin and its
-  download stay untouched until he says otherwise): dow4-tyranids branch `pack`, id `tyr`, Ork
-  donor, value 15, Biomass as a `resource` block. Its built art works unchanged (`out/tyrm` ->
+  download stay untouched until he says otherwise): merged into dow4-tyranids main as `pack/`
+  (no branch any more), id `tyr`, Ork donor, value 15, Biomass as a `resource` block.
+  `testrun.sh`'s default pack list leaves dow4-tyranids out (`WITH_TYR_PACK=1` takes it in)
+  because the pack clashes with the standalone plugin installed on the game host. Its built art works unchanged (`out/tyrm` ->
   `models`, `out/hud/tyr` -> `pack/hud`); snapshot recipe and the list of standalone-only
   behaviours still to port (effect tint, hero selection circle, two HUD rules) in its
   `notes/pack-port.md`. Seen as a pack: showcase with every roster model drawn, purple frames and
   the BIOMASS art in place; one AI match won with a normal base (3 kinds of production building,
   upgrade stages, 17 squads) and Biomass granted from kills by the shared resource mechanism.
-  The branch can be merged once the user has had that report; the port of the remaining
-  standalone-only behaviours is the next engine batch.
+  The port of the remaining standalone-only behaviours is the next engine batch.
 
 ## Pack files (`pack/`)
 
@@ -70,11 +94,13 @@ For the Ultimate Apocalypse races DoW4 lacks, after Tyranids. Read with
   AdeptusMechanicus donors the resource is command points (no meter; the rule changes how fast
   stratagems come); the Noosphere is a building network, not a resource, and no income rule
   feeds or renames it; the Ork meter's word WAAAGH! is sprites, so a pack shows its own word only
-  with PNGs named after those sprites. First tables for all packs: `tools/resource_tables.json`
-  (estimates scaled to a guessed fighting minute; retune from the `resource stock slot` census
-  line, the first real measurement of donor income). `tools/pack_snapshot.py <dest> <repos>`
-  makes test copies with the blocks added and prints the `PACKS` value; pack repos get the block
-  only after a match shows it working. `[Test] Resources=false` for the comparison run.
+  with PNGs named after those sprites. The numbers live in ONE place, each pack repo's own `pack/pack.json`
+  (`tools/resource_tables.json` is gone). They were scaled from AI matches so a pack lands where
+  its donor does at ten minutes: a stock Ork slot shows ~40 of 70, a stock SpaceMarine slot holds
+  ~7.5 command points; retune from the `resource stock slot` census line and the pack's `meter`.
+  Chaos Space Marines' values were unmeasured when committed. `tools/pack_snapshot.py <dest>
+  <repos>` makes test copies (`--tables <json>` only for trying other numbers).
+  `[Test] Resources=false` for the comparison run.
 - `pack/hud/<sprite name>.png`: replacement HUD sprites (own frame art, meter word), read with or
   without a `hud` recolour block. `testrun.sh` installs `pack/` only, so a test snapshot copies
   the art into its `pack/hud/`; art derived from game sprites stays out of the public repos.
@@ -374,10 +400,15 @@ When the user asks which faction needs art work, or wants new sculpts, go in thi
    3,250, Inquisition 3,350, Sisters 4,300; mostly 512 px colour maps. Weakest single models are
    Daemons: Lost Soul (356 triangles, 128 px), Screamer, Plaguebearer and the Horrors (~1,000-1,200;
    Horrors 256 px).
-2. Look for a mod that already covers the faction, then for better art in games the user owns, and only then
-   propose sculpting: a sculpt proposed first was rejected as duplicate work.
-3. Plugin first: `TyrModel.cs` sets only `_BaseColorMap`. Without normal and mask/roughness maps any better
-   model looks flat, so that support comes before new art, whatever its source.
+2. Look for a mod that already covers the faction, then for better art in games the user owns (Battlesector:
+   `references/battlesector.md`, with the units it already replaces), and only then propose sculpting: a sculpt
+   proposed first was rejected as duplicate work.
+3. Normal and mask maps work: `glb2tyrm.py` takes them from the GLB's normal,
+   metallic-roughness and occlusion textures. `HDRP/Lit` in the game lacks those shader variants for units (maps are
+   ignored without any error, `_Metallic` 1 then draws a near-black unit), so `TyrModel.UseUnitShader` clones the
+   donor's own `DoW/Models` material (`_BaseColorMap`, `_NormalMap`, `_MaskMap`). Normal maps go in as (1, y, y, x);
+   plain RGB loses an axis. A map that seems to work proves nothing: test with an exaggerated one (big bumps, full
+   metal) on one model beside a colour-only copy, in the game.
 4. Reuse a rig instead of making one. Marine-shaped units: weight new armour to a DoW4 donor skeleton
    (`dow4-assets/out/glb/spacemarines/spm_asintercessor_chainswd.glb`: 117 joints, 440 clips). Other bodies:
    fit the new mesh to the pack model's own skeleton and clips, which exist already; only a body with
@@ -441,13 +472,20 @@ adjust live on `9900x`.
   building, 12 squads of 6 kinds; `build sites confirmed 20 ..., 6 not` and the six are
   unexplained). Production-building upgrades by pack AIs work only in part (Chaos 1 of 3
   upgraded against the stock AI's 3 of 3).
-- Resource per pack, seen in matches: Ork donor (Dark Eldar, Tyranid pack) and SpaceMarine donor
-  (Sisters, Eldar) grant by their tables with the donor's income skipped and no plugin fault;
-  the AdeptusMechanicus donor is not yet seen. Reading the numbers: a command point grant is
+- Everything together (AI fixes and resources in one build), one fast sandbox match per pack: all
+  seven packs and the Tyranid pack won with no plugin fault; unit variety on the Ork-donor packs
+  rose from 4 kinds to 6-7. Two of those matches stalled on the first try and ran clean on the
+  rerun (`references/test-speed.md`).
+- Resource per pack, seen in matches on all three donors: Ork (Dark Eldar, Daemons, Tyranid pack),
+  SpaceMarine (Sisters, Eldar, Inquisition) and AdeptusMechanicus (Tau, from time and buildings)
+  grant by their tables with the donor's income skipped and no plugin fault. Reading the numbers: a command point grant is
   multiplied by the skirmish bonus (meter = grants x 1.6, measured), and the Ork meter rises
   about twice as fast as the grants (cause not found; the data-driven grants such as banners
   are not cut). Retune tables from the meter, not from the grant totals.
-- Not yet proven: model overrides, HUD recolour on the
+- Model overrides proven in the game (11 Battlesector Tyranids in the sandbox showcase; `boxmatch.sh` runs a showcase
+  when given `Showcase=<id>` with `FOLLOW=0 SPEED=1`; it does not install `out/override`, so put the files in a
+  snapshot's `out/models/override/`). Sandbox photos are good enough to judge materials.
+- Not yet proven: HUD recolour on the
   AdMech donor, unit card pictures in the HUD (the summary's picture check reported nothing),
   stratagem and ability names on screen, objective texts (an Eldar match still said "Build a
   Thunderhawk Relay"), unit `cost`/`time` on build options, animations judged in motion.
@@ -514,6 +552,21 @@ Status per request, with cause and commit: `dow4-factions/docs/requests.md`. Usa
   of the `.whm`), while some real parts are named `non_shadow` / `generator_no_shadow`. Building
   overlays only ever get idle: attack states come from a unit's `VisualPuppetController`.
   `mod_<word>_*` UnitData are one-model test squads and never get `stats`.
+
+## How the user wants results kept
+
+- One authoritative value in one place, merged: he asked for "one good authoritative value thats good and
+  balanced, not a bunch of branches". Tuned numbers go into the pack's own `pack/pack.json` and are pushed:
+  no parallel table file, no values that exist only in test copies, no finished work left parked on a branch.
+  Calibrate from match logs against the stock donor, say which values are measured and which are not.
+- Status on request goes in ONE paste (paste skill): status, repo links, in-game screenshots (pictures
+  committed under `img/<topic>/` of the scratchpad repo and linked by their Pages URL), open items. No host
+  names or addresses in it.
+
+## Other modders' shared rules
+
+There is a shared rule set between DoW4 modders, and a pull request of ours in it. Its link is not to be
+published: everything about it is in `references/shared-mod-rules.md`, which the notes sync keeps private.
 
 ## DoW4 ModKit 0.5.0 (Nexus 12)
 

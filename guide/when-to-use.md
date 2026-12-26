@@ -2,6 +2,9 @@
 
 # When to Use
 
+**NEVER launch DoW4, on `ai` (sandbox) or `9900x`: the user forbade it. Build and check offline, then hand him
+the test command. This beats every run recipe below and in references/ until he lifts it.**
+
 Any Dawn of War IV question about mods, maps, scenarios, player counts, game
 files or the mod scene.
 
