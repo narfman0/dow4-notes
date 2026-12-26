@@ -7,7 +7,6 @@ Written by `tools/sync.py` on 2026-12-26. 62 files, 678,458 bytes.
 | Repo | Remote | Last commit | Files copied |
 |---|---|---|---|
 | `dow4-assets` | no remote | no commits | 1 |
-| `dow4-campaign` | no remote | c7d9839 Docs: correct the hero and Void Dragon notes, list what the ca | 3 |
 | `dow4-chaos` | git@github.com:narfman0/dow4-chaos.git | 0c07e70 Screenshots: the last missing and blocked pictures from the 0. | 3 |
 | `dow4-daemons` | git@github.com:narfman0/dow4-daemons.git | 6e3d9a6 Screenshots: the last missing and blocked pictures from the 0. | 1 |
 | `dow4-dark-eldar` | git@github.com:narfman0/dow4-dark-eldar.git | 926ee0b Screenshots: the last missing and blocked pictures from the 0. | 1 |
@@ -47,9 +46,6 @@ Written by `tools/sync.py` on 2026-12-26. 62 files, 678,458 bytes.
 | `guide/references/map-editor.md` | `~/.hermes/skills/software-development/dow4-modding/references/map-editor.md` | 5,303 |
 | `guide/references/test-speed.md` | `~/.hermes/skills/software-development/dow4-modding/references/test-speed.md` | 10,699 |
 | `projects/dow4-assets/README.md` | `~/workspace/dow4-assets/README.md` | 353 |
-| `projects/dow4-campaign/README.md` | `~/workspace/dow4-campaign/README.md` | 1,332 |
-| `projects/dow4-campaign/docs/plan.md` | `~/workspace/dow4-campaign/docs/plan.md` | 2,807 |
-| `projects/dow4-campaign/docs/tests.md` | `~/workspace/dow4-campaign/docs/tests.md` | 1,846 |
 | `projects/dow4-chaos/README.md` | `~/workspace/dow4-chaos/README.md` | 9,054 |
 | `projects/dow4-chaos/docs/stage1-notes.md` | `~/workspace/dow4-chaos/docs/stage1-notes.md` | 6,203 |
 | `projects/dow4-chaos/docs/stage3-review.md` | `~/workspace/dow4-chaos/docs/stage3-review.md` | 7,550 |

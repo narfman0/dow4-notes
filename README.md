@@ -31,7 +31,7 @@ project that asks not to be linked are kept in a private twin instead.
 | Converting DoW1 Ultimate Apocalypse models | `guide/tyranid-prototype-art.md`, `guide/other-ua-races.md`, `projects/dow4-tyranids/notes/ua-tyranids.md`, `projects/dow4-tyranids/notes/ua-races.md` |
 | Space Marine 2 models: triangle counts against DoW4, how extraction would work, licence | `projects/dow4-tyranids/research/sm2-poly-counts.md`, `projects/dow4-tyranids/research/sm2-extraction.md` |
 | Art from other games: which, rules, traps | `guide/references/art-sources.md`, `guide/references/battlesector.md` |
-| Own scripted missions and campaigns | `guide/references/campaigns.md`, `projects/dow4-campaign/docs/plan.md` |
+| Own scripted missions and campaigns | `guide/references/campaigns.md` |
 | DoW4 ModKit: what it does, why the faction work is not built on it | `projects/dow4-factions/docs/modkit.md` |
 | Other mods, news, the Nexus API | `guide/finding-mods-and-news.md` |
 
