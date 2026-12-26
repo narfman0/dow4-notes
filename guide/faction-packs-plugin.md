@@ -94,8 +94,8 @@ pack, no lobby), `LobbySlots=1:eld`, `HiveSkip=<kinds>`, `HiveTrace`, `Census`, 
   the simulation; weapon `Damage`/`AreaBlastDamage` scale. Batch 4 (unrun): links read back, unit `cost`/`time` on build options.
 - Faction packs, user's standing rules (2026-12-24): no more pre-releases (package or publish nothing
   until he asks); every completed step is reported with a screenshot from the game; he wants subagents
-  coordinated per faction with `9900x` treated as one shared, queued resource (only the coordinator
-  launches the game). Plan: `dow4-factions/docs/faction-plan.md`. Once he approves a plan he expects it
+  coordinated per faction with `9900x` and the `ai` sandbox treated as shared, queued resources (only the
+  coordinator launches the game and allocates the two machines as it judges best). Plan: `dow4-factions/docs/faction-plan.md`. Once he approves a plan he expects it
   executed to completion without a question per step; decisions he left open take the recommended
   option, stated in the report.
 - Anything visual needs `tools/showcase.sh <pack id> <out dir>`: in a plain lobby run AutoPlay's camera

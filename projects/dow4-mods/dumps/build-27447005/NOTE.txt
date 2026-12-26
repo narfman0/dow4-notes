@@ -1,3 +1,0 @@
-scenarios/, battlefields/, battleplans/: ScenarioDump on game build 27447005 (Patch 2, 2026_12_delivery_patch2).
-basetemplates/, blueprints/ and raw/: copied from build-27288060. Base templates checked unchanged in game (CustomMaps baseTemplate fingerprints match on 27447005); blueprints not re-checked.
-Patch 2 vs Patch 1 on our source maps: only DominionIncomeOverrides.DominionMaxIncomeModifier changed (scenario), on Scarred Land, Labyrinth, Badzones, Cold Haven sources.

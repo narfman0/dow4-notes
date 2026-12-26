@@ -2,8 +2,7 @@
 
 # Driving the game without the user (works)
 
-Reference only while the no-launch rule under "When to Use" stands: the user withdrew his permission for
-self-driven runs. Should he lift it: the game opens on his monitor (KDE Wayland, 3440x1440), so keep
+Self-driven runs are allowed (see "When to Use"). On `9900x` the game opens on his monitor (KDE Wayland, 3440x1440), so keep
 runs short and always let it quit.
 
 - `AutoPlay` plugin: inert unless `BepInEx/autoplay/request.json` exists at

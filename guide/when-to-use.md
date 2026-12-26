@@ -2,8 +2,11 @@
 
 # When to Use
 
-**NEVER launch DoW4, on `ai` (sandbox) or `9900x`: the user forbade it. Build and check offline, then hand him
-the test command. This beats every run recipe below and in references/ until he lifts it.**
+**Launching DoW4 is allowed on `ai` (sandbox) and `9900x`** (the user lifted an earlier ban, 2026-12-25). The
+coordinator decides how to use the two machines: logs-only tests go to the `ai` sandbox, by-eye photos and HUD
+shots to `9900x`, both in parallel (see `references/test-speed.md` "Which machine for which test"). Still
+checked before every launch: no other session's run on either machine, `9900x` answers, the game stays
+playable afterwards (plugins removed, his settings restored), and `9900x` is his screen (short runs).
 
 Any Dawn of War IV question about mods, maps, scenarios, player counts, game
 files or the mod scene.

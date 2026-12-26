@@ -2,10 +2,11 @@
 
 # Faster test runs
 
-The no-launch rule at the top of SKILL.md beats this whole file: nothing here is run until the user lifts it, the
-windowless sandbox included. Until then check offline (Blender renders, table checks, plugin build) and hand him the command.
+Runs on `ai` and `9900x` are allowed (the earlier no-launch ban was lifted 2026-12-25). The coordinator allocates
+the two machines as it sees fit; use the split below as the default.
 
-Code: dow4-mods main (the `fast` branch is merged and pushed; `~/workspace/dow4-mods-fast` is its old worktree).
+Code: dow4-mods main (the `fast` branch was merged and deleted; the helper scripts in `~/dow4-test/` point at
+`~/workspace/dow4-mods`).
 AutoPlay request fields `"fast"` / `"speed"`.
 
 ## Which machine for which test (the default way to test)
