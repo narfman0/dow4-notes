@@ -50,7 +50,8 @@ For the Ultimate Apocalypse races DoW4 lacks, after Tyranids. Read with
   READMEs are hand-edited since generation: do NOT rerun `tools/pack_readme.py` over them (it drops the
   "Better models" and state sections).
 - GAME PC DOWN since 2026-12-25 17:50 (needs a repair by hand; treat as gone until the user says it is back).
-  All testing is `tools/boxmatch.sh` on `ai` meanwhile: no looks, no screenshots worth showing. It went away
+  All testing is on `ai` meanwhile, pictures included: `PICTURE="1920x1080 medium"` before `boxmatch.sh` or
+  `release_test.sh` gives shots good enough for the READMEs. It went away
   mid-run with the test plugin and config on it: the FIRST step when it is back, before anyone starts the
   game there, is `dow4-factions/tools/host_restore.sh` (a pending AutoPlay request would drive the game).
   Do not leave a watcher polling for it; do not report "waiting for 9900x" as progress.
@@ -169,6 +170,8 @@ runs AutoPlay, fetches `debug/` into `<out>/factions/`, removes only its own plu
   `ai` and 9900x, and the user's other sessions (`session_search`; they also write into this
   skill's references). A cause read from one log is a guess and is reported as one: "Steam
   updated itself" was said with confidence and was wrong.
+- Say a batch is "done" only after its output files are newer than its start: a job that waited on itself left
+  five packs' cards untouched and was reported as finished.
 - Say a run is "running" only after seeing it start (run log has its launch line, `status.json`
   has a phase). Starting a background command is not evidence.
 - The match result is the `player_match_outcome` line with the LATEST `MissionGameTime`. The game
@@ -418,12 +421,28 @@ When the user asks which faction needs art work, or wants new sculpts, go in thi
    donor's own `DoW/Models` material (`_BaseColorMap`, `_NormalMap`, `_MaskMap`). Normal maps go in as (1, y, y, x);
    plain RGB loses an axis. A map that seems to work proves nothing: test with an exaggerated one (big bumps, full
    metal) on one model beside a colour-only copy, in the game.
-   The UA source has its own surface maps and our bake drops them: a `.rsh` carries channel 1 specular mask
-   (`<name>_spec`), 2 reflection, 3 self-illumination (`<name>_glow`) beside the colour, but `ua_bake.py` bakes colour
-   only, so every converted GLB has 0 normal/mask/emissive maps and draws as `HDRP/Lit` at smoothness 0.35, metal 0.
-   Counted over materials of the built packs whose `.rsh` is unpacked (351 of 450): 148 have a specular map, 97 a glow
-   map; none has a normal map. Carry these over before inventing maps. Unchecked: a glow input on `DoW/Models`
-   (`FromUnit` zeroes `_Emission_Color`), and buildings (`Mat.UnitMaterial` only looks at skinned renderers).
+   Converted UA models get theirs from `tools/pack_surface.py <repo>` (last step of `pack_convert.sh`; README "Surface
+   maps"): one layout per model, normals from hard edges and painted relief, metal/shine/glow from the source's `.rsh`
+   channels (1 specular, 3 self-illumination; the colour-only bake drops them), traced occlusion, holes. Whole pack
+   3-5 min on `ai`; the agent may run it (the user said "you run it all" for this work). Raise `SURFACE_VERSION` when
+   its result changes, and judge a change with an old/new showcase pair in the SAME sandbox settings (photos from
+   9900x are lit differently). Facts it rests on:
+   - `DoW/Models` mask map: R metal, G occlusion, B GLOW (tinted by the base colour), A smoothness. `_ALPHATEST_ON`
+     cuts holes from the base colour's alpha (variant is in the build). Buildings can use a unit material taken from
+     memory (`Mat.AnyUnitMaterial`).
+   - The game's own unit colours: 5/50/95 % brightness about 50/80/140 of 255; smoothness middle 0.35; painted units
+     6 % metal, Necrons 60-90 %. Above ~180 burns out, below ~40 is a hole.
+   - Most UA glow maps are not glow: grey all over, made to keep armour bright. Only sparse maps or strongly coloured
+     spots count, else white armour shines like a lamp.
+   - Skin and brown brick look like gold to a hue test: ask for saturation over 0.5.
+   - Blender's `uv.pack_islands`: CONVEX/CONCAVE take minutes on 400+ islands, AABB a second for ~20 % less room.
+   - `dow4-tyranids` is covered too: run `pack_surface.py` on it, then its own `tools/make_models.py`, which prefers
+     `out/surface`. Its plugin holds a COPY of `TyrModel.cs` and `glb2tyrm.py`: carry changes over by hand.
+   - Render unit pictures again after a surface change (`tools/pack_cards.sh`) and check their brightness: a renderer
+     that takes the last picture in the GLB instead of the colour map draws black cards.
+   - A flat bright sheet or missing part in a photo: compare the GLB before and after (`out/glb` against `out/surface`:
+     boxes, largest triangles) and the same ground in another pack's run before blaming the bake; check too that the
+     suspect mesh is in the shipped `<model>.glb` and not only in `<model>_allparts.glb`.
 4. Reuse a rig instead of making one. Marine-shaped units: weight new armour to a DoW4 donor skeleton
    (`dow4-assets/out/glb/spacemarines/spm_asintercessor_chainswd.glb`: 117 joints, 440 clips). Other bodies:
    fit the new mesh to the pack model's own skeleton and clips, which exist already; only a body with
@@ -589,3 +608,34 @@ Not the runtime for this work: its faction ops are locked to two older game buil
 stock avatars and clips (no own skeleton or clips), and added factions are values 6-9 only with
 no faction resource. Use it as a hook map and pack-format reference. Full comparison and the
 in-game check: `~/workspace/dow4-factions/docs/modkit.md`.
+
+## README pictures and releases
+
+Pictures:
+
+1. `scripts/basepics.sh <id>:<repo>...` (~4.5 min a pack) places a pack's whole base and army around slot 1, puts Orks
+   next to them at 75 s, and saves sharp `base_NN.png` views to `out/runs/bs4-<id>`; views 02/05/09 suit the base
+   picture, 19-21 the fight. Its close-ups are clearer than a plain showcase's, so run it first.
+2. `scripts/photo_pages.py <run>` and look; what is still behind scenery goes to `scripts/retakes.sh "<repo> <id>
+   <model,...>"`, which reuses spots that had a clear view in run `sf4-<id>` (`model=unit_id` when it knows no id).
+3. Write the picks into each `docs/shots.json` (a third field per model names another run; `base`/`match` take a shot
+   name and `crop`; `"staged": true` when Orks were spawned beside the pack, so the caption does not call it a match),
+   run `tools/readme_shots.py`, then LOOK at every generated picture: a photo that is all wall counts as taken.
+   The Tyranid README has its own gallery (`tools/docs_tables.py`); crop the interface out of shots made with the
+   shared plugin, whose meter word differs from the standalone one.
+- `PICTURE=` runs switch off edge scrolling: the idle pointer otherwise scrolls the camera into the fog.
+
+Release, in this order (README text rides in the zips, so commit it first):
+
+1. Build once, then package without building: `NOBUILD=1 tools/package.sh` (seven packs), `tools/package_pack.py`
+   (one zip per faction), `NOBUILD=1 tools/package.sh` in dow4-tyranids. `package_pack.py --art` makes the full zips,
+   local only (`dist/local`): converted models and voices are other people's work and hard to take back.
+2. Test the zips with `tools/release_test.sh <run> <zip> '<AutoPlay json>' key=value...`: a lobby start on a stock map
+   with a pack actually picked (`LobbySlots=1:csm,4:csm`; Tyranid zip `LobbyTyranidSlots=1,4`). It counts only with
+   `phase Running`, a non-empty `dll.sha256` and `debug/<plugin>.log` showing the slots switched.
+3. After any repackaging compare the zip file by file with the tested one: only README text may differ.
+4. Notes say what the zip holds (code only, so it looks and sounds like the donor faction), what is new, what was
+   tested and what was not. Read each claim against the logs: the AI phase-data copy still falls back, so do not write
+   that the AI plans in the pack's own ids. Search the READMEs for known problems the release fixes.
+5. Push main, `gh release create vX.Y.Z <zip> --prerelease --target <head>` in every repo, download each asset again
+   and `cmp` it, then update `docs/status.md`.

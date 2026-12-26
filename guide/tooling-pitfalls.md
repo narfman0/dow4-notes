@@ -25,6 +25,10 @@
 - Interop assemblies add a managed-array convenience overload for methods
   with array parameters, so `AccessTools.Method` throws AmbiguousMatch;
   pick the overload without a managed array parameter.
+- Before patching any method read its first instructions in the ISIL dump (`Disassembly:` block): short jumps
+  in the first ~14 bytes do not survive the detour and the method crashes when next called, on whichever
+  branch jumps first, so it can pass on one map and die on another. Example: dow4-factions
+  `plugin/FactionList.cs` `Arm`.
 - Before hooking the "same" method on two game classes, compare their addresses in the il2dump list
   (`<scratch>/il2dump/out/addr.pickle`, VA -> names): the linker folds identical code, so one native function
   can serve several classes and a second Harmony patch would put two detours on it. Hook one class and decide

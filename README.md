@@ -10,8 +10,8 @@ runs on and `ai` the one the tools run on. Facts are marked where they were veri
 where they were only read from the code; game builds are named, and later patches may differ.
 
 This repo is a collected copy. `tools/sync.py` rebuilds `guide/` and `projects/` from the working
-copies; `SOURCES.md` lists every file and its source. A few notes are kept in a private twin instead
-(unreleased projects, third-party material that may not be published).
+copies; `SOURCES.md` lists every file and its source. Only home-network details and one page about a
+project that asks not to be linked are kept in a private twin instead.
 
 ## Start here
 
@@ -29,6 +29,9 @@ copies; `SOURCES.md` lists every file and its source. A few notes are kept in a 
 | Custom models and animation in battle | `projects/dow4-tyranids/notes/model-injection.md`, `guide/models-and-animations.md` |
 | Where models come from; replacing one with your own | `projects/dow4-tyranids/notes/model-sources.md` |
 | Converting DoW1 Ultimate Apocalypse models | `guide/tyranid-prototype-art.md`, `guide/other-ua-races.md`, `projects/dow4-tyranids/notes/ua-tyranids.md`, `projects/dow4-tyranids/notes/ua-races.md` |
+| Space Marine 2 models: triangle counts against DoW4, how extraction would work, licence | `projects/dow4-tyranids/research/sm2-poly-counts.md`, `projects/dow4-tyranids/research/sm2-extraction.md` |
+| Art from other games: which, rules, traps | `guide/references/art-sources.md`, `guide/references/battlesector.md` |
+| Own scripted missions and campaigns | `guide/references/campaigns.md`, `projects/dow4-campaign/docs/plan.md` |
 | DoW4 ModKit: what it does, why the faction work is not built on it | `projects/dow4-factions/docs/modkit.md` |
 | Other mods, news, the Nexus API | `guide/finding-mods-and-news.md` |
 
@@ -40,7 +43,7 @@ copies; `SOURCES.md` lists every file and its source. A few notes are kept in a 
 | Map Editor (the developers' in-game editor, made safe to open) | [narfman0/dow4-map-editor](https://github.com/narfman0/dow4-map-editor) |
 | Tyranids (a faction plugin) | [narfman0/dow4-tyranids](https://github.com/narfman0/dow4-tyranids) |
 
-No game data, extracted assets or third-party art are in this repo.
+No game data, extracted assets or third-party art are in this repo: notes about other games are ours, their files are not here.
 
 ## Updating
 

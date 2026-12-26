@@ -5,7 +5,7 @@
 A faction pack for [DoW4 Factions](https://github.com/narfman0/dow4-factions): **Tau Empire** as its own entry in the
 skirmish lobby, playing on the Adeptus Mechanicus rules. Single-player skirmish only.
 
-**Status:** experimental. It loads, shows its own models, and its AI plays whole matches; nobody has played it by hand yet. See [State on 2026-12-25](#state-on-2026-12-25).
+**Status:** experimental. It loads, shows its own models, and its AI plays whole matches; nobody has played it by hand yet. Its models have normal, metal, glow and occlusion maps since 0.2.0. See [State on 2026-12-25](#state-on-2026-12-25).
 
 <!-- base -->
 ![Tau Empire: units and buildings in the game](docs/base.jpg)
@@ -63,9 +63,9 @@ skirmish lobby, playing on the Adeptus Mechanicus rules. Single-player skirmish 
 ## Screenshots
 
 <!-- shots -->
-![Tau Empire in a match between AI players](docs/match.jpg)
+![Tau Empire fighting Orks in a test run](docs/match.jpg)
 
-*A match between AI players. The picture at the top is a test run that places the faction's units and buildings on the map at once; the ones below are from the same kind of run.*
+*All pictures are from test runs that place the faction's units and buildings on the map at once; in the one above Orks were put next to them.*
 
 ### Unit pictures
 
@@ -76,7 +76,7 @@ skirmish lobby, playing on the Adeptus Mechanicus rules. Single-player skirmish 
 | ![Krootox Riders](docs/units/krootox.jpg)<br>Krootox Riders | ![Vespid Stingwings](docs/units/vespid.jpg)<br>Vespid Stingwings | ![Builder Drone](docs/units/builder.jpg)<br>Builder Drone |
 | ![Marker Drone](docs/units/marker_drone.jpg)<br>Marker Drone | ![Crisis Battlesuits](docs/units/crisis_suit.jpg)<br>Crisis Battlesuits | ![Broadside Battlesuits](docs/units/broadside.jpg)<br>Broadside Battlesuits |
 | ![Riptide](docs/units/riptide.jpg)<br>Riptide | ![Piranha](docs/units/piranha.jpg)<br>Piranha | ![Hammerhead](docs/units/hammerhead.jpg)<br>Hammerhead |
-| ![Sky Ray](docs/units/sky_ray.jpg)<br>Sky Ray |  |  |
+| ![Sky Ray](docs/units/sky_ray.jpg)<br>Sky Ray | ![Kroot Shaper](docs/units/kroot_shaper.jpg)<br>Kroot Shaper |  |
 
 ### Building pictures
 
@@ -86,14 +86,14 @@ skirmish lobby, playing on the Adeptus Mechanicus rules. Single-player skirmish 
 | ![Mont'ka Shrine](docs/buildings/bld_battlesuit.jpg)<br>Mont'ka Shrine | ![Drone Beacon](docs/buildings/bld_beacon.jpg)<br>Drone Beacon | ![Shield Generator](docs/buildings/bld_shield.jpg)<br>Shield Generator |
 | ![Large Shield Generator](docs/buildings/bld_shield_large.jpg)<br>Large Shield Generator | ![Listening Post](docs/buildings/bld_listening_post.jpg)<br>Listening Post | ![Listening Post (upgraded)](docs/buildings/bld_listening_post_2.jpg)<br>Listening Post (upgraded) |
 | ![Plasma Generator](docs/buildings/bld_generator.jpg)<br>Plasma Generator | ![Power Node](docs/buildings/bld_power_node.jpg)<br>Power Node | ![Drone Turret](docs/buildings/bld_turret.jpg)<br>Drone Turret |
-| ![Plasma Drone Turret](docs/buildings/bld_turret_plasma.jpg)<br>Plasma Drone Turret |  |  |
+| ![Plasma Drone Turret](docs/buildings/bld_turret_plasma.jpg)<br>Plasma Drone Turret | ![Kroot Shaping Centre](docs/buildings/bld_kroot_nest.jpg)<br>Kroot Shaping Centre |  |
 
-No usable picture yet: Kroot Shaper, Kroot Shaping Centre, Orca Transport.
+No usable picture yet: Orca Transport.
 <!-- /shots -->
 
 ## State on 2026-12-25
 
-- **Models:** 36 of 40 shown in the last showcase run (never drawn: `bld_delivery`, `kroot_shaper`, `overseer`, `shasui`).
+- **Models:** 38 of 40 shown in the last showcase run (never drawn: `bld_delivery`, `overseer`).
 - **Skirmish AI:** last test match **won** (the pack on VeryHard with two stock allies against three VeryEasy opponents, one map, about ten minutes): 39 structures, 3 production buildings, 8 upgrade stages, 7 units of 4 kinds.
 - **Resource:** **Unity** (in the command point slot; pays for stratagems). Earned from time and the network's buildings: 0.1 a minute; per minute 0.05 for each headquarters, 0.06 for each relay, 0.03 for each production building. The donor's own income is off for this faction. The numbers live in `pack/pack.json` (`resource`) and nowhere else. They were scaled so the faction lands where its donor does after ten minutes; the last check match ended at 7.9 command points. One match is a range check, not proof of balance.
 - **Lobby number:** `value` in `pack/pack.json` is a wish. The plugin hands the numbers out when the game starts and moves the faction to a free one if another mod holds it.
@@ -108,9 +108,15 @@ Open:
 
 ## Install
 
-1. Install the DoW4 Factions plugin (see its README).
-2. Copy this repository's `pack/` folder to `BepInEx/plugins/DoW4Factions/packs/tau/`.
+1. Install the **DoW4 BepInEx Pack** from Nexus Mods and start the game once.
+2. Download `DoW4Tau-<version>.zip` from this repository's Releases page and unpack it into the game folder, next to
+   `DawnOfWar4.exe`. It holds the shared plugin and this pack (`BepInEx/plugins/DoW4Factions/packs/tau/`). The zips of
+   several factions go over each other.
 3. Pick **Tau Empire** in the skirmish lobby's faction list.
+
+The download is code and tables only: it brings no models, unit pictures or voices, so the faction looks and sounds like
+the one whose rules it uses. The look in the pictures here comes from files you build yourself from your own copy of
+the source mod ([dow4-factions, Art](https://github.com/narfman0/dow4-factions#art)).
 
 ## Better models, if you own Battlesector
 

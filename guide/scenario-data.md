@@ -4,7 +4,7 @@
 
 - Full JSON dump of game build 27288060 (Patch 1) is at
   `~/workspace/dow4-mods/dumps/build-27288060/` on `ai`: `scenarios/`,
-  `battlefields/`, `battleplans/` (skirmish only), `scenarios.tsv` index.
+  `battlefields/`, `battleplans/` (skirmish only; build-27447005 has all), `scenarios.tsv` index.
   Read these before asking the game anything. Game data, do not publish.
 - Every scenario id has three files with the same id:
   - scenario: `BattleSlotsConfig.BattleSlotConfigs.items` holds slot -1

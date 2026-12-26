@@ -5,7 +5,7 @@
 A faction pack for [DoW4 Factions](https://github.com/narfman0/dow4-factions): **Dark Eldar** as its own entry in the
 skirmish lobby, playing on the Orks rules. Single-player skirmish only.
 
-**Status:** experimental. It loads, shows its own models, and its AI plays whole matches; nobody has played it by hand yet. See [State on 2026-12-25](#state-on-2026-12-25).
+**Status:** experimental. It loads, shows its own models, and its AI plays whole matches; nobody has played it by hand yet. Its models have normal, metal, glow and occlusion maps since 0.2.0. See [State on 2026-12-25](#state-on-2026-12-25).
 
 <!-- base -->
 ![Dark Eldar: units and buildings in the game](docs/base.jpg)
@@ -69,9 +69,9 @@ skirmish lobby, playing on the Orks rules. Single-player skirmish only.
 ## Screenshots
 
 <!-- shots -->
-![Dark Eldar in a match between AI players](docs/match.jpg)
+![Dark Eldar fighting Orks in a test run](docs/match.jpg)
 
-*A match between AI players. The picture at the top is a test run that places the faction's units and buildings on the map at once; the ones below are from the same kind of run.*
+*All pictures are from test runs that place the faction's units and buildings on the map at once; in the one above Orks were put next to them.*
 
 ### Unit pictures
 
@@ -83,7 +83,7 @@ skirmish lobby, playing on the Orks rules. Single-player skirmish only.
 | ![Incubi](docs/units/incubus.jpg)<br>Incubi | ![Scourges](docs/units/scourge.jpg)<br>Scourges | ![Hellions](docs/units/hellion.jpg)<br>Hellions |
 | ![Mandrakes](docs/units/mandrake.jpg)<br>Mandrakes | ![Wracks](docs/units/wrack.jpg)<br>Wracks | ![Khymerae Pack](docs/units/warp_beast.jpg)<br>Khymerae Pack |
 | ![Reaver Jetbikes](docs/units/reaver.jpg)<br>Reaver Jetbikes | ![Talos](docs/units/talos.jpg)<br>Talos | ![Raider](docs/units/raider.jpg)<br>Raider |
-| ![Dais of Destruction](docs/units/dais.jpg)<br>Dais of Destruction |  |  |
+| ![Dais of Destruction](docs/units/dais.jpg)<br>Dais of Destruction | ![Sybarite](docs/units/sybarite.jpg)<br>Sybarite | ![Shredder Drone](docs/units/drone.jpg)<br>Shredder Drone |
 
 ### Building pictures
 
@@ -94,13 +94,11 @@ skirmish lobby, playing on the Orks rules. Single-player skirmish only.
 | ![Slave Chamber](docs/buildings/bld_foundry.jpg)<br>Slave Chamber | ![Beast Pens](docs/buildings/bld_beast_pens.jpg)<br>Beast Pens | ![Dark Tower](docs/buildings/bld_listening_post.jpg)<br>Dark Tower |
 | ![Dark Tower (upgraded)](docs/buildings/bld_listening_post_2.jpg)<br>Dark Tower (upgraded) | ![Dark Lance Emplacement](docs/buildings/bld_dark_lance.jpg)<br>Dark Lance Emplacement | ![Plasma Generator](docs/buildings/bld_generator.jpg)<br>Plasma Generator |
 | ![Power Node](docs/buildings/bld_node.jpg)<br>Power Node | ![Blade Barricade](docs/buildings/bld_cover.jpg)<br>Blade Barricade | ![Kabal Gate](docs/buildings/bld_gate.jpg)<br>Kabal Gate |
-
-No usable picture yet: Shredder Drone, Sybarite.
 <!-- /shots -->
 
 ## State on 2026-12-25
 
-- **Models:** 36 of 38 shown in the last showcase run (never drawn: `bld_dais`, `sybarite`).
+- **Models:** 37 of 38 shown in the last showcase run (never drawn: `bld_dais`).
 - **Skirmish AI:** last test match **won** (the pack on VeryHard with two stock allies against three VeryEasy opponents, one map, about ten minutes): 27 structures, 3 production buildings, 1 upgrade stages, 21 units of 7 kinds.
 - **Resource:** **Soul Essence** (in the Ork meter's slot; its levels work as the Ork meter's do). Earned only from enemies killed: model 0.2, vehicle 1.5, building 0.5, manned building 0.25, hero 4. The donor's own income is off for this faction. The numbers live in `pack/pack.json` (`resource`) and nowhere else. They were scaled so the faction lands where its donor does after ten minutes; the last check match ended at 52 of 70. One match is a range check, not proof of balance.
 - **Lobby number:** `value` in `pack/pack.json` is a wish. The plugin hands the numbers out when the game starts and moves the faction to a free one if another mod holds it.
@@ -115,9 +113,15 @@ Open:
 
 ## Install
 
-1. Install the DoW4 Factions plugin (see its README).
-2. Copy this repository's `pack/` folder to `BepInEx/plugins/DoW4Factions/packs/dke/`.
+1. Install the **DoW4 BepInEx Pack** from Nexus Mods and start the game once.
+2. Download `DoW4DarkEldar-<version>.zip` from this repository's Releases page and unpack it into the game folder, next to
+   `DawnOfWar4.exe`. It holds the shared plugin and this pack (`BepInEx/plugins/DoW4Factions/packs/dke/`). The zips of
+   several factions go over each other.
 3. Pick **Dark Eldar** in the skirmish lobby's faction list.
+
+The download is code and tables only: it brings no models, unit pictures or voices, so the faction looks and sounds like
+the one whose rules it uses. The look in the pictures here comes from files you build yourself from your own copy of
+the source mod ([dow4-factions, Art](https://github.com/narfman0/dow4-factions#art)).
 
 ## What is in this repository
 

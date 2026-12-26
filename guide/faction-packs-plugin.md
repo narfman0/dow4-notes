@@ -14,18 +14,14 @@ end (worker coordination, the art build and review loop, what the tables must ho
 fetches `factions/factions.log`, removes itself. Test keys: `Slots=1:eld` (donor-faction slot plays the
 pack, no lobby), `LobbySlots=1:eld`, `HiveSkip=<kinds>`, `HiveTrace`, `Census`, `DumpFaction=SpaceMarine`.
 
-- DoW4 ModKit 0.5.0 (source in scratch `modkit/src`) is not a base for this. Full comparison and the
-  in-game check: `~/workspace/dow4-factions/docs/modkit.md` (`spikes/modkit_run.sh` repeats it). Run on Patch 2 it skipped every pack
-  (default) and with `AllowUnknownBuild` its Guard pack failed to load. Every faction op needs an
-  "audited" build (6938.118397 / 6968.118629; Patch 2 is 7153.120364, `AllowUnknownBuild` does not lift
-  it), models ride stock avatars and clips (no own skeleton, no clip loading at all), added factions are
-  values 6-9 only, no faction resource. It is ahead of us on team colours, normal/mask maps, LODs and
-  an F7 menu, and suits humanoid races; re-check Nexus (mod 12) for a newer version before repeating
-  any of this to the user.
-- Run a baseline WITHOUT the plugin before bisecting plugin toggles: a lobby start of vanilla
-  `HiveCity_Manufactorum_HiveCity_01_Skirmish_6P_01` died during load with only the user's usual
-  plugins (2026-12-24), which cost six bisect runs. Lobby tests go on
-  `HiveCity_Manufactorum_Custom_OrkTest_6P`; direct starts of vanilla Labyrinth work.
+- DoW4 ModKit 0.5.0 is not a base for this: `references/faction-packs.md` "DoW4 ModKit". Re-check Nexus (mod 12)
+  for a newer version before repeating that to the user.
+- Run a baseline WITHOUT any faction plugin before bisecting plugin toggles (`release_test.sh <run> none
+  <request>`): the "usual" installed plugins can hold the same fault. Test lobby starts on a stock map too
+  (`HiveCity_Manufactorum_HiveCity_01_Skirmish_6P_01`), not only on
+  `HiveCity_Manufactorum_Custom_OrkTest_6P`: who sits in slot 1 decides which code runs, and a load crash
+  shipped because only OrkTest was tried. A load crash is fixed when the same start reaches
+  `phase Running`; a cause found by reading code is a guess until then.
 - A lobby slot switched to a faction value the game does not know reaches `BattleSetup.Slot` with empty
   `ModelVariantScheme`/`SubFactionOverride` (stock slots: `bloodravens`, `badmoons`, `szarekandynasty`,
   AdMech empty). Never call `FactionExtensions.GetFactionDefaultSubfaction` from the `SetupBattle`
@@ -92,8 +88,10 @@ pack, no lobby), `LobbySlots=1:eld`, `HiveSkip=<kinds>`, `HiveTrace`, `Census`, 
   Census `combat` lines read back from the live damage model). Proven in game (showcase b3): the
   units.json combat keys `armor`/`invuln`/`melee`/`tag`/`concealed`/`aoc` and the AI `rating` scaling reach
   the simulation; weapon `Damage`/`AreaBlastDamage` scale. Batch 4 (unrun): links read back, unit `cost`/`time` on build options.
-- Faction packs, user's standing rules (2026-12-24): no more pre-releases (package or publish nothing
-  until he asks); every completed step is reported with a screenshot from the game; he wants subagents
+- Faction packs, user's standing rules: package or publish nothing until he asks; when he does, follow
+  `references/faction-packs.md` "README pictures and releases" to the end, publishing included (one zip per
+  faction repo plus the seven-pack zip; packs are code and tables only, Tyranids ship models and voices).
+  Every completed step is reported with a screenshot from the game; he wants subagents
   coordinated per faction with `9900x` and the `ai` sandbox treated as shared, queued resources (only the
   coordinator launches the game and allocates the two machines as it judges best). Plan: `dow4-factions/docs/faction-plan.md`. Once he approves a plan he expects it
   executed to completion without a question per step; decisions he left open take the recommended
@@ -174,9 +172,6 @@ pack, no lobby), `LobbySlots=1:eld`, `HiveSkip=<kinds>`, `HiveTrace`, `Census`, 
   walks spawned units off within seconds (puppets were still drawn 180 m from the base, so "only what the
   camera sees" is not strict). A code path that returns early when no overlay exists must not also be the one
   that drives the camera on.
-- Give each new worker its own worktree and branch (`git worktree add -b <name> ../dow4-factions-<name> main`):
-  in a shared one a worker's edits ride in the other's commit, and another session of the user's may be
-  committing and running game tests from `dow4-factions-engine`.
 - Before any game launch check BOTH `ps` on `ai` for `testrun.sh|showcase.sh|autorun.sh` and 9900x for
   `[D]awnOfWar4.exe`: another session may have a run going, and a second launch would wreck both.
 - Art review by workers (stage 3): the image tool loads one file at most 3 times, so a tall contact sheet
@@ -207,5 +202,6 @@ pack, no lobby), `LobbySlots=1:eld`, `HiveSkip=<kinds>`, `HiveTrace`, `Census`, 
   photos", "Judging a pack's AI", "Coordinating workers"). Check a tool-made verdict against the raw log
   before reporting it (this run's log? the last outcome line? which mechanism was active?). Ready-made in this skill's `scripts/`:
   `showcase_queue.sh <prefix> <pack id>...`, `match_queue.sh <prefix> <pack id>...` (queued runs that yield
-  to other sessions and print the lines to compare between batches) and `photo_pages.py <run dir>...`
-  (12 labelled photos per page: a pack's showcase is 3-4 images to review).
+  to other sessions and print the lines to compare between batches), `photo_pages.py <run dir>...`
+  (12 labelled photos per page: a pack's showcase is 3-4 images to review), and for README pictures
+  `basepics.sh`, `retakes.sh` (uses `retake.py`) and `holdcam.sh`.

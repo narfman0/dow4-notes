@@ -5,7 +5,7 @@
 A faction pack for [DoW4 Factions](https://github.com/narfman0/dow4-factions): **Sisters of Battle** as its own entry in the
 skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 
-**Status:** experimental. It loads, shows its own models, and its AI plays whole matches; nobody has played it by hand yet. See [State on 2026-12-25](#state-on-2026-12-25).
+**Status:** experimental. It loads, shows its own models, and its AI plays whole matches; nobody has played it by hand yet. Its models have normal, metal, glow and occlusion maps since 0.2.0. See [State on 2026-12-25](#state-on-2026-12-25).
 
 <!-- base -->
 ![Sisters of Battle: units and buildings in the game](docs/base.jpg)
@@ -64,9 +64,9 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 ## Screenshots
 
 <!-- shots -->
-![Sisters of Battle in a match between AI players](docs/match.jpg)
+![Sisters of Battle fighting Orks in a test run](docs/match.jpg)
 
-*A match between AI players. The picture at the top is a test run that places the faction's units and buildings on the map at once; the ones below are from the same kind of run.*
+*All pictures are from test runs that place the faction's units and buildings on the map at once; in the one above Orks were put next to them.*
 
 ### Unit pictures
 
@@ -78,7 +78,7 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 | ![Seraphim Squad](docs/units/seraphim_superior.jpg)<br>Seraphim Squad | ![Sisters Repentia](docs/units/repentia.jpg)<br>Sisters Repentia | ![Repentia Mistress](docs/units/mistress.jpg)<br>Repentia Mistress |
 | ![Heavy Bolter Retributors](docs/units/retributor.jpg)<br>Heavy Bolter Retributors | ![Melta Retributors](docs/units/melta_retributor.jpg)<br>Melta Retributors | ![Legatines](docs/units/legatine.jpg)<br>Legatines |
 | ![Arco-flagellants](docs/units/arcoflagellant.jpg)<br>Arco-flagellants | ![Penitent Engine](docs/units/penitent_engine.jpg)<br>Penitent Engine | ![Immolator](docs/units/immolator.jpg)<br>Immolator |
-| ![Exorcist](docs/units/exorcist.jpg)<br>Exorcist | ![Incarcerator](docs/units/incarcerator.jpg)<br>Incarcerator |  |
+| ![Exorcist](docs/units/exorcist.jpg)<br>Exorcist | ![Incarcerator](docs/units/incarcerator.jpg)<br>Incarcerator | ![Confessor](docs/units/confessor.jpg)<br>Confessor |
 
 ### Building pictures
 
@@ -87,9 +87,7 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 | ![Ecclesiarchal Chapel](docs/buildings/bld_hq.jpg)<br>Ecclesiarchal Chapel | ![Sororitas Convent](docs/buildings/bld_convent.jpg)<br>Sororitas Convent | ![Mechanised Bay](docs/buildings/bld_mechanised_bay.jpg)<br>Mechanised Bay |
 | ![Holy Reliquary](docs/buildings/bld_reliquary.jpg)<br>Holy Reliquary | ![Sanctuary](docs/buildings/bld_sanctuary.jpg)<br>Sanctuary | ![Shrine of the Saint](docs/buildings/bld_shrine.jpg)<br>Shrine of the Saint |
 | ![Listening Post](docs/buildings/bld_listening_post.jpg)<br>Listening Post | ![Listening Post (fully upgraded)](docs/buildings/bld_listening_post_3.jpg)<br>Listening Post (fully upgraded) | ![Power Node](docs/buildings/bld_power_node.jpg)<br>Power Node |
-| ![Inferno Turret](docs/buildings/bld_turret_small.jpg)<br>Inferno Turret | ![Heavy Flamer Emplacement](docs/buildings/bld_turret_large.jpg)<br>Heavy Flamer Emplacement |  |
-
-No usable picture yet: Confessor, Plasma Generator.
+| ![Inferno Turret](docs/buildings/bld_turret_small.jpg)<br>Inferno Turret | ![Heavy Flamer Emplacement](docs/buildings/bld_turret_large.jpg)<br>Heavy Flamer Emplacement | ![Plasma Generator](docs/buildings/bld_generator.jpg)<br>Plasma Generator |
 <!-- /shots -->
 
 ## State on 2026-12-25
@@ -107,9 +105,15 @@ Open:
 
 ## Install
 
-1. Install the DoW4 Factions plugin (see its README).
-2. Copy this repository's `pack/` folder to `BepInEx/plugins/DoW4Factions/packs/sob/`.
+1. Install the **DoW4 BepInEx Pack** from Nexus Mods and start the game once.
+2. Download `DoW4Sisters-<version>.zip` from this repository's Releases page and unpack it into the game folder, next to
+   `DawnOfWar4.exe`. It holds the shared plugin and this pack (`BepInEx/plugins/DoW4Factions/packs/sob/`). The zips of
+   several factions go over each other.
 3. Pick **Sisters of Battle** in the skirmish lobby's faction list.
+
+The download is code and tables only: it brings no models, unit pictures or voices, so the faction looks and sounds like
+the one whose rules it uses. The look in the pictures here comes from files you build yourself from your own copy of
+the source mod ([dow4-factions, Art](https://github.com/narfman0/dow4-factions#art)).
 
 ## Better models, if you own Battlesector
 

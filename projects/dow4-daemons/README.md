@@ -5,7 +5,7 @@
 A faction pack for [DoW4 Factions](https://github.com/narfman0/dow4-factions): **Chaos Daemons** as its own entry in the
 skirmish lobby, playing on the Orks rules. Single-player skirmish only.
 
-**Status:** experimental. It loads, shows its own models, and its AI plays whole matches; nobody has played it by hand yet. See [State on 2026-12-25](#state-on-2026-12-25).
+**Status:** experimental. It loads, shows its own models, and its AI plays whole matches; nobody has played it by hand yet. Its models have normal, metal, glow and occlusion maps since 0.2.0. See [State on 2026-12-25](#state-on-2026-12-25).
 
 <!-- base -->
 ![Chaos Daemons: units and buildings in the game](docs/base.jpg)
@@ -70,9 +70,9 @@ skirmish lobby, playing on the Orks rules. Single-player skirmish only.
 ## Screenshots
 
 <!-- shots -->
-![Chaos Daemons in a match between AI players](docs/match.jpg)
+![Chaos Daemons fighting Orks in a test run](docs/match.jpg)
 
-*A match between AI players. The picture at the top is a test run that places the faction's units and buildings on the map at once; the ones below are from the same kind of run.*
+*All pictures are from test runs that place the faction's units and buildings on the map at once; in the one above Orks were put next to them.*
 
 ### Unit pictures
 
@@ -84,6 +84,7 @@ skirmish lobby, playing on the Orks rules. Single-player skirmish only.
 | ![Bloodletters](docs/units/bloodletter.jpg)<br>Bloodletters | ![Furies](docs/units/fury.jpg)<br>Furies | ![Flesh Hounds](docs/units/flesh_hound.jpg)<br>Flesh Hounds |
 | ![Alpha Flesh Hound](docs/units/alpha_hound.jpg)<br>Alpha Flesh Hound | ![Fiends](docs/units/fiend.jpg)<br>Fiends | ![Lost Soul](docs/units/lost_soul.jpg)<br>Lost Soul |
 | ![Blight Drone](docs/units/blight_drone.jpg)<br>Blight Drone | ![Blood Slaughterer](docs/units/slaughterer.jpg)<br>Blood Slaughterer | ![Brass Scorpion](docs/units/brass_scorpion.jpg)<br>Brass Scorpion |
+| ![Soul Grinder](docs/units/soul_grinder.jpg)<br>Soul Grinder | ![Plaguebearers](docs/units/plaguebearer.jpg)<br>Plaguebearers | ![Daemonettes](docs/units/daemonette.jpg)<br>Daemonettes |
 
 ### Building pictures
 
@@ -93,13 +94,11 @@ skirmish lobby, playing on the Orks rules. Single-player skirmish only.
 | ![Warp Arch](docs/buildings/bld_warpgate.jpg)<br>Warp Arch | ![Eye of Terror](docs/buildings/bld_eye.jpg)<br>Eye of Terror | ![Ritual Circle](docs/buildings/bld_circle.jpg)<br>Ritual Circle |
 | ![Obelisk Rows](docs/buildings/bld_obelisks.jpg)<br>Obelisk Rows | ![Warp Beacon](docs/buildings/bld_listening_post.jpg)<br>Warp Beacon | ![Claw Obelisk](docs/buildings/bld_turret.jpg)<br>Claw Obelisk |
 | ![Warp Conduit](docs/buildings/bld_icon.jpg)<br>Warp Conduit |  |  |
-
-No usable picture yet: Soul Grinder, Plaguebearers, Daemonettes.
 <!-- /shots -->
 
 ## State on 2026-12-25
 
-- **Models:** 30 of 33 shown in the last showcase run (never drawn: `bld_gateway`, `daemonette`).
+- **Models:** 31 of 33 shown in the last showcase run (never drawn: `bld_gateway`).
 - **Skirmish AI:** last test match **won** (the pack on VeryHard with two stock allies against three VeryEasy opponents, one map, about ten minutes): 28 structures, 3 production buildings, 4 upgrade stages, 15 units of 4 kinds.
 - **Resource:** **Warp Favour** (in the Ork meter's slot; its levels work as the Ork meter's do). Earned from enemies killed and from the pack's own losses: per kill 0.09 a model, 0.6 a vehicle, 0.6 a building, 0.2 a manned building, 1.2 a hero; per loss 0.09 a model, 0.6 a vehicle, 1.2 a hero. The donor's own income is off for this faction. The numbers live in `pack/pack.json` (`resource`) and nowhere else. They were scaled so the faction lands where its donor does after ten minutes; the last check match ended at 40 of 70. One match is a range check, not proof of balance.
 - **Lobby number:** `value` in `pack/pack.json` is a wish. The plugin hands the numbers out when the game starts and moves the faction to a free one if another mod holds it.
@@ -115,9 +114,15 @@ Open:
 
 ## Install
 
-1. Install the DoW4 Factions plugin (see its README).
-2. Copy this repository's `pack/` folder to `BepInEx/plugins/DoW4Factions/packs/dae/`.
+1. Install the **DoW4 BepInEx Pack** from Nexus Mods and start the game once.
+2. Download `DoW4Daemons-<version>.zip` from this repository's Releases page and unpack it into the game folder, next to
+   `DawnOfWar4.exe`. It holds the shared plugin and this pack (`BepInEx/plugins/DoW4Factions/packs/dae/`). The zips of
+   several factions go over each other.
 3. Pick **Chaos Daemons** in the skirmish lobby's faction list.
+
+The download is code and tables only: it brings no models, unit pictures or voices, so the faction looks and sounds like
+the one whose rules it uses. The look in the pictures here comes from files you build yourself from your own copy of
+the source mod ([dow4-factions, Art](https://github.com/narfman0/dow4-factions#art)).
 
 ## Better models, if you own Battlesector
 

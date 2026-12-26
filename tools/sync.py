@@ -8,12 +8,15 @@ Sources (read only, never changed):
     patterns -> projects/<name>/
 
 What goes where:
-  - public (this repo): guide sections, and project files that are tracked in a repo that is
-    PUBLIC on GitHub (asked through gh; already published there) or match REVIEWED
+  - public (this repo): everything written, also about unreleased projects and other games. Only
+    notes: never a game's own files, models, textures or sounds. A project's private/ folder is
+    published here as research/
   - private (../dow4-notes-private): guide sections whose title ends in "(private)", guide files
-    listed in the private repo's hold.txt, and every other project file
-The private repo's withhold.txt lists words that must not appear in what is published here from
-the guide or from REVIEWED files; a match stops the run before anything is committed.
+    listed in the private repo's hold.txt, and project files that contain a word from withhold.txt
+    and are not already published in a repo that is PUBLIC on GitHub (asked through gh)
+The private repo's withhold.txt lists words that must not be published from here (home network,
+a project that asks not to be linked). In the guide a match stops the run before anything is
+committed; a project file with a match goes to the private repo and is named in the output.
 
 Everything under guide/ and projects/ (both repos) is rewritten on each run; edit the source, then
 rerun.  Usage: tools/sync.py   (then commit and push both repos)
@@ -29,8 +32,6 @@ WORK = HOME / "workspace"
 TEXT = {".md", ".tsv", ".txt", ".json"}
 # written notes that sit in git-ignored output folders
 EXTRA = ("out/*/README.md", "out/*/report.md", "dumps/*/NOTE.txt")
-# untracked files read and judged fine to publish
-REVIEWED = ("dow4-tyranids/out/ua-survey/report.md", "dow4-mods/dumps/build-27447005/NOTE.txt")
 
 def tilde(p): return "~/" + str(Path(p).relative_to(HOME))
 
@@ -62,7 +63,7 @@ def main():
     withhold = [re.compile(l, re.I) for l in lines(PRIV / "withhold.txt")]
     hold = set(lines(PRIV / "hold.txt"))
     rows = {ROOT: [], PRIV: []}
-    checked, repos = [], []
+    checked, repos, kept = [], [], []
     for base in (ROOT, PRIV):
         for d in ("guide", "projects"):
             shutil.rmtree(base / d, ignore_errors=True)
@@ -115,11 +116,14 @@ def main():
             if not f.is_file() or f.suffix not in TEXT:
                 continue
             rel = f.relative_to(repo)
-            reviewed = f"{repo.name}/{rel}" in REVIEWED
-            base = ROOT if (str(rel) in tracked or reviewed) else PRIV
             raw = f.read_text()
-            write(base, Path("projects") / repo.name / rel, (header(f) + raw) if f.suffix == ".md" else raw, f,
-                  check=reviewed)
+            hit = None if str(rel) in tracked else next((rx.pattern for rx in withhold if rx.search(raw)), None)
+            base = PRIV if hit else ROOT
+            if hit:
+                kept.append(f"{repo.name}/{rel} (/{hit}/)")
+            elif rel.parts[0] == "private":
+                rel = Path("research", *rel.parts[1:])
+            write(base, Path("projects") / repo.name / rel, (header(f) + raw) if f.suffix == ".md" else raw, f)
             got[base] += 1
         head = git(repo, "log", "-1", "--format=%h %s")
         repos.append((repo.name, remote or "no remote", head[:70] or "no commits", got[ROOT], got[PRIV]))
@@ -148,6 +152,8 @@ def main():
         (base / "SOURCES.md").write_text("".join(out))
     for base, name in ((ROOT, "public"), (PRIV, "private")):
         print(f"{name}: {len(rows[base])} files, {sum(x[2] for x in rows[base]):,} bytes, {nsec[base]} guide sections")
+    for k in kept:
+        print("kept private:", k)
 
 if __name__ == "__main__":
     main()

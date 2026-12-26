@@ -152,10 +152,12 @@
   Identifier` = the twin id (`bdg_tyr_*`); cover reports `RuntimeEntityId<n>`
   (use the prefab name). Phases swap GameObjects (`_preview`, `_buildup`,
   `_idle`). AutoPlay's spawns.tsv logs the action's pre-translation id.
-- Never patch hot `FactionExtensions` helpers (AsFlag etc.) for the whole run:
-  with them patched, direct `Start_Scenario` crashes natively at battle start.
-  Patch them on `PlayerSlotViewModel.AssignGameSetupSlot` and unpatch in the
-  SetupBattle prefix.
+- Of the `FactionExtensions` helpers patch only `AsFlag`, `FactionNameLocaKey` and `Icon`, on
+  `PlayerSlotViewModel.AssignGameSetupSlot`, and unpatch them in the SetupBattle prefix. The others
+  (`GetFactionDefaultSubfaction`, `...UnitCardSubfaction`, `GetFactionDefaultColor`, `HasResourceType`,
+  `GetShortcutName`, `IngameHUDAtlasIconPrefix`) begin with short jumps inside the bytes a detour
+  overwrites, so the next caller crashes natively (`PrewarmPoolsTask` while a battle loads);
+  `ShowBuildButton` shares its address with ~1100 methods. The lobby rows need none of them.
 - Testing: the user wants SHORT checks (~5 min) that cover everything at
   once, not long AI team games, and not one game run per change: once a
   code path is proven, batch the remaining edits (data tables, more packs,
@@ -226,7 +228,7 @@
 - A new lobby faction (works, `plugin/Faction7.cs`): postfix
   `BattleSlotConfig.GetAvailableFactionsAsList` to add `(Faction)7`; prefix
   `FactionExtensions.AsFlag` (return Ork's flag), `FactionNameLocaKey`,
-  `Icon`, and map 7 -> Ork in the other helpers; lobby label key
+  `Icon`, and no other helper (see the `FactionExtensions` rule above); lobby label key
   `FactionNameLocaKey`, icon `CampaignSpriteAtlas$$Icon_Campaign_<ToString()>`
   (= `..._7`). `GameSetupSlot.SwitchFaction(7)` works, slots stay ready; the
   `Game.SetupBattle` prefix turns 7 into Ork before the battle exists.

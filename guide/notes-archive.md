@@ -3,13 +3,11 @@
 # Notes archive
 
 `~/workspace/dow4-notes` (public, GitHub `narfman0/dow4-notes`) collects this skill and every
-`dow4-*` repo's README/notes; `~/workspace/dow4-notes-private` (never GitHub) takes what must
-not be published. `tools/sync.py` in the public one fills both: a skill section whose title ends
-in `(private)`, guide files listed in the private repo's `hold.txt`, and project files not tracked in a repo that is PUBLIC on GitHub, go to
-the private repo; the run
-fails if a word from the private repo's `withhold.txt` shows up in the public guide. After adding
-findings here or in a project's `notes/`, run it, then commit and push both. Write anything
-unpublishable in the `(private)` section at the end of this file, never in the other sections.
+`dow4-*` project's README/notes with `tools/sync.py`: run it after adding findings, then commit and push.
+User's rule: ALL written info goes public, also about unreleased projects and other games; only copyrighted
+material (a game's files, models, textures, sounds, pictures of them) stays out. Do not hold a note back
+because of its subject. `~/workspace/dow4-notes-private` (never GitHub) takes only what `withhold.txt` (home
+network, a project that asks not to be linked), `hold.txt` or a `(private)` section title names.
 
 Where the user wants written findings: general findings about the game go in
 `~/workspace/dow4-factions/docs/` (`native-faction.md`, `modkit.md`; probe code in its `spikes/`);

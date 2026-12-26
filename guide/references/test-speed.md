@@ -17,8 +17,9 @@ AutoPlay request fields `"fast"` / `"speed"`.
   ~140 s to the battle on a first run, game speed 5 really 2.0-1.7x late in a match. It needs nothing from
   9900x, so it runs BESIDE a 9900x queue: two machines halve a batch, and a fix can be tried the minute it
   compiles instead of waiting for the host.
-- Anything judged by EYE (showcase photos, HUD art, screenshots for a README, model looks): 9900x,
-  `showcase.sh` / `matchrun.sh`. The sandbox is 720p, low settings, no window.
+- Anything judged by EYE (showcase photos, screenshots for a README, model looks): the sandbox too, with
+  `PICTURE="1920x1080 medium"` in front of `boxmatch.sh` / `release_test.sh` (default is 720p, low). 9900x
+  (`showcase.sh` / `matchrun.sh`), when it is up, for the SpaceMarine and AdeptusMechanicus HUD.
 - `boxmatch.sh` installs only the pack under test from local disk (packs stay in the sandbox and are rsynced:
   seconds), picks the slot by donor (OrkTest: Ork 1, AdeptusMechanicus 2, SpaceMarine 3), starts the isolated
   Steam when none runs and refuses when a Steam with a network runs. `PACKS_FROM=<snapshot dir>` takes packs from
@@ -30,8 +31,9 @@ AutoPlay request fields `"fast"` / `"speed"`.
   logs were lost that way).
 - One sandbox = one run at a time; `boxmatch.sh` waits for a running one. Queue several with this skill's
   `scripts/box_queue.sh <checkout> <prefix> <pack id>...` (`background=true` + notify; one digest per pack).
-  Never slip a single `boxmatch.sh` in beside a running queue: both see the sandbox free in the seconds between
-  two matches and install over each other. Add the pack to the next queue or use the other machine.
+  `boxmatch.sh` and `release_test.sh` take their turn through `tools/box_wait.sh` (look and claim in one step under
+  `flock`), so several callers, other sessions included, can wait at once; a script that launches the sandbox any
+  other way must call `box_wait` first or two runs install over each other. Order between waiters is not kept.
 - Do not edit a script a queue is running (bash reads it as it goes): leave a worktree's `tools/` alone while a
   queue started from it runs, and merge it afterwards.
 - AutoPlay is installed from `dow4-mods/build/AutoPlay` at the start of EVERY run on either machine (`autorun.sh`

@@ -9,7 +9,7 @@ checked before every launch: no other session's run on either machine, `9900x` a
 playable afterwards (plugins removed, his settings restored), and `9900x` is his screen (short runs).
 
 Any Dawn of War IV question about mods, maps, scenarios, player counts, game
-files or the mod scene.
+files or the mod scene. Scripted missions, campaigns: read `references/campaigns.md`.
 
 Goal the user is working toward: new 6-player skirmish maps designed so they
 can grow to 8 players, plus general mods.
