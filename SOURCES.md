@@ -1,6 +1,6 @@
 # Sources
 
-Written by `tools/sync.py` on 2026-12-25. 55 files, 633,619 bytes.
+Written by `tools/sync.py` on 2026-12-25. 55 files, 633,931 bytes.
 
 ## Project repos at sync time
 
@@ -10,7 +10,7 @@ Written by `tools/sync.py` on 2026-12-25. 55 files, 633,619 bytes.
 | `dow4-daemons` | git@github.com:narfman0/dow4-daemons.git | 7e26a5d README: base, match and one picture per unit and building, pic | 1 |
 | `dow4-dark-eldar` | git@github.com:narfman0/dow4-dark-eldar.git | c1ae631 README: base, match and one picture per unit and building, pic | 1 |
 | `dow4-eldar` | git@github.com:narfman0/dow4-eldar.git | d34098e README: base, match and one picture per unit and building, pic | 1 |
-| `dow4-factions` | git@github.com:narfman0/dow4-factions.git | 9682ee0 README: the eight factions in pictures; tools/readme_shots.py  | 11 |
+| `dow4-factions` | git@github.com:narfman0/dow4-factions.git | 1bc0379 README: status brought up to date (eight factions, own resourc | 11 |
 | `dow4-inquisition` | git@github.com:narfman0/dow4-inquisition.git | ebcbc28 README: base, match and one picture per unit and building, pic | 1 |
 | `dow4-map-editor` | git@github.com:narfman0/dow4-map-editor.git | 8607b4c Its own repository: layout, build and package scripts, README | 1 |
 | `dow4-mods` | git@github.com:narfman0/dow4-custom-maps.git | 1dd1f26 AutoPlay: the fast start's late lobby rows are not an offline  | 2 |
@@ -49,7 +49,7 @@ Written by `tools/sync.py` on 2026-12-25. 55 files, 633,619 bytes.
 | `projects/dow4-daemons/README.md` | `~/workspace/dow4-daemons/README.md` | 8,281 |
 | `projects/dow4-dark-eldar/README.md` | `~/workspace/dow4-dark-eldar/README.md` | 7,492 |
 | `projects/dow4-eldar/README.md` | `~/workspace/dow4-eldar/README.md` | 7,499 |
-| `projects/dow4-factions/README.md` | `~/workspace/dow4-factions/README.md` | 35,118 |
+| `projects/dow4-factions/README.md` | `~/workspace/dow4-factions/README.md` | 35,430 |
 | `projects/dow4-factions/docs/ai-ids.md` | `~/workspace/dow4-factions/docs/ai-ids.md` | 33,295 |
 | `projects/dow4-factions/docs/dow-study.md` | `~/workspace/dow4-factions/docs/dow-study.md` | 6,410 |
 | `projects/dow4-factions/docs/faction-plan.md` | `~/workspace/dow4-factions/docs/faction-plan.md` | 8,779 |
