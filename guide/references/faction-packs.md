@@ -45,6 +45,11 @@ For the Ultimate Apocalypse races DoW4 lacks, after Tyranids. Read with
   with `docs/match.jpg` and `docs/models.jpg` (in-game captures are fine in git, source art is not). Pack
   READMEs are hand-edited since generation: do NOT rerun `tools/pack_readme.py` over them (it drops the
   "Better models" and state sections).
+- GAME PC DOWN since 2026-12-25 17:50 (needs a repair by hand; treat as gone until the user says it is back).
+  All testing is `tools/boxmatch.sh` on `ai` meanwhile: no looks, no screenshots worth showing. It went away
+  mid-run with the test plugin and config on it: the FIRST step when it is back, before anyone starts the
+  game there, is `dow4-factions/tools/host_restore.sh` (a pending AutoPlay request would drive the game).
+  Do not leave a watcher polling for it; do not report "waiting for 9900x" as progress.
 - HUD tint shift (`Hud.GameArt`): only images whose sprite texture starts `sactx-` (the game's atlases), is
   named in the pack's `hud.sprites`, or is the plugin's own; a sprite-less panel only inside the donor's own
   HUD object. So another mod's element keeps its colour. Cannot tell a mod element that reuses a game sprite.

@@ -1,6 +1,6 @@
 # Sources
 
-Written by `tools/sync.py` on 2026-12-25. 55 files, 611,884 bytes.
+Written by `tools/sync.py` on 2026-12-25. 55 files, 612,873 bytes.
 
 ## Project repos at sync time
 
@@ -10,7 +10,7 @@ Written by `tools/sync.py` on 2026-12-25. 55 files, 611,884 bytes.
 | `dow4-daemons` | git@github.com:narfman0/dow4-daemons.git | c030901 README: state on 2026-12-25 (resource, AI match, showcase, two | 1 |
 | `dow4-dark-eldar` | git@github.com:narfman0/dow4-dark-eldar.git | a9bdbd6 README: state on 2026-12-25 (resource, AI match, showcase, two | 1 |
 | `dow4-eldar` | git@github.com:narfman0/dow4-eldar.git | 6b2a7f5 README: state on 2026-12-25 (resource, AI match, showcase, two | 1 |
-| `dow4-factions` | git@github.com:narfman0/dow4-factions.git | da9193c HUD tint shift only on the game's own pictures (another mod's  | 11 |
+| `dow4-factions` | git@github.com:narfman0/dow4-factions.git | bd3e2c3 tools/host_restore.sh: put the game host back after a test run | 11 |
 | `dow4-inquisition` | git@github.com:narfman0/dow4-inquisition.git | a891755 README: state on 2026-12-25 (resource, AI match, showcase, two | 1 |
 | `dow4-map-editor` | git@github.com:narfman0/dow4-map-editor.git | 8607b4c Its own repository: layout, build and package scripts, README | 1 |
 | `dow4-mods` | git@github.com:narfman0/dow4-custom-maps.git | 1dd1f26 AutoPlay: the fast start's late lobby rows are not an offline  | 2 |
@@ -40,7 +40,7 @@ Written by `tools/sync.py` on 2026-12-25. 55 files, 611,884 bytes.
 | `guide/adding-player-slots.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Adding player slots (8-player Labyrinth works)"` | 6,772 |
 | `guide/multiplayer-constraint.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Multiplayer constraint"` | 1,525 |
 | `guide/references/battlesector.md` | `~/.hermes/skills/software-development/dow4-modding/references/battlesector.md` | 4,240 |
-| `guide/references/faction-packs.md` | `~/.hermes/skills/software-development/dow4-modding/references/faction-packs.md` | 46,043 |
+| `guide/references/faction-packs.md` | `~/.hermes/skills/software-development/dow4-modding/references/faction-packs.md` | 46,562 |
 | `guide/references/map-editor.md` | `~/.hermes/skills/software-development/dow4-modding/references/map-editor.md` | 5,303 |
 | `guide/references/test-speed.md` | `~/.hermes/skills/software-development/dow4-modding/references/test-speed.md` | 10,473 |
 | `projects/dow4-chaos/README.md` | `~/workspace/dow4-chaos/README.md` | 5,943 |
@@ -59,7 +59,7 @@ Written by `tools/sync.py` on 2026-12-25. 55 files, 611,884 bytes.
 | `projects/dow4-factions/docs/parity-plan.md` | `~/workspace/dow4-factions/docs/parity-plan.md` | 6,954 |
 | `projects/dow4-factions/docs/requests.md` | `~/workspace/dow4-factions/docs/requests.md` | 56,603 |
 | `projects/dow4-factions/docs/resources.md` | `~/workspace/dow4-factions/docs/resources.md` | 22,701 |
-| `projects/dow4-factions/docs/status.md` | `~/workspace/dow4-factions/docs/status.md` | 5,164 |
+| `projects/dow4-factions/docs/status.md` | `~/workspace/dow4-factions/docs/status.md` | 5,634 |
 | `projects/dow4-inquisition/README.md` | `~/workspace/dow4-inquisition/README.md` | 5,119 |
 | `projects/dow4-map-editor/README.md` | `~/workspace/dow4-map-editor/README.md` | 5,420 |
 | `projects/dow4-mods/README.md` | `~/workspace/dow4-mods/README.md` | 13,675 |
