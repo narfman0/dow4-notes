@@ -12,7 +12,8 @@ What goes where:
     notes: never a game's own files, models, textures or sounds. A project's private/ folder is
     published here as research/
   - private (../dow4-notes-private): guide sections whose title ends in "(private)", guide files
-    listed in the private repo's hold.txt, and project files that contain a word from withhold.txt
+    listed in the private repo's hold.txt (a line projects/<name>/ there holds a whole project), and
+    project files that contain a word from withhold.txt
     and are not already published in a repo that is PUBLIC on GitHub (asked through gh)
 The private repo's withhold.txt lists words that must not be published from here (home network,
 a project that asks not to be linked). In the guide a match stops the run before anything is
@@ -118,6 +119,8 @@ def main():
             rel = f.relative_to(repo)
             raw = f.read_text()
             hit = None if str(rel) in tracked else next((rx.pattern for rx in withhold if rx.search(raw)), None)
+            if f"projects/{repo.name}/" in hold:
+                hit = "hold.txt"
             base = PRIV if hit else ROOT
             if hit:
                 kept.append(f"{repo.name}/{rel} (/{hit}/)")

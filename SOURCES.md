@@ -1,6 +1,6 @@
 # Sources
 
-Written by `tools/sync.py` on 2026-12-26. 62 files, 678,458 bytes.
+Written by `tools/sync.py` on 2026-12-26. 60 files, 685,115 bytes.
 
 ## Project repos at sync time
 
@@ -24,7 +24,7 @@ Written by `tools/sync.py` on 2026-12-26. 62 files, 678,458 bytes.
 | File here | Source | Bytes |
 |---|---|---|
 | `guide/when-to-use.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "When to Use"` | 951 |
-| `guide/notes-archive.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Notes archive"` | 1,228 |
+| `guide/notes-archive.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Notes archive"` | 1,367 |
 | `guide/where-the-game-is.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Where the game is"` | 1,368 |
 | `guide/engine-facts.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Engine facts"` | 5,083 |
 | `guide/factions-and-units.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Factions and units (probed Patch 2)"` | 19,545 |
@@ -42,6 +42,7 @@ Written by `tools/sync.py` on 2026-12-26. 62 files, 678,458 bytes.
 | `guide/multiplayer-constraint.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Multiplayer constraint"` | 1,525 |
 | `guide/references/art-sources.md` | `~/.hermes/skills/software-development/dow4-modding/references/art-sources.md` | 2,665 |
 | `guide/references/battlesector.md` | `~/.hermes/skills/software-development/dow4-modding/references/battlesector.md` | 4,240 |
+| `guide/references/campaigns.md` | `~/.hermes/skills/software-development/dow4-modding/references/campaigns.md` | 12,503 |
 | `guide/references/faction-packs.md` | `~/.hermes/skills/software-development/dow4-modding/references/faction-packs.md` | 52,034 |
 | `guide/references/map-editor.md` | `~/.hermes/skills/software-development/dow4-modding/references/map-editor.md` | 5,303 |
 | `guide/references/test-speed.md` | `~/.hermes/skills/software-development/dow4-modding/references/test-speed.md` | 10,699 |

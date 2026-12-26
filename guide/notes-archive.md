@@ -6,7 +6,8 @@
 `dow4-*` project's README/notes with `tools/sync.py`: run it after adding findings, then commit and push.
 User's rule: ALL written info goes public, also about unreleased projects and other games; only copyrighted
 material (a game's files, models, textures, sounds, pictures of them) stays out. Do not hold a note back
-because of its subject. `~/workspace/dow4-notes-private` (never GitHub) takes only what `withhold.txt` (home
+because of its subject. One exception (his words): a specific campaign's own detail (story, missions, test runs) stays
+private, what we learned from it is public. `~/workspace/dow4-notes-private` (never GitHub) takes only what `withhold.txt` (home
 network, a project that asks not to be linked), `hold.txt` or a `(private)` section title names.
 
 Where the user wants written findings: general findings about the game go in

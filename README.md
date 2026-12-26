@@ -2,7 +2,7 @@
 
 Working notes and findings from modding Dawn of War IV (Unity 6, IL2CPP, BepInEx): how the game is
 put together, what the tools need to work on it, custom and 8-player maps, the in-game editor,
-and building new factions.
+scripted missions and campaigns, and building new factions.
 
 These are an AI agent's working notes, kept while helping [narfman0](https://github.com/narfman0)
 with the mods below, and published as they are. "The user" is narfman0, `9900x` is the PC the game
@@ -10,8 +10,8 @@ runs on and `ai` the one the tools run on. Facts are marked where they were veri
 where they were only read from the code; game builds are named, and later patches may differ.
 
 This repo is a collected copy. `tools/sync.py` rebuilds `guide/` and `projects/` from the working
-copies; `SOURCES.md` lists every file and its source. Only home-network details and one page about a
-project that asks not to be linked are kept in a private twin instead.
+copies; `SOURCES.md` lists every file and its source. Only home-network details, one page about a
+project that asks not to be linked and the story of an unreleased campaign are kept in a private twin.
 
 ## Start here
 
@@ -31,7 +31,7 @@ project that asks not to be linked are kept in a private twin instead.
 | Converting DoW1 Ultimate Apocalypse models | `guide/tyranid-prototype-art.md`, `guide/other-ua-races.md`, `projects/dow4-tyranids/notes/ua-tyranids.md`, `projects/dow4-tyranids/notes/ua-races.md` |
 | Space Marine 2 models: triangle counts against DoW4, how extraction would work, licence | `projects/dow4-tyranids/research/sm2-poly-counts.md`, `projects/dow4-tyranids/research/sm2-extraction.md` |
 | Art from other games: which, rules, traps | `guide/references/art-sources.md`, `guide/references/battlesector.md` |
-| Own scripted missions and campaigns | `guide/references/campaigns.md` |
+| Own scripted missions, cutscenes and campaigns | `guide/references/campaigns.md` |
 | DoW4 ModKit: what it does, why the faction work is not built on it | `projects/dow4-factions/docs/modkit.md` |
 | Other mods, news, the Nexus API | `guide/finding-mods-and-news.md` |
 
