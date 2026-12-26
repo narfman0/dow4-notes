@@ -7,6 +7,10 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 
 **Status:** experimental. It loads, shows its own models, and its AI plays whole matches; nobody has played it by hand yet. See [State on 2026-12-25](#state-on-2026-12-25).
 
+<!-- base -->
+![Eldar: units and buildings in the game](docs/base.jpg)
+<!-- /base -->
+
 ## Commanders
 
 | Commander | Rules of | |
@@ -58,13 +62,39 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 | Shuriken Platform | `bdg_spm_turretsmall*` |
 | Brightlance Platform | `bdg_spm_turretlarge*` |
 
+## Screenshots
+
+<!-- shots -->
+![Eldar in a match between AI players](docs/match.jpg)
+
+*A match between AI players. The picture at the top is a test run that places the faction's units and buildings on the map at once; the ones below are from the same kind of run.*
+
+### Unit pictures
+
+| | | |
+|---|---|---|
+| ![Farseer](docs/units/farseer.jpg)<br>Farseer | ![Autarch](docs/units/autarch.jpg)<br>Autarch | ![Warlock](docs/units/warlock.jpg)<br>Warlock |
+| ![Avatar of Khaine](docs/units/avatar.jpg)<br>Avatar of Khaine | ![Phoenix Lord](docs/units/phoenix_lord.jpg)<br>Phoenix Lord | ![Rangers](docs/units/ranger.jpg)<br>Rangers |
+| ![Guardian Defenders](docs/units/guardian.jpg)<br>Guardian Defenders | ![Storm Guardians](docs/units/storm_guardian.jpg)<br>Storm Guardians | ![Howling Banshees](docs/units/banshee.jpg)<br>Howling Banshees |
+| ![Swooping Hawks](docs/units/swooping_hawk.jpg)<br>Swooping Hawks | ![Striking Scorpions](docs/units/scorpion.jpg)<br>Striking Scorpions | ![Dark Reapers](docs/units/dark_reaper.jpg)<br>Dark Reapers |
+| ![Fire Dragons](docs/units/fire_dragon.jpg)<br>Fire Dragons | ![Jetbike Squadron](docs/units/jetbike.jpg)<br>Jetbike Squadron | ![War Walker](docs/units/war_walker.jpg)<br>War Walker |
+| ![Wraithlord](docs/units/wraithlord.jpg)<br>Wraithlord | ![Wave Serpent](docs/units/wave_serpent.jpg)<br>Wave Serpent | ![Falcon](docs/units/falcon.jpg)<br>Falcon |
+| ![Fire Prism](docs/units/fire_prism.jpg)<br>Fire Prism |  |  |
+
+### Building pictures
+
+| | | |
+|---|---|---|
+| ![Webway Assembly](docs/buildings/bld_hq.jpg)<br>Webway Assembly | ![Aspect Portal](docs/buildings/bld_aspect_portal.jpg)<br>Aspect Portal | ![Support Portal](docs/buildings/bld_support_portal_2.jpg)<br>Support Portal |
+| ![Vaul Portal](docs/buildings/bld_vaul_portal.jpg)<br>Vaul Portal | ![Soul Shrine](docs/buildings/bld_soul_shrine.jpg)<br>Soul Shrine | ![Webway Gate](docs/buildings/bld_webway_gate.jpg)<br>Webway Gate |
+| ![Webway Portal](docs/buildings/bld_webway_portal.jpg)<br>Webway Portal | ![Listening Shrine](docs/buildings/bld_listening_post.jpg)<br>Listening Shrine | ![Listening Shrine (fully upgraded)](docs/buildings/bld_listening_post_3.jpg)<br>Listening Shrine (fully upgraded) |
+| ![Plasma Generator](docs/buildings/bld_generator.jpg)<br>Plasma Generator | ![Power Node](docs/buildings/bld_power_node.jpg)<br>Power Node | ![Shuriken Platform](docs/buildings/bld_platform.jpg)<br>Shuriken Platform |
+| ![Brightlance Platform](docs/buildings/bld_platform_heavy.jpg)<br>Brightlance Platform |  |  |
+
+No usable picture yet: Wraithguard.
+<!-- /shots -->
+
 ## State on 2026-12-25
-
-![An AI match](docs/match.jpg)
-
-![Showcase photos of the models](docs/models.jpg)
-
-*In-game captures: an AI match, and the first page of showcase photos (every model spawned and photographed by an automatic camera, so some tiles are badly framed).*
 
 - **Models:** 40 of 40 shown in the last showcase run.
 - **Skirmish AI:** last test match **won** (the pack on VeryHard with two stock allies against three VeryEasy opponents, one map, about ten minutes): 16 structures, 3 production buildings, 2 upgrade stages, 8 units of 5 kinds.
@@ -88,7 +118,7 @@ Open:
 ## What is in this repository
 
 Data tables only: identifiers, donor links, names and numbers (`pack/*.json`), MIT licence. No models,
-pictures or audio are included or distributed (the two screenshots in `docs/` are captures of the running game). `mapping.json` and `voices.json` describe which model and
+pictures or audio are included or distributed (the screenshots in `docs/` are captures of the running game). `mapping.json` and `voices.json` describe which model and
 voice set go with which unit; the files themselves are built locally with the DoW4 Factions tools from art
 you already have and stay on your machine.
 

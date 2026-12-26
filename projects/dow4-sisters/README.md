@@ -7,6 +7,10 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 
 **Status:** experimental. It loads, shows its own models, and its AI plays whole matches; nobody has played it by hand yet. See [State on 2026-12-25](#state-on-2026-12-25).
 
+<!-- base -->
+![Sisters of Battle: units and buildings in the game](docs/base.jpg)
+<!-- /base -->
+
 ## Commanders
 
 | Commander | Rules of | |
@@ -57,13 +61,38 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 | Inferno Turret | `bdg_spm_turretsmall*` |
 | Heavy Flamer Emplacement | `bdg_spm_turretlarge*` |
 
+## Screenshots
+
+<!-- shots -->
+![Sisters of Battle in a match between AI players](docs/match.jpg)
+
+*A match between AI players. The picture at the top is a test run that places the faction's units and buildings on the map at once; the ones below are from the same kind of run.*
+
+### Unit pictures
+
+| | | |
+|---|---|---|
+| ![Canoness](docs/units/canoness.jpg)<br>Canoness | ![Living Saint](docs/units/living_saint.jpg)<br>Living Saint | ![Palatine](docs/units/palatine.jpg)<br>Palatine |
+| ![Archangel](docs/units/arch_angel.jpg)<br>Archangel | ![Dominion Squad](docs/units/dominion.jpg)<br>Dominion Squad | ![Battle Sister Squad](docs/units/battle_sister.jpg)<br>Battle Sister Squad |
+| ![Sister Superior](docs/units/superior.jpg)<br>Sister Superior | ![Flamer Sisters](docs/units/flamer_sister.jpg)<br>Flamer Sisters | ![Celestian Squad](docs/units/celestian.jpg)<br>Celestian Squad |
+| ![Seraphim Squad](docs/units/seraphim_superior.jpg)<br>Seraphim Squad | ![Sisters Repentia](docs/units/repentia.jpg)<br>Sisters Repentia | ![Repentia Mistress](docs/units/mistress.jpg)<br>Repentia Mistress |
+| ![Heavy Bolter Retributors](docs/units/retributor.jpg)<br>Heavy Bolter Retributors | ![Melta Retributors](docs/units/melta_retributor.jpg)<br>Melta Retributors | ![Legatines](docs/units/legatine.jpg)<br>Legatines |
+| ![Arco-flagellants](docs/units/arcoflagellant.jpg)<br>Arco-flagellants | ![Penitent Engine](docs/units/penitent_engine.jpg)<br>Penitent Engine | ![Immolator](docs/units/immolator.jpg)<br>Immolator |
+| ![Exorcist](docs/units/exorcist.jpg)<br>Exorcist | ![Incarcerator](docs/units/incarcerator.jpg)<br>Incarcerator |  |
+
+### Building pictures
+
+| | | |
+|---|---|---|
+| ![Ecclesiarchal Chapel](docs/buildings/bld_hq.jpg)<br>Ecclesiarchal Chapel | ![Sororitas Convent](docs/buildings/bld_convent.jpg)<br>Sororitas Convent | ![Mechanised Bay](docs/buildings/bld_mechanised_bay.jpg)<br>Mechanised Bay |
+| ![Holy Reliquary](docs/buildings/bld_reliquary.jpg)<br>Holy Reliquary | ![Sanctuary](docs/buildings/bld_sanctuary.jpg)<br>Sanctuary | ![Shrine of the Saint](docs/buildings/bld_shrine.jpg)<br>Shrine of the Saint |
+| ![Listening Post](docs/buildings/bld_listening_post.jpg)<br>Listening Post | ![Listening Post (fully upgraded)](docs/buildings/bld_listening_post_3.jpg)<br>Listening Post (fully upgraded) | ![Power Node](docs/buildings/bld_power_node.jpg)<br>Power Node |
+| ![Inferno Turret](docs/buildings/bld_turret_small.jpg)<br>Inferno Turret | ![Heavy Flamer Emplacement](docs/buildings/bld_turret_large.jpg)<br>Heavy Flamer Emplacement |  |
+
+No usable picture yet: Confessor, Plasma Generator.
+<!-- /shots -->
+
 ## State on 2026-12-25
-
-![An AI match](docs/match.jpg)
-
-![Showcase photos of the models](docs/models.jpg)
-
-*In-game captures: an AI match, and the first page of showcase photos (every model spawned and photographed by an automatic camera, so some tiles are badly framed).*
 
 - **Models:** 36 of 36 shown in the last showcase run.
 - **Skirmish AI:** last test match **won** (the pack on VeryHard with two stock allies against three VeryEasy opponents, one map, about ten minutes): 27 structures, 3 production buildings, 6 upgrade stages, 9 units of 4 kinds.
@@ -96,7 +125,7 @@ allow copying or reusing its content, so using this is your decision; do not pas
 ## What is in this repository
 
 Data tables (identifiers, donor links, names and numbers, `pack/*.json`) and one script, MIT licence. No models,
-pictures or audio are included or distributed (the two screenshots in `docs/` are captures of the running game). `mapping.json` and `voices.json` describe which model and
+pictures or audio are included or distributed (the screenshots in `docs/` are captures of the running game). `mapping.json` and `voices.json` describe which model and
 voice set go with which unit; the files themselves are built locally with the DoW4 Factions tools from art
 you already have and stay on your machine.
 

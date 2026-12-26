@@ -7,6 +7,10 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 
 **Status:** experimental. It loads, shows its own models, and its AI plays whole matches; nobody has played it by hand yet. See [State on 2026-12-25](#state-on-2026-12-25).
 
+<!-- base -->
+![Chaos Space Marines: units and buildings in the game](docs/base.jpg)
+<!-- /base -->
+
 ## Commanders
 
 | Commander | Rules of | |
@@ -58,13 +62,39 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 | Heavy Bolter Turret | `bdg_spm_turretsmall*` |
 | Hellfire Tower | `bdg_spm_turretlarge*` |
 
+## Screenshots
+
+<!-- shots -->
+![Chaos Space Marines in a match between AI players](docs/match.jpg)
+
+*A match between AI players. The picture at the top is a test run that places the faction's units and buildings on the map at once; the ones below are from the same kind of run.*
+
+### Unit pictures
+
+| | | |
+|---|---|---|
+| ![Chaos Lord](docs/units/lord.jpg)<br>Chaos Lord | ![Sorcerer](docs/units/sorcerer.jpg)<br>Sorcerer | ![Aspiring Champion](docs/units/champion.jpg)<br>Aspiring Champion |
+| ![Daemon Prince](docs/units/daemon_prince.jpg)<br>Daemon Prince | ![Cultists](docs/units/cultist.jpg)<br>Cultists | ![Chaos Space Marines](docs/units/chaos_marine.jpg)<br>Chaos Space Marines |
+| ![Squad champion](docs/units/aspiring_champion.jpg)<br>Squad champion | ![Plague Marines](docs/units/plague_marine.jpg)<br>Plague Marines | ![Khorne Berzerkers](docs/units/berzerker.jpg)<br>Khorne Berzerkers |
+| ![Berzerker champion](docs/units/berzerker_champion.jpg)<br>Berzerker champion | ![Noise Marines](docs/units/noise_marine.jpg)<br>Noise Marines | ![Havocs](docs/units/havoc.jpg)<br>Havocs |
+| ![Possessed Marines](docs/units/possessed.jpg)<br>Possessed Marines | ![Raptors](docs/units/raptor.jpg)<br>Raptors | ![Chaos Terminators](docs/units/terminator.jpg)<br>Chaos Terminators |
+| ![Chaos Bikers](docs/units/biker.jpg)<br>Chaos Bikers | ![Chaos Dreadnought](docs/units/dreadnought.jpg)<br>Chaos Dreadnought | ![Defiler](docs/units/defiler.jpg)<br>Defiler |
+| ![Chaos Predator](docs/units/predator.jpg)<br>Chaos Predator | ![Chaos Land Raider](docs/units/land_raider.jpg)<br>Chaos Land Raider |  |
+
+### Building pictures
+
+| | | |
+|---|---|---|
+| ![Desecrated Stronghold](docs/buildings/bld_hq.jpg)<br>Desecrated Stronghold | ![Chaos Temple](docs/buildings/bld_temple.jpg)<br>Chaos Temple | ![Machine Pit](docs/buildings/bld_machine_pit.jpg)<br>Machine Pit |
+| ![Daemon Pit](docs/buildings/bld_daemon_pit.jpg)<br>Daemon Pit | ![Sacrificial Circle](docs/buildings/bld_circle.jpg)<br>Sacrificial Circle | ![Warp Gate](docs/buildings/bld_warpgate.jpg)<br>Warp Gate |
+| ![Dreadclaw](docs/buildings/bld_dreadclaw.jpg)<br>Dreadclaw | ![Listening Post](docs/buildings/bld_listening_post.jpg)<br>Listening Post | ![Listening Post (fully upgraded)](docs/buildings/bld_listening_post_3.jpg)<br>Listening Post (fully upgraded) |
+| ![Plasma Generator](docs/buildings/bld_generator.jpg)<br>Plasma Generator | ![Power Node](docs/buildings/bld_power_node.jpg)<br>Power Node | ![Heavy Bolter Turret](docs/buildings/bld_turret.jpg)<br>Heavy Bolter Turret |
+| ![Hellfire Tower](docs/buildings/bld_tower.jpg)<br>Hellfire Tower |  |  |
+
+No usable picture yet: Icon Bearer, Chaos Vindicator.
+<!-- /shots -->
+
 ## State on 2026-12-25
-
-![An AI match](docs/match.jpg)
-
-![Showcase photos of the models](docs/models.jpg)
-
-*In-game captures: an AI match, and the first page of showcase photos (every model spawned and photographed by an automatic camera, so some tiles are badly framed).*
 
 - **Models:** 36 of 39 shown in the last showcase run (never drawn: `berzerker_champion`, `noise_champion`, `raptor_champion`).
 - **Skirmish AI:** last test match **won** (the pack on VeryHard with two stock allies against three VeryEasy opponents, one map, about ten minutes): 16 structures, 3 production buildings, 2 upgrade stages, 9 units of 5 kinds.
@@ -99,7 +129,7 @@ allow copying or reusing its content, so using this is your decision; do not pas
 ## What is in this repository
 
 Data tables (identifiers, donor links, names and numbers, `pack/*.json`) and one script, MIT licence. No models,
-pictures or audio are included or distributed (the two screenshots in `docs/` are captures of the running game). `mapping.json` and `voices.json` describe which model and
+pictures or audio are included or distributed (the screenshots in `docs/` are captures of the running game). `mapping.json` and `voices.json` describe which model and
 voice set go with which unit; the files themselves are built locally with the DoW4 Factions tools from art
 you already have and stay on your machine.
 

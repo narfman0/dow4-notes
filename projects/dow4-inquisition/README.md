@@ -7,6 +7,10 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 
 **Status:** experimental. It loads, shows its own models, and its AI plays whole matches; nobody has played it by hand yet. See [State on 2026-12-25](#state-on-2026-12-25).
 
+<!-- base -->
+![Inquisition: units and buildings in the game](docs/base.jpg)
+<!-- /base -->
+
 ## Commanders
 
 | Commander | Rules of | |
@@ -57,13 +61,37 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 | Heavy Bolter Turret | `bdg_spm_turretsmall*` |
 | Inquisitorial Bunker | `bdg_spm_turretlarge*` |
 
+## Screenshots
+
+<!-- shots -->
+![Inquisition in a match between AI players](docs/match.jpg)
+
+*A match between AI players. The picture at the top is a test run that places the faction's units and buildings on the map at once; the ones below are from the same kind of run.*
+
+### Unit pictures
+
+| | | |
+|---|---|---|
+| ![Grand Master](docs/units/grandmaster.jpg)<br>Grand Master | ![Inquisitor Lord](docs/units/inquisitor.jpg)<br>Inquisitor Lord | ![Grey Knight Librarian](docs/units/librarian.jpg)<br>Grey Knight Librarian |
+| ![Brother-Captain](docs/units/chaplain.jpg)<br>Brother-Captain | ![Supreme Grand Master](docs/units/supreme_grand_master.jpg)<br>Supreme Grand Master | ![Inquisitorial Storm Troopers](docs/units/storm_trooper.jpg)<br>Inquisitorial Storm Troopers |
+| ![Grey Knight Squad](docs/units/grey_knight.jpg)<br>Grey Knight Squad | ![Incinerator Squad](docs/units/incinerator.jpg)<br>Incinerator Squad | ![Interceptor Squad](docs/units/interceptor.jpg)<br>Interceptor Squad |
+| ![Purifier Squad](docs/units/purifier.jpg)<br>Purifier Squad | ![Purgation Squad](docs/units/purgation.jpg)<br>Purgation Squad | ![Grey Knight Terminators](docs/units/terminator_psycannon.jpg)<br>Grey Knight Terminators |
+| ![Death Cult Assassins](docs/units/death_cultist.jpg)<br>Death Cult Assassins | ![Acolyte Marksmen](docs/units/marksman.jpg)<br>Acolyte Marksmen | ![Land Speeder Tempests](docs/units/land_speeder.jpg)<br>Land Speeder Tempests |
+| ![Grey Knight Dreadnought](docs/units/dreadnought.jpg)<br>Grey Knight Dreadnought | ![Dreadknight](docs/units/dreadknight.jpg)<br>Dreadknight | ![Predator](docs/units/predator.jpg)<br>Predator |
+
+### Building pictures
+
+| | | |
+|---|---|---|
+| ![Inquisitorial Stronghold](docs/buildings/bld_hq.jpg)<br>Inquisitorial Stronghold | ![Grey Knight Barracks](docs/buildings/bld_barracks.jpg)<br>Grey Knight Barracks | ![Machine Shrine](docs/buildings/bld_machine_shrine.jpg)<br>Machine Shrine |
+| ![Hall of Champions](docs/buildings/bld_hall.jpg)<br>Hall of Champions | ![Librarium](docs/buildings/bld_librarium.jpg)<br>Librarium | ![Teleportarium](docs/buildings/bld_teleporter.jpg)<br>Teleportarium |
+| ![Listening Post](docs/buildings/bld_listening_post.jpg)<br>Listening Post | ![Plasma Generator](docs/buildings/bld_generator.jpg)<br>Plasma Generator | ![Power Node](docs/buildings/bld_powernode.jpg)<br>Power Node |
+| ![Heavy Bolter Turret](docs/buildings/bld_turret.jpg)<br>Heavy Bolter Turret | ![Inquisitorial Bunker](docs/buildings/bld_bunker.jpg)<br>Inquisitorial Bunker |  |
+
+No usable picture yet: Razorback, Land Raider.
+<!-- /shots -->
+
 ## State on 2026-12-25
-
-![An AI match](docs/match.jpg)
-
-![Showcase photos of the models](docs/models.jpg)
-
-*In-game captures: an AI match, and the first page of showcase photos (every model spawned and photographed by an automatic camera, so some tiles are badly framed).*
 
 - **Models:** 33 of 36 shown in the last showcase run (never drawn: `justicar`, `storm_sergeant`, `terminator_justicar`).
 - **Skirmish AI:** last test match **won** (the pack on VeryHard with two stock allies against three VeryEasy opponents, one map, about ten minutes): 22 structures, 3 production buildings, 6 upgrade stages, 7 units of 4 kinds.
@@ -86,7 +114,7 @@ Open:
 ## What is in this repository
 
 Data tables only: identifiers, donor links, names and numbers (`pack/*.json`), MIT licence. No models,
-pictures or audio are included or distributed (the two screenshots in `docs/` are captures of the running game). `mapping.json` and `voices.json` describe which model and
+pictures or audio are included or distributed (the screenshots in `docs/` are captures of the running game). `mapping.json` and `voices.json` describe which model and
 voice set go with which unit; the files themselves are built locally with the DoW4 Factions tools from art
 you already have and stay on your machine.
 

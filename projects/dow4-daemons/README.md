@@ -7,6 +7,10 @@ skirmish lobby, playing on the Orks rules. Single-player skirmish only.
 
 **Status:** experimental. It loads, shows its own models, and its AI plays whole matches; nobody has played it by hand yet. See [State on 2026-12-25](#state-on-2026-12-25).
 
+<!-- base -->
+![Chaos Daemons: units and buildings in the game](docs/base.jpg)
+<!-- /base -->
+
 ## Commanders
 
 | Commander | Rules of | |
@@ -63,13 +67,37 @@ skirmish lobby, playing on the Orks rules. Single-player skirmish only.
 | Bone Barricade | `bdg_ork_cover*` |
 | Brass Gate | `bdg_ork_gate*` |
 
+## Screenshots
+
+<!-- shots -->
+![Chaos Daemons in a match between AI players](docs/match.jpg)
+
+*A match between AI players. The picture at the top is a test run that places the faction's units and buildings on the map at once; the ones below are from the same kind of run.*
+
+### Unit pictures
+
+| | | |
+|---|---|---|
+| ![Bloodthirster](docs/units/bloodthirster.jpg)<br>Bloodthirster | ![Lord of Change](docs/units/changer.jpg)<br>Lord of Change | ![Herald](docs/units/herald.jpg)<br>Herald |
+| ![Herald on Juggernaut](docs/units/juggernaut.jpg)<br>Herald on Juggernaut | ![Herald of Tzeentch](docs/units/tzeentch_herald.jpg)<br>Herald of Tzeentch | ![Nurglings](docs/units/nurgling.jpg)<br>Nurglings |
+| ![Pink Horrors](docs/units/horror.jpg)<br>Pink Horrors | ![Blue Horrors](docs/units/blue_horror.jpg)<br>Blue Horrors | ![Brimstone Horrors](docs/units/brimstone.jpg)<br>Brimstone Horrors |
+| ![Bloodletters](docs/units/bloodletter.jpg)<br>Bloodletters | ![Furies](docs/units/fury.jpg)<br>Furies | ![Flesh Hounds](docs/units/flesh_hound.jpg)<br>Flesh Hounds |
+| ![Alpha Flesh Hound](docs/units/alpha_hound.jpg)<br>Alpha Flesh Hound | ![Fiends](docs/units/fiend.jpg)<br>Fiends | ![Lost Soul](docs/units/lost_soul.jpg)<br>Lost Soul |
+| ![Blight Drone](docs/units/blight_drone.jpg)<br>Blight Drone | ![Blood Slaughterer](docs/units/slaughterer.jpg)<br>Blood Slaughterer | ![Brass Scorpion](docs/units/brass_scorpion.jpg)<br>Brass Scorpion |
+
+### Building pictures
+
+| | | |
+|---|---|---|
+| ![Warp Rift](docs/buildings/bld_hq.jpg)<br>Warp Rift | ![Daemon Gate](docs/buildings/bld_lesser_portal.jpg)<br>Daemon Gate | ![Blood Pit](docs/buildings/bld_doom_pit.jpg)<br>Blood Pit |
+| ![Warp Arch](docs/buildings/bld_warpgate.jpg)<br>Warp Arch | ![Eye of Terror](docs/buildings/bld_eye.jpg)<br>Eye of Terror | ![Ritual Circle](docs/buildings/bld_circle.jpg)<br>Ritual Circle |
+| ![Obelisk Rows](docs/buildings/bld_obelisks.jpg)<br>Obelisk Rows | ![Warp Beacon](docs/buildings/bld_listening_post.jpg)<br>Warp Beacon | ![Claw Obelisk](docs/buildings/bld_turret.jpg)<br>Claw Obelisk |
+| ![Warp Conduit](docs/buildings/bld_icon.jpg)<br>Warp Conduit |  |  |
+
+No usable picture yet: Soul Grinder, Plaguebearers, Daemonettes.
+<!-- /shots -->
+
 ## State on 2026-12-25
-
-![An AI match](docs/match.jpg)
-
-![Showcase photos of the models](docs/models.jpg)
-
-*In-game captures: an AI match, and the first page of showcase photos (every model spawned and photographed by an automatic camera, so some tiles are badly framed).*
 
 - **Models:** 30 of 33 shown in the last showcase run (never drawn: `bld_gateway`, `daemonette`).
 - **Skirmish AI:** last test match **won** (the pack on VeryHard with two stock allies against three VeryEasy opponents, one map, about ten minutes): 28 structures, 3 production buildings, 4 upgrade stages, 15 units of 4 kinds.
@@ -105,7 +133,7 @@ allow copying or reusing its content, so using this is your decision; do not pas
 ## What is in this repository
 
 Data tables (identifiers, donor links, names and numbers, `pack/*.json`) and one script, MIT licence. No models,
-pictures or audio are included or distributed (the two screenshots in `docs/` are captures of the running game). `mapping.json` and `voices.json` describe which model and
+pictures or audio are included or distributed (the screenshots in `docs/` are captures of the running game). `mapping.json` and `voices.json` describe which model and
 voice set go with which unit; the files themselves are built locally with the DoW4 Factions tools from art
 you already have and stay on your machine.
 

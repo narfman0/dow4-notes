@@ -42,7 +42,11 @@ For the Ultimate Apocalypse races DoW4 lacks, after Tyranids. Read with
   dow4-factions). The user wants one authoritative value per thing and no parked branches: merge or drop.
 - Resume point: `dow4-factions/docs/status.md` (done, seen in game, open in order). Update it at the end of a
   session instead of leaving state in chat; each pack repo's README carries its own "State on <date>" section
-  with `docs/match.jpg` and `docs/models.jpg` (in-game captures are fine in git, source art is not). Pack
+  (in-game captures are fine in git, source art is not). README pictures (`docs/base.jpg`, `match.jpg`, `units/`,
+  `buildings/`, the marked README blocks) are built by `tools/readme_shots.py <pack repo>` from the picks in its
+  `docs/shots.json`: look through ALL saved runs first (an older `s03-*` run often has the model a newer one hid
+  behind a wall; `t03-*/shots` after ~180 s show the whole base), change the run name, rerun; no game needed.
+  Pictures still missing are listed in `docs/status.md`. Pack
   READMEs are hand-edited since generation: do NOT rerun `tools/pack_readme.py` over them (it drops the
   "Better models" and state sections).
 - GAME PC DOWN since 2026-12-25 17:50 (needs a repair by hand; treat as gone until the user says it is back).
@@ -414,6 +418,12 @@ When the user asks which faction needs art work, or wants new sculpts, go in thi
    donor's own `DoW/Models` material (`_BaseColorMap`, `_NormalMap`, `_MaskMap`). Normal maps go in as (1, y, y, x);
    plain RGB loses an axis. A map that seems to work proves nothing: test with an exaggerated one (big bumps, full
    metal) on one model beside a colour-only copy, in the game.
+   The UA source has its own surface maps and our bake drops them: a `.rsh` carries channel 1 specular mask
+   (`<name>_spec`), 2 reflection, 3 self-illumination (`<name>_glow`) beside the colour, but `ua_bake.py` bakes colour
+   only, so every converted GLB has 0 normal/mask/emissive maps and draws as `HDRP/Lit` at smoothness 0.35, metal 0.
+   Counted over materials of the built packs whose `.rsh` is unpacked (351 of 450): 148 have a specular map, 97 a glow
+   map; none has a normal map. Carry these over before inventing maps. Unchecked: a glow input on `DoW/Models`
+   (`FromUnit` zeroes `_Emission_Color`), and buildings (`Mat.UnitMaterial` only looks at skinned renderers).
 4. Reuse a rig instead of making one. Marine-shaped units: weight new armour to a DoW4 donor skeleton
    (`dow4-assets/out/glb/spacemarines/spm_asintercessor_chainswd.glb`: 117 joints, 440 clips). Other bodies:
    fit the new mesh to the pack model's own skeleton and clips, which exist already; only a body with

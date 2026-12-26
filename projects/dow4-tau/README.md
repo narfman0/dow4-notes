@@ -7,6 +7,10 @@ skirmish lobby, playing on the Adeptus Mechanicus rules. Single-player skirmish 
 
 **Status:** experimental. It loads, shows its own models, and its AI plays whole matches; nobody has played it by hand yet. See [State on 2026-12-25](#state-on-2026-12-25).
 
+<!-- base -->
+![Tau Empire: units and buildings in the game](docs/base.jpg)
+<!-- /base -->
+
 ## Commanders
 
 | Commander | Rules of | |
@@ -56,13 +60,38 @@ skirmish lobby, playing on the Adeptus Mechanicus rules. Single-player skirmish 
 | Missile Drone Turret | `bdg_adm_turretsmall_cognislascannon*` |
 | Plasma Drone Turret | `bdg_adm_turretsmall_plasmaculverin*` |
 
+## Screenshots
+
+<!-- shots -->
+![Tau Empire in a match between AI players](docs/match.jpg)
+
+*A match between AI players. The picture at the top is a test run that places the faction's units and buildings on the map at once; the ones below are from the same kind of run.*
+
+### Unit pictures
+
+| | | |
+|---|---|---|
+| ![Tau Commander](docs/units/commander.jpg)<br>Tau Commander | ![Ethereal](docs/units/ethereal.jpg)<br>Ethereal | ![Fire Warrior Strike Team](docs/units/fire_warrior.jpg)<br>Fire Warrior Strike Team |
+| ![Pathfinders](docs/units/pathfinder.jpg)<br>Pathfinders | ![Pathfinders (rail rifles)](docs/units/pathfinder_rail.jpg)<br>Pathfinders (rail rifles) | ![Kroot Carnivores](docs/units/kroot.jpg)<br>Kroot Carnivores |
+| ![Krootox Riders](docs/units/krootox.jpg)<br>Krootox Riders | ![Vespid Stingwings](docs/units/vespid.jpg)<br>Vespid Stingwings | ![Builder Drone](docs/units/builder.jpg)<br>Builder Drone |
+| ![Marker Drone](docs/units/marker_drone.jpg)<br>Marker Drone | ![Crisis Battlesuits](docs/units/crisis_suit.jpg)<br>Crisis Battlesuits | ![Broadside Battlesuits](docs/units/broadside.jpg)<br>Broadside Battlesuits |
+| ![Riptide](docs/units/riptide.jpg)<br>Riptide | ![Piranha](docs/units/piranha.jpg)<br>Piranha | ![Hammerhead](docs/units/hammerhead.jpg)<br>Hammerhead |
+| ![Sky Ray](docs/units/sky_ray.jpg)<br>Sky Ray |  |  |
+
+### Building pictures
+
+| | | |
+|---|---|---|
+| ![Cadre Headquarters](docs/buildings/bld_hq.jpg)<br>Cadre Headquarters | ![Fire Caste Barracks](docs/buildings/bld_barracks.jpg)<br>Fire Caste Barracks | ![Vehicle Beacon](docs/buildings/bld_vehicle.jpg)<br>Vehicle Beacon |
+| ![Mont'ka Shrine](docs/buildings/bld_battlesuit.jpg)<br>Mont'ka Shrine | ![Drone Beacon](docs/buildings/bld_beacon.jpg)<br>Drone Beacon | ![Shield Generator](docs/buildings/bld_shield.jpg)<br>Shield Generator |
+| ![Large Shield Generator](docs/buildings/bld_shield_large.jpg)<br>Large Shield Generator | ![Listening Post](docs/buildings/bld_listening_post.jpg)<br>Listening Post | ![Listening Post (upgraded)](docs/buildings/bld_listening_post_2.jpg)<br>Listening Post (upgraded) |
+| ![Plasma Generator](docs/buildings/bld_generator.jpg)<br>Plasma Generator | ![Power Node](docs/buildings/bld_power_node.jpg)<br>Power Node | ![Drone Turret](docs/buildings/bld_turret.jpg)<br>Drone Turret |
+| ![Plasma Drone Turret](docs/buildings/bld_turret_plasma.jpg)<br>Plasma Drone Turret |  |  |
+
+No usable picture yet: Kroot Shaper, Kroot Shaping Centre, Orca Transport.
+<!-- /shots -->
+
 ## State on 2026-12-25
-
-![An AI match](docs/match.jpg)
-
-![Showcase photos of the models](docs/models.jpg)
-
-*In-game captures: an AI match, and the first page of showcase photos (every model spawned and photographed by an automatic camera, so some tiles are badly framed).*
 
 - **Models:** 36 of 40 shown in the last showcase run (never drawn: `bld_delivery`, `kroot_shaper`, `overseer`, `shasui`).
 - **Skirmish AI:** last test match **won** (the pack on VeryHard with two stock allies against three VeryEasy opponents, one map, about ten minutes): 39 structures, 3 production buildings, 8 upgrade stages, 7 units of 4 kinds.
@@ -97,7 +126,7 @@ allow copying or reusing its content, so using this is your decision; do not pas
 ## What is in this repository
 
 Data tables (identifiers, donor links, names and numbers, `pack/*.json`) and one script, MIT licence. No models,
-pictures or audio are included or distributed (the two screenshots in `docs/` are captures of the running game). `mapping.json` and `voices.json` describe which model and
+pictures or audio are included or distributed (the screenshots in `docs/` are captures of the running game). `mapping.json` and `voices.json` describe which model and
 voice set go with which unit; the files themselves are built locally with the DoW4 Factions tools from art
 you already have and stay on your machine.
 

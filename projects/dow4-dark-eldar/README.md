@@ -7,6 +7,10 @@ skirmish lobby, playing on the Orks rules. Single-player skirmish only.
 
 **Status:** experimental. It loads, shows its own models, and its AI plays whole matches; nobody has played it by hand yet. See [State on 2026-12-25](#state-on-2026-12-25).
 
+<!-- base -->
+![Dark Eldar: units and buildings in the game](docs/base.jpg)
+<!-- /base -->
+
 ## Commanders
 
 | Commander | Rules of | |
@@ -62,13 +66,39 @@ skirmish lobby, playing on the Orks rules. Single-player skirmish only.
 | Kabal Gate | `bdg_ork_gate*` |
 | Dais of Destruction | `bdg_ork_gorkanaut*` |
 
+## Screenshots
+
+<!-- shots -->
+![Dark Eldar in a match between AI players](docs/match.jpg)
+
+*A match between AI players. The picture at the top is a test run that places the faction's units and buildings on the map at once; the ones below are from the same kind of run.*
+
+### Unit pictures
+
+| | | |
+|---|---|---|
+| ![Archon](docs/units/archon.jpg)<br>Archon | ![Succubus](docs/units/succubus.jpg)<br>Succubus | ![Haemonculus](docs/units/haemonculus.jpg)<br>Haemonculus |
+| ![Beastmaster](docs/units/beastmaster.jpg)<br>Beastmaster | ![Alpha Khymera](docs/units/great_beast.jpg)<br>Alpha Khymera | ![Tormented Slaves](docs/units/slave.jpg)<br>Tormented Slaves |
+| ![Kabalite Warriors](docs/units/warrior.jpg)<br>Kabalite Warriors | ![Wyches](docs/units/wych.jpg)<br>Wyches | ![Kabalite Trueborn](docs/units/trueborn.jpg)<br>Kabalite Trueborn |
+| ![Incubi](docs/units/incubus.jpg)<br>Incubi | ![Scourges](docs/units/scourge.jpg)<br>Scourges | ![Hellions](docs/units/hellion.jpg)<br>Hellions |
+| ![Mandrakes](docs/units/mandrake.jpg)<br>Mandrakes | ![Wracks](docs/units/wrack.jpg)<br>Wracks | ![Khymerae Pack](docs/units/warp_beast.jpg)<br>Khymerae Pack |
+| ![Reaver Jetbikes](docs/units/reaver.jpg)<br>Reaver Jetbikes | ![Talos](docs/units/talos.jpg)<br>Talos | ![Raider](docs/units/raider.jpg)<br>Raider |
+| ![Dais of Destruction](docs/units/dais.jpg)<br>Dais of Destruction |  |  |
+
+### Building pictures
+
+| | | |
+|---|---|---|
+| ![Kabal Fortress](docs/buildings/bld_hq.jpg)<br>Kabal Fortress | ![Hall of Blood](docs/buildings/bld_hall_of_blood.jpg)<br>Hall of Blood | ![Wych Cult Arena](docs/buildings/bld_arena.jpg)<br>Wych Cult Arena |
+| ![Skimmer Shop](docs/buildings/bld_skimmer_shop.jpg)<br>Skimmer Shop | ![Soul Cage](docs/buildings/bld_soul_cage.jpg)<br>Soul Cage | ![Haemonculus Laboratory](docs/buildings/bld_laboratory.jpg)<br>Haemonculus Laboratory |
+| ![Slave Chamber](docs/buildings/bld_foundry.jpg)<br>Slave Chamber | ![Beast Pens](docs/buildings/bld_beast_pens.jpg)<br>Beast Pens | ![Dark Tower](docs/buildings/bld_listening_post.jpg)<br>Dark Tower |
+| ![Dark Tower (upgraded)](docs/buildings/bld_listening_post_2.jpg)<br>Dark Tower (upgraded) | ![Dark Lance Emplacement](docs/buildings/bld_dark_lance.jpg)<br>Dark Lance Emplacement | ![Plasma Generator](docs/buildings/bld_generator.jpg)<br>Plasma Generator |
+| ![Power Node](docs/buildings/bld_node.jpg)<br>Power Node | ![Blade Barricade](docs/buildings/bld_cover.jpg)<br>Blade Barricade | ![Kabal Gate](docs/buildings/bld_gate.jpg)<br>Kabal Gate |
+
+No usable picture yet: Shredder Drone, Sybarite.
+<!-- /shots -->
+
 ## State on 2026-12-25
-
-![An AI match](docs/match.jpg)
-
-![Showcase photos of the models](docs/models.jpg)
-
-*In-game captures: an AI match, and the first page of showcase photos (every model spawned and photographed by an automatic camera, so some tiles are badly framed).*
 
 - **Models:** 36 of 38 shown in the last showcase run (never drawn: `bld_dais`, `sybarite`).
 - **Skirmish AI:** last test match **won** (the pack on VeryHard with two stock allies against three VeryEasy opponents, one map, about ten minutes): 27 structures, 3 production buildings, 1 upgrade stages, 21 units of 7 kinds.
@@ -92,7 +122,7 @@ Open:
 ## What is in this repository
 
 Data tables only: identifiers, donor links, names and numbers (`pack/*.json`), MIT licence. No models,
-pictures or audio are included or distributed (the two screenshots in `docs/` are captures of the running game). `mapping.json` and `voices.json` describe which model and
+pictures or audio are included or distributed (the screenshots in `docs/` are captures of the running game). `mapping.json` and `voices.json` describe which model and
 voice set go with which unit; the files themselves are built locally with the DoW4 Factions tools from art
 you already have and stay on your machine.
 

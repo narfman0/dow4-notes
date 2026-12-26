@@ -1,21 +1,21 @@
 # Sources
 
-Written by `tools/sync.py` on 2026-12-25. 55 files, 613,154 bytes.
+Written by `tools/sync.py` on 2026-12-25. 55 files, 633,619 bytes.
 
 ## Project repos at sync time
 
 | Repo | Remote | Last commit | Files copied |
 |---|---|---|---|
-| `dow4-chaos` | git@github.com:narfman0/dow4-chaos.git | 2664b7b README: state on 2026-12-25 (resource, AI match, showcase, two | 3 |
-| `dow4-daemons` | git@github.com:narfman0/dow4-daemons.git | c030901 README: state on 2026-12-25 (resource, AI match, showcase, two | 1 |
-| `dow4-dark-eldar` | git@github.com:narfman0/dow4-dark-eldar.git | a9bdbd6 README: state on 2026-12-25 (resource, AI match, showcase, two | 1 |
-| `dow4-eldar` | git@github.com:narfman0/dow4-eldar.git | 6b2a7f5 README: state on 2026-12-25 (resource, AI match, showcase, two | 1 |
-| `dow4-factions` | git@github.com:narfman0/dow4-factions.git | fc03039 boxmatch.sh: the dow4-mods tools come from dow4-mods (its fast | 11 |
-| `dow4-inquisition` | git@github.com:narfman0/dow4-inquisition.git | a891755 README: state on 2026-12-25 (resource, AI match, showcase, two | 1 |
+| `dow4-chaos` | git@github.com:narfman0/dow4-chaos.git | 1e451d0 README: base, match and one picture per unit and building, pic | 3 |
+| `dow4-daemons` | git@github.com:narfman0/dow4-daemons.git | 7e26a5d README: base, match and one picture per unit and building, pic | 1 |
+| `dow4-dark-eldar` | git@github.com:narfman0/dow4-dark-eldar.git | c1ae631 README: base, match and one picture per unit and building, pic | 1 |
+| `dow4-eldar` | git@github.com:narfman0/dow4-eldar.git | d34098e README: base, match and one picture per unit and building, pic | 1 |
+| `dow4-factions` | git@github.com:narfman0/dow4-factions.git | 9682ee0 README: the eight factions in pictures; tools/readme_shots.py  | 11 |
+| `dow4-inquisition` | git@github.com:narfman0/dow4-inquisition.git | ebcbc28 README: base, match and one picture per unit and building, pic | 1 |
 | `dow4-map-editor` | git@github.com:narfman0/dow4-map-editor.git | 8607b4c Its own repository: layout, build and package scripts, README | 1 |
 | `dow4-mods` | git@github.com:narfman0/dow4-custom-maps.git | 1dd1f26 AutoPlay: the fast start's late lobby rows are not an offline  | 2 |
-| `dow4-sisters` | git@github.com:narfman0/dow4-sisters.git | 6b52000 README: state on 2026-12-25 (resource, AI match, showcase, two | 1 |
-| `dow4-tau` | git@github.com:narfman0/dow4-tau.git | 760552a README: state on 2026-12-25 (resource, AI match, showcase, two | 1 |
+| `dow4-sisters` | git@github.com:narfman0/dow4-sisters.git | f339d85 README: base, match and one picture per unit and building, pic | 1 |
+| `dow4-tau` | git@github.com:narfman0/dow4-tau.git | a628195 README: base, match and one picture per unit and building, pic | 1 |
 | `dow4-tyranids` | git@github.com:narfman0/dow4-tyranids.git | 34ee447 README: the pack's lobby number is handed out at run time; Bio | 11 |
 
 ## Files
@@ -40,16 +40,16 @@ Written by `tools/sync.py` on 2026-12-25. 55 files, 613,154 bytes.
 | `guide/adding-player-slots.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Adding player slots (8-player Labyrinth works)"` | 6,772 |
 | `guide/multiplayer-constraint.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Multiplayer constraint"` | 1,525 |
 | `guide/references/battlesector.md` | `~/.hermes/skills/software-development/dow4-modding/references/battlesector.md` | 4,240 |
-| `guide/references/faction-packs.md` | `~/.hermes/skills/software-development/dow4-modding/references/faction-packs.md` | 46,562 |
+| `guide/references/faction-packs.md` | `~/.hermes/skills/software-development/dow4-modding/references/faction-packs.md` | 47,652 |
 | `guide/references/map-editor.md` | `~/.hermes/skills/software-development/dow4-modding/references/map-editor.md` | 5,303 |
 | `guide/references/test-speed.md` | `~/.hermes/skills/software-development/dow4-modding/references/test-speed.md` | 10,439 |
-| `projects/dow4-chaos/README.md` | `~/workspace/dow4-chaos/README.md` | 5,943 |
+| `projects/dow4-chaos/README.md` | `~/workspace/dow4-chaos/README.md` | 8,481 |
 | `projects/dow4-chaos/docs/stage1-notes.md` | `~/workspace/dow4-chaos/docs/stage1-notes.md` | 6,203 |
 | `projects/dow4-chaos/docs/stage3-review.md` | `~/workspace/dow4-chaos/docs/stage3-review.md` | 7,550 |
-| `projects/dow4-daemons/README.md` | `~/workspace/dow4-daemons/README.md` | 6,214 |
-| `projects/dow4-dark-eldar/README.md` | `~/workspace/dow4-dark-eldar/README.md` | 5,070 |
-| `projects/dow4-eldar/README.md` | `~/workspace/dow4-eldar/README.md` | 5,084 |
-| `projects/dow4-factions/README.md` | `~/workspace/dow4-factions/README.md` | 33,260 |
+| `projects/dow4-daemons/README.md` | `~/workspace/dow4-daemons/README.md` | 8,281 |
+| `projects/dow4-dark-eldar/README.md` | `~/workspace/dow4-dark-eldar/README.md` | 7,492 |
+| `projects/dow4-eldar/README.md` | `~/workspace/dow4-eldar/README.md` | 7,499 |
+| `projects/dow4-factions/README.md` | `~/workspace/dow4-factions/README.md` | 35,118 |
 | `projects/dow4-factions/docs/ai-ids.md` | `~/workspace/dow4-factions/docs/ai-ids.md` | 33,295 |
 | `projects/dow4-factions/docs/dow-study.md` | `~/workspace/dow4-factions/docs/dow-study.md` | 6,410 |
 | `projects/dow4-factions/docs/faction-plan.md` | `~/workspace/dow4-factions/docs/faction-plan.md` | 8,779 |
@@ -59,13 +59,13 @@ Written by `tools/sync.py` on 2026-12-25. 55 files, 613,154 bytes.
 | `projects/dow4-factions/docs/parity-plan.md` | `~/workspace/dow4-factions/docs/parity-plan.md` | 6,954 |
 | `projects/dow4-factions/docs/requests.md` | `~/workspace/dow4-factions/docs/requests.md` | 56,603 |
 | `projects/dow4-factions/docs/resources.md` | `~/workspace/dow4-factions/docs/resources.md` | 22,701 |
-| `projects/dow4-factions/docs/status.md` | `~/workspace/dow4-factions/docs/status.md` | 5,634 |
-| `projects/dow4-inquisition/README.md` | `~/workspace/dow4-inquisition/README.md` | 5,119 |
+| `projects/dow4-factions/docs/status.md` | `~/workspace/dow4-factions/docs/status.md` | 6,465 |
+| `projects/dow4-inquisition/README.md` | `~/workspace/dow4-inquisition/README.md` | 7,550 |
 | `projects/dow4-map-editor/README.md` | `~/workspace/dow4-map-editor/README.md` | 5,420 |
 | `projects/dow4-mods/README.md` | `~/workspace/dow4-mods/README.md` | 13,675 |
 | `projects/dow4-mods/dumps/build-27447005/NOTE.txt` | `~/workspace/dow4-mods/dumps/build-27447005/NOTE.txt` | 477 |
-| `projects/dow4-sisters/README.md` | `~/workspace/dow4-sisters/README.md` | 5,924 |
-| `projects/dow4-tau/README.md` | `~/workspace/dow4-tau/README.md` | 5,941 |
+| `projects/dow4-sisters/README.md` | `~/workspace/dow4-sisters/README.md` | 8,397 |
+| `projects/dow4-tau/README.md` | `~/workspace/dow4-tau/README.md` | 8,281 |
 | `projects/dow4-tyranids/README.md` | `~/workspace/dow4-tyranids/README.md` | 12,999 |
 | `projects/dow4-tyranids/notes/faction-gaps.md` | `~/workspace/dow4-tyranids/notes/faction-gaps.md` | 6,211 |
 | `projects/dow4-tyranids/notes/faction_branches.tsv` | `~/workspace/dow4-tyranids/notes/faction_branches.tsv` | 3,455 |
