@@ -10,7 +10,8 @@ runs on and `ai` the one the tools run on. Facts are marked where they were veri
 where they were only read from the code; game builds are named, and later patches may differ.
 
 This repo is a collected copy. `tools/sync.py` rebuilds `guide/` and `projects/` from the working
-copies; `SOURCES.md` lists every file and its source. Only home-network details, one page about a
+copies; `SOURCES.md` lists every file and its source. Pages in `wiki/` are
+written for other modders and edited there directly. Only home-network details, one page about a
 project that asks not to be linked and the story of an unreleased campaign are kept in a private twin.
 
 ## Start here
@@ -19,6 +20,7 @@ project that asks not to be linked and the story of an unreleased campaign are k
 |---|---|
 | Where the game is, how it is built, what loads what | `guide/where-the-game-is.md`, `guide/engine-facts.md` |
 | Tools that fail on this game and the fixes (Cpp2IL, BepInEx, Harmony) | `guide/tooling-pitfalls.md` |
+| **Faster testing: a guide for any modder** (skip the intro, load faster, test rules without the game) | [`wiki/faster-testing.md`](wiki/faster-testing.md) |
 | Running the game unattended for tests | `guide/driving-the-game-without-the-user.md` |
 | Maps: scenario data, recipes, building a new map | `guide/scenario-data.md`, `projects/dow4-mods/README.md` |
 | 8-player maps and the lobby | `guide/adding-player-slots.md`, `guide/multiplayer-constraint.md` |
