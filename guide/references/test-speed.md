@@ -38,6 +38,21 @@ Measured on `ai`, 2026-12-27 (game: three sandbox runs of a 20-man fight at spee
 
 Waiting for the shared sandbox comes on top for the game and does not exist for the rules.
 
+The game column ALREADY has every start tweak below switched on (`"fast": true`, logos skipped, preload off: seen in the runs' logs). It does
+not have game speed 5: those runs were at speed 1 for the pictures.
+
+| Tweak | Switch | Cost without it |
+|---|---|---|
+| No intro logos | `"fast": true` in the AutoPlay request | 13 s |
+| No shader warmup | same | 9 s |
+| Short waits in AutoPlay's own steps | same | most of ~30 s |
+| No 60 fps cap or vsync while loading | same | pool prewarm alone took 34.7 s with the cap |
+| BepInEx does not preload the interop assemblies | `PreloadIL2CPPInteropAssemblies = false`; set in the sandbox, `FAST=1` in `autorun.sh` | 43 s |
+| Game speed 5 | `"speed": 5`, `SPEED=5` | shortens the fight only: really about 3.8x early, 2x late |
+
+The costs were measured on `9900x` at a normal start (~190 s to the battle), the table above on `ai`: do not subtract one from the other. A
+same-machine run with and without the tweaks has not been made.
+
 What the time does not buy: the fight in there (`QuickFight.cs`) is a stand-in. No map, cover, movement, ranges or real weapon numbers, and
 it is not calibrated against the game. Use it to compare campaign rules with each other, never to say how a fight in the game will go.
 Weapons, health, fight length, colours, names and crashes still need the game.
