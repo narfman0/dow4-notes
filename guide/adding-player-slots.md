@@ -78,7 +78,7 @@
   `autoplay/status.json` on the host, then rsync `autoplay/` by hand. If a launch ever sits in
   the menu (bad request), kill `DawnOfWar4.exe` on 9900x; never leave it up.
 - No xdotool/ydotool and the user is not in the `input` group, so skip
-  mouse/keyboard injection. Launch time, 5x speed, headless: `references/test-speed.md`.
+  mouse/keyboard injection. Launch, 5x speed, simulations without the game: `references/test-speed.md`. Sync kills: `references/sync-kills.md`.
 - Finer lobby control (untested):
   `LoadingManager.StartSingleplayerScenario(id, BattleSetup, ...)` where
   each `BattleSetup.Slot` has `BattleSlotId`, `ChosenFaction`, `ChosenTeam`,

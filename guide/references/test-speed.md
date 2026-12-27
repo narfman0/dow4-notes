@@ -9,6 +9,43 @@ Code: dow4-mods main (the `fast` branch was merged and deleted; the helper scrip
 `~/workspace/dow4-mods`).
 AutoPlay request fields `"fast"` / `"speed"`.
 
+## Without graphics: does the question need the game at all?
+
+The game's own combat cannot run without the game: it is compiled into it, and `Game.SetupBattle` makes the battle and its view
+together. What can run alone is everything AROUND the fight: rosters, injuries, experience, money, prices, who snowballs. Keep those
+rules in a project with no reference to the game or Unity, and only start the game for what is left.
+
+Worked example, public `narfman0/dow4-necromunda` (`core/`, from the repo folder):
+
+    tools/core.sh test data/roster.json                 # the rules' own checks
+    tools/core.sh balance data/roster.json 1000 12      # 1,000 campaigns of 12 fights, averages
+    tools/core.sh new /tmp/c.json data/roster.json 7    # one campaign, seed 7 (same seed = same campaign)
+    tools/core.sh play /tmp/c.json 3                    # three turns, told line by line
+    tools/core.sh roster /tmp/c.json <roster.json>      # write the roster for the next fight in the game
+    tools/core.sh apply /tmp/c.json <result.json>       # take over a fight that was played in the game
+
+Numbers to tune: `core/rules.json`; no rebuild needed. It needs a .NET SDK, not the game.
+
+Measured on `ai`, 2026-12-27 (game: three sandbox runs of a 20-man fight at speed 1, 1080p medium):
+
+| | Game | Rules only |
+|---|---|---|
+| Until something happens | 95-110 s launch to battle | 0.1 s |
+| One fight | 155-172 s launch to closed game, 48 s of it the fight | 0.1 s, nearly all program start |
+| One campaign of 12 fights | about 33 min, one launch per fight (reckoned) | 0.1 s |
+| 1,000 campaigns (12,000 fights) | about 23 days (reckoned) | 1.4 s |
+| After a code change | build, then a full run | 1.9 s, build and all checks |
+
+Waiting for the shared sandbox comes on top for the game and does not exist for the rules.
+
+What the time does not buy: the fight in there (`QuickFight.cs`) is a stand-in. No map, cover, movement, ranges or real weapon numbers, and
+it is not calibrated against the game. Use it to compare campaign rules with each other, never to say how a fight in the game will go.
+Weapons, health, fight length, colours, names and crashes still need the game.
+
+Where a launch to battle goes (two of those runs, from Player.log): scenario load 16 s, pool prewarm 14-17 s, systems 11 s, data 6 s, HUD 5 s.
+Not built yet: a middle way that starts the game once and repeats fights in it. The code has `RestartScenario` / `RestartMission` (read, never
+called by us). It would save the launch for every fight after the first, not the graphics.
+
 ## Which machine for which test (the default way to test)
 
 - Anything read from LOGS (what a pack's AI builds, resources, errors, texts, voices counted, crashes): the
@@ -38,6 +75,14 @@ AutoPlay request fields `"fast"` / `"speed"`.
   `holds the sandbox` first, prepare and check everything offline, queue ALL the runs a question needs behind each other
   (`systemd-run --user`), start one `background=true` + notify waiter on them and end the turn with a status. Do not sit in
   foreground waits, and never stop the other session's batch.
+  Never start `boxmatch.sh` in a foreground call at all: the wait for the sandbox can outlast the call's time limit, and the
+  timeout kills the run before it has started.
+  Waiters but no game running: look for `holds the sandbox` (another session's download or batch, read its log) and for a
+  `boxrun.sh (installing)` process whose script is gone. That mark is a `sleep 900` and frees the sandbox by itself.
+- The plugin and packs are copied when a queued run gets its turn, not when it is queued: a rebuild in that worktree
+  changes what the waiting runs test. Note which build a result belongs to before comparing two runs.
+- `OVERRIDE=1` (where the checkout's `boxmatch.sh` has it; `testrun.sh` always) installs the local stand-in models too.
+  Without it the sandbox shows the packaged models, not the ones the user plays with.
 - Do not edit a script a queue is running (bash reads it as it goes): leave a worktree's `tools/` alone while a
   queue started from it runs, and merge it afterwards.
 - AutoPlay is installed from `dow4-mods/build/AutoPlay` at the start of EVERY run on either machine (`autorun.sh`

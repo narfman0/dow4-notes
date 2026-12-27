@@ -226,6 +226,34 @@ Before a campaign zip goes public:
    `build/` folders, and other sessions rebuild the factions plugin.
 4. Read the repo README for sentences the release makes untrue, publish as a pre-release, download it again and compare the hash.
 
+## Persistent rosters: the game's Crusade layer (code read only, nothing run)
+
+Before building an own strategic map, roster or experience system, look at `Dow4.Crusades.Code` (diffable-cs dump,
+`Assets/Code/Crusades/`). Field names there:
+
+- `StrikeForce`: `_unitSlots`, `_skillTrees`, `ExperiencePoints`, `Level`, action points, `HeroIdentifier`, `_unlockedUnitUpgrades`.
+- `StrikeForceUnit`: `_unitIdentifier`, `Level`, `CurrentXp`, `HitPoints`, `RecoveryCountdown`, `_upgradeSlots`. No own name per unit.
+- `CrusadesArea`: neighbours, `OwnerId`, `MissionId`, `Biomes`, battle outcomes, income. `CrusadesPlayerConfig`: `Faction` (the closed enum),
+  `HeroIdentifier`, `StrikeForces`. Also quests, rewards, auto-battle, rival "hate".
+- `CrusadesManager.Override(BattlePlanConfig, BattleSetup)` prepares the battle; saves are `CrusadeWorldMapSave` / `CrusadeBattleSave`.
+- Scenarios carrying the `Crusade` type in `scenarios.tsv` are all 2-player maps. Untested: a custom config, a pack faction, an own map.
+
+Script actions for carried-over units: `SpawnUnit` has `VeterancyLevel` and `ModelCount` (we only ever sent 0 and -1); shipped missions also use
+`GrantUpgrade`, `SetScriptGroupHealthPercent`, `SetEntityMaxHealth` and the trigger `CrateCollected`.
+The hive worlds with content are Slums, Manufactorum and HighStratum; `TheMadmansLabyrinth` is an empty stub.
+
+## Small fights with single fighters (dow4-necromunda, seen running 2026-12-27)
+
+- `SpawnUnit` with `ModelCount` 1 works for guardsmen, veterans and the commander: ten a side fight and die one by one, 3 clean runs.
+- `SetEntityMaxHealth` with 400 changed nothing (fight 48.25 s against 48.06 s). Give a unit more health through a copy of its data.
+- The slot `Color` only tints ground rings and markers; Imperial Guard bodies stay tan.
+- The sandbox keeps the last faction test's plugin AND its `[Test]` keys (`SpawnUnits`, `EnemyUnits`, `LobbySlots`). They spawn into any
+  mission run without a `stage.json`; one such run died with an index error in `RunAndGunSystem.GetGroupPath` (link not proven). Set both
+  aside first, as `dow4-necromunda/tools/gangtest.sh` does, and count units in `spawns.tsv` that are not yours.
+- Point `CameraStartPosition` of slot 1 at the action, or the pictures show the canvas's old headquarters.
+- Keep campaign rules in a project without game references (`dow4-necromunda/core`): a balance question takes a second there and minutes
+  in the game. `Game.SetupBattle` makes `Battle` and `BattleView` together, so the game's own combat only runs inside the game.
+
 ## Prior art
 
 Nexus 46 Artificial Conquest (Dark Crusade-style conquest map, generated skirmishes) and 83 (its co-op fix). A keyword search of the
