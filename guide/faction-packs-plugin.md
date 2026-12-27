@@ -128,7 +128,12 @@ pack, no lobby), `LobbySlots=1:eld`, `HiveSkip=<kinds>`, `HiveTrace`, `Census`, 
   plugin and tools offer (showcase, overrides, effect hiding, sizing, incremental convert, part lists,
   table and model checks): `references/faction-packs.md` "Plugin and tool features".
 - Which faction needs art work, better models or new sculpts: `references/faction-packs.md` "Raising model
-  quality" (measure, existing mods, owned games, then sculpt).
+  quality" (measure, existing mods, owned games, then sculpt). Remodelling pack buildings in Blender, their triangle
+  budget and LODs: `references/building-remakes.md` (before/after shots in the asset viewer first; nothing goes into a
+  pack before the owner accepts it). Colour presets of the new factions and the game's Army Painter: `references/army-painter.md`.
+- Plan and report a feature the player uses (colours, a faction, an option) from the player's side: what he clicks, sees
+  and finds remembered. Say before building whether the game's own screen for it will work with our factions; a config
+  file entry alone is not the finished feature, and a game screen left out is reported as a gap.
 - Art and showcase facts: blender_dow makes the `<mesh>_shadow` objects from each mesh's
   shadow volume (they are not meshes of the `.whm`), while some real parts are named `non_shadow` /
   `generator_no_shadow`. A model's size box is every vertex in its GLB, so a banner pole exported by the default

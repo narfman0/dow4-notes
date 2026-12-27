@@ -5,7 +5,33 @@
 Research only (2026-12-22). Nothing was installed or downloaded. Facts below come from the cited pages.
 Items marked "unverified" need the game files to confirm.
 
-## Verdict
+## Update 2026-12-27: works on Linux, no Windows machine, clips included
+
+Tested with the sample files of the Mod Tools; the game's own files were not available. Tool: `~/workspace/dow4-sm2` (local, not
+published). This replaces the effort estimate and the tool choice below.
+
+- Saber's own converter in `ModEditor/tools/bin/ModelConverter` (not the copy in `ModelConverter/`) reads cooked `.tpl` and runs with
+  .NET 8 on Linux, about 6 s a model. It ends with "press any key" and a crash when there is no console; its output is complete.
+  IndexV2, LibSaber and a Windows VM are not needed.
+- `Saber.Format.FioSaveLoad.dll` beside it holds the whole clip reader (`SaberAnimation`): inline and streamed clips, root motion,
+  events. No decoder of our own is needed. Round trip on the Hormagaunt rig: 0.03 mm, 0.05 degrees.
+- At the game's camera size LOD2 of the Hormagaunt (9,405 triangles) cannot be told from LOD0 (34,578) in a grey render. LOD0 is for
+  cutscenes. Its 57 bones are no more than the 60 of the model in use.
+- Characters are kits with alternatives (four Hormagaunt heads): exporting every part gives all heads at once. Choose parts per unit.
+- `ModEditor/paks/client/editor/editor_prefabs.pak` lists about 13,600 model names of the game without the game. Of use here:
+
+| For | Names |
+|---|---|
+| Tyranid units | `cc_warrior_melee`, `cc_warrior_ranged` (clip set `tyranid_warrior`), `boid_gargoyle` |
+| Tyranid buildings, ground | `cc_sporocyst_crashed`, `tyr_tyrannocyte_01`, `tyr_corruption_*` (capillaries, clots, tentacles, walls, "pimples"). Other `tyr_*` names are Imperial scenery of the Hive Tyrant level |
+| Chaos | `cc_rubric_marine`, `cc_rubric_constructor`, `cc_scarab_terminator`, `cc_ch_constructor_*` (the traitor player classes) |
+| Guard, Marines | `cc_cadian_shock_trooper`(`_female`), `am_lemanruss_01`, `am_chimera_01`, `am_baneblade_01`, `am_hydra_01`, `am_manticore_01`, `am_valkyrie_01`, `imp_rhino_01`, `imp_predator_01`, `imp_thunderhawk_01` |
+
+- Coverage of the Tyranid pack: 13 of 15 units. Genestealer and Broodlord are not in SM2 and stay with Battlesector; Zoanthrope, Lictor,
+  Ravener and Rippers are in SM2 and missing in Battlesector. Gargoyle and Ripper have few clips.
+- Open: any real file of the game, a converted model inside DoW4, frame time of marine rigs (107-238 bones).
+
+## Verdict (2026-12-22, partly replaced by the update above)
 
 **Feasible with effort. Not blocked.**
 

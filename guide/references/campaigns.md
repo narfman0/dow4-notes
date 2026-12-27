@@ -7,7 +7,12 @@ cutscenes, and an entry of its own on the campaign screen. Game build 27447005 (
 test campaign. This page is public: write what you learn here, but keep a campaign's own story, missions and test runs in its
 project repo.
 
-**How far it is proven:** everything below ran in our sandbox unless marked. No mission has been played by hand or on a full install yet.
+**How far it is proven:** everything below ran in our sandbox unless marked, won by scripted test armies. No mission has been played by hand
+or on a full install yet: say so when reporting, a scripted win says nothing about difficulty.
+
+Order of work: story draft with open questions to the owner, then ground and scripting, then films (`lighting-effects.md`, "Shooting a
+mission's cutscenes"), then a scripted win of each mission and each ending, then the whole campaign in one run, then the zip. Do not offer a
+zip for installing before the last two checks have passed on the same build.
 
 ## The idea
 
@@ -19,7 +24,7 @@ order on the campaign screen.
 The shipped missions are the scripting manual. Dump them from your own game (scenario, battlefield, battle plan, dialogs, timelines) and
 look up how they do a thing. The game knows about 160 action and 45 trigger types; typical missions use 40-80 triggers and 8-20 dialogs.
 A dump, and any mission built on a canvas, holds game data: do not publish it. To share a mission, share your own part and let a
-plugin build the rest from the player's own files, as the map recipes do (not done for missions yet).
+plugin build the rest from the player's own files: "A release that holds nothing of the game" below.
 
 ## Where the parts of a mission live
 
@@ -103,12 +108,50 @@ Turn the fog off for the scene (`ToggleFogOfWar` on the environment track) and g
 - The game's own groups of all units / all structures of a player are `AllUnitsScriptGroupId` / `AllStructuresScriptGroupId` of the battle
   slot. The numbers differ per map (2/3 on one, 1886/1887 on another).
 - Switch the defeat condition off before a closing cutscene, or the player can lose a won mission while it plays.
-- Check spawn points and move targets against the battlefield's `ConvexPolygons` (blocked ground). By eye we put several on walls.
+- Check spawn points and move targets against the battlefield's `ConvexPolygons` (blocked ground). By eye we put several on walls. The
+  compiler does it; `"nudge": 30` in the spec moves a blocked place to free ground within 30 m and lists what it moved.
 - Look at every camera shot: several of ours first showed empty ground.
-- Voices are Addressables keyed by the lower-case `DialogKey`. A missing clip logs an error and the line shows as text. Own clips: not
-  tried.
+- Voices are Addressables keyed by the lower-case `DialogKey`. A missing clip logs an error and the line shows as text. Own
+  voices and mixes are played by our plugin instead of through these keys: `cutscene-audio.md`.
 - Speakers are the game's portraits: `speaker_marshal`, `speaker_magos`, `speaker_ork`, `speaker_chaplain`, `speaker_chronomancer` ...
   `speaker_voices` shows a blue waveform instead of a face. The dumped dialogs list about 70.
+- A portrait brings its character's NAME along: our Vael was tagged "Astoran" and Ossian "Ezrael" until a screenshot was read closely. Answer
+  the `speaker_...` text key with your own name, only while your mission runs, or the game's campaigns are renamed too
+  (`"speakers"` in our spec, `plugin/Stage.cs`). Read the name tags in a test picture of every mission.
+
+## Counters, campaign flags, long cutscenes
+
+- Adding to an int variable: `SetOrAdjustGlobalVariable` reads the amount from `Value` (`ExplicitIntSValue`). `AdjustmentValue` is a
+  leftover the game ignores: with the amount only there nothing happens and nothing is logged.
+- `SetCampaignFlagScriptingActionConfig` lives in namespace `KingArt.BattleLib.Public.BattlePlan.Actions.Instant.InstantActions`, unlike its
+  neighbours. One wrong `$type` anywhere refuses the scenario (`Scenario Config ... was not found`): compare every `$type` with the code
+  dump before a launch.
+- `GetAllGlobalVariables` lists the STARTING values; the running ones come from `TryGetGlobalVarialbe(name)` (sic). AutoPlay (branch
+  `campaign`) logs them as `variables:` lines: look there before guessing why a branch was not taken.
+- AutoPlay takes a cutscene over 25 s for the end of the match. `"endingGrace": 200` for missions with long films, or the run is
+  reported as finished during the intro.
+- An event started by `call` must not also be switched off: `on` does not fire it.
+
+## Faction packs, falling squads, bombardment (seen running 2026-12-27)
+
+- Pack on a mission slot: the plugin that brings the mission sets `AppDomain` data `dow4.mission.packs` (scenario id ->
+  `"2:dae,4:csm"`); DoW4 Factions reads it in its `SetupBattle` prefix. The slot's `ChosenFaction` must be the
+  pack's donor. Scripts keep naming donor ids; the spawn hooks turn them into the pack's.
+- A slot's `ChosenFaction` does not tell what it fields: `c04m12_WaaaghNoMore` slot 4 says SpaceMarine but starts with an Ork base. List the
+  `InstantActions` of a slot before planning on it, and swap or remove what belongs to another faction.
+- A squad that falls: spawn the new units at `ScriptGroupScriptingPosition` (`Method` 0 = average) of the old group on the new slot, then
+  `RemoveEntities` with `RemovalType` 1 (Remove; 0 is FatalDamage). `SwitchEntityBattleSlot` changes the owner and keeps the unit.
+- `SpawnExplosion` ids and numbers seen in shipped missions, `CameraShake`, `FadeCamera`, `ModifyPlayableArea`, `ExecuteStratagem`:
+  `BLASTS` and `actions` in `dow4-campaign/tools/build_mission.py`.
+
+## Growing and shrinking the map during a match
+
+- `ModifyPlayableArea` (script action, polygon of `{X, Y}`) does both. Shipped mission `c00m01_OrkHunt` declares the FULL area in the
+  battlefield, shrinks it with a timed trigger at 0 s, and expands it later (`P1_Expand_Playable_Area`): copy that order, so every chunk is loaded.
+- Code read: the action sends `PlayableAreaModifiedMessage`; only `NavigationSystem` subscribes (async navmesh resize, saved in savegames).
+  The building placement rule asks `GetPlayableArea`. Nothing found that removes units left outside: script that.
+- Seen running: `ld_m5` shrinks four times and plays to a win. Untested: expansion in our own maps, any of it in skirmish (AI, base plots,
+  resource points outside the area), camera and minimap limits after a change, multiplayer.
 
 ## An entry on the campaign screen
 
@@ -132,12 +175,56 @@ difficulties other than Normal, loading a campaign autosave (files are written),
 
 - Game speed 5 and a fast start (`test-speed.md`): one mission takes 3-8 minutes from launch to result. Cutscenes at normal speed.
 - A trigger that ends the mission proves only the plumbing. Add a scripted army that has to fulfil the real objectives.
+- A win does not prove a story branch. Run once per choice or ending with the flags set (`FLAGS=gift1,gift2 tools/boxtest.sh ...`) and read in
+  the `variables:` lines and `film.log` which branch played: a counter that never counted still gave a win, with the wrong film.
+- When a script feature silently does nothing, build a ten-event test mission for that feature alone and compare the action field by field
+  with one from a shipped mission. One short run separates condition, timing and encoding.
 - Balance: three ordinary squads a minute as a stand-in for a modest player, and one run with nobody defending. The skirmish AI on the
   player's side is no use: it builds Datasmiths and little else.
 - A mission that does not end: log the member count of every script group (`Battle.BattlePlanSystem.GetAllScriptGroups()`) before touching
   the script. We changed an end condition several times while the boss was simply winning.
 - A test copy without all biomes hangs at 100 % on the way back to the main menu: the Army Painter preload
   (`ArmyPainterSceneManager.PreloadArmyPainterScene`) wants a scene from another biome. Skip it there.
+
+## A release that holds nothing of the game (seen running 2026-12-27)
+
+`tools/release.sh campaigns/<name>.json <version>` in dow4-campaign writes `dist/<Name>-<version>.zip` and refuses any file of a kind or place
+it does not know. `tools/package.sh` stays the full zip for the owner's machines. What replaces what:
+
+| Full version | Release |
+|---|---|
+| compiled mission (a game mission with edits) | `patch.json`, only our changes; CustomMaps (`MissionPatch.cs`) applies them to the player's own copy at startup |
+| converted models in films | the game's own figures, table `film/assets/standins.json`, code `film/Stand.cs` |
+| sound mix with game recordings and music | `tools/film_sound.py --own`: our voices and generated effects, `keepMusic` leaves the game's music on |
+| faction packs with models, cards, audio | their tracked `pack/*.json` only: they look like the donor faction |
+
+- A patch names list entries by position, so it is only applied when the canvas has the fingerprint it was made for; after a game update the
+  mission is missing until there is a new zip. `tools/clean_mission.sh` makes a patch and compares the result with the full mission offline.
+- Search the patches for nodes that also occur in the dump before calling a zip clean. Only empty timeline scaffolding may match.
+- `CLEAN=1` in front of `boxtest.sh`, `boxcampaign.sh`, `filmsweep.sh` and `filmlook.sh` tests the release's parts, `ZIP=<file>` in front of
+  `boxcampaign.sh` installs the zip itself. Without CLEAN `filmlook.sh` silently puts the full models back.
+
+The game's own figures in a film:
+
+- `PuppetFactory.Instance.GetPuppet(descriptor, -1, slot)`, then `WithAnimator(true, true, false, false, false)`, then `UpdateLOD` until it returns
+  true (before that nothing is drawn), then `Animator.PlayLooping(clip, ...)`. `IModelFactory.Preload` crashes the game when called from a plugin.
+- Infantry are `ModelData` (`spm_bladeguardsgt_boltpistol`). Heroes are `VehicleData`, most with the prefix `vehicle_`
+  (`vehicle_spm_chflibruniq_base`), and have no animation set: load the idle by its Addressables key, which is the path without the package:
+  `spm_chflibruniq/spm_chflibruniq_base/motion/default_idle.anim`.
+- Look at a model before casting it: the game's Chaplain rides a motorbike, which close-ups hid until he was laid on an altar.
+- `_ColorTint` on `DoW/Models` darkens nothing, neither in the material nor in the property block. A whole other material does work.
+- Bodies are pooled: put materials, scale, rotation and animator back before `ReturnInstance`, or a unit in the next battle is a statue.
+  When a mission is left, the game may have destroyed the body with the map already: check for that first, there is nothing to return then.
+
+Before a campaign zip goes public:
+
+1. Run the whole campaign with the zip's plugins, films and sound (`ZIP=<zip> ... boxcampaign.sh <campaign> <run> win`), and once with
+   `none`, which also takes the zip's own missions. `win` uses test copies that end by themselves: say so in the notes. Look for
+   exceptions in `film.log`; a won campaign can still have them.
+2. Every bundled library brings its licence text (NVorbis is MIT: `docs/licenses/`).
+3. After repackaging, compare the zip file by file with the tested one: only text files may differ. `release.sh` packs whatever is in the
+   `build/` folders, and other sessions rebuild the factions plugin.
+4. Read the repo README for sentences the release makes untrue, publish as a pre-release, download it again and compare the hash.
 
 ## Prior art
 
@@ -148,15 +235,21 @@ Nexus 46 Artificial Conquest (Dark Crusade-style conquest map, generated skirmis
 
 | Where | What |
 |---|---|
-| `~/workspace/dow4-campaign` (local git, no remote) | mission specs, `tools/build_mission.py` (compiler; spec format in its docstring), `plugin/` (campaign screen), `tools/package.sh` |
-| `~/workspace/dow4-mods-campaign` (worktree, branch `campaign` of dow4-mods, not merged or pushed) | CustomMaps (a pack's own `texts`, dialog folders), AutoPlay (`"campaign"`, `groups:` log lines), ScenarioDump (campaign plans, dialogs, timelines) |
+| `~/workspace/dow4-campaign` (public `narfman0/dow4-campaign`) | mission specs, `tools/build_mission.py` (compiler; spec format in its docstring), `plugin/` (campaign screen), `tools/package.sh` |
+| `~/workspace/dow4-mods-campaign` (worktree, branch `campaign` of dow4-mods, pushed to `main` of `dow4-custom-maps`; the checkout `dow4-mods` needs a `git pull` afterwards, not while its scripts run) | CustomMaps (a pack's own `texts`, dialog folders), AutoPlay (`"campaign"`, `groups:` log lines), ScenarioDump (campaign plans, dialogs, timelines) |
 | `dow4-mods/dumps/build-27447005/` | the dump: all 233 battle plans, `dialogs/<plan>/`, `timelines/<plan>/` |
 
 - Always test in fast mode (the owner's wish): `tools/boxtest.sh <spec> <run> play|win|lose|scenes|ai|none [seconds] [shot interval]`; only
   `scenes` runs at `SPEED=1`. `tools/boxcampaign.sh campaigns/<name>.json <run> win` runs a whole campaign.
-- The sandbox is shared and a wait can take an hour: several runs go in one `tools/batch.sh "boxtest.sh ..." "..."`. The scripts queue through
-  dow4-factions `tools/box_wait.sh` and put the sandbox's plugins back afterwards.
+- The sandbox is shared and a wait can take an hour or more: several runs go in one `tools/batch.sh "boxtest.sh ..." "..."`, most important run
+  first. `box_wait.sh` is a race, not a queue: whoever looks first when it frees up gets it. So never have two own batches waiting at once,
+  the second can overtake the first for hours; start the next one behind it (`while kill -0 <pid>; do sleep 5; done; exec tools/batch.sh ...`).
+- The run scripts put the sandbox's plugins back afterwards; other sessions rely on that.
+- A waiting run compiles its mission only when it starts, so fixes committed meanwhile are in it. Missions with long films or a busy machine
+  need `MAX=1700` (real seconds) in front of `boxtest.sh`; the default 900 cuts them off before the ending.
 - On `ai` only DesertWasteland and HiveCity maps exist: pick canvases there. `dow4-mods/tools/draw_map.py <id> out.png` shows the ground.
+- A fresh worktree of dow4-campaign has no `build/`: run `tools/build.sh` before queueing a test, or the run waits its turn in the sandbox
+  and then dies on the missing `DoW4Campaign.dll`.
 - Work in a dow4-mods worktree: `boxrun.sh` installs AutoPlay from its own checkout, so a changed main build lands in other sessions' runs.
 - Never edit a script in place while it runs (bash reads on from the old offset): write a new file and `mv` it.
 - A `pgrep -f` busy check matches your own shell when the command line holds the pattern: anchor it (`^bash [^ ]*tools/boxrun\.sh`).

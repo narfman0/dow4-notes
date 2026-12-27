@@ -14,10 +14,7 @@
   different DLL hash each commit (source revision/PDB id), so a release zip
   is assembled by hand around the exact DLL that was tested on 9900x
   (compare sha256), then `gh release create vX.Y.Z <zip> --prerelease`.
-  v0.2.0 (Labyrinth only), v0.4.0 (eight maps, tag at `affec4f`, DLL
-  sha256 `851a7292...`) and v0.4.1 (lobby fixes from PR #1 + Patch 2
-  fingerprints, tag at `25460ad`, DLL `f51cb267...`) are out as GitHub
-  pre-releases; publishing is the user's call each time and Nexus uploads
+  Releases so far are GitHub pre-releases; publishing is the user's call each time and Nexus uploads
   are his (mod 101, his login).
   Release pass: one lobby run per map (`tools/batchrun.sh <dir>
   lobby:<id>:<dir>/<name>:150 ...`, ~5.5 min each, `STOP_AFTER=1159` for

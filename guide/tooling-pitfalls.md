@@ -22,13 +22,16 @@
   `--output-as isil` (~20 s, ~850 MB): one text file per type with x86 and
   ISIL per method; `Call <Type.Method>` lines and field offsets (match them
   against `//Field offset` in the diffable-cs dump) are enough to follow logic.
+  `scripts/isil_calls.py <Type.txt> <max lines> <method>...` prints just those lines.
 - Interop assemblies add a managed-array convenience overload for methods
   with array parameters, so `AccessTools.Method` throws AmbiguousMatch;
   pick the overload without a managed array parameter.
 - Before patching any method read its first instructions in the ISIL dump (`Disassembly:` block): short jumps
   in the first ~14 bytes do not survive the detour and the method crashes when next called, on whichever
   branch jumps first, so it can pass on one map and die on another. Example: dow4-factions
-  `plugin/FactionList.cs` `Arm`.
+  `plugin/FactionList.cs` `Arm`. The dump gives no instruction sizes, so settle a close case from the bytes: search
+  `GameAssembly.dll` for the opening's byte pattern (one match) and read the offset of the first jump; 14 or more is safe.
+  A checking script that prints "ok" with 0 instructions read has checked nothing: make it print the count.
 - Before hooking the "same" method on two game classes, compare their addresses in the il2dump list
   (`<scratch>/il2dump/out/addr.pickle`, VA -> names): the linker folds identical code, so one native function
   can serve several classes and a second Harmony patch would put two detours on it. Hook one class and decide
@@ -42,6 +45,10 @@
   can be wrong. Its Ghidra step (untyped pseudo-C) is optional; ask before installing Ghidra.
 - The game's ~17 command-line flags are only read when the `CommandLineArguments` feature flag is on
   (probably off in retail), like the dead `-debugport`.
+- "Can the game do X for our objects?": before building an own version, look for the game's own service. List types with
+  `ilspycmd <interop dll> -l c`, read the signatures (`-t <Type>`), `grep -rl` the ISIL dump for its callers, then read one
+  stock asset that uses it with UnityPy (`read_typetree()` on the Material shows shader slots, keywords and colours). That
+  order found live building recolouring where the notes said a texture baker would be needed.
 - For quick static answers, run `strings` on `global-metadata.dat`. Lines
   under ~110 chars are identifiers; the long lines are the string-literal
   blob, so `grep -o` with bounded context or the output floods.

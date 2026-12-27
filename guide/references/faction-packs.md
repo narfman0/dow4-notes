@@ -21,7 +21,8 @@ For the Ultimate Apocalypse races DoW4 lacks, after Tyranids. Read with
   results and run the game tests; the user starts the art build himself. Do not silently change
   that arrangement.
 - Rules that stay the donor's and should be said so: weapons and ability mechanics, effects and
-  weapon sounds, no team colours on pack models, tank turrets do not aim, single player only.
+  weapon sounds, single player only. Pack models have one fixed colour scheme: the army painter does not reach them
+  (trial that would change this: `references/army-painter.md`). Turrets do aim (`Combat.cs`); do not repeat the old limit.
 
 ## Repos
 
@@ -443,6 +444,20 @@ When the user asks which faction needs art work, or wants new sculpts, go in thi
    - A flat bright sheet or missing part in a photo: compare the GLB before and after (`out/glb` against `out/surface`:
      boxes, largest triangles) and the same ground in another pack's run before blaming the bake; check too that the
      suspect mesh is in the shipped `<model>.glb` and not only in `<model>_allparts.glb`.
+   - Guns that aim: the main gun's target leads (`Combat.cs` `Steady`). A tank's small guns change target up to 15 times
+     a second; following them left the turret half way. The first Ranged weapon in the list is the main gun.
+   - Remaking a building's SHAPE does show at the game camera. Kit, limits measured from the stock buildings (no LODs
+     there either), worker briefs, review list and traps: `references/building-remakes.md`.
+   - Upscaling the old colour pictures (`tools/upscale.py`, Real-ESRGAN, now only with `UPSCALE=1`) was built
+     for all eight packs and compared in the game: no visible gain at the game camera or in close-ups, also at
+     3440x1440 high, for about 60 % more texture data. The 1024 atlas already holds more points than the screen shows;
+     what looks dated is the shape (facets, flat roofs). Do not propose it again; put the work into geometry.
+   - Compare a texture change with `basepics.sh` runs of old and new at the same settings: `factions/photo_*` have the
+     same camera per model, `shots/base_*` the game camera. Keep the old `out/surface` WITH its `.stamp` files and
+     `out/models` first: `pack_models.py` silently builds the plain model when a stamp is missing, and a copy whose
+     `out/glb` is a symlink overwrites the real pack's `.tyrm.stamp` records.
+   - Long builds on `ai`: `systemd-run --user` with `taskset -c 0-3,5-15,17-23` (core 4 is faulty and resets the box;
+     a chat session's background job dies with it). After a reset look for empty files in `out/`.
 4. Reuse a rig instead of making one. Marine-shaped units: weight new armour to a DoW4 donor skeleton
    (`dow4-assets/out/glb/spacemarines/spm_asintercessor_chainswd.glb`: 117 joints, 440 clips). Other bodies:
    fit the new mesh to the pack model's own skeleton and clips, which exist already; only a body with
@@ -460,6 +475,12 @@ adjust live on `9900x`.
   `khorne_terminator_codex`, `bezerker_terminator`, `brass_scorpion`; from Daemons `demon_primarch_angron`
   (16,400 triangles, 29 clips), `daemon_prince_khorne`, `daemon_juggernaut`, `daemon_bloodthirster`,
   `daemon_flesh_hound`; colours `chaos_marine_race/world_eaters.teamcolour`. No Eightbound or Jakhals.
+  `dow4-chaos` already has the `worldeaters` colour scheme (`[Colours] csm = worldeaters`); its pads keep the
+  eight-pointed star. Speech: `chaos_marines/berzerker` (57 lines, base Soulstorm, not used by the Chaos pack's
+  Berzerkers), `chaos_marines/lord_khorne` (92, UA), `daemons/angron` (40) and `daemons/Primarch_Angron` (36).
+  Angron's clips are named `id`, `id2`, `walk*`, `mel1`, `mel2`, `die`: name matching reports none, so map by hand.
+  Donor for a melee army: the Ork AI buys mostly choppa squads and works on Medium, the SpaceMarine one stalls there
+  and brings five shooting infantry kinds; only SpaceMarine has a `primarch` unit.
 
 - A table drafted from names is wrong in predictable ways: fly clips as idle, grenade clips as
   fire, per-part idle clips on vehicles, a draft naming clips the lender does not have (nested
@@ -593,6 +614,16 @@ Status per request, with cause and commit: `dow4-factions/docs/requests.md`. Usa
   balanced, not a bunch of branches". Tuned numbers go into the pack's own `pack/pack.json` and are pushed:
   no parallel table file, no values that exist only in test copies, no finished work left parked on a branch.
   Calibrate from match logs against the stock donor, say which values are measured and which are not.
+- "Are the factions all in / finalized?" is answered from git, per repo, never from memory or `docs/status.md`:
+  1. `git fetch`, then for the nine repos: `git rev-list --left-right --count main...origin/main`, `git status --short`, `git worktree list`,
+     and per branch `git rev-list --count origin/main..<branch>` (a worktree's branch is where finished work gets parked).
+  2. Built art against tables: every `mapping.json` model has its `.tyrm`, and none is older than its accepted remake.
+  3. Merge the open branches together in a side worktree first (`git merge-tree --write-tree main <branch>` shows conflicts without
+     touching anything), build, `tools/selftest.py`, then one `boxmatch.sh` per donor (Ork, AdeptusMechanicus, SpaceMarine).
+  4. Fast-forward main, push, compare the sha with `git ls-remote`, and run step 1 AGAIN: another session can commit to a branch or
+     drop new files in the pack repos while the tests run. Leave its uncommitted files alone and say what is still open there.
+  Say apart what "in main" does not cover: release zips older than main, code that does nothing until its art exists, known faults,
+  nobody having played by hand. If he says push before the matches are done, push and say they are still running.
 - Status on request goes in ONE paste (paste skill): status, repo links, in-game screenshots (pictures
   committed under `img/<topic>/` of the scratchpad repo and linked by their Pages URL), open items. No host
   names or addresses in it.
@@ -633,6 +664,8 @@ Release, in this order (README text rides in the zips, so commit it first):
 2. Test the zips with `tools/release_test.sh <run> <zip> '<AutoPlay json>' key=value...`: a lobby start on a stock map
    with a pack actually picked (`LobbySlots=1:csm,4:csm`; Tyranid zip `LobbyTyranidSlots=1,4`). It counts only with
    `phase Running`, a non-empty `dll.sha256` and `debug/<plugin>.log` showing the slots switched.
+   The zips bundle `NVorbis.dll` (MIT) and up to 0.2.0 lacked its licence text: add `NVorbis-LICENSE.txt` (copy in
+   `dow4-campaign/docs/licenses/`) to the packaging scripts and a line to `CREDITS.md` before the next release.
 3. After any repackaging compare the zip file by file with the tested one: only README text may differ.
 4. Notes say what the zip holds (code only, so it looks and sounds like the donor faction), what is new, what was
    tested and what was not. Read each claim against the logs: the AI phase-data copy still falls back, so do not write

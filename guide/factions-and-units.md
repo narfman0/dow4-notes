@@ -26,9 +26,10 @@
   with it: the user does not want to duplicate a mod that exists, and new faction mods appear weekly.
   Say what the mod lacks, and offer that gap (or other work) instead of a rival version.
   Mod 126 Chaos Rises (zorelmo; read from its page, never run here): Chaos Space Marines faction with its
-  own `Addressables/ChaosRises` folder, god picked at the HQ in the match; Khorne gives a Lord,
-  Terminators, Dreadnoughts and blessings, Berzerkers are in the roster; no separate World Eaters
-  faction, no Angron, Eightbound or Jakhals listed, its AI always plays Undivided. It overlaps `dow4-chaos`.
+  own `Addressables/ChaosRises` folder, god picked in the stratagem bar in the match (1.1.1); Khorne gives a Lord,
+  Berzerkers, Terminators, Dreadnought, Predator, Leviathan and melee blessings; no separate World Eaters
+  faction, no Angron, Eightbound, Jakhals or daemon units, its AI always plays Undivided; planned: daemon
+  engines, unique stratagems per god. It overlaps `dow4-chaos`.
   DoW4 ModKit (mod 12,
   ToasterOven0714, source zip on its Files tab, login needed): JSON+model
   packs for new factions, units, buildings, research, skinned infantry,
@@ -63,9 +64,6 @@
   `CampaignSpriteAtlas$$Icon_Campaign_<Name>`. `StatsSystem.
   ResolveFactionTagType` gives values > 5 the Neutral tag;
   `ResourceSystem.CreateFactionBroker` gives IG/unknown `DefaultResourceBroker`.
-- Open-source precedents for custom models in battle: GitHub
-  `infinity-xhrh/DawnOfWar4-Assets` (Trazyn, Killa Kans), `Uriel1339/dow4-armoury`
-  (runtime GLB helmets), `iwan0129/DOW4-Lion-Commander`.
 - Cpp2IL: `tools/cpp2il_setup.sh` in dow4-tyranids installs .NET 9 into scratch,
   builds the patched Cpp2IL and dumps diffable-cs + isil (~4 min total).
 - Patch 2 (build 27447005) unit visuals, verified in game: `VehicleSystem` has
@@ -146,8 +144,8 @@
   their ids by prefixing `AbstractSpawnStructureAction.SpawnStructure(string)`
   (`_battleSlotId`), `SpawnUtil.SpawnStructure` and `SpawnUnitAction.Execute`
   (+ subclasses), plus every ConstructionSystem/ProductionSystem/UpgradeSystem/
-  ResearchSystem method with a BattleSlotId and string params (HarmonyX
-  `object[] __args` writeback works). Plot `StructureLegalResults` are editor
+  ResearchSystem method with a BattleSlotId and string params (change a by-value
+  argument with `ref <type> __N`; `object[] __args` is only copied back for by-ref ones). Plot `StructureLegalResults` are editor
   data, not needed. Structure GameObjects report `EntityInfoComponent.
   Identifier` = the twin id (`bdg_tyr_*`); cover reports `RuntimeEntityId<n>`
   (use the prefab name). Phases swap GameObjects (`_preview`, `_buildup`,
@@ -161,7 +159,10 @@
 - Testing: the user wants SHORT checks (~5 min) that cover everything at
   once, not long AI team games, and not one game run per change: once a
   code path is proven, batch the remaining edits (data tables, more packs,
-  more features) and run ONE combined test at the end. Each run takes over
+  more features) and run ONE combined test at the end. Code that all packs
+  share is proven on ONE faction, the others are checked outside the game
+  (he objects to a match per faction); when another session's runs are in the
+  queue, say which runs are yours. Each run on `9900x` takes over
   his monitor for 5-10 minutes. Per-step runs are for hunting a crash only. `tools/showcase.sh <name>` spawns every
   Tyranid building/unit at 6 s near slot 1 and photographs them. AutoPlay
   camera `views` are unreliable (fog, wrong height); use the plugin's photos.

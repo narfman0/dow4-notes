@@ -48,8 +48,7 @@
   only works with the steam process's env (WAYLAND_DISPLAY etc., see
   `dow4-tyranids/tools/testrun.sh`); bare it core-dumps. Never edit a shell
   script while a background run of it is going (bash reads it lazily and
-  dies mid-run with a syntax error, leaving the plugin installed). 9900x can vanish (it is suspended overnight): check
-  it answers before planning a night of runs; no WoL is set up. With the
+  dies mid-run with a syntax error, leaving the plugin installed). With the
   monitor blanked (DPMS off) Steam stalls at `LaunchApp waiting for user
   response to ShowInterstitials` and launches the moment the screen wakes:
   `kscreen-doctor --dpms on` first (batchrun does), and never leave

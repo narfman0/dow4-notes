@@ -34,6 +34,10 @@ AutoPlay request fields `"fast"` / `"speed"`.
   `boxmatch.sh` and `release_test.sh` take their turn through `tools/box_wait.sh` (look and claim in one step under
   `flock`), so several callers, other sessions included, can wait at once; a script that launches the sandbox any
   other way must call `box_wait` first or two runs install over each other. Order between waiters is not kept.
+  A campaign session reserves the sandbox for whole batches (up to 90 min) and can win it again before you: check `ps` for
+  `holds the sandbox` first, prepare and check everything offline, queue ALL the runs a question needs behind each other
+  (`systemd-run --user`), start one `background=true` + notify waiter on them and end the turn with a status. Do not sit in
+  foreground waits, and never stop the other session's batch.
 - Do not edit a script a queue is running (bash reads it as it goes): leave a worktree's `tools/` alone while a
   queue started from it runs, and merge it afterwards.
 - AutoPlay is installed from `dow4-mods/build/AutoPlay` at the start of EVERY run on either machine (`autorun.sh`
