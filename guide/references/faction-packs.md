@@ -16,13 +16,14 @@ For the Ultimate Apocalypse races DoW4 lacks, after Tyranids. Read with
 - One shared plugin, not a plugin copy per race: seven copies would be ~30,000 duplicated lines,
   every fix applied seven times, and seven sets of hooks on the same hot methods. A faction repo
   stays self-contained for a reader (its pack, docs, screenshots) and uses the shared plugin.
-- Third-party art, pictures and voices stay out of git and out of anything published.
+- Third-party art, pictures and voices stay out of git. Release zips do carry them (user's decision, see
+  "README pictures and releases").
 - Split of work: the agent and its workers write the plugin, pack tables and tooling, review
   results and run the game tests; the user starts the art build himself. Do not silently change
   that arrangement.
 - Rules that stay the donor's and should be said so: weapons and ability mechanics, effects and
-  weapon sounds, single player only. Pack models have one fixed colour scheme: the army painter does not reach them
-  (trial that would change this: `references/army-painter.md`). Turrets do aim (`Combat.cs`); do not repeat the old limit.
+  weapon sounds, single player only. Pack models with `.paint` files take three-colour schemes, own presets and the game's
+  Army Painter included, but no decals or patterns (`references/army-painter.md`). Turrets do aim (`Combat.cs`); do not repeat the old limit.
 
 ## Repos
 
@@ -66,13 +67,9 @@ For the Ultimate Apocalypse races DoW4 lacks, after Tyranids. Read with
   for dke, dae, tyr. SpaceMarine and AdeptusMechanicus HUDs need the game PC.
 - `boxmatch.sh` refuses to start while an online Steam is open on `ai` (another session may have opened it to
   install a game): wait for it to close, never close a Steam you did not start.
-- Tyranids as a pack (the user approved this route to parity; the standalone plugin and its
-  download stay untouched until he says otherwise): merged into dow4-tyranids main as `pack/`
-  (no branch any more), id `tyr`, Ork donor, value 15, Biomass as a `resource` block.
-  `testrun.sh`'s default pack list leaves dow4-tyranids out (`WITH_TYR_PACK=1` takes it in)
-  because the pack clashes with the standalone plugin installed on the game host. Its built art works unchanged (`out/tyrm` ->
-  `models`, `out/hud/tyr` -> `pack/hud`); snapshot recipe and the list of standalone-only
-  behaviours still to port (effect tint, hero selection circle, two HUD rules) in its
+- Tyranids are a pack like the others (standalone plugin dropped at the user's word, code at dow4-tyranids tag
+  `v0.2.0`): `pack/`, id `tyr`, Ork donor, Biomass as a `resource` block, in every default pack list.
+  The list of behaviours only the old plugin had (effect tint, hero selection circle, two HUD rules) in its
   `notes/pack-port.md`. Seen as a pack: showcase with every roster model drawn, purple frames and
   the BIOMASS art in place; one AI match won with a normal base (3 kinds of production building,
   upgrade stages, 17 squads) and Biomass granted from kills by the shared resource mechanism.
@@ -265,8 +262,8 @@ Rules learned while fixing it (details: `dow4-factions/docs/ai-ids.md`, "Batch 7
    them; `grep` the ISIL for `"bdg_`/`"strat_` literals to list the constants compiled into the AI.
 8. Never run `tools/matchrun.sh` or `testrun.sh` to "see the command" without `DRY=1`: without it
    they install the plugin on the game host and launch the game. Only `matchrun.sh` (and
-   `pack_all.sh` / `pack_convert.sh`) read `DRY`: `showcase.sh`, `testrun.sh` and dow4-tyranids'
-   `aside.sh` ignore it and launch the game even with `DRY=1`, in both repos. Tell workers "never
+   `pack_all.sh` / `pack_convert.sh`) read `DRY`: `showcase.sh` and `testrun.sh`
+   ignore it and launch the game even with `DRY=1`. Tell workers "never
    run them at all", not "never without DRY=1". A later engine branch teaches `testrun.sh` and
    `showcase.sh` to stop on `DRY=1` and makes the default pack list skip worktrees: `grep -n DRY
    tools/testrun.sh` in the checkout you run from before relying on either.
@@ -275,17 +272,42 @@ Rules learned while fixing it (details: `dow4-factions/docs/ai-ids.md`, "Batch 7
    that does not set `PACKS`, without its art, under its pack id. Pass `PACKS` explicitly while
    such a worktree exists. A pack only makes twins when a slot plays it, so an unused one adds
    just a lobby entry.
-10. Pack `tyr` (Tyranids as a pack, dow4-tyranids branch `pack`) must never run with the
-   standalone `DoW4Tyranids` plugin installed: both make `_tyr_` ids and answer `tyr_card_` /
-   `_tyr_` keys. `testrun.sh` removes only `DoW4Factions`; wrap the run in dow4-tyranids
-   `tools/aside.sh` with absolute paths (it changes directory). Recipe and the list of what a
-   pack cannot ask for yet: dow4-tyranids `notes/pack-port.md`.
+10. Pack `tyr` must never run beside an old `DoW4Tyranids` plugin: both make `_tyr_` ids. `testrun.sh` refuses to start
+   when the host still has it. What a pack cannot ask for yet: dow4-tyranids `notes/pack-port.md`.
 
 The match camera: `Follow=<pack id>` keeps the game camera on the pack's army so models get
 drawn and screenshots show them. Early in a battle the simulation's positions throw (`SystemActors
 are not ready yet`): ask again at the next look, never give up on the first refusal; and when
 falling back to puppets in the scene, drop positions beyond a few thousand metres (pooled puppets
 are parked at x = -100,000,000 and drag the camera off the map).
+
+## Commanders and sister packs (the Chaos legions)
+
+- A won match does not prove the commander works: count `Trying to spawn Unit` lines with the chosen hero's id in `Player.log`.
+  `scripts/leader_match.sh <id>:<repo>...` does it (`OVR=1` puts the pack's `out/override` models in too, through a copy made of links).
+- "Can never be made" is read from the census lines `ai slot N (<id>): hero ...`: they name every condition of the build option and
+  which one FAILS. A condition that still names a donor id = the id rewrite did not reach that object.
+- The id rewrite (`Graph.cs`) sees only classes whose assembly .NET has loaded; anything else is walked as its base class and its own
+  fields are passed over without an error. `Graph.LoadData` loads `Dow4.Data.*`. Suspect this first for any id left unrenamed.
+- `unit_spm_primarch_lion` is a campaign unit no building makes: `Hive.OfferHeroes` copies another commander's build option.
+- A mapping key that is a twin's whole name (`csm_abaddon`) wins over the donor key: use it when two looks share a donor.
+- Sister pack from an existing one: full tables of its own, buildings with `tools/remake_colours.py <from> <to>`; a borrowed model
+  of another race names its `"race"` in `sources.json`. Look at every roster picture after recolouring: a source team colour with
+  black as main colour (Emperor's Children) gives a black army, and `shoulder_undivided_03_d2` ignores team colours (`_01_d2` takes them).
+- An ability whose id names a campaign mission (`_c04m14_`) can sit on a skirmish unit: the Lion's `boost_allies` buffs the whole army of his
+  slot, without range or end. `Hive.DropCampaign` takes such abilities off every twin. After giving a pack a new donor unit read its
+  abilities in a `DumpFaction` dump, and rerun the match: a win with a hidden buff proves nothing about balance.
+- `remake_colours.py` must read the colour map, never the preview picture: a preview as source gives washed-out, glowing buildings. Judge
+  recolours in a base picture from the game, not only on the roster board.
+- A leader who has to be seen fighting or dying: `UnitFilm` (no AI on his slot). With the AI on, it walks him off before the enemy stands
+  there. For the death use a copy of the pack with `"hp": 0.006` on a primarch and five squads of
+  shooting Orks (`shootaboy`) as foes: they kill him without standing on him, three melee squads lose to him. The film runs 7 s past his death.
+- A fallen commander is a new entity and object (`DownedHero`), which lies there until revived: `Overlay.GoDown` plays his `die` clip once
+  and holds it. Every commander model needs a `die` clip that ends flat on the floor, or he stands there in idle.
+- A flat one-colour silhouette where scenery hides a unit is the game's own outline, not a missing texture.
+- Space Marine 2 bosses may carry glow meshes (`stuff_magic`, `stuff_stave`) that turn into black slabs: `"hide"` them.
+- Space Marine 2 bosses may carry their weapon in the body model: no `weapons` entry then, or the export stops with StopIteration.
+- Do not rebuild a pack's art while a queued run still has to copy it.
 
 ## Showcase with no photos
 
@@ -622,6 +644,9 @@ Status per request, with cause and commit: `dow4-factions/docs/requests.md`. Usa
      touching anything), build, `tools/selftest.py`, then one `boxmatch.sh` per donor (Ork, AdeptusMechanicus, SpaceMarine).
   4. Fast-forward main, push, compare the sha with `git ls-remote`, and run step 1 AGAIN: another session can commit to a branch or
      drop new files in the pack repos while the tests run. Leave its uncommitted files alone and say what is still open there.
+  "Did we update each faction? Should we?" has four layers, answered apart: the pack repos, the shared plugin (one change
+  serves all packs), the public release, and the full zips in `dist/local`. Compare each with main (`git describe --tags`,
+  `gh release list`, zip dates), then recommend an order; a release waits for his word.
   Say apart what "in main" does not cover: release zips older than main, code that does nothing until its art exists, known faults,
   nobody having played by hand. If he says push before the matches are done, push and say they are still running.
 - Status on request goes in ONE paste (paste skill): status, repo links, in-game screenshots (pictures
@@ -652,22 +677,30 @@ Pictures:
 3. Write the picks into each `docs/shots.json` (a third field per model names another run; `base`/`match` take a shot
    name and `crop`; `"staged": true` when Orks were spawned beside the pack, so the caption does not call it a match),
    run `tools/readme_shots.py`, then LOOK at every generated picture: a photo that is all wall counts as taken.
-   The Tyranid README has its own gallery (`tools/docs_tables.py`); crop the interface out of shots made with the
-   shared plugin, whose meter word differs from the standalone one.
+   The Tyranid README has its own gallery (`tools/docs_tables.py`).
 - `PICTURE=` runs switch off edge scrolling: the idle pointer otherwise scrolls the camera into the fog.
 
 Release, in this order (README text rides in the zips, so commit it first):
 
-1. Build once, then package without building: `NOBUILD=1 tools/package.sh` (seven packs), `tools/package_pack.py`
-   (one zip per faction), `NOBUILD=1 tools/package.sh` in dow4-tyranids. `package_pack.py --art` makes the full zips,
-   local only (`dist/local`): converted models and voices are other people's work and hard to take back.
+1. Build once, then `tools/package_pack.py --all` (never builds): one zip per faction WITH the plugin, models, cards,
+   voices and HUD pictures. The user decided this ("Include everything"), told that 37 of 176 units and about half the voices
+   come straight from Relic's Soulstorm files. `CREDITS.md` and the notes name the sources. Still never packed: `override`
+   stand-ins from Space Marine 2, Battlesector and Dawn of War III; check `out/models` for them first. STL sculpts only where the
+   user said so (the four Tyranid units; `references/stl-models.md`). `--tables` makes zips without art, for tests.
+   Published (user's decision): the faction zips, each in its own repo, and `DoW4Factions-<version>.zip`, the plugin alone with links
+   to them, in `dow4-factions`. The `-all.zip` is for the tests only and never uploaded: GitHub takes less than 2 GiB a file.
+   Publish script to copy: `~/.cache/dow4-build/release031.py` (notes, clean and pushed checks, upload, compare; `dow4-factions` last).
+   Another session may still be changing a pack's art: check `find out -newermt` and its commits before the final build.
+   Tyranid notes must say:
+   delete the old `plugins/DoW4Tyranids/` first, the two clash. Bump the version (csproj and `Plugin.cs`) before building, else new zips
+   look like the old release.
 2. Test the zips with `tools/release_test.sh <run> <zip> '<AutoPlay json>' key=value...`: a lobby start on a stock map
-   with a pack actually picked (`LobbySlots=1:csm,4:csm`; Tyranid zip `LobbyTyranidSlots=1,4`). It counts only with
+   with a pack actually picked (`LobbySlots=1:csm,4:csm`). It counts only with
    `phase Running`, a non-empty `dll.sha256` and `debug/<plugin>.log` showing the slots switched.
-   The zips bundle `NVorbis.dll` (MIT) and up to 0.2.0 lacked its licence text: add `NVorbis-LICENSE.txt` (copy in
-   `dow4-campaign/docs/licenses/`) to the packaging scripts and a line to `CREDITS.md` before the next release.
+   `release_test.sh` takes one zip: to test several, or one pack without art beside others with it, merge them into one file
+   and fail on any path whose content differs between them.
 3. After any repackaging compare the zip file by file with the tested one: only README text may differ.
-4. Notes say what the zip holds (code only, so it looks and sounds like the donor faction), what is new, what was
+4. Notes say what the zip holds (art and voices included, with credits), what is new, what was
    tested and what was not. Read each claim against the logs: the AI phase-data copy still falls back, so do not write
    that the AI plans in the pack's own ids. Search the READMEs for known problems the release fixes.
 5. Push main, `gh release create vX.Y.Z <zip> --prerelease --target <head>` in every repo, download each asset again
