@@ -6,16 +6,17 @@ A BepInEx plugin for Dawn of War IV single-player skirmish that loads **faction 
 extra entry in the lobby's faction list that plays on a stock faction's rules.
 
 Status: early, and nobody has played a faction by hand yet: everything below comes from matches between AI players
-and test runs on game Patch 2. Eight factions, on Space Marine, Ork and Adeptus Mechanicus rules, load from the lobby;
+and test runs on game Patch 2. Twelve factions, on Space Marine, Ork and Adeptus Mechanicus rules, load from the lobby;
 their AI builds a base and an army, and each has won its test matches. What a pack changes: its lobby entry,
 commanders, the names of units and buildings, unit numbers (squad size, health, speed, damage, cost), a resource of
 its own (name and how it is earned; it fills the stock faction's meter and pays for the same things) and the colour of
-the in-game HUD. Own models, unit pictures and voices, as in the pictures below, need files you build yourself (see
-Art); without them a pack looks and sounds like its donor.
+the in-game HUD. The release zips also bring each faction's own models, unit pictures and voices, as in the pictures below;
+without them (a pack built from this repository alone) it looks and sounds like its donor.
 
 Not confirmed: stratagem and ability names on screen, HUD colour on Adeptus Mechanicus rules, saving and loading a
 match. Not tried: Necron donor. Known faults and what is next: [docs/status.md](docs/status.md). Downloads:
-one zip with all seven packs under this repository's Releases, or one zip per faction under each faction's own.
+one zip per faction under the Releases of its own repository (links below), with this plugin inside; they go over each other, so
+take as many as you like. This repository's Releases hold the plugin alone, to update it without the art.
 
 Multiplayer is off by design (lockstep: every client would need the same plugin and packs).
 
@@ -27,9 +28,16 @@ Multiplayer is off by design (lockstep: every client would need the same plugin 
 | [![Dark Eldar](https://raw.githubusercontent.com/narfman0/dow4-dark-eldar/main/docs/base.jpg)](https://github.com/narfman0/dow4-dark-eldar)<br>[Dark Eldar](https://github.com/narfman0/dow4-dark-eldar) | [![Tau Empire](https://raw.githubusercontent.com/narfman0/dow4-tau/main/docs/base.jpg)](https://github.com/narfman0/dow4-tau)<br>[Tau Empire](https://github.com/narfman0/dow4-tau) |
 | [![Sisters of Battle](https://raw.githubusercontent.com/narfman0/dow4-sisters/main/docs/base.jpg)](https://github.com/narfman0/dow4-sisters)<br>[Sisters of Battle](https://github.com/narfman0/dow4-sisters) | [![Inquisition](https://raw.githubusercontent.com/narfman0/dow4-inquisition/main/docs/base.jpg)](https://github.com/narfman0/dow4-inquisition)<br>[Inquisition](https://github.com/narfman0/dow4-inquisition) |
 | [![Chaos Daemons](https://raw.githubusercontent.com/narfman0/dow4-daemons/main/docs/base.jpg)](https://github.com/narfman0/dow4-daemons)<br>[Chaos Daemons](https://github.com/narfman0/dow4-daemons) | [![Chaos Space Marines](https://raw.githubusercontent.com/narfman0/dow4-chaos/main/docs/base.jpg)](https://github.com/narfman0/dow4-chaos)<br>[Chaos Space Marines](https://github.com/narfman0/dow4-chaos) |
+| [![World Eaters](https://raw.githubusercontent.com/narfman0/dow4-world-eaters/main/docs/base.jpg)](https://github.com/narfman0/dow4-world-eaters)<br>[World Eaters](https://github.com/narfman0/dow4-world-eaters) (no release yet) | [![Death Guard](https://raw.githubusercontent.com/narfman0/dow4-death-guard/main/docs/base.jpg)](https://github.com/narfman0/dow4-death-guard)<br>[Death Guard](https://github.com/narfman0/dow4-death-guard) (no release yet) |
+| [![Thousand Sons](https://raw.githubusercontent.com/narfman0/dow4-thousand-sons/main/docs/base.jpg)](https://github.com/narfman0/dow4-thousand-sons)<br>[Thousand Sons](https://github.com/narfman0/dow4-thousand-sons) (no release yet) | [![Emperor's Children](https://raw.githubusercontent.com/narfman0/dow4-emperors-children/main/docs/base.jpg)](https://github.com/narfman0/dow4-emperors-children)<br>[Emperor's Children](https://github.com/narfman0/dow4-emperors-children) (no release yet) |
+
+**No release yet:** World Eaters, Death Guard, Thousand Sons and Emperor's Children, on Space Marine rules, each with its primarch as
+a commander. Abaddon joins Chaos Space Marines with its next release. All five have won a test match with their leader on the field.
+In the packs Magnus, Mortarion and Fulgrim are stand-ins made from Ultimate Apocalypse's daemon princes. Where each model and
+animation comes from: [docs/chaos-legions-plan.md](docs/chaos-legions-plan.md).
 
 In-game pictures; each links to the faction's repository, with a picture of nearly every unit and building. The models,
-pictures and voices are not part of any of these repositories (see Art). The Tyranids are also a plugin of their own.
+pictures and voices are in the release zips, not in the repositories (see Art and [CREDITS.md](CREDITS.md)).
 
 ## How a pack works
 
@@ -43,7 +51,7 @@ A pack is a folder `BepInEx/plugins/DoW4Factions/packs/<id>/`:
 | `mapping.json` | which model (`models/*.tyrm`, own skeleton and clips) is drawn over which donor unit or building, and which clip plays when; a key whose model is not built gives way to the next longest key that fits, and only when none is built does the unit keep its donor look. Wrecks (`..._wreck`) are only dressed by a key that names them whole. A key may give `"none"` instead of a model: that puppet is hidden and nothing is drawn in its place (`"tau_commander_escort*": "none"`: the two escort models of a commander cloned from a vehicle-with-escort unit, whose puppets are called `md_<unit id without unit_>_escort`). Keys are tried against a clone's own puppet name first, then against the donor model it was cloned from. Per model: clip lists `idle`, `move`, `melee`, `fire`, `die`; `yaw`, `lift`, `moveSpeed`; `aim`: the guns that follow the target (see "Attacks and guns" below); size: by default the model is drawn as tall as the donor unit or building it stands on (measured in the game), `fit` multiplies that (default 1.0), and `height` (metres) sets the size outright instead |
 | `voices.json` | which voice set (a folder of `audio/speech/`) answers for which units |
 | `sources.json` | for the art tools only: which of your source files each model is built from |
-| `models/`, `cards/`, `audio/` | built locally by the tools from art you own; never part of this repository |
+| `models/`, `cards/`, `audio/` | in the release zips, or built locally by the tools; never part of this repository |
 
 When a battle starts, every unit, building, build option, upgrade, research, stratagem and ability of the
 donor faction gets a twin with the pack's identifiers (`unit_spm_...` -> `unit_<id>_...`). A pack slot
@@ -226,6 +234,22 @@ Example (a made-up pack `tst` on Ork rules):
 }
 ```
 
+### Price of an upgrade (`units.json` `upgrades`)
+
+`cost` and `time` are multipliers on the donor upgrade's price and duration; the key is a prefix of the donor's upgrade
+id, the longest one that fits counts:
+
+```json
+"upgrades": {
+  "upg_ork_deffdread_melee": { "cost": 2.0, "time": 1.5 }
+}
+```
+
+An upgrade may turn the unit into another one (that one is the pack's own twin, with its `stats`, name and model). A unit
+that only exists through an upgrade has no build option, so its price is set here. To see it happen in a test, add
+`BuyUpgrade=<unit id>:<upgrade id>:<unit id it becomes>` (section `Test`) to a showcase: the unit buys it the way a player
+does, and the log says the price, the unit it became and that unit's health.
+
 ### A resource of its own (`pack.json` `resource`)
 
 A pack plays on its donor's faction resource: Waaagh on an Ork donor (the meter of seven letters, 0 to 70),
@@ -269,7 +293,7 @@ can be the pack's:
   feature.
 
 How each donor earns its resource in the game's code, which of it can be switched off per slot, the text keys and
-sprite names, and first tables for the seven packs: [docs/resources.md](docs/resources.md). Not yet run in the game.
+sprite names, and first tables for the packs: [docs/resources.md](docs/resources.md). Not yet run in the game.
 
 ### Your own models over a pack's
 
@@ -280,9 +304,30 @@ picture. If the file is broken or has none of the idle or move clips it names, t
 `tools/pack_override.py <pack repo> <model> <your.glb>` makes the files. They are never part of a release.
 A GLB material's normal, metallic-roughness and occlusion pictures are used too (`--maxmap 0` leaves them out).
 
+### Feet that keep up
+
+`moveSpeed` in `mapping.json` is the ground speed (m/s, at the model's size in the game) at which the `move` clip's feet do
+not slide; the clip is played faster or slower to match the unit, up to `maxRate` times (2.2 when not given). `run` names
+clips for a fast unit and `runSpeed` their ground speed. A clip loops when its name contains idle, move, run or walk. When no
+clip can keep up, lower the unit's `speed` in `units.json`.
+
+### Pictures
+
+`cards/<model>.png` is the unit's card. `cards/cut/<model>.png`, the same creature without a background, is shown in the
+panel of the selected unit, where the game would film the donor's own portrait; without it the card is used.
+`tools/pack_cards.sh` makes both.
+
+### Close combat
+
+The game's Combat Director decides who strikes when, and pairs fighters for kills, knockdowns and clashes. `[General] SyncMoves`
+(on) shows these paired moves on every pack model with a humanoid skeleton. For the others `[Models] MeleeStrikes` (on) plays one
+of the model's `melee` clips for each strike, stretched to the time the game gives it. After adding a model run
+`tools/sync_check.py`; how it all works is in [docs/sync-kills.md](docs/sync-kills.md).
+
 If you own Warhammer 40,000: Battlesector, the Tyranid, Tau, Sisters, Daemon and Chaos repositories each have a
 `better_models.py` that does this for every model with a match in that game (11, 16, 17, 6 and 1; the list is
-`tools/battlesector.json`):
+`tools/battlesector.json`). If you own Warhammer 40,000: Space Marine 2, 13 Tyranid, 8 Chaos and 1 Daemon models come from
+that instead (`tools/sm2.json`; it also needs that game's free Mod Tools from Steam and the .NET 8 SDK):
 
 ```bash
 python ../dow4-tau/better_models.py            # find both games through Steam, ask, convert, install
@@ -297,6 +342,27 @@ repository or in a release, and what the script makes must not be passed on. Tha
 Agreement.pdf` in its folder, section 3.4) does not allow copying or reusing its content: read it and decide for
 yourself. `tools/pack_battlesector.py` only converts, and `tools/battlesector2glb.py list|show|convert` handles single units.
 
+Space Marine 2 models are read with the converter and the clip reader from Saber's own Mod Tools, which stay in their
+folder: nothing of them or of the game is in this repository, and its licence does not allow taking the contents out
+either. `tools/sm2.py index|find|show|clips|export` handles single models, `tools/pack_sm2.py` a pack's. What a row of
+`tools/sm2.json` can say:
+
+- **Parts:** characters there are kits; `show` picks the parts, `tris` the shipped detail level.
+- **Weapons:** separate models, put on a bone of the hand (`weapons`). A dying model keeps its weapon in the hand.
+- **Paint:** `tint` colours the armour that game paints by mask, `swap` a hue that is in the picture itself.
+- **Clips of a relative:** `borrow` (the Trygon has no crawl there and takes the Ravener's).
+- **Rippers:** they have no skeleton there, only a picture with the place of every vertex in every frame.
+  `tools/sm2_swarm.py` finds bones that move the same way and builds a swarm.
+
+Limits that keep it cheap: 120 bones a model (the end bones that carry least go into their parents), and pictures no larger
+than a model of 1,400 pixels height needs.
+
+The Eldar repository has the same script for Dawn of War III: 13 of its 23 unit models (`tools/dow3.json`), taken from your
+own installed copy, Windows or Linux build. [Comparison shots](https://github.com/narfman0/dow4-eldar#better-models-if-you-own-dawn-of-war-iii). `tools/pack_dow3.py` only converts, `tools/dow3_glb.py list|show|convert`
+handles single units, `tools/dow3_files.py` reads that game's files. The same rules hold: nothing of that game is here, its
+[licence](https://store.steampowered.com/eula/285190_eula_1) (6(e)) does not allow copying, modifying or derivative works,
+so using it is your decision, and the results are for your machine only.
+
 ## Build
 
 ```bash
@@ -305,9 +371,9 @@ tools/build.sh          # needs a .NET 9 SDK and the game's BepInEx core/interop
 
 ## Art
 
-This repository holds code and data tables only. Models, pictures and audio are not included and are not
-distributed with releases. The tools work on files you already have; what you build with them stays in each
-pack's `out/` folder on your machine (git-ignored) and `tools/package.sh` refuses to pack it.
+This repository holds code and data tables only. The release zips carry the built models, pictures and audio; whose work they
+are is in [CREDITS.md](CREDITS.md), and the MIT licence does not cover them. To build them yourself, the tools work on files you
+already have; the results go to each pack's `out/` folder (git-ignored), and `tools/package_pack.py` makes the zips from there.
 
 ```bash
 DRY=1 tools/pack_all.sh     # check that every model job finds its source files; builds nothing
@@ -357,8 +423,17 @@ with the angle between gun and target.
 
 A pack army is drawn in its race's own colours, never in the paint of the faction it borrows its rules from. The first
 scheme of `pack/schemes.json` is the look the models were made in and the default; the others (eight per race, nine for
-the Tyranids) come from the source's team colour files. The player picks one in
-`BepInEx/config/narfman0.dow4.factions.cfg`, which lists the names after the first start with the plugin:
+the Tyranids) come from the source's team colour files.
+
+**In the Army Painter** every pack whose models are installed (see Art) is a faction of its own, with its schemes as presets and its own models on the stage.
+"Create basic user scheme" copies a preset; its three colours (primary, secondary, tertiary) can then be changed and
+saved, and the check mark makes a scheme the army's. Advanced schemes, decals, patterns and sharing codes are for the
+game's own factions only. The choice is kept in this plugin's config, not in the game's profile: the faction numbers of
+packs mean nothing without the plugin (`plugin/Painter.cs`, `Preview.cs`; `ArmyPainter = false` under `[General]` turns
+it off). Models under `models/override/` have no `.paint` file and keep their own colours.
+
+**In the config file** `BepInEx/config/narfman0.dow4.factions.cfg`, which lists the names after the first start with the
+plugin, the same choice can be written by hand:
 
 ```ini
 [Colours]
@@ -366,7 +441,8 @@ tau = Vior'la
 eld = Biel-Tan, Saim-Hann
 ```
 
-The second name is for other players of that faction in the same battle. A change counts from the next start of the game.
+The second name is for other players of that faction in the same battle. A scheme of your own is written as
+`name #primary #secondary #trim`. A change in the file counts from the next start of the game.
 
 `tools/pack_paint.py <pack repo> [model ...]` (last step of `pack_convert.sh` for a pack with a `pack/paint.json`;
 `PAINT=0` skips it) writes `schemes.json` and one `<model>.paint` beside every `.tyrm`, half a megabyte on average: the

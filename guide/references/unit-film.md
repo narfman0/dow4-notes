@@ -3,8 +3,11 @@
 # Filming units in a running battle (proof for the owner)
 
 1. Film: `[Test] UnitFilm=<unit id>=<model>|...` with `UnitFilmFoes`, `SpawnUnits`, `UnitPositions`, `BuyUpgrade` (dow4-factions main):
-   upgrade, walk and fight per unit, 20-24 pictures a second in real time. Ready call: `~/.cache/dow4-build/stl/run2/film.sh <run>`; start
-   it with `systemd-run --user` because it queues behind other sessions' matches (often 10-30 min; never disturb those).
+   upgrade, walk and fight per unit, 20-24 pictures a second in real time. Ready calls: `scripts/unit_film.sh <id>:<repo dir>:<model>...`
+   (walk and fight, one run per unit, `FOES=` for the enemies) and `~/.cache/dow4-build/stl/run2/film.sh <run>` (upgrades). Start them in the
+   background: they queue behind other sessions' matches (often 10-30 min; never disturb those).
+   Do not stage a fight with plain `SpawnUnits` + `EnemyUnits`: the skirmish AI walks the unit off before the enemy stands there, while
+   `UnitFilm` takes the AI off the slot and gives the orders itself.
 2. The run installs the DLL and pack tables when its turn comes, not when it is queued: finish the build first, and check for compile
    errors before queuing, or the old build is filmed.
 3. Read `factions.log`: states per scene (`Idle`/`Move`/`Melee`), `close combat ... STRIKE`, `SWAP`, `unit panel`; and Player.log for
@@ -13,6 +16,12 @@
 5. Cut: `~/.cache/dow4-build/stl/cut2.py <run folder> <out.mp4>` (real time stamps, captions, waits sped up and labelled). Say in the
    caption or report when a scene comes from another take. Delete the raw `uf_*.rgbz` afterwards (several GB a run).
 
+- Quick look: `scripts/film_strips.py <run dir>` makes a contact sheet and a small video per film; `--at <s>` shows the seconds around a death
+  (`died at N s` in `factions.log`).
+- Filming a death: a copy of the pack (`pack/` copied, `out` linked) with a tiny `hp` for the unit in `units.json` (0.006 for a primarch), and
+  squads of shooting Orks (`unit_ork_shootaboy_shoota_default`) as `FOES`: melee squads lose to him, and a Deff Dread kills him but stands on
+  the body. A leader who still wins gets eight squads with one Deff Dread among them. A scene lasts 16 s, and 7 s more after a death.
+- After a death the unit's own model goes back to the pool far away: a camera that follows it swings off. Aim at the fallen body's object.
 - A unit that is one vehicle (the primarchs) is not listed under its unit id: `UnitFilm` finds it by the model drawn for it. "no such unit,
   left out" with the unit on screen means that lookup failed.
 - One take is a sample: the same unit struck all through one fight and hardly at all in the next. Read the log's actions before judging.

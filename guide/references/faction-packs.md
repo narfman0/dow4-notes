@@ -32,6 +32,8 @@ For the Ultimate Apocalypse races DoW4 lacks, after Tyranids. Read with
   Tyranid plugin.
 - `~/workspace/dow4-<race>` (`eldar`, `dark-eldar`, `tau`, `sisters`, `inquisition`, `daemons`,
   `chaos`): `pack/` holds the publishable JSON, `out/` the private built art.
+- Chaos legions: `dow4-world-eaters` (`wea`), `dow4-death-guard` (`dgu`), `dow4-thousand-sons` (`tso`), `dow4-emperors-children` (`emc`), all on
+  SpaceMarine. Check `git remote` before calling one "pushed": without a remote, `origin/main..main` counts 0 unpushed commits.
 - Pack ids and donors: `eld`, `sob`, `inq`, `csm` on SpaceMarine; `dke`, `dae` on Ork; `tau` on
   AdeptusMechanicus; `tyr` (the pack in `dow4-tyranids/pack/`) on Ork.
 - Lobby faction values are handed out at run time (`Packs.Assign`): pack.json `value` is a wish, 10-30
@@ -299,14 +301,21 @@ are parked at x = -100,000,000 and drag the camera off the map).
   abilities in a `DumpFaction` dump, and rerun the match: a win with a hidden buff proves nothing about balance.
 - `remake_colours.py` must read the colour map, never the preview picture: a preview as source gives washed-out, glowing buildings. Judge
   recolours in a base picture from the game, not only on the roster board.
-- A leader who has to be seen fighting or dying: `UnitFilm` (no AI on his slot). With the AI on, it walks him off before the enemy stands
-  there. For the death use a copy of the pack with `"hp": 0.006` on a primarch and five squads of
-  shooting Orks (`shootaboy`) as foes: they kill him without standing on him, three melee squads lose to him. The film runs 7 s past his death.
+- See every leader walk, fight AND fall before calling him done: `references/unit-film.md`. A won match shows none of that.
 - A fallen commander is a new entity and object (`DownedHero`), which lies there until revived: `Overlay.GoDown` plays his `die` clip once
-  and holds it. Every commander model needs a `die` clip that ends flat on the floor, or he stands there in idle.
+  and holds it, `TyrModel.RestOnFloor` lifts or lowers the body to the floor (demons fall through it in their source clips). Without a `die`
+  clip he stands in idle. Run `tools/die_check.py <pack repo>...` after every new commander: `NONE` needs a clip; `UNDER`/`STANDS` need a
+  look at the last pose, since the plugin cures the height but not a body that sinks upright.
+- A missing clip can come from a sibling model with the same bone names: `"args": "--borrow <sibling model>=<clip>"` in `sources.json`
+  (keys are absolute bone transforms matched by name, so differing rest poses do not matter).
+- After giving a commander numbers in `units.json` read his health in the battle, not only the `stats ... hp a->b` line: the Terminator Captain
+  (`unit_spm_termcptuniq_default`) spawns with the donor's vehicle and full health although his copy was scaled.
 - A flat one-colour silhouette where scenery hides a unit is the game's own outline, not a missing texture.
-- Space Marine 2 bosses may carry glow meshes (`stuff_magic`, `stuff_stave`) that turn into black slabs: `"hide"` them.
-- Space Marine 2 bosses may carry their weapon in the body model: no `weapons` entry then, or the export stops with StopIteration.
+- Space Marine 2 bosses: glow meshes (`stuff_magic`, `stuff_stave`) turn into black slabs, so `"hide"` them; a weapon that is part of the body
+  model gets no `weapons` entry, or the export stops with StopIteration; a low `"tris"` picks a coarse level that breaks thin parts such as
+  staffs, so raise it (85000 for one commander) and render the GLB before queuing a game run.
+- Paired kills of a new pack: `tools/sync_check.py <folder name>`, then `tools/sync_fight.sh`; for deaths a copy of the pack with infantry at
+  0.2 hp. No `close combat` in the log = the armies never met, run it again. New skeleton families go in `SyncMoves.cs` and `sync_check.py`.
 - Do not rebuild a pack's art while a queued run still has to copy it.
 
 ## Showcase with no photos
@@ -673,10 +682,15 @@ Pictures:
    next to them at 75 s, and saves sharp `base_NN.png` views to `out/runs/bs4-<id>`; views 02/05/09 suit the base
    picture, 19-21 the fight. Its close-ups are clearer than a plain showcase's, so run it first.
 2. `scripts/photo_pages.py <run>` and look; what is still behind scenery goes to `scripts/retakes.sh "<repo> <id>
-   <model,...>"`, which reuses spots that had a clear view in run `sf4-<id>` (`model=unit_id` when it knows no id).
+   <model,...>"`, which reuses spots that had a clear view in run `sf4-<id>` (`model=unit_id` when it knows no id; `FROM=`/`TO=` name other
+   run prefixes). A retake also photographs neighbours, often blocked: take ONLY the models it was made for and keep the tour's picture
+   for the rest. "Newest run wins" put walls into READMEs that had been clean.
+   Pictures for a README come from runs without local stand-ins: `grep -c '(override)' factions.log` must be 0.
 3. Write the picks into each `docs/shots.json` (a third field per model names another run; `base`/`match` take a shot
    name and `crop`; `"staged": true` when Orks were spawned beside the pack, so the caption does not call it a match),
-   run `tools/readme_shots.py`, then LOOK at every generated picture: a photo that is all wall counts as taken.
+   run `tools/readme_shots.py`, then LOOK at every generated picture (one contact sheet of `docs/units/*.jpg` per pack): a photo that is all
+   wall counts as taken. Read the captions too: a weapon variant's model (`intercessor_pyreblaster`) belongs to another unit (`infernus`), so a
+   label looked up by model stem names the wrong squad.
    The Tyranid README has its own gallery (`tools/docs_tables.py`).
 - `PICTURE=` runs switch off edge scrolling: the idle pointer otherwise scrolls the camera into the fog.
 

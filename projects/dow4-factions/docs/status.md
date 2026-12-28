@@ -10,7 +10,7 @@ Each faction's own state, with its screenshots, is in its repository's README.
 
 | Thing | Where | Seen |
 |---|---|---|
-| Eight factions in the lobby (seven packs, Tyranids as a pack) | pack repositories, `plugin/Pack.cs`, `Lobby.cs` | showcases and AI matches, all won, no plugin fault |
+| Eight factions in the lobby | pack repositories, `plugin/Pack.cs`, `Lobby.cs` | showcases and AI matches, all won, no plugin fault |
 | Skirmish AI builds a normal base and army | `Ai.cs`, `Whitelists.cs`, `Units.cs` (`Book*`), `Hive.cs` (`SlotLookups`, `AiBuildConfirm`), [ai-ids.md](ai-ids.md) | every pack, one or more matches |
 | Own resource per faction | `Resource.cs`, each pack's `pack/pack.json` `resource`, [resources.md](resources.md) | one check match per pack with the values in use |
 | Lobby faction numbers handed out at run time | `Pack.cs` (`Packs.Assign`), `FactionList.cs`, README "Lobby faction values" | two runs: alone, and with numbers 30, 29, 27 taken by a simulated other mod |
@@ -19,6 +19,14 @@ Each faction's own state, with its screenshots, is in its repository's README.
 | Commanders, vehicles and buildings play attack clips; guns turn to their target | `plugin/Combat.cs`, mapping `"aim"`, `tools/aim_check.py` | one staged fight per faction (2026-12-26), no plugin fault; every gun that reported had 0 degrees error or its target outside its arc (the Hammerhead turret, 28 degrees off at first, followed its small guns; now the main gun leads); the Eldar run and the Daemons and Tyranids have no angle on record |
 | Old pictures upscaled before the surface maps, all eight factions | `tools/upscale.py`, `tools/pack_surface.py` | compared with 0.2.0 in the game: no visible gain, about 60 % more texture data. Off since then (`UPSCALE=1` turns it on) |
 | Fast AI match on a second machine | `tools/boxmatch.sh`, dow4-notes `guide/references/test-speed.md` | about 6 minutes a match |
+| Sync kills (paired melee moves) on every pack model, commanders and walkers included; deaths, and what the donor leaves behind | `plugin/SyncMoves.cs`, `plugin/CodiMoves.cs`, `tools/sync_check.py`, [sync-kills.md](sync-kills.md) | 2026-12-27/28, staged fights of all eight packs on film, no plugin fault; Tau, Eldar and Purifiers seen with few or no deaths; at most 0.55 ms a frame in a melee of 24 squads |
+| Four Chaos legions as factions of their own (World Eaters, Death Guard, Thousand Sons, Emperor's Children) and Abaddon in `dow4-chaos` | their pack repositories, [chaos-legions-plan.md](chaos-legions-plan.md) | 2026-12-28: every legion model photographed, one AI match won by each; paired kills and deaths filmed for all four, normal maps on every model, all 147 models and buildings seen in the Army Painter. Repositories public, no release, not played by hand |
+| A pack's commander is fielded by the AI also when no building of the donor makes him | `Hive.OfferHeroes`, `Graph.LoadData` | 2026-12-28: all five Chaos packs, Sisters, Tau, Dark Eldar, one match each |
+| A fallen commander lies where he fell until he is revived (the game's `DownedHero`, an entity and object of its own; it stood there in idle before) | `Overlay.GoDown`, `TyrModel.RestOnFloor`, `tools/die_check.py` | 2026-12-28: all five Chaos leaders in the sandbox; reviving not seen. The body is gone for a moment before the fall. Bloodthirster, Juggernaut lord and the Heralds of Slaanesh sink upright in their source clips, so they stand on the floor when down |
+
+Known fault: numbers a pack gives a commander on the Terminator Captain (`unit_spm_termcptuniq_default`) do not reach the battle. The copy is
+scaled (`hp 3000->90` in the log), but the unit that spawns has the donor's `vehicle_spm_termcptuniq_base` with 3000. Likely cause, not
+checked: his loadout upgrade sets the vehicle again (`UpgradeEffects[0].VehicleIdentifier`). No pack gives him numbers today.
 
 Known fault, only with locally built models: the Daemon warp gate (`bld_warpgate`, on `production3`) stood on a flat
 yellow sheet in one run (`bs4-dae`) and not in another (`sf4-dae`). The sheet is not in its model; cause not found.
@@ -83,14 +91,16 @@ person at the keyboard: build order, the resource meter filling, stratagem and a
 - Objective texts name the donor ("Build a Thunderhawk Relay").
 - HUD tint: an element of another mod that uses one of the game's own sprites, or a plain panel a mod puts inside
   the donor's HUD object, cannot be told from the game's and is still shifted.
-- The Tyranid pack and the standalone Tyranid plugin define the same ids and must not be installed together.
-  `tools/testrun.sh` leaves the pack out unless `WITH_TYR_PACK=1`.
+- The standalone Tyranid plugin was dropped on 2026-12-27 (last release 0.2.0, code in dow4-tyranids at tag `v0.2.0`). It
+  defines the same ids as the Tyranid pack: where an old copy is installed (`plugins/DoW4Tyranids`, the game host has one),
+  delete it. `tools/testrun.sh` refuses to run beside it.
 
 **4. Never tried**
 
-- Beside another faction mod (none runs on this game build), and beside the standalone Tyranid plugin since the
-  AI changes.
+- Beside another faction mod (none runs on this game build).
 - Save and load of a match with a faction resource.
+- The 13 Eldar stand-ins from Dawn of War III (`tools/dow3.json`) were each seen standing in the game; moving, attacking
+  and dying were only seen in Blender. The Windows build of that game was never read, only the Linux one.
 - `SlotLookups=all`.
 
 ## Rules that hold
@@ -98,5 +108,7 @@ person at the keyboard: build order, the resource meter filling, stratagem and a
 - One place per number: a pack's resource values and its lobby number wish are in its own `pack/pack.json`.
 - No parked branches: merge or drop. The worktree `dow4-factions-build` is the owner's, for art builds.
 - Art, textures and voices stay out of every repository; screenshots of the running game may go in `docs/`.
-- 0.2.0 is out since 2026-12-26 (pre-release, one per faction repository plus the seven-pack zip here). Releases when the owner asks: `tools/package.sh` (all seven packs) and `tools/package_pack.py` (one zip per
-  faction), code and tables only; `package_pack.py --art` makes the full zips for this machine (`dist/local/`).
+- Releases when the owner asks, with `tools/package_pack.py`: one zip per faction, plugin, art and voices included, in the
+  faction's repository, and the plugin alone here (owner's decisions, 2026-12-27; sources in `CREDITS.md`). No zip with all
+  factions: eight are 2.1 GB and GitHub takes less than 2 GiB a file. Stand-ins made from other games stay out.
+- 0.3.1 is the first with art (plugin DLL sha256 `966eca2e80c16300`); 0.3.0 and older hold code and tables only.

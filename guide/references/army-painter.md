@@ -39,25 +39,46 @@ scheme, Daemons by the player's config.
 
 ## Packs inside the game's Army Painter
 
-Code: `plugin/Painter.cs`, test driver `plugin/PainterTest.cs`, worktree `~/workspace/dow4-factions-paint`. The design below
-comes from reading the dumps and compiles; look for a `painter*` run in `dow4-factions/out/runs` before calling any of it
-proven, and correct this section from that run.
+Code: `plugin/Painter.cs` (list, presets, choice), `Preview.cs` (stage), test driver `PainterTest.cs`. Seen working in the test
+copy with all eight packs; the real stage and its light were NOT seen, the test copy lacks that scene (see testing below).
 
 - Faction list: `ArmyPainterViewModel.Prepare` builds the dropdown from the static `_armyPainterFactions` (a `ReadonlyList`
   over `_baseList`) and `FactionNameLocaKey`/`Icon`. Add the pack values to `_baseList` in a `Prepare` prefix, after
   `FactionList.Arm()`. `CurrentFaction` is that list at the dropdown's index, so both must keep the same order.
+- Offer a pack only when at least one unit AND one building with a `.paint` file are installed (`Painter.Paintable`). A pack
+  without art would open on an empty model list and its colours would do nothing in battle. Test with one
+  pack from a `package_pack.py --tables` zip beside packs with art (`Painter=all`): the first must be missing, the others listed.
 - Presets: the scheme lists filter `ArmyPainterSchemeService._builtInSchemes` by `Faction` only. Add copies of the donor's root
   scheme (`new ArmyPainterSchemeData(root)`) with own `Identifier`, `Title`, `Faction`, and `BasedOnScheme` = the root's id (the
   root config is looked up through it). Colours: `BaseValues.Primary/Secondary/TertiaryColor`, `OverrideActive` + `OverrideColor`.
-- Models: `TryAddArchetype`'s `currentFaction` argument decides which models are listed; hand it the donor for a stand-in.
+  The override hides what the painter edits (it writes to the linked paint): copy each edit into the override too.
+- A scheme with `BasedOnScheme` counts as the player's own (Edit/Delete offered): set `SelectedPresetIsRoot` for presets before
+  `RefreshButtonVisibility`.
+- Models: `TryAddArchetype` is called per donor archetype. For a pack, replace the first call by one copy of that archetype per
+  pack model (`LocalizationKeyOverride` = name, `UseSimplePaintMode` = three colour slots). Distance about 5 x height + 4.
+- Stage: hide the donor's `ArmyPainterSceneManager.Model` and stand the pack model on it (`Overlay.Stand`). All copies share one
+  donor puppet, so the game reloads nothing when another model is picked: call `RefreshSubModel` yourself.
+- Texts `painter_<faction number>_*` do not exist for pack values: ask with the donor's number.
+- `models/override/` models (from other games) have no `.paint`: they keep their own colours in every scheme.
 - Active scheme: the game stores it per faction value in the player's profile and uploads it. Pack values are given out at
   run time, so stop `UserProfileManager.SetArmyPainterScheme`, `RemoveArmyPainterScheme` and `UploadArmyPainterScheme` for them,
   answer the service's `SetActiveScheme`/`IsActiveScheme`/`ClearActiveScheme` from the plugin's config, and offer no pack in
   the painter unless every one of these hooks went in.
-- Schemes the player makes are saved with the faction value in the file: keep an own record of scheme id -> pack id and set
-  the value again on load, else they move to another faction when the numbers shift.
+- Schemes the player makes are saved with the faction value in the file. The game names them after the scheme they were copied
+  from, so the id prefix `fac-<pack>-` tells the pack: set the value again after `RefreshSavedSchemes`.
 - Only the three main colours can carry over to pack models: decals, patterns and single-part painting have no counterpart.
-- Test without a battle: `[Test] Painter=<pack id>` opens the painter and takes pictures; `tools/boxmatch.sh` takes request
+- The painter's scenes `AP_Common`/`AP_Highland_master` are in the `Highlands` biome. The test copy on `ai` has all biomes since
+  2026-12-27 (`~/dow4-test/complete.sh`: online Steam, `steam://validate/2272360`; sent while Steam's shader download runs, the
+  request skips the game). Without them `PainterTest` uses stand-ins: do not judge light or framing from those.
+- All painter pictures black: the painter was opened too soon after the title screen and its scenery never loads (`ECS SubScene loaded`
+  must appear 3 times in Player.log). `PainterTest` waits until 180 s after the start for that reason.
+- Framing: the game frames only when it loads another puppet, so a pack's models all kept the first one's distance. `Preview.Frame`
+  measures the posed mesh (`BakeMesh`; renderer bounds are far too large for some models) and calls `ApplyFraming`.
+- `Painter=full:tau,tyr` photographs and measures every model of those packs, then `~/.cache/dow4-paint/views.py <run>...` lists what
+  is cut off. `boxrun.sh` ends any run after 15 minutes: at most four packs per run. A red glow at the right is the stage's own.
+- `[Colours] <pack>` counts for the LOCAL player's slot only: in `boxmatch.sh` that is slot 1 (Ork donors: dke, dae, tyr). Test a
+  chosen scheme with one of those, or force it with `SlotSchemes`.
+- Test without a battle: `[Test] Painter=<pack id>` (or `all`) opens the painter and takes pictures; `tools/boxmatch.sh` takes request
   overrides as JSON in `EXTRA` (`"scenario":"","mode":""` leaves AutoPlay in the menu).
 
 Other people's paint mods: Uriel1339's `dow4painter-ingame` (Nexus 37) and `dow4-schemepicker` (scheme column in the skirmish

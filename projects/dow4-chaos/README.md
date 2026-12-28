@@ -15,6 +15,7 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 
 | Commander | Rules of | |
 |---|---|---|
+| Abaddon the Despoiler | `unit_spm_primarch_lion` | Warmaster of Chaos, with the Talon of Horus and Drach'nyen (Primarch rules). |
 | Chaos Lord | `unit_spm_termcptuniq_default` | Warlord of the traitor legions (Terminator Captain rules). |
 | Sorcerer | `unit_spm_chflibruniq_default` | Master of the warp (Chief Librarian rules). |
 | Icon Bearer | `unit_spm_chaplainuniq_default` | Carries the warband's icon into battle (Chaplain rules). |
@@ -40,6 +41,7 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 | Chaos Vindicator | `unit_spm_gladiator_valiant*` |
 | Chaos Land Raider | `unit_spm_repulsorexec*` |
 | Daemon Prince | `unit_spm_primarch*` |
+| Abaddon the Despoiler | commander only, `unit_spm_primarch_lion` |
 | Chaos Lord | `unit_spm_termcptuniq*` |
 | Sorcerer | `unit_spm_chflibruniq*` |
 | Icon Bearer | `unit_spm_chaplainuniq*` |
@@ -73,14 +75,14 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 
 | | | |
 |---|---|---|
-| ![Chaos Lord](docs/units/lord.jpg)<br>Chaos Lord | ![Sorcerer](docs/units/sorcerer.jpg)<br>Sorcerer | ![Aspiring Champion](docs/units/champion.jpg)<br>Aspiring Champion |
-| ![Daemon Prince](docs/units/daemon_prince.jpg)<br>Daemon Prince | ![Cultists](docs/units/cultist.jpg)<br>Cultists | ![Chaos Space Marines](docs/units/chaos_marine.jpg)<br>Chaos Space Marines |
-| ![Squad champion](docs/units/aspiring_champion.jpg)<br>Squad champion | ![Plague Marines](docs/units/plague_marine.jpg)<br>Plague Marines | ![Khorne Berzerkers](docs/units/berzerker.jpg)<br>Khorne Berzerkers |
-| ![Berzerker champion](docs/units/berzerker_champion.jpg)<br>Berzerker champion | ![Noise Marines](docs/units/noise_marine.jpg)<br>Noise Marines | ![Havocs](docs/units/havoc.jpg)<br>Havocs |
-| ![Possessed Marines](docs/units/possessed.jpg)<br>Possessed Marines | ![Raptors](docs/units/raptor.jpg)<br>Raptors | ![Chaos Terminators](docs/units/terminator.jpg)<br>Chaos Terminators |
-| ![Chaos Bikers](docs/units/biker.jpg)<br>Chaos Bikers | ![Chaos Dreadnought](docs/units/dreadnought.jpg)<br>Chaos Dreadnought | ![Defiler](docs/units/defiler.jpg)<br>Defiler |
-| ![Chaos Predator](docs/units/predator.jpg)<br>Chaos Predator | ![Chaos Land Raider](docs/units/land_raider.jpg)<br>Chaos Land Raider | ![Chaos Vindicator](docs/units/vindicator.jpg)<br>Chaos Vindicator |
-| ![Icon Bearer](docs/units/apostle.jpg)<br>Icon Bearer |  |  |
+| ![Abaddon the Despoiler](docs/units/abaddon.jpg)<br>Abaddon the Despoiler | ![Chaos Lord](docs/units/lord.jpg)<br>Chaos Lord | ![Sorcerer](docs/units/sorcerer.jpg)<br>Sorcerer |
+| ![Aspiring Champion](docs/units/champion.jpg)<br>Aspiring Champion | ![Daemon Prince](docs/units/daemon_prince.jpg)<br>Daemon Prince | ![Cultists](docs/units/cultist.jpg)<br>Cultists |
+| ![Chaos Space Marines](docs/units/chaos_marine.jpg)<br>Chaos Space Marines | ![Squad champion](docs/units/aspiring_champion.jpg)<br>Squad champion | ![Plague Marines](docs/units/plague_marine.jpg)<br>Plague Marines |
+| ![Khorne Berzerkers](docs/units/berzerker.jpg)<br>Khorne Berzerkers | ![Berzerker champion](docs/units/berzerker_champion.jpg)<br>Berzerker champion | ![Noise Marines](docs/units/noise_marine.jpg)<br>Noise Marines |
+| ![Havocs](docs/units/havoc.jpg)<br>Havocs | ![Possessed Marines](docs/units/possessed.jpg)<br>Possessed Marines | ![Raptors](docs/units/raptor.jpg)<br>Raptors |
+| ![Chaos Terminators](docs/units/terminator.jpg)<br>Chaos Terminators | ![Chaos Bikers](docs/units/biker.jpg)<br>Chaos Bikers | ![Chaos Dreadnought](docs/units/dreadnought.jpg)<br>Chaos Dreadnought |
+| ![Defiler](docs/units/defiler.jpg)<br>Defiler | ![Chaos Predator](docs/units/predator.jpg)<br>Chaos Predator | ![Chaos Land Raider](docs/units/land_raider.jpg)<br>Chaos Land Raider |
+| ![Chaos Vindicator](docs/units/vindicator.jpg)<br>Chaos Vindicator | ![Icon Bearer](docs/units/apostle.jpg)<br>Icon Bearer |  |
 
 ### Building pictures
 
@@ -95,7 +97,9 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 
 ## State on 2026-12-25
 
-- **Models:** 39 of 39 shown in the last showcase run.
+- **Models:** 40; all 24 unit models photographed on 2026-12-28, the 15 buildings and the rest on 2026-12-26.
+- **Abaddon** (since 2026-12-28): the AI fields him, one match won with him. In this pack his model is a stand-in, Ultimate Apocalypse's
+  Chaos Lord with a trophy rack and a daemon sword; a model of your own goes over it as `models/override/abaddon.tyrm`.
 - **Skirmish AI:** last test match **won** (the pack on VeryHard with two stock allies against three VeryEasy opponents, one map, about ten minutes): 16 structures, 3 production buildings, 2 upgrade stages, 9 units of 5 kinds.
 - **Resource:** **Dark Glory** (in the command point slot; pays for stratagems). Earned from kills and ground taken: per kill 0.03 a model, 0.2 a vehicle, 0.15 a building, 0.05 a manned building, 0.4 a hero; 0.4 for each point captured. The donor's own income is off for this faction. The numbers live in `pack/pack.json` (`resource`) and nowhere else. They were scaled so the faction lands where its donor does after ten minutes; the last check match ended at 5.3 command points. One match is a range check, not proof of balance.
 - **Lobby number:** `value` in `pack/pack.json` is a wish. The plugin hands the numbers out when the game starts and moves the faction to a free one if another mod holds it.
@@ -116,27 +120,40 @@ Open:
    several factions go over each other.
 3. Pick **Chaos Space Marines** in the skirmish lobby's faction list.
 
-The download is code and tables only: it brings no models, unit pictures or voices, so the faction looks and sounds like
-the one whose rules it uses. The look in the pictures here comes from files you build yourself from your own copy of
-the source mod ([dow4-factions, Art](https://github.com/narfman0/dow4-factions#art)).
+The download brings the faction's models, unit pictures and voices since 0.3.1 (0.3.0 and older hold code and tables only, so
+the faction looks and sounds like the one whose rules it uses). They are converted from Ultimate Apocalypse, the mods it carries
+and Dawn of War: Soulstorm, and are not ours: see
+[dow4-factions, Credits](https://github.com/narfman0/dow4-factions/blob/main/CREDITS.md).
 
-## Better models, if you own Battlesector
+## Better models, if you own Battlesector or Space Marine 2
 
-`python better_models.py` replaces the Daemon Prince only
-with models made from your own copy of Warhammer 40,000: Battlesector and its Daemons of Khorne DLC. It finds both games through
-Steam (and offers to open Steam's install window if Battlesector is missing), asks before it does anything, and puts the
-models into this pack's `models/override/` folder in the game. `--check` only looks, `--remove` brings the pack's own models
-back. It needs Python 3 and [dow4-factions](https://github.com/narfman0/dow4-factions) cloned next to this repository.
+`python better_models.py` makes better models from your own copy of these games:
 
-Nothing of Battlesector is in this repository. Its licence (section 3.4 of the End Users Agreement in its folder) does not
-allow copying or reusing its content, so using this is your decision; do not pass the converted models on.
+| Your game | Units |
+|---|---|
+| Warhammer 40,000: Space Marine 2 | 8: Chaos Marine, Havoc, Berzerker, Raptor, Terminator, Dreadnought, Sorcerer, Cultist |
+| Warhammer 40,000: Battlesector with its Daemons of Khorne DLC | 1: Daemon Prince |
+
+They are painted in this pack's black and gold. The Terminator, Dreadnought and Sorcerer are Thousand Sons there, so
+their shapes stay Egyptian. Squad leaders and all other units keep the pack's models. The conversion takes about seven
+minutes.
+
+The script finds the games through Steam, asks before it does anything, and puts the models into this pack's
+`models/override/` folder in the game. `--check` only looks, `--remove` brings the pack's own models back, `--without
+sm2` or `--without battlesector` leaves a game out. It needs Python 3 and
+[dow4-factions](https://github.com/narfman0/dow4-factions) cloned next to this repository. Space Marine 2 also needs its
+free Mod Tools (in Steam under Tools) and the .NET 8 SDK.
+
+Nothing of either game is in this repository. Their licences (Battlesector: section 3.4 of the End Users Agreement in
+its folder; Space Marine 2: its EULA in Steam) do not allow copying or reusing their content, so using this is your
+decision; do not pass the converted models on.
 
 ## What is in this repository
 
-Data tables (identifiers, donor links, names and numbers, `pack/*.json`) and one script, MIT licence. No models,
-pictures or audio are included or distributed (the screenshots in `docs/` are captures of the running game). `mapping.json` and `voices.json` describe which model and
-voice set go with which unit; the files themselves are built locally with the DoW4 Factions tools from art
-you already have and stay on your machine.
+Data tables (identifiers, donor links, names and numbers, `pack/*.json`) and one script, MIT licence. Models, pictures and audio are in
+the release zips only and are not under that licence (the screenshots in `docs/` are captures of the running game).
+`mapping.json` and `voices.json` describe which model and voice set go with which unit; the DoW4 Factions tools build the files
+([dow4-factions, Art](https://github.com/narfman0/dow4-factions#art)).
 
 Unofficial fan project. Warhammer 40,000 and Dawn of War are trademarks of Games Workshop; Dawn of War IV
 is by KING Art Games.
