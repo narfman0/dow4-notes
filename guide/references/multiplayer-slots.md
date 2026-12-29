@@ -44,7 +44,8 @@ SKILL.md, "Adding player slots".
 Prove this before any lobby work: a pack battle that does not replay the same alone cannot stay in sync between two PCs.
 
 `dow4-factions/tools/determinism.sh <absolute out dir>` (`STEPS=`, `DRY=1`; its header lists the steps)
-records a match, replays it in a fresh launch and compares every system per tick (`tools/checksum_compare.py`). Start it with
+records a match, replays it in a fresh launch and compares every system per tick (`tools/checksum_compare.py`). Run `tools/build.sh` first after
+a merge or pull: `build/` is not in git, and the script refuses a plugin build without the checksum recorder. Start it with
 `systemd-run --user` plus one background waiter; each launch takes 3-4 min and its own turn in the sandbox.
 
 1. Run the control without packs first (step A): if it diverges, the method is at fault and the pack results mean nothing.
@@ -59,14 +60,17 @@ records a match, replays it in a fresh launch and compares every system per tick
 Seen: stock and three packs (Ork, AdeptusMechanicus, SpaceMarine donors) replay identically in a fresh process, and so do the same three packs
 prepared in another order (the tables' order differs, no checksum does). With one more pack loaded as well, the sums differ from tick 0,
 resources included, although the battle plays the same: so the SET of loaded packs matters, not their order. Twins stay registered until the
-game closes, so an earlier match with another pack is enough to differ. The mechanism is not found. Results of the later steps (two battles in
-one launch, all packs always loaded): `dow4-factions/docs/multiplayer.md`; read them before designing the lobby gate.
+game closes, so an earlier match with another pack is enough to differ. The mechanism is not found. With all packs always loaded in one fixed order the sums are the same again,
+also as the second battle of a launch (step F). Details and limits: `dow4-factions/docs/multiplayer.md`; read them before designing the lobby gate.
 
 Not covered by it, say so when reporting: two different PCs, human orders (all slots are AI), the `isMultiplayer` path.
 
 - A replay of a custom map stops with "Battlefield Config ... was not found!": `LoadServerReplay` asks past the cache. Force `useCache` in a
   prefix on `ConfigService.TryGetBattlefieldConfig`.
 - Check the replayed tick count against the recording: "same" only holds for the ticks compared.
+- Never start a battle by code right after the title screen: the menu begins to load `AP_Highland_master` seconds later, and
+  `UnloadScenesTask` kills the game when it meets a scene that is still loading (`UnloadSceneAsync` returns null). Wait until that scene is in
+  `SceneManager`'s list AND loaded; "nothing is loading" alone is true too early. Sign: Player.log ends at `[MusicManager] ... 'Init' -> 'Loading'`.
 
 ## Nexus mod 80 ("Dow4Scout"): slots 7 and 8 at runtime on 3v3 maps
 

@@ -192,6 +192,10 @@ Battle maps: only what is in `~/dow4-test/game/biomes`.
    `box1/run.log` right after the run (each launch overwrites it). The last `c0000005`: `virtual_unwind backtrace` gives DLL + offset, the registers
    the arguments. An il2cpp invoker thunk (`GameAssembly+0x34....`) shows the argument types; search diffable-cs for that signature among the
    hooked methods.
+   No trace run needed when `coredumpctl list` has the crash: unpack the core with zstd (scratch, ~5 GB), take the main thread's stack bounds from its
+   TEB (gs base +8/+0x10), scan the stack for an EXCEPTION_RECORD (`05 00 00 c0`) and the CONTEXT whose RIP (+0xF8) is the fault address, then name the
+   `GameAssembly` return addresses above its RSP with `~/.cache/dow4-dump/addrmap/addr.tsv`. The top frames systemd prints (Steam overlay, abort) are
+   only the shutdown after the fault. Core dumps hold private data: delete the unpacked copy.
 3. A LONG conditional jump (`je near`) in a function's first 14 bytes is copied unchanged into a hook and fatal once taken: `SpawnFragments`
    (`test rcx,rcx; je near`) killed about every second match of six VeryHard armies. `dow4-factions/tools/hook_check.py <factions.log>` lists doubtful
    hooks: run it after adding one. Cure: a prefix that returns false in the case where the jump is taken, and a log line that shows the case came up.
