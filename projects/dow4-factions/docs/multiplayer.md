@@ -2,8 +2,8 @@
 
 # Multiplayer: what it needs, how it is tested, how it would be gated
 
-Written 2026-12-29 from the game's code (Game Patch 2). Multiplayer is still switched off (`Lobby.SetupBattle` returns
-early when the battle is a multiplayer one). Marks: **[code]** read in the dump or in this repository, **[inferred]**
+Written 2026-12-29 from the game's code (Game Patch 2). Packs are on in private multiplayer lobbies since then, at the owner's word and
+as an experiment (`plugin/Online.cs`): **no online match has been played**. Marks: **[code]** read in the dump or in this repository, **[inferred]**
 concluded from it, **[unknown]** nobody has looked or it cannot be seen from here.
 
 ## Where it stands (2026-12-29)
@@ -13,17 +13,20 @@ concluded from it, **[unknown]** nobody has looked or it cannot be seen from her
 | Does a battle with packs compute the same twice? | Yes in a fresh start of the game, on one PC, computer players only (steps A and B below) |
 | Does the order in which packs are loaded matter? | No, for the three packs tested (step O) |
 | Does an earlier battle in the same session matter? | No, when it had the same packs (step R) |
-| Does an extra pack matter? | Yes: with one more pack loaded the checksums differ from the first tick, resources included (step C) |
+| Does an extra pack matter that is installed, but that nobody plays? | No: the plugin does not load it, and the checksums are the same (step I) |
+| Does an extra pack matter once its data is loaded? | Yes: the checksums differ from the first tick, resources included (step C), nearly all of it through its construction options (step K). In normal play that takes an earlier battle with that pack in the same session |
 | Is it enough that everyone always loads the same packs? | Yes, on one PC, for the four packs tested, always loaded in one fixed order (step F, run twice) |
+| Do a human player's orders on a pack slot give the same battle again? | Yes, on one PC, for scripted orders: build, produce, research, move, attack-move, capture, an ability (step H) |
 | Does the server take our faction numbers and our lobby property? | Not tried. The lobby probe is built, not run |
-| Lobby gate | Designed below, not built |
-| Two real PCs, human orders | Not tried |
+| Lobby gate | A small one is built, see "What is switched on". The full one below is not |
+| The plugin's way for online battles | The same as single player, offline (step L) |
+| A real online match, two real PCs, a person with a mouse | Not tried |
 
-The test code named here (`plugin/Determinism.cs`, `plugin/LobbyProbe.cs`, `tools/determinism.sh`,
-`tools/checksum_compare.py`, `tools/lobby_probe.sh`) is on `main`, all of it off by default.
+The test code named here (`plugin/Determinism.cs`, `plugin/PlayerOrders.cs`, `plugin/LobbyProbe.cs`, `tools/determinism.sh`,
+`tools/checksum_compare.py`, `tools/replay_commands.py`, `tools/lobby_probe.sh`) is on `main`, all of it off by default.
 
-**To pick this up again:** the replay steps are done; go on with "Order of work", step 2. After a change to the hooks or to the
-pack data, `STEPS="B F" tools/determinism.sh <new out dir, absolute>` checks the rule again (four launches, about 20 minutes and
+**To pick this up again:** the replay steps are done; go on with "Order of work", step 3. After a change to the hooks or to the
+pack data, `STEPS="B F H" tools/determinism.sh <new out dir, absolute>` checks the rule again (six launches, about 30 minutes and
 the sandbox to itself).
 
 ## How the game plays together
@@ -57,8 +60,12 @@ Checksums`, off by default.
 | O | B's recording, the same packs prepared in another order | the order alone does not matter | the order must be fixed |
 | R | B's recording twice in one launch | the first battle leaves nothing behind for the second | a restart before a multiplayer battle |
 | F | all installed packs always prepared, in one fixed order; recorded, then replayed as the second battle of a launch | the answer to C: same packs for everyone, always loaded | it is not enough, look further |
+| I | B's recording, a fourth pack installed but not loaded | only the packs in the battle have to match | everyone needs the same packs installed |
+| K | as B, but no pack gets construction options (`HiveSkip=construction`); the fourth pack is loaded in the replay only | those options are all that made C differ | the systems that still differ have another cause |
+| L | one seed, packs picked in the lobby, recorded twice: offline and with `PretendOnline=private` | the online way starts the same battle | it does something else than single player |
+| H | as B, but slot 1 has a human player whose orders the plugin gives; the replay has no script, the orders come from the recorded command stream | a player's orders on a pack slot are carried out the same way again | an order of the first differing tick, or what it set off, depends on the process |
 
-Read C, O, R and F only when B is the same.
+Read C, O, R, F and I only when B is the same.
 
 ### Results (2026-12-29, six computer players, all systems summed)
 
@@ -70,9 +77,21 @@ Read C, O, R and F only when B is the same.
 | O (B's replay, other order only) | same, 3841 ticks, although the game's tables are in another order |
 | R (B's replay twice in one launch) | same both times, 3841 ticks each |
 | F (all four packs always loaded, one order; replayed as the second battle of its launch) | same in both runs, 3841 ticks each |
+| I (B's replay, Tyranids installed, not loaded) | same, 3842 ticks |
+| K (no construction options; Tyranids loaded in the replay only) | **`ResearchSystem` differs** from tick 0, all other systems the same, 3841 ticks compared |
+| H (human player with scripted orders on slot 1, Dark Eldar; five computer players) | same, 3841 ticks; same commands, same outcome of every order at the same tick |
 
 C changed two things, the extra pack and the order. O changed only the order and stayed the same, so it is most likely the extra
-pack that matters. [inferred; the cause inside the game is not found]
+pack that matters. Step K confirms it.
+
+**Why a loaded pack changes the sums.** The faction number is not it: Dark Eldar, Eldar and Tau had 29, 30 and 28 in C as in B, and
+the number is gone before the battle, because `Lobby.SetupBattle` replaces it with the donor faction. [seen in the logs, code] What
+happens instead: at the start `ConstructionSystem` sets up every construction option of a slot's faction for that slot. The twins
+carry their donor's faction, so a loaded pack adds its options (11 for Tyranids) to every slot of that donor, played or not. Each
+option takes entries in the table behind `StatsSystem`; a `StatsHandle` is the number of such an entry, and systems write their
+handles into the checksum. So later entries get other numbers. [code] It fits what was measured: without those options 13 of
+the 14 systems that differed at tick 0 in C are the same, the four that the game compares online among them (step K).
+`ResearchSystem` is left. It keeps a list of options per slot too, so twins of research are the likely reason. [inferred, not tested]
 
 In C 33 of the 52 sums stayed equal on every tick, among them the random generator, positions, navigation, orders,
 entities, behaviour and the AI. 19 systems differ, 14 of them from tick 0 on (resources, production, research, structures,
@@ -85,8 +104,44 @@ uncommitted state of the fix below) and `out/runs/mp-07` (plugin `53534125bc65ee
 F had Dark Eldar, Eldar, Tau and Tyranids loaded, in that order, with Tyranids not playing. The replay came after a battle
 recorded without the Tyranids, so an earlier battle did not matter either.
 
-What F does not show: other packs than these four (the other packs were not installed), two different PCs, human orders, the
-multiplayer path. It is the rule that passed, not an explanation: why an extra pack changes the sums in C is still not found.
+What F does not show: other packs than these four (the other packs were not installed), two different PCs, human orders (step H), the
+multiplayer path. F is stricter than needed: step I shows that a pack nobody plays may differ as long as it is not loaded.
+
+**H, a human player's orders** (`out/runs/mp-10`, plugin `cbddaa0b874f35d2`, commit `958265f`, which was rebased
+afterwards: on `main` it stands on top of the two-heroes test mode, and that build has not been in the game). Two runs before it with builds
+from before the commit were the same over 3841 ticks as well: `mp2-02` with nearly the same orders, `mp2-01` with only a building, a unit
+and a research carried out. Three switches under `[Test]`, all off by default:
+
+- `HumanPlayer`: the start button of the skirmish screen (`ScenarioSetupViewModel`) puts a list of operators into the battle setup, with a
+  human for the local player. AutoPlay's start (`GameSetupService.RequestGameStart`) leaves it out, and the game then goes by the slots' AI
+  types, so a computer plays slot 1 as well. [code] The switch adds the list the button would add, made by the game's own function.
+  [seen: `# operators 1 human, 2 Skirmish VeryHard, ...` in both runs; slot 1 did nothing but what it was ordered to]
+- `PlayerOrders`: the orders with their battle ticks. They go through the methods of `Game` that the buttons and mouse modes call, wait for
+  money or a unit if they have to, and pick entities by the pack's ids.
+- `OrderLog`: `debug/orders.tsv`, every command as `Battle.ProcessCommand` gets it and what the simulation shows afterwards. It hangs on
+  the commands, not on the script, so the replay writes it too.
+
+What was ordered and what became of it, in the recording and at the same ticks in the replay:
+
+| Order (tick) | Carried out (tick) |
+|---|---|
+| `CaptureConquerable`: requisition point in front of the base, gretchin twin (21) | the point belongs to slot 1 (612) |
+| `StartConstruction`: `con_dke_production1_s1` (41) | `bdg_dke_production1_s1` stands finished (344) |
+| `StartProduction`: `unit_dke_choppaboy_choppa_default` in the headquarters (81), `unit_dke_stormboy_choppa_default` in the new building (900) | both units stand on the map (324, 1144) |
+| `StartResearch`: `res_dke_choppa_toughness_1` (361) | researched (1804) |
+| `Move`, two squads (380, 1250) | both arrived (580, 1340) |
+| `AttackMove`, first squad to the west (950) | fought on the way (1536), arrived (1988) |
+| `UseAbility`: `abi_dke_stormboy_rocketjump` (1451) | jumped 28 m, in cooldown (1520) |
+| `AttackMove`, second squad to the middle (1600) | fought on the way (2324), did not arrive in the 1600 ticks it was watched |
+| `StartUpgrade`: `upg_dke_boy_nob` (1701) | **refused** by the game in both runs ("Conditions failed", `Player.log`); which condition was not looked into |
+
+The recorded stream itself holds these commands, read from `mp_replay.json` and not from a log (`tools/replay_commands.py`, `H.commands.txt`):
+24 commands beside the ticks. Six of them the game's interface sends by itself, a notification when something is finished or taken
+(`TriggerNotificationReceived`). In the replay `PlayerOrders` and `HumanPlayer` were not set; the human player came from the recording.
+
+What H does not show: real mouse input (the game's own input code and its checks for a legal building place come before these methods and
+were passed over), two different PCs, the multiplayer path (`isMultiplayer` was false), orders for the other packs (only Dark Eldar had
+the human player), commanders, stratagems, cancelling, queued orders, rally points and upgrades of a unit.
 
 **The crash that stopped F the first time** came from our replay driver, not from the packs. The core dump of that run shows
 the game's `UnloadScenesTask` unloading `AP_Highland_master`, the Army Painter's scene, which the menu loads by itself and which is
@@ -110,8 +165,8 @@ What the test cannot show, whatever it says:
 
 - **Two different machines.** Same processor, same graphics, same Wine. Floating point in the game's own code is the
   game's problem; ours is the managed plugin code, which is compiled on each machine. [inferred]
-- **Human commands.** All slots are AI, the command stream is nearly empty. Buying, building and abilities clicked by a
-  player on a pack slot are not covered.
+- **A person with a mouse.** In all steps but H every slot is AI and the command stream is nearly empty. H has a player's commands, but they
+  are scripted and start behind the mouse and the buttons.
 - **The multiplayer path.** The replay runs with `isMultiplayer` false.
 - **Another local player.** Code that asks which slot is "mine" sees much the same answer in both runs.
 - **Things the checksum leaves out** (see above), and anything that happens after the recorded minutes.
@@ -120,7 +175,7 @@ What the test cannot show, whatever it says:
 
 | Suspect | Evidence | Answer |
 |---|---|---|
-| Twins stay registered for the life of the process, so earlier battles and their order leave a trace | `Hive.Prepare` runs once per launch and pack, at the first battle with it [code] | an extra pack does matter (step C), an earlier battle with the same packs does not (step R): prepare all installed packs; that was enough in step F |
+| Twins stay registered for the life of the process, so earlier battles and their order leave a trace | `Hive.Prepare` runs once per launch and pack, at the first battle with it [code] | an extra pack does matter (step C), an earlier battle with the same packs does not (step R): load the same packs everywhere; that was enough in steps F and I |
 | Order in the game's tables (`DataByName`, `SortedData`) | twins are collected by walking dictionaries [code]; another order of the same entries changed no checksum (step O) | the recorder writes count and two hashes per table, one with and one without the order |
 | Lobby faction numbers handed out at run time | `Packs.Assign` starts from the wish in `pack.json` and moves a pack that collides [code] | fixed numbers in multiplayer, see below |
 | `[Test]` settings that change the battle | `AiPhases`, `AiBooks`, `SlotLookups`, `AiBuildConfirm`, `AiProducers`, `AiDesiredCounts`, `AiUpgrades`, `Whitelists`, `Resources`, `HiveSkip`, `HiveNoAbilities`, `StatsNoProjectiles`, `Arena`, everything that spawns or buys [code] | part of the gate hash, or forced to their defaults |
@@ -129,6 +184,34 @@ What the test cannot show, whatever it says:
 | `Combat.Tick` follows the units that are drawn on this client | reads weapon states; no write to them seen [inferred] | step B with models on; different views are not covered |
 | Local slot | `Packs.Local` is used by names, cards, HUD and voices only [code] | keep it out of `Ai`, `Resource`, `Units`, `Hive`, `Whitelists` |
 | Clock | `Ai.Census` uses a stopwatch, for log lines only [code] | keep it so |
+
+## What is switched on
+
+`plugin/Online.cs`, setting `[Multiplayer] Packs` (on by default). It sends nothing of its own to the server: only the faction number and the
+commander's id, in the two properties the game sends anyway.
+
+- **Where.** Setup type and lobby type `Multiplayer`, and `LobbyClient.Settings.Visibility` (the server's value) `Private`. Looked at four
+  times a second. When that changes, the lobby's rows are filled again; when the lobby stops being private, our own slot (and as host the
+  computer players) goes back to the base faction. `GameSetupService.CurrentVisibility` is no use: without a connection it says `Private`. [code]
+- **Numbers.** A pack is offered online only under the number its `pack.json` asks for, so a number means the same pack on every client. A pack
+  that had to give its number to another mod is not offered. A number that is no pack here brings up a warning.
+- **Codes.** Behind each pack's name: 4 characters of a hash over the plugin's DLL, the `[Test]` settings in use, and the pack's id, number and
+  tables. Players compare them by eye. It is a check, not a lock: a match with different codes can be started.
+- **Warnings.** A popup at the first multiplayer lobby of a session, and one whenever a pack was played earlier in the session.
+- **Battle start.** Decided by the slots alone, not by the lobby's visibility or the setting: all clients see the same slots, and packs on for
+  one client only is a certain desync. The packs are prepared in id order. Test slots, missions and the arena are left out.
+- **Not done:** blocking the start, comparing by machine, ending the match when a hook fails (6 below), unloading a pack.
+
+Tests without going online: `[Test] PretendOnline` makes a skirmish lobby count as an online one. `tools/online_lobby.sh` for the lobby,
+step L of `tools/determinism.sh` for the battle. Results (2026-12-29):
+
+- Lobby (`out/runs/online-2`): public, the list held the four stock factions only; private, also the three installed packs with their codes; public
+  again, the three slots went back to Ork, Adeptus Mechanicus and Space Marines. The first popup was seen and is readable. The restart
+  popup has not been seen on screen.
+- Battle, step L (`out/runs/mp-09`): the same seed and the same packs picked in the lobby, once the usual way and once the online way: same,
+  3841 ticks. So the online way loads the packs just as single player does.
+- What this leaves out is everything the server does. **[unknown]** still: does it pass on a pack's number and commander, does the game start
+  such a lobby, do two PCs agree.
 
 ## The lobby gate
 
@@ -158,8 +241,10 @@ turns `Skirmish` into the lobby type `Multiplayer` too, so ask for the setup typ
 
 `<protocol>;<plugin version>;<hash of the plugin DLL>;<hash of gameplay settings>;<pack id>=<number>:<hash>,...`
 
-The pack hash covers the tables that reach the simulation, not models, pictures or voices. All installed packs are
-listed, in id order, because the registered data must be the same on every client, not only that of the packs played.
+The pack hash covers the tables that reach the simulation, not models, pictures or voices. What has to be the same on every client
+is the set of packs that are **loaded**: those of the battle, plus any left from an earlier battle of the session. So the line lists
+the packs the lobby's slots play and those already loaded, in id order. A client with leftovers has to restart the game, unless the
+plugin learns to take a pack's data out again (`AbstractSimulationData.Unregister` exists [code], not tried).
 The game compares its own files itself: `AuthClient` holds an `IChecksumService`, and the lobby answers
 `Failure_VersionMissmatch` or `Failure_ChecksumMissmatch`. Those cover the game's scenario, battle plan and config files,
 not our packs. [code for the classes; which files the checksum covers was reported to us, not traced here]
@@ -203,9 +288,9 @@ accepts a faction number it does not know: [unknown], the lobby probe below asks
 works at all. If it does not, the
 slot carries the donor faction and the pack id goes into a user property.
 
-**5. Same data on every client.** At the start prepare every listed pack in id order on every client, before the
+**5. Same data on every client.** At the start prepare every pack of the battle in id order on every client, before the
 slots are looked at, and compare the recorder's start state (count and hash of twins and tables). Step C showed that the
-same set is needed, step F that it is enough on one PC. The order did not matter in step O, but one fixed order costs nothing.
+same loaded set is needed, steps F and I that it is enough on one PC. The order did not matter in step O, but one fixed order costs nothing.
 
 **6. Abort instead of carry on.** In multiplayer a hook that fails in the simulation must end the match for this client
 with a message that names the hook, not be caught and forgotten: the state is already wrong, and the game would report
@@ -254,11 +339,11 @@ minutes, and the game reports its launch as it always does.
 
 ## Order of work
 
-1. Done: step F. It is enough that everyone always loads the same packs, as far as one PC can show it.
-2. Record battles with human commands on a pack slot; replay them.
-3. The lobby probe. Then the gate, with multiplayer still closed: send the line, read it back, block. Needs one private
-   lobby online.
-4. Private lobbies, humans only, behind a setting that is off by default.
+1. Done: steps F, I and K. It is enough that everyone loads the same packs, those being played, as far as one PC can show it.
+2. Done: step H. Scripted orders of a human player on a pack slot (Dark Eldar) replay the same.
+3. The lobby probe, or simply two players in a private lobby: does a pack's number and commander reach the other one? Then the gate: send
+   the line, read it back, block.
+4. Private lobbies, humans only. Open as an experiment since 2026-12-29, not tried.
 5. Computer players on stock slots, then on pack slots: they are computed on every client and use most of our hooks.
 
 Only two PCs with two accounts can settle: whether another player gets the property and the faction numbers, whether two

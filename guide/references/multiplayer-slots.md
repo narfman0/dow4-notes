@@ -17,6 +17,39 @@ SKILL.md, "Adding player slots".
   rebuild) and postfix on IsChangingPlayerColor (true while any row menu/dropdown is open, >6 rows), config `[Lobby]`
   FixLobbyRows/FixLobbyMenus, tests in `tests/LobbyRows.Tests` (net8.0; on a .NET 9-only box use `DOTNET_ROLL_FORWARD=Major dotnet test`).
 
+### Commander column
+
+`PlayerSlotViewModel.RefreshFactionHeroes(bool ignoreFactionChanged)` has two paths:
+
+- Full: the faction changed, the flag is set, or the list is empty. It looks the faction up in the game's table of heroes, builds a new list and
+  calls `FactionHeroSetting.UpdateValues(list, selected, locked)`. A pack's value is not in the table: empty list, `SelectedEntry` null, no icon,
+  locked (it locks at one entry or fewer).
+- Short: same faction and the list has entries. It finds the entry whose `Text` equals `ChosenHeroIdentifiers[0]`, sets the row's `Icon` and
+  `Locked`, and calls `UpdateSelectedEntry`.
+
+A blank column has three separate causes; all three need their own cure:
+
+1. Nothing selected, list locked. A postfix that fills the list calls `RefreshFactionHeroes(false)` once more (guard it: only when it has just
+   added entries) and lets the short path select and unlock. The chosen id must be at index 0; `Contains` is not enough. Seen in the sandbox:
+   without it `SelectedEntry` is empty and `Locked` true after a pick, with it both are right. This alone still shows an EMPTY FRAME.
+2. The closed box's picture is switched off. The game draws the closed list before the entry has a sprite and then deactivates the picture's
+   GameObject; for its own pictures it draws again when the load ends, a hook on `DropdownImageBinding.AsyncLoadImage` that only sets
+   `OptionData.image` does not. Seen: `ClosedStateIcon` holds the right sprite, `enabled` true, alpha 1, but is inactive; for Orks it is active.
+   Cure: when the entry is the shown one, put the sprite on `captionImage`, `OpenStateCaptionImage` and `DisabledStateCaptionImage` AND
+   `gameObject.SetActive(true)`; setting `sprite` and `enabled` is not enough.
+3. The collapsed row (mouse off the panel) is another picture, `MinimizedHero/.../Item Icon`, an ImageBinding on the row's own
+   `PlayerSlotViewModel.Icon`. After a commander pick that value stays on the old one, so set it together with `FactionHeroSetting.Icon`.
+
+Code: `plugin/Lobby.cs`, `plugin/Cards.cs`; `[Test] CommanderRefresh=false` and `ShowPicked=false` bring the old behaviour back. Cures 2 and 3 were
+built from the dump of a faulty run: look for their result (sandbox run `cmdr3-new`, the owner's own check) before calling them proven.
+
+To pick like a player, set `SingleSelectDropdown.value` on the row's list (`[Test] LobbyClicks=row:pack,row:number,...`, a number = that commander).
+Also pick a second commander and a stock faction. The view model's values (`SelectedEntry`, `Icon`, `Locked`) prove only the selection, never the
+picture: log `activeInHierarchy`, `enabled`, sprite name and alpha of the row's `*StateIcon` and `Item Icon` images beside a stock row's, and look at the
+screenshot. Pictures dimmed by a dialog are readable after cropping the column and multiplying the pixels by about 6. Set `Minimized = false` on the
+row to see the open view, since without a mouse the sandbox shows the collapsed one. An AutoPlay request with `"start": false` closes the game about
+10-15 s after the rows appear, so all picks must fit in that time.
+
 ## Network (read in the Patch 2 dump, nothing sent online by us)
 
 - Start: the lobby service hands every client `GameStartParameters` (ServerId, ServerPort, TransferToken, GameSeed); each client simulates, the
@@ -63,7 +96,17 @@ resources included, although the battle plays the same: so the SET of loaded pac
 game closes, so an earlier match with another pack is enough to differ. The mechanism is not found. With all packs always loaded in one fixed order the sums are the same again,
 also as the second battle of a launch (step F). Details and limits: `dow4-factions/docs/multiplayer.md`; read them before designing the lobby gate.
 
-Not covered by it, say so when reporting: two different PCs, human orders (all slots are AI), the `isMultiplayer` path.
+Step H covers a human player's orders: `[Test] HumanPlayer` gives slot 1 a human operator, `PlayerOrders="tick verb arguments|..."` sends orders through
+`KingArt.GameLib.Game` (`plugin/PlayerOrders.cs` lists the verbs), `OrderLog` writes `debug/orders.tsv` (each command and what became of it).
+
+- AutoPlay's lobby start leaves `BattleSetup.OperatorsConfig` empty, so the game puts a computer on slot 1 too, although the lobby says "local player".
+  Check `# operators 1 human` in `checksums.tsv`, never the lobby log.
+- An order sent is not an order carried out: the game refuses one silently or with a warning in `Player.log` ("Conditions failed"). Judge by `orders.tsv`.
+- To write a script for another pack, run it once with `16 list`: ids, prices, abilities and point positions of the slot go to `factions.log`.
+- `tools/replay_commands.py <mp_replay.json>` reads the command stream itself; it says what was really recorded.
+- Do not `export STEPS` in a shell that later runs `tools/selftest.py`: `pack_rebake.sh` reads the same name and the self-test fails.
+
+Not covered by it, say so when reporting: two different PCs, a person's mouse input (scripted orders start behind it), the `isMultiplayer` path.
 
 - A replay of a custom map stops with "Battlefield Config ... was not found!": `LoadServerReplay` asks past the cache. Force `useCache` in a
   prefix on `ConfigService.TryGetBattlefieldConfig`.
