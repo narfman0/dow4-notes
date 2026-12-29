@@ -120,27 +120,36 @@ Open:
    several factions go over each other.
 3. Pick **Chaos Daemons** in the skirmish lobby's faction list.
 
-The download is code and tables only: it brings no models, unit pictures or voices, so the faction looks and sounds like
-the one whose rules it uses. The look in the pictures here comes from files you build yourself from your own copy of
-the source mod ([dow4-factions, Art](https://github.com/narfman0/dow4-factions#art)).
+The download brings the faction's models, unit pictures and voices since 0.3.1 (0.3.0 and older hold code and tables only, so
+the faction looks and sounds like the one whose rules it uses). They are converted from Ultimate Apocalypse, the mods it carries
+and Dawn of War: Soulstorm, and are not ours: see
+[dow4-factions, Credits](https://github.com/narfman0/dow4-factions/blob/main/CREDITS.md).
 
-## Better models, if you own Battlesector
+## Better models, if you own Battlesector or Space Marine 2
 
-`python better_models.py` replaces the six Khorne models: Bloodletter, Flesh Hound, Alpha Hound, Juggernaut, Soul Grinder, Bloodthirster
-with models made from your own copy of Warhammer 40,000: Battlesector and its Daemons of Khorne DLC. It finds both games through
-Steam (and offers to open Steam's install window if Battlesector is missing), asks before it does anything, and puts the
-models into this pack's `models/override/` folder in the game. `--check` only looks, `--remove` brings the pack's own models
-back. It needs Python 3 and [dow4-factions](https://github.com/narfman0/dow4-factions) cloned next to this repository.
+`python better_models.py` makes better models from your own copy of these games:
 
-Nothing of Battlesector is in this repository. Its licence (section 3.4 of the End Users Agreement in its folder) does not
-allow copying or reusing its content, so using this is your decision; do not pass the converted models on.
+| Your game | Units |
+|---|---|
+| Warhammer 40,000: Space Marine 2 | 1: Changer of Ways (its Lord of Change) |
+| Warhammer 40,000: Battlesector with its Daemons of Khorne DLC | 6: Bloodletter, Flesh Hound, Alpha Hound, Juggernaut, Soul Grinder, Bloodthirster |
+
+The script finds the games through Steam, asks before it does anything, and puts the models into this pack's
+`models/override/` folder in the game. `--check` only looks, `--remove` brings the pack's own models back, `--without
+sm2` or `--without battlesector` leaves a game out. It needs Python 3 and
+[dow4-factions](https://github.com/narfman0/dow4-factions) cloned next to this repository. Space Marine 2 also needs its
+free Mod Tools (in Steam under Tools) and the .NET 8 SDK.
+
+Nothing of either game is in this repository. Their licences (Battlesector: section 3.4 of the End Users Agreement in
+its folder; Space Marine 2: its EULA in Steam) do not allow copying or reusing their content, so using this is your
+decision; do not pass the converted models on.
 
 ## What is in this repository
 
-Data tables (identifiers, donor links, names and numbers, `pack/*.json`) and one script, MIT licence. No models,
-pictures or audio are included or distributed (the screenshots in `docs/` are captures of the running game). `mapping.json` and `voices.json` describe which model and
-voice set go with which unit; the files themselves are built locally with the DoW4 Factions tools from art
-you already have and stay on your machine.
+Data tables (identifiers, donor links, names and numbers, `pack/*.json`) and one script, MIT licence. Models, pictures and audio are in
+the release zips only and are not under that licence (the screenshots in `docs/` are captures of the running game).
+`mapping.json` and `voices.json` describe which model and voice set go with which unit; the DoW4 Factions tools build the files
+([dow4-factions, Art](https://github.com/narfman0/dow4-factions#art)).
 
 Unofficial fan project. Warhammer 40,000 and Dawn of War are trademarks of Games Workshop; Dawn of War IV
 is by KING Art Games.

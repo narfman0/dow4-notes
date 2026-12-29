@@ -1,53 +1,49 @@
 <!-- Copy of ~/workspace/dow4-tyranids/README.md. Edit the source, then run tools/sync.py. -->
 
-# DoW4 Tyranids
+# Tyranids for Dawn of War IV
 
-A BepInEx plugin for Warhammer 40,000: Dawn of War IV that adds **Tyranids** as a faction in single-player
-skirmish. They have their own units, heroes, buildings, resource (Biomass), voices and interface. The art comes from
-the Dawn of War (2004) fan mods Tyranid Mod and Ultimate Apocalypse (see [Credits](CREDITS.md)).
+A faction pack for [DoW4 Factions](https://github.com/narfman0/dow4-factions): **Tyranids** as their own entry in the
+skirmish lobby, playing on the Ork rules. Single-player skirmish only.
 
-**Status: experimental prototype.** Made and tested on one machine, on Linux (Proton), against game Patch 2
-(build 27447005). Single-player skirmish only; the plugin switches itself off in multiplayer. See
-[What is and is not tested](#what-is-and-is-not-tested).
+**Status:** experimental. It loads, shows its own models, and its AI plays whole matches; nobody has played it by hand yet.
+Made and tested on Linux (Proton), game Patch 2 (build 27447005).
 
-![Tyranid buildings and units with the 0.2.0 surfaces, placed on the map in a test run](docs/base.jpg)
+> **The standalone Tyranid plugin (`DoW4Tyranids`, up to 0.2.0) is discontinued.** Since 0.3.0 the Tyranids are a pack of the
+> shared plugin, like the other seven factions. Coming from the old plugin, **delete `BepInEx/plugins/DoW4Tyranids/` first**: the
+> two make the same identifiers and clash.
 
-![The purple interface in a battle (picture from 0.1.0)](docs/hud.jpg)
+![Tyranid buildings and units, placed on the map in a test run](docs/base.jpg)
+
+![The purple interface in a battle](docs/hud.jpg)
 
 ## What you get
 
-- **Tyranids in the lobby.** Every skirmish slot that may play Orks also offers Tyranids (yours or an AI's), with
-  four commanders: Hive Tyrant, Broodlord, Swarmlord and Neurothrope.
-- **Own units and heroes** with Tyranid models and animations: Termagants, Hormagaunts, Rippers, Genestealers,
-  Tyranid Warriors, Gargoyles, Raveners, Lictor, Zoanthrope, Spore Mines, Carnifex, Biovore, Trygon, and the four
-  heroes. Each has its own numbers (squad size, health, speed, damage, cost); swarms are bigger and frailer.
-- **Own buildings**: Hive Node, Spawning Pool, Brood Nest, Hive Cyst, Evolution Chamber, Ripper Burrow, Synapse Spire,
-  Capillary Tower, Bio-Artillery Node, Regeneration Sac, Trygon Tunnel. Tyranid structures cost 10 % less, grow
-  20 % faster and have 15 % less health than the Ork ones.
-- **Biomass instead of Waaagh!** The meter fills from enemies killed (model, vehicle, building, hero), not from
-  damage dealt or capturing points.
+- **Tyranids in the lobby**, for you or an AI, beside any other pack in the same match, with four commanders: Hive Tyrant,
+  Broodlord, Swarmlord and Neurothrope.
+- **Own units and buildings** by name and numbers (squad size, health, speed, damage, cost): swarms are bigger and frailer,
+  structures cost 10 % less, grow 20 % faster and have 15 % less health than the Ork ones.
+- **The Carnifex can grow into a Norn**: a bigger melee monster in place of the donor's melee refit.
+- **Biomass instead of Waaagh!** The meter fills from enemies killed (model, vehicle, building, hero) and from nothing else.
 
   ![The Biomass meter](docs/biomass.jpg)
-- **Voices**: units speak with the Tyranid Mod's voice lines; the advisor is the Hive Tyrant.
-- **Interface**: purple frames and the BIOMASS meter, Tyranid unit cards and stratagem icons, Tyranid names
-  everywhere (Mycetic Spore Drop, Spore Mines, Synaptic Surge stratagems).
+- **Purple interface** in place of the Ork colours.
+- **Nine colour schemes** (Leviathan, Behemoth, Kraken and others), in the game's Army Painter too, where you can make your own
+  ([Colour schemes](https://github.com/narfman0/dow4-factions#colour-schemes)).
 - **The skirmish AI plays Tyranids too.**
+- **Tyranid models and animations, unit pictures, voices**, and the BIOMASS lettering of the meter.
 
-Under the hood the Tyranids still use the Ork rules: the same tech tree shape, research, abilities and weapons (with
-Tyranid numbers). See [Known limits](#known-limits).
+Underneath they still use the Ork rules: the same shape of tech tree, research, abilities and weapons, with Tyranid numbers.
 
 ## Screenshots
 
-### Lobby
-
-![Skirmish lobby with two Tyranid slots](docs/lobby.jpg)
+Pictures are from test runs of 0.1.0 and 0.2.0. The buildings have been remodelled since.
 
 ### Heroes and units
 
 <!-- units -->
 | | |
 |---|---|
-| ![Hive Tyrant (hero; the Swarmlord uses this model too)](docs/units/hive_tyrant.jpg)<br>Hive Tyrant (hero; the Swarmlord uses this model too) | ![Broodlord (hero)](docs/units/broodlord.jpg)<br>Broodlord (hero) |
+| ![Hive Tyrant (hero)](docs/units/hive_tyrant.jpg)<br>Hive Tyrant (hero) | ![Broodlord (hero)](docs/units/broodlord.jpg)<br>Broodlord (hero) |
 | ![Neurothrope (hero) / Zoanthrope](docs/units/zoanthrope.jpg)<br>Neurothrope (hero) / Zoanthrope | ![Termagants](docs/units/termagant.jpg)<br>Termagants |
 | ![Hormagaunts](docs/units/hormagaunt.jpg)<br>Hormagaunts | ![Rippers](docs/units/ripper_swarm.jpg)<br>Rippers |
 | ![Genestealers](docs/units/genestealer.jpg)<br>Genestealers | ![Tyranid Warriors](docs/units/tyranid_warrior.jpg)<br>Tyranid Warriors |
@@ -72,126 +68,68 @@ Tyranid numbers). See [Known limits](#known-limits).
 
 ## Install
 
-1. Install the **DoW4 BepInEx Pack** from Nexus Mods (the stock BepInEx build does not work with this game) and
-   start the game once so it finishes its first-run setup.
-2. Download `DoW4Tyranids-<version>.zip` from this repository's Releases page and unpack it into the game folder,
-   next to `DawnOfWar4.exe`. It adds one folder: `BepInEx/plugins/DoW4Tyranids/`.
-3. In a skirmish lobby, pick **Tyranids** in a slot's faction list.
+1. Install the **DoW4 BepInEx Pack** from Nexus Mods (the stock BepInEx build does not work with this game) and start the
+   game once.
+2. If you have the old standalone plugin, delete `BepInEx/plugins/DoW4Tyranids/` and
+   `BepInEx/config/narfman0.dow4.tyranids.cfg`.
+3. Download `DoW4Tyranids-<version>.zip` (0.3.1 or newer; 0.3.0 has no models) from this repository's Releases page and unpack it into the game
+   folder, next to `DawnOfWar4.exe`. It holds the shared plugin and this pack (`BepInEx/plugins/DoW4Factions/packs/tyr/`). The
+   zips of several factions go over each other.
+4. Pick **Tyranids** in the skirmish lobby's faction list.
 
 On Linux/Proton the BepInEx pack needs the Steam launch option `WINEDLLOVERRIDES="winhttp=n,b" %command%`.
 
-To remove the mod, delete `BepInEx/plugins/DoW4Tyranids/` and `BepInEx/config/narfman0.dow4.tyranids.cfg`.
+The models, pictures and voices in the download are converted from Tyranid Mod, Ultimate Apocalypse and
+four 3D-print sculpts (Zoanthrope, Swarmlord, Old One Eye, Norn) and are not ours: see [CREDITS.md](CREDITS.md). To build them yourself: [dow4-factions, Art](https://github.com/narfman0/dow4-factions#art), and
+`notes/ua-tyranids.md` for this race.
 
 ## Known limits
 
-- **Ork rules underneath.** Research, upgrades, abilities and weapons are the Ork ones with Tyranid names and
-  numbers. Weapon and impact sounds are still Ork.
-- **Upgrades and the computer player.** In 0.1.0 nothing a Tyranid player owned could be upgraded and a Tyranid AI
-  kept buying its first production building. Fixed in 0.2.0: in one whole match a Tyranid AI upgraded its listening
-  posts, built a normal base and won. Nobody has tried the upgrades by hand yet.
-- **Synaptic Surge** (the buff stratagem) works but has no visual on your units: the Ork green fire is switched
-  off and there is no Tyranid effect yet. Weapon effects are the Ork ones, tinted purple.
-- The Digestion Pool, Chitin Barricade and Chitin Gate have Tyranid models in the data but have not shown up
-  in a test; they probably still look like Ork structures.
-- Part of the unit bar's outer border stays Ork yellow, and the opening objective hint still says
-  "Build a Boyz Fort!".
-- No team colours on Tyranid models: they keep the Leviathan paint of the original mod.
-- The art is DoW1 models from 2004-2020, scaled up; since 0.2.0 with normal, shine, glow and occlusion maps, made from
-  the mod's own shine and glow maps and the shape of the models. You can put better models of your own in their place
-  (below).
-- Single-player skirmish only. Campaign, Last Stand and multiplayer are untouched.
+- **Ork rules underneath.** Weapon and impact sounds, and weapon effects, are still Ork.
+- **Synaptic Surge** (the buff stratagem) works but has no visual on your units: the Ork green fire is switched off and
+  there is no Tyranid effect yet.
+- Part of the unit bar's outer border stays Ork yellow, and the opening objective hint still says "Build a Boyz Fort!".
+- The faction has not been played by a person, nor on Windows. A game update that renames the game's methods will break the
+  plugin.
+- Campaign, Last Stand and multiplayer are untouched.
 
-## Better models, if you own Battlesector
+## Better models, if you own Battlesector or Space Marine 2
 
-`python better_models.py` replaces 11 units (Zoanthrope, Lictor, Ravener, Rippers and the buildings keep the pack's models)
-with models made from your own copy of Warhammer 40,000: Battlesector. It finds both games through
-Steam (and offers to open Steam's install window if Battlesector is missing), asks before it does anything, and puts the
-models into this pack's `models/override/` folder in the game. `--check` only looks, `--remove` brings the pack's own models
-back. It needs Python 3 and [dow4-factions](https://github.com/narfman0/dow4-factions) cloned next to this repository.
+`python better_models.py` makes better models from your own copy of these games:
 
-Nothing of Battlesector is in this repository. Its licence (section 3.4 of the End Users Agreement in its folder) does not
-allow copying or reusing its content, so using this is your decision; do not pass the converted models on.
+| Your game | Units |
+|---|---|
+| Warhammer 40,000: Space Marine 2 | 13: Termagant, Hormagaunt, Warrior, Gargoyle, Rippers, Ravener, Lictor, Zoanthrope, Biovore, Spore Mines, Carnifex, Trygon, Hive Tyrant |
+| Warhammer 40,000: Battlesector | 11: Termagant, Hormagaunt, Warrior, Gargoyle, Genestealer, Broodlord, Biovore, Spore Mines, Carnifex, Trygon, Hive Tyrant |
+
+One of them is enough. With both, Space Marine 2 makes its 13 and Battlesector the Genestealer and the Broodlord.
+Buildings keep the pack's models.
+
+The script finds the games through Steam, asks before it does anything, and puts the models into this pack's
+`models/override/` folder in the game. `--check` only looks, `--remove` brings the pack's own models back, `--without
+sm2` or `--without battlesector` leaves a game out. It needs Python 3 and
+[dow4-factions](https://github.com/narfman0/dow4-factions) cloned next to this repository. Space Marine 2 also needs its
+free Mod Tools (in Steam under Tools) and the .NET 8 SDK.
+
+Nothing of either game is in this repository. Their licences (Battlesector: section 3.4 of the End Users Agreement in
+its folder; Space Marine 2: its EULA in Steam) do not allow copying or reusing their content, so using this is your
+decision; do not pass the converted models on.
 
 ## Your own models
 
-*Since 0.2.0.* Any model can be replaced by a better one you made or converted
-from a game you own. Put
-`<model>.tyrm` into `BepInEx/plugins/DoW4Tyranids/models/override/` (model names are the file names in
-`models/`); the plugin uses it instead of the packaged one and falls back to the packaged one if the file is
-broken. `tools/make_override.py` in this repository makes the file from a GLB;
-[notes/model-sources.md](notes/model-sources.md) has the details. Do not share files converted from another
-game's assets.
+Any model can be replaced by a better one you made or converted from a game you own: see
+[dow4-factions, Your own models over a pack's](https://github.com/narfman0/dow4-factions#your-own-models-over-a-packs). Do not
+share files converted from another game's assets.
 
-## As a pack of dow4-factions
+## What is in this repository
 
-*Run on 2026-12-25 with dow4-factions `3d61017`: one showcase (29 of 32 models photographed, the three others are spares no unit uses; purple HUD and BIOMASS meter art shown) and three AI matches (won; a normal base, 17-23 squads, Biomass granted from kills with the Ork income off). Not yet played by a person.* The same faction is also written as a faction pack
-for the shared plugin [dow4-factions](https://github.com/narfman0/dow4-factions), which loads any number of extra
-factions (Eldar, Tau, Chaos Daemons ...) into one lobby, so Tyranids can share a match with them. The standalone
-plugin above is a separate download; use one or the other, never both at once (both would make
-the same Tyranid identifiers).
+Data tables (`pack/*.json`), the Tyranid part of the art tools (`tools/`) and the research behind the faction (`notes/`). Models,
+pictures and audio are in the release zips only; the screenshots in `docs/` are captures of the running game. The plugin,
+its tests and its packaging are in [dow4-factions](https://github.com/narfman0/dow4-factions). The code of the old standalone
+plugin is in this repository's history, last at tag `v0.2.0`.
 
-How to install it that way: install dow4-factions, then make the folder
-`BepInEx/plugins/DoW4Factions/packs/tyr/` and put in it
-
-- the files of [`pack/`](pack/) (`pack.json`, `units.json`, `names.json`, `mapping.json`, `voices.json`),
-- the art you built (see Building from source), under the names the shared plugin reads: `out/tyrm/` as
-  `models/`, `out/cards/` as `cards/`, `out/audio/` as `audio/`, `out/hud/tyr/` as `hud/`. The files are the same
-  ones the standalone plugin uses; nothing has to be converted again.
-
-What is the same: the 14 units and four commanders with the same numbers, every name and word swap, the same
-models, sizes and animations (`pack/mapping.json` is generated and compared with `data/mapping.json` by
-`tools/pack_draft.py`), unit pictures, voices, the purple interface and its pictures.
-
-What differs:
-
-- The lobby entry's number is not 7: the shared plugin hands the numbers out when the game starts (`"value": 23` in
-  `pack.json` is a wish) and moves a faction to a free one if another mod holds it.
-- **Biomass needs dow4-factions from 2026-12-25 or later** (faction resources, `"resource"` in `pack.json`). With an
-  older one a Tyranid player has the Ork Waaagh! income under the Biomass name.
-- Not available to a pack yet: purple shots and effects, the purple hero selection circle, the replaced screen
-  effect of the buff stratagem. The list, with what each needs: [notes/pack-port.md](notes/pack-port.md).
-- More than the standalone plugin does, going by what the shared plugin does for its other packs: the numbers
-  also hold for squads that took an upgrade, damage scales blast and projectile damage too, prices and build times
-  act on the build options, and the computer player rates Tyranid units by their own numbers. The crash when a
-  stock map was started from the lobby (0.1.0) is fixed in both plugins since 0.2.0. Carnifex and Trygon count as monsters and Hormagaunts, Genestealers and the Broodlord as melee
-  specialists (new numbers, see the notes).
-
-Tested: the tables only, without the game (`tools/pack_draft.py`, dow4-factions `tools/pack_check.py` and its
-dry runs). Not tested: everything in the game.
-
-## What is and is not tested
-
-Tested on Linux (Proton), game Patch 2, by scripted 5-minute matches that spawn every Tyranid building and unit and
-send Ork units at them:
-
-- Tyranid slots chosen in the real lobby; the AI builds Tyranid units and fights with them (short runs only:
-  one whole match with 0.2.0, see Known limits).
-- Every unit and building pictured above, drawn in battle (the pictures come from these runs, taken by the
-  plugin's own test camera: `tools/gallery.sh`).
-- Biomass from kills, Ork income switched off for Tyranid slots, Ork slots in the same match unaffected.
-- Voices, interface swap, stratagems (Mycetic Spore Drop brings Tyranid units).
-
-Not tested: Windows; a full match played to the end by a person; upgrades of Tyranid buildings and units by a
-person (after 0.1.0 a Tyranid AI upgraded listening posts and built a normal base over one whole match); other
-game versions (an update that renames the game's methods will break the plugin).
-
-## Building from source
-
-You need a .NET SDK (8 or newer) and a copy of the game's `BepInEx/core` and `BepInEx/interop` folders (they appear
-once the game has been started with BepInEx installed).
-
-```sh
-tools/build.sh                  # plugin into build/DoW4Tyranids/
-tools/package.sh                # release zip into dist/ (needs the converted art in out/, below)
-```
-
-The art is not in this repository. `notes/ua-tyranids.md` describes the pipeline: Tyranid Mod and Ultimate
-Apocalypse files -> Blender (`blender_dow`) -> GLB -> `tools/make_models.py` -> `out/tyrm/`; unit cards
-`tools/render_portraits.py` + `tools/make_cards.py`; voices `tools/make_audio.py` (vgmstream); interface
-`tools/make_hud.py`. `notes/` holds the research behind the plugin (`slots.md`, `model-injection.md`,
-`faction-gaps.md`, `roadmap.md`, `model-sources.md`); findings about the game that are not Tyranid-specific are
-in [dow4-factions/docs](https://github.com/narfman0/dow4-factions/tree/main/docs).
+`tools/pack_draft.py` regenerates `pack/mapping.json` from `pack/sources.json`; `tools/make_hud.py` builds the interface pictures.
 
 ## Licence
 
-Code: MIT (`LICENSE`). The Tyranid art and voices belong to their authors; see [CREDITS.md](CREDITS.md).
+Code and tables: MIT (`LICENSE`). The Tyranid art and voices belong to their authors; see [CREDITS.md](CREDITS.md).

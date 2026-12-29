@@ -16,7 +16,7 @@ sharper textures alone do not (see `faction-packs.md`, "Raising model quality").
 
 ## Where things are
 
-- Kit: `tools/remake/` on `dow4-factions` main (worktree for changes to it: `~/workspace/dow4-factions-remake`, branch `remake`). `GUIDE.md` is the
+- Kit: `tools/remake/` on `dow4-factions` main (change it there, no branch). `GUIDE.md` is the
   worker's brief (loop, quality bar, limits, traps): every worker reads it first, and new traps go in there.
 - Recipes and models: `~/workspace/dow4-<race>/out/remake/` (`<model>.py`, `common_<race>.py`, `<model>/compare.jpg`,
   `report.json`). Git-ignored: art never enters a repository or release.
@@ -80,6 +80,20 @@ one run each, RX 5700 XT, 1080p medium).
 - After an edit to a shared `common_*.py`, finished models built before it may differ on a rebuild: compare its time with
   the start time in `<model>.log`.
 - vision_analyze refuses a path after three looks: copy `compare.jpg` to a new name each round.
+
+## Own design instead of a remake
+
+Worked example: `~/workspace/dow4-votann/art/buildings/` (`common_votann.py` = `VKit`) and `art/install_buildings.py`.
+
+- Only box, height, aim bones come from a stand-in: `VKit` reads them from another pack's repo, scales the height for tier 2/3
+  (`tall=`) and gives a static stand-in its own yaw and pitch bone (`guns=`, movers with a parent set in `_own_clip`).
+- `K.mover` pivots are world coordinates: inside `K.at(...)` transform them, or the part wobbles off its axis.
+- Models that look to +y in Blender are backwards for the game (forward is -y): their `aim` entry needs `"front": 180`. The
+  Daemonhunter turret is one. Its buildings have their gates at +y too, so give both ends a gate.
+- `pack_paint.py` needs `pack/sources.json` and rewrites `schemes.json`; for a pack without UA sources call its `building()` and
+  `write()` as `install_buildings.py` does.
+- The compare page frames the camera on the left model: for taller tiers point `out/surface/<model>.glb` at the new GLB.
+- `audit.py` turns the yaw bone about its LOCAL y: heights it prints for own bones that lie flat mean nothing; look at `turnclose.py`.
 
 ## Reviewing
 

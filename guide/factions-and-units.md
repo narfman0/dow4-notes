@@ -55,8 +55,7 @@
   game; cards override untested). `tools/make_override.py <model> <glb>` makes
   them into `out/override/models/`; `OVERRIDE=<dir>` on `testrun.sh` installs
   them for a test. New art work = one converter per source game that emits a
-  GLB; do not plan art that has to be shipped. `dow4-factions` was copied
-  before this existed and needs the same change.
+  GLB; do not plan art that has to be shipped. `dow4-factions` has the same override folders.
 - Slot facts: `FactionFlags` = `1 << faction`, Destructibles = 64, so a new
   enum value must be >= 7. Lobby dropdown = `BattleSlotConfig.
   GetAvailableFactionsAsList()` (Enum.GetValues filtered by the slot's
@@ -64,8 +63,9 @@
   `CampaignSpriteAtlas$$Icon_Campaign_<Name>`. `StatsSystem.
   ResolveFactionTagType` gives values > 5 the Neutral tag;
   `ResourceSystem.CreateFactionBroker` gives IG/unknown `DefaultResourceBroker`.
-- Cpp2IL: `tools/cpp2il_setup.sh` in dow4-tyranids installs .NET 9 into scratch,
-  builds the patched Cpp2IL and dumps diffable-cs + isil (~4 min total).
+- Cpp2IL dump: look in `~/.cache/dow4-dump/cpp2il/` (`out-diffable-cs`, `out-isil`) first; scratch copies get pruned. To remake it, run
+  `tools/cpp2il_setup.sh` (dow4-tyranids) with `DOW4_SCRATCH=~/.cache/dow4-dump`, after creating `cpp2il/game/` there with
+  `GameAssembly.dll` and `global-metadata.dat` from `~/dow4-test/game` and taking out the script's `rsync` from `9900x` (1-4 min).
 - Patch 2 (build 27447005) unit visuals, verified in game: `VehicleSystem` has
   NO puppets (`_puppets`, `_puppetsByEntityId` empty, `CreateVisualPuppet` and
   `VehicleVisualPuppet.UpdateFrame` never called), so the Killa Kans/Trazyn
@@ -155,15 +155,14 @@
   (`GetFactionDefaultSubfaction`, `...UnitCardSubfaction`, `GetFactionDefaultColor`, `HasResourceType`,
   `GetShortcutName`, `IngameHUDAtlasIconPrefix`) begin with short jumps inside the bytes a detour
   overwrites, so the next caller crashes natively (`PrewarmPoolsTask` while a battle loads);
-  `ShowBuildButton` shares its address with ~1100 methods. The lobby rows need none of them.
+  `ShowBuildButton` shares its address with ~1100 methods.
 - Testing: the user wants SHORT checks (~5 min) that cover everything at
   once, not long AI team games, and not one game run per change: once a
   code path is proven, batch the remaining edits (data tables, more packs,
   more features) and run ONE combined test at the end. Code that all packs
   share is proven on ONE faction, the others are checked outside the game
   (he objects to a match per faction); when another session's runs are in the
-  queue, say which runs are yours. Each run on `9900x` takes over
-  his monitor for 5-10 minutes. Per-step runs are for hunting a crash only. `tools/showcase.sh <name>` spawns every
+  queue, say which runs are yours. Per-step runs are for hunting a crash only. `tools/showcase.sh <name>` spawns every
   Tyranid building/unit at 6 s near slot 1 and photographs them. AutoPlay
   camera `views` are unreliable (fog, wrong height); use the plugin's photos.
 - Faction leftovers (dow4-tyranids `notes/faction-gaps.md`): Waaagh is
@@ -201,8 +200,7 @@
   `dow4-mods/tools/autorun.sh`), because a start that dies without it sends
   every toggle run down a false trail; then bisect
   with config toggles (NoVoices/NoTint/NoBiomass/HiveNoAbilities) and
-  `HiveTrace`. Scratch prunes cpp2il output: rerun the dotnet commands of
-  `tools/cpp2il_setup.sh` directly (its `timeout` wrapper got killed).
+  `HiveTrace`.
 - Test enemies: showcase.sh `EnemyUnits=`/`EnemySlot=4`/`EnemyPos=` spawn Ork
   units next to the Tyranids at 22 s so kills, voices and effects get exercised.
 - Ork status-effect visuals (Waaagh! green fire of Banner Overcharge) are NOT
@@ -222,10 +220,7 @@
   through the main camera or copy its HDAdditionalCameraData (motion blur).
   `tools/testrun.sh` uninstalls the plugin after every run: rerun
   `tools/install.sh` before telling the user it is installed.
-- dow4-tyranids is published as `narfman0/dow4-tyranids` (plugin id
-  `narfman0.dow4.tyranids`, config `narfman0.dow4.tyranids.cfg`; release zip
-  `tools/package.sh`, `DLL=<tested dll>`). Its git-ignored `private/` folder
-  holds notes that must stay out of that repo's history.
+- The `dow4-tyranids` repo's git-ignored `private/` folder holds notes that must stay out of that repo's history.
 - A new lobby faction (works, `plugin/Faction7.cs`): postfix
   `BattleSlotConfig.GetAvailableFactionsAsList` to add `(Faction)7`; prefix
   `FactionExtensions.AsFlag` (return Ork's flag), `FactionNameLocaKey`,
@@ -238,15 +233,10 @@
   `Dropdown.captionImage/OpenStateCaptionImage/DisabledStateCaptionImage`
   sprites, return `Task.CompletedTask`) and `AsyncLoadImage` (set
   `OptionData.image`).
-- Tyranid MVP design (works, user-verified pending): Tyranids ride the Ork
-  rules. Lobby: `PlayerSlotViewModel.RefreshFactionHeroes` postfix adds
-  `unit_tyr_*` commander entries (Lion Commander pattern); the shown icon is
+- Commander entries: a `PlayerSlotViewModel.RefreshFactionHeroes` postfix adds them (Lion Commander pattern); the shown icon is
   set before the postfix runs, so set `FactionHeroSetting.Icon` yourself.
-  `Game.SetupBattle` prefix swaps them to Ork heroes and marks the slot.
   Text keys are `<unit or bdg id>_name/_description/_role`; card image keys
-  look like `UnitCardSpriteAtlas$$Icon_UnitCard_ORK_Chopaboy` (sic). The user
-  wants real factions later (own data/buildings/faction value), see
-  `notes/roadmap.md`.
+  look like `UnitCardSpriteAtlas$$Icon_UnitCard_ORK_Chopaboy` (sic).
 - Open-source precedent for new units with custom models in battle (brief with
   file/line refs: `~/workspace/dow4-tyranids/notes/model-injection.md`):
   infinity-xhrh/DawnOfWar4-Assets (Killa Kans = own 32-bone skinned rig + baked

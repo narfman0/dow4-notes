@@ -2,10 +2,11 @@
 
 # Native faction route (probed Patch 2)
 
-Testing the Tyranid plugin: `tools/testrun.sh`/`showcase.sh` delete the plugin folder on the host and
-remove it afterwards, which wipes the user's installed copy. Run them through `tools/aside.sh`
-(`tools/aside.sh tools/showcase.sh <name>`): it moves `plugins/DoW4Tyranids` and its cfg aside and
-restores both on exit. A wrapper that calls `autorun.sh` directly
+The standalone Tyranid plugin is DROPPED (the user does not want to maintain two): Tyranids are the pack `tyr` of
+dow4-factions, built, tested and packaged there. Where notes here name dow4-tyranids `plugin/`, `data/` or its test
+scripts, that code is at tag `v0.2.0`. An old `plugins/DoW4Tyranids` clashes with the pack. Cleaning old plugins off his machine: with no game running, move the plugin
+folders and their `BepInEx/config/*.cfg` to a dated folder in his home (undoable), then tell him what is left.
+A wrapper that calls `autorun.sh` directly
 must wake the screen first (the `kde-inhibit` + `kscreen-doctor --dpms on` line in `testrun.sh`), or
 Steam sits at `ShowInterstitials` and the run ends with "game never started".
 

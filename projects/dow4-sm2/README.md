@@ -19,18 +19,15 @@ in this repository, and what the tools make must not be passed on.
 
 ## Use
 
-```bash
-PY=~/.cache/unitypy-venv/bin/python
-$PY sm2.py selftest                       # needs only the Mod Tools
-./fetch.sh list                           # needs the owner's Steam login (QR code)
-./fetch.sh core
-$PY sm2.py find 'tpl/cc_.*\.tpl$'
-$PY sm2.py show cc_warrior_melee
-./fetch.sh tex 'pct/ch_(tyranid|hormagaunt|warrior)'
-$PY sm2.py export cc_warrior_melee out/warrior.glb --tris 12000 --show ... --clips ...
-```
+The converter moved to `dow4-factions` (branch `sm2`, worktree `~/workspace/dow4-factions-sm2`): `tools/sm2.py`, `tools/sm2anim/`,
+`tools/pack_sm2.py`, `tools/sm2.json`. It goes public once a Tyranid Warrior squad works in DoW4 (user's decision, 2026-12-27).
+This folder keeps `fetch.sh`, which stays private: single files of the game from Steam while `9900x` is down.
 
-An installed game works as well: `sm2.py index <game folder>` instead of `fetch.sh`.
+```bash
+./fetch.sh list                # QR code, once; the login is then remembered (fetch.sh logout forgets it)
+./fetch.sh core
+./fetch.sh tex 'pct/ch_(tyranid|warrior)'
+```
 
 ## Which detail level
 

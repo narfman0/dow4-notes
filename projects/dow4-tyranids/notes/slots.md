@@ -2,6 +2,10 @@
 
 # Faction slots: can a Tyranid faction get its own slot?
 
+> **The standalone Tyranid plugin was dropped on 2026-12-27.** This note was written before: `plugin/`, `data/` and the test and
+> packaging scripts it names are in the history (last release: tag `v0.2.0`). The Tyranids now exist only as the pack in `pack/` for
+> [dow4-factions](https://github.com/narfman0/dow4-factions), whose tools build and test them.
+
 Game Patch 2 (build 27447005). Sources: patched Cpp2IL `diffable-cs` + `isil` dumps
 (`~/.hermes/cache/scratch/cpp2il/out-*`, rebuild with `setup.sh` there), scenario dump
 `dow4-mods/dumps/build-27447005/`, asset index `dow4-assets/index.jsonl`.

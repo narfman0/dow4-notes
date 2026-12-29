@@ -19,6 +19,10 @@ Evidence marks: **[seen]** ran in our sandbox, **[read]** seen in the game's cod
 
 ## 2. The gang
 
+**Changed 2026-12-28: four original gangs** (`core/gangs.json`) take the place of the houses named below: The Lantern Marsh,
+Kiln Nine, The Quiet Meridian and The Ninth Bell, with names, colours and backgrounds of our own. The rest of this section is
+the older plan.
+
 **House Orlock first.** The game ships ordinary humans with guns (guardsmen, veterans, a commander), and a steady gunline
 is the house those bodies suit best. Escher and Van Saar follow, then Goliath, Cawdor and Delaque.
 

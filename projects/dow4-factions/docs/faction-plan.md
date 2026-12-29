@@ -38,8 +38,7 @@ is, shows it, and says how to install plugin + pack.
 
 The art build is not run by the coordinator or by any worker. Workers prepare the tables it reads and review what
 it produced (render sheets, logs, game screenshots), then hand the owner the exact rebuild command for what
-changed (`tools/pack_convert.sh <repo> <model> ...`). Built art never enters a repository; `tools/package.sh`
-refuses it.
+changed (`tools/pack_convert.sh <repo> <model> ...`). Built art never enters a repository.
 
 Workers do not touch `9900x`, do not edit `dow4-factions/plugin/` unless they are the engine worker, do not touch
 another faction's repository, and commit with explicit paths. What a faction needs from the plugin goes into
@@ -131,7 +130,7 @@ It is the only machine with the game, it is the owner's desktop, and a run takes
 ## What will not be the faction's own
 
 Stated so "everything" is not over-read: rules, weapons and ability mechanics stay the donor's (own names and
-numbers on top); effects and weapon sounds stay the donor's; pack models take the race's own colour schemes, not the army painter's; single-player skirmish only. `docs/native-faction.md` has what the engine refuses.
+numbers on top); effects and weapon sounds stay the donor's; pack models take the race's own colour schemes, picked or edited in the army painter (three colours, no decals); single-player skirmish only. `docs/native-faction.md` has what the engine refuses.
 
 ## Open decisions (owner)
 

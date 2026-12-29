@@ -64,13 +64,28 @@ Strikes of models that cannot show a paired move: `plugin/CodiMoves.cs`. Offline
 - A humanoid bone set is not enough: riders, crews and things on discs have one too. Test that hips are over knees over feet near the ground.
 - Beasts with a hunched back: standing, keep the hunch; lying, lay the trunk down in one piece, else the back stands off the ground.
   Tails trail away from the head.
-- Loose parts on the root: measure in the model's own clips whether they stay with the hips. A list of weapon names missed one
-  (`punisher`) and an unnamed staff (`bone09`).
+- Loose parts on the root (skirts, capes, staffs): measure in the model's own idle and melee clips how far they wander from the hips.
+  Up to 6 % of the model's height hangs on the hips, about 25 % is a held weapon; it goes to the hand that is nearer on average, since some
+  models change hands in a blow. Names do not decide it: `punisher` and `bone09` are weapons. Read every `loose parts X > Y` log line.
+- Survey ALL packs' models, stand-ins included, before setting a threshold or a rule: the one that fits the two known cases put a cape
+  in a hand.
 - UA `sync_kill_*` / `sync_death_*` clips do not line up with stock victims; use them pack against pack only.
-- Models with no humanoid skeleton: own strike or fall clip fitted to the action's duration.
+- Models with no humanoid skeleton: `CodiMoves` plays own strikes, `SyncMoves.Own` only falls, lying and getting up. Do not add a second
+  strike path.
 
 ## Testing it
 
+Order: `tools/sync_check.py` (offline, all models) -> `tools/sync_fight.sh <run> <pack id>` (`OVERRIDE=1` for stand-ins, `DRY=1` to
+preview) -> read the log counters -> `tools/sync_film.py out.png <run> <film>:<frame>,<frame>...` for close-ups -> look at them.
+After the last code change or merge, rerun the packs that change touches; name the ones not rerun in the report.
+
+- Read `factions.log` with `grep -a`: a block of zero bytes in the copy makes plain grep print only "binary file matches", which looks
+  like an empty run.
+- Flat red and cyan patches in films are the game's outline of hidden units, seen by the film camera only. Compare with a screenshot of
+  the real view before calling anything in a film a fault.
+- `body off` is measured at the first joint, so a model on its own clips (Carnifex lunge) reads 1.5 m and more without being off its unit.
+- Frame cost: the Census `pace:` lines split the frame time and the share of this code. Compare a run with `General.SyncMoves=false`, but
+  judge by the measured share: two runs of one setup differ by more than the feature costs.
 - Stage a melee with `SpawnUnits` / `EnemyUnits` at `SPEED=1`, `PICTURE="1920x1080 medium"`, `SyncFilm=<n>`: films of killing and dying moves
   land in the run's `factions/film_NN_*.jpg`, with a log line per frame. For deaths the pack side must LOSE: give the enemy heroes and elites,
   equal squads produce almost none.
@@ -90,7 +105,5 @@ Strikes of models that cannot show a paired move: `plugin/CodiMoves.cs`. Offline
 - Static reading of the ISIL got root motion wrong. Probe before building on a view-side claim: `SPIKE=<build dir>
   SPIKE_FLAGS="on=1 deopt=1" tools/boxmatch.sh ...` installs a probe plugin for that run only.
 - Pictures for the user: say whether it is an offline render or the game, and send game footage as soon as there is some.
-- Run `tools/sync_check.py` before spending game time on a new model or family. It found the torn stand-ins in minutes.
-- Before merging, look at what main gained meanwhile: another session had built own-clip strikes for the same purpose. Keep one path per job.
 - Spawn units for the slot that plays the pack: units of the wrong slot fight without a pack model and the run tests nothing while it
   looks clean. Check that `sync moves <n>` is above 0.

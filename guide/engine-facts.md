@@ -35,9 +35,9 @@
   writes `autoplay/ticks.tsv` every 30 s (median/p95/max ms, ticks over the 62.5 ms budget);
   `tools/ticks.py <run dir>` or runcheck.py prints it. Measured: Labyrinth 8P (8 AIs, 3 min) median
   8 ms, p95 9.5 ms; OrkTest 6 slots over 7 min rises to ~11 ms median: far under budget.
-- AutoPlay `"untilFinished": true` quits 25 s after
-  `GameResultService.HandleGameFinished` (logged `finished: <result>,
-  <type>, teams [...]`); `tools/batchrun.sh <log dir> match:<id>:<run
+- AutoPlay `"untilFinished": true` quits 25 s (8 s in fast mode) after the result screen opens
+  (`GameResultService.NavigateToResult`, logged `result screen: ...`). Hook that one to notice the end of a match:
+  a patch on `HandleGameFinished` installs without error and never fires; `tools/batchrun.sh <log dir> match:<id>:<run
   dir>:<max s> lobby:... editor:... draft:<recipe json>:...` queues runs
   (WAIT_UNTIL/STOP_AFTER=HHMM, kills a stuck game, keeps the screen awake
   with kde-inhibit). Steam can also stall at `LaunchApp waiting for user
@@ -52,9 +52,7 @@
   monitor blanked (DPMS off) Steam stalls at `LaunchApp waiting for user
   response to ShowInterstitials` and launches the moment the screen wakes:
   `kscreen-doctor --dpms on` first (batchrun does), and never leave
-  `autoplay/request.json` behind after a failed launch. A 30-minute
-  all-AI Labyrinth 8P match (run30) had no winner and no crash; Medium AI
-  4v4 needs longer than that to finish.
+  `autoplay/request.json` behind after a failed launch. A Medium AI 4v4 needs over 30 minutes to finish.
 - Every map is a window onto a master world (19 real ones, ~1000x1000 to
   1700x1700; maps use 350-1000 square windows). A world has 35-54 zones and
   up to ~100 connectors, each with developer-made variants (Arena, Pathway,

@@ -2,18 +2,39 @@
 
 # Art from other games
 
+- Where the games are: Space Marine 2 and Battlesector on `9900x` ONLY; Dawn of War III installed NOWHERE (removed at the owner's word, he owns it:
+  install it again, 31 GB, before converting or redoing an Eldar model); the SM2 Mod Tools on `ai` only. "Installed on `ai`" further down is out of
+  date for all three games: read the first two from `9900x` (copy the few files needed, or run the converter there). Converted models in each pack's `out/override` are unaffected.
+- Never delete `steamapps/common/DawnOfWar4` on `ai`: it is a link to the test sandbox's game (`~/dow4-test/game`). Proton Experimental and
+  SteamLinuxRuntime_4 there run the sandbox too.
+
+- Video proof of units in the game: `references/unit-film.md`.
+
+- New units through an upgrade of an existing one: `references/unit-upgrades.md`.
+
+- 3D-print STLs (own collection): `references/stl-models.md`. For units neither Battlesector nor SM2 has.
+
 - Space Marine 2: first candidate for a local-override converter (art policy: SKILL.md, "Factions and units"), never a
   shipped art source. Installed on 9900x (94 GB, app 2183900; skip the 133 GB 4K DLC). Its EULA forbids extracting
   assets: extracted files are for private use and never published. NOTES about it are public (user's decision): only
   Saber's own material (models, textures, clips, sample files, renders of them) stays out of every repo. Converter
-  code: ask before publishing. Nexus game id 6771.
+  code is public in dow4-factions (approved). Nexus game id 6771.
   - Brief (tools, formats, steps, licence): `~/workspace/dow4-tyranids/private/sm2-extraction.md`. Triangle counts per
     LOD against DoW4: `sm2-poly-counts.md` beside it. That folder is git-ignored; `sync.py` publishes it in dow4-notes
     as `projects/dow4-tyranids/research/`. New SM2 findings go there.
-  - Converter: `~/workspace/dow4-sm2` (local git, no remote; README = usage and what is unproven). Runs on Linux with Saber's own
+  - Converter: `tools/{sm2,pack_sm2}.py`, `tools/sm2anim/`, `tools/sm2.json` in dow4-factions (public, on `main`; worktree for more
+    units `~/workspace/dow4-factions-sm2`, branch `sm2`). User's decision: one shared converter, only the thin `better_models.py`
+    per faction. The game is installed on `ai` too (101 GB, no 4K pack; `~/workspace/dow4-sm2/install.sh` did it, taking turns
+    with the sandbox). Add a unit: `sm2.py index <game>`, find its template in `inst_constructor_templates.sso` for the parts,
+    `sm2.py show|clips`, row in `sm2.json`, render every clip, then sandbox runs: `Showcase=<id> ShowcaseOnly=units`, and a fight
+    with `SpawnUnits=` plus `SpawnSlot=` (Chaos plays slot 3; the default slot 1 gives the squads to somebody else).
+    22 units done: 13 Tyranid, 8 Chaos, Lord of Change. Traps: weapons go on `GUN_R`/`GUN_L`/`Gun_pose`, never on the
+    `*_weapon_pivot` holsters; the rigs hold the skeleton twice and weapon bones hang on the still twin; player armour is grey
+    without `tint`; keep the pack's own colours (black and gold for Chaos). A flat cyan patch in a photo is the camera's backdrop.
+    Runs on Linux with Saber's own
     readers from the Mod Tools: `.tpl` via `ModEditor/tools/bin/ModelConverter`, clips via `Saber.Format.FioSaveLoad.dll`. Do not go
-    back to IndexV2/LibSaber or a Windows VM. `sm2.py selftest` needs no game files. `fetch.sh` gets single paks from Steam with
-    the owner's QR login while `9900x` is down; the full install does not fit on `ai`.
+    back to IndexV2/LibSaber or a Windows VM. `sm2.py selftest` needs no game files. Do not use
+    `fetch.sh` (QR login, does not work for the owner).
   - Always choose parts (`--show`): characters are kits and the default exports every alternative head at once. LOD2 for gaunts and
     heroes, LOD3 for line marines, LOD0 only for cutscenes: more is not visible at the game camera.
   - SM2 fills what Battlesector lacks for Tyranids (Zoanthrope, Lictor, Ravener, Rippers); Genestealer and Broodlord exist only in
@@ -23,7 +44,8 @@
     `ModelConverter/PremadeTemplates`; `dow4-notes/tools/sm2_counts.py` counts them. Render an assembled kit before
     trusting its count (the first marine had no thighs).
   - Chaos side: Thousand Sons (Rubric Marines, Scarab Terminators, sorcerers, Tzaangors), cultists, Chaos Spawn,
-    Heldrake, loose Chaos weapons (`wpn_chainaxe_01_chaos`, bolt pistols); nothing named for Khorne or World Eaters.
+    Heldrake, loose Chaos weapons (`wpn_chainaxe_01_chaos`, bolt pistols); nothing named for Khorne or World Eaters. Plain Chaos
+    Marines exist too: the player classes in `cc_ch_constructor_soldier` (its converter run takes 95 s).
 - Before offering another game as an art source: check that the user owns it, read the EULA in its install
   folder (`pdftotext`), quote the clause that applies and let him choose between private use and own sculpts
   BEFORE copying or exporting files. Private use lowers the risk; it does not make it allowed.
@@ -31,8 +53,8 @@
   for the Tyranid, Tau, Sisters and Daemon packs. Scripts may be in the repo, its art never (EULA 3.4; he was told).
   Usage, file layout and traps: `references/battlesector.md`.
 - Dawn of War 2 / 3. Same rule as Battlesector: scripts may be in the repo, the art never. DoW3 (app 285190) is owned and
-  installed on `ai` (31 GB); only the archives' file lists were read, nothing extracted or converted until he has answered on
-  the licence. DoW2 (15620) and Retribution (56400) have playtime; ask about Chaos Rising (20570).
+  installed on `ai` (31 GB). He read the licence position and approved: scripts only. 13 Eldar units are done, merged and
+  pushed: `references/dow3.md` has usage, formats and traps. DoW2 (15620) and Retribution (56400) have playtime; ask about Chaos Rising (20570).
   - DoW3 licence: not in the game folder. Retail text = `store.steampowered.com/eula/285190_eula_1` (`_eula_0` is the beta's):
     6(e) forbids modifying, copying and derivative works; the modding terms cover mods for DoW3 only.
   - The install is the native Linux build: `share/data/dow3/archives/*.sga` in lower case; Windows has `DoW3/archives/Art*.sga`.

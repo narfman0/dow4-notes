@@ -28,7 +28,7 @@
   pick the overload without a managed array parameter.
 - Before patching any method read its first instructions in the ISIL dump (`Disassembly:` block): short jumps
   in the first ~14 bytes do not survive the detour and the method crashes when next called, on whichever
-  branch jumps first, so it can pass on one map and die on another. Example: dow4-factions
+  branch jumps first, so it can pass on one map and die on another (hunting one: `references/balance-arena.md`). Example:
   `plugin/FactionList.cs` `Arm`. The dump gives no instruction sizes, so settle a close case from the bytes: search
   `GameAssembly.dll` for the opening's byte pattern (one match) and read the offset of the first jump; 14 or more is safe.
   A checking script that prints "ok" with 0 instructions read has checked nothing: make it print the count.
@@ -43,6 +43,7 @@
   patch); built against `dow4-mods/ref/core` on net9.0 it lists ~298k methods in 4 s and names ~23 %
   of ISIL's unresolved `Call 0x...`. ~110k methods share addresses (folded), so a name from an address
   can be wrong. Its Ghidra step (untyped pseudo-C) is optional; ask before installing Ghidra.
+- Combat rules: `~/workspace/dow4-decomp` (local only): `spec/*.md` first, then `read.py`; settle floats/constants with its `tools/{od.sh,fc.py,xref.py}`.
 - The game's ~17 command-line flags are only read when the `CommandLineArguments` feature flag is on
   (probably off in retail), like the dead `-debugport`.
 - "Can the game do X for our objects?": before building an own version, look for the game's own service. List types with

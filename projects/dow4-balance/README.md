@@ -28,6 +28,7 @@ against each other, measured, and the tools that measure it.
 | *Adeptus Mechanicus (stock)* | *-0* | *-1* | *+0* | *0, the yardstick* | | |
 | Inquisition | **-1** | +1 | -2 | -7 (±6) | -10 | 96 |
 | Dark Eldar | **-1** | -0 | -2 | -6 (±6) | -5 | 96 |
+| Imperial Guard | **-2** | -2 | -2 | | | |
 | *Necrons (stock)* | *-5* | *-4* | *-6* | *0, the yardstick* | | |
 
 How to read it:
@@ -67,7 +68,7 @@ fights in the real game (`sim/battle.py check`):
   sizes and prices of all 215 units the packs share with their donors come out the same.
 - `tools/sim/`: the first simulator, tuned on real fights instead of built from the rules. Beaten, kept for comparison.
 
-Fighting in the real game needs the arena mode of dow4-factions (`tools/arena.sh`, `tools/arena_run.py`; not merged there yet).
+Fighting in the real game needs the arena mode of dow4-factions (`[Test] Arena=true`; README there, "The arena").
 
 ## Use
 
@@ -79,7 +80,7 @@ Fighting in the real game needs the arena mode of dow4-factions (`tools/arena.sh
 
 **To balance a pack:** clone its repository next to this one, change numbers in its `pack/units.json`, run `battle.py pack <id>`. The game is
 not needed. `$DOW4_PACKS` names another folder of packs. All combat keys of `units.json` count; a pack that uses keys the
-simulator does not know (Imperial Guard at the moment) is left out with a message.
+simulator does not know is left out with a message.
 
 
 Needs Linux, gcc with OpenMP, Python 3 with numpy, and the unit numbers.

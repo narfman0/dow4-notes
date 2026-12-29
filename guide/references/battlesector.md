@@ -41,6 +41,10 @@ Tzeentch, Nurgle or Slaanesh daemon exists there, so those (Horrors first) need 
   Eldar, Dark Eldar and Inquisition have no script: that game has nothing for them. Test it with `--dow4 <fake folder>`,
   never against the real install.
 
+Black Legion (owned): `--faction blacklegion`, 17 variants converted and rendered whole. Weapons are part of those meshes: do not
+list `weapons` (`attach` finds nothing to hang), look at a render instead. `battlesector.json` has one `faction`/`dlc` per pack, so
+adding it to `csm` beside the Khorne prince needs both per model first. Unit by unit: `dow4-factions/docs/chaos-legions-plan.md`.
+
 ## Layout and traps
 
 - Hand weapons are NOT in the unit prefab: they are `/Weapons/<Name>.prefab`, hung with no offset on the joint of the

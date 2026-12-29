@@ -2,6 +2,10 @@
 
 # How existing DoW4 mods put new models into battle and register new units
 
+> **The standalone Tyranid plugin was dropped on 2026-12-27.** This note was written before: `plugin/`, `data/` and the test and
+> packaging scripts it names are in the history (last release: tag `v0.2.0`). The Tyranids now exist only as the pack in `pack/` for
+> [dow4-factions](https://github.com/narfman0/dow4-factions), whose tools build and test them.
+
 Sources read on 2026-12-22, read only, nothing run. Clones are in `~/.hermes/cache/scratch/dow4src/`
 (`assets/` = partial sparse clone of infinity-xhrh/DawnOfWar4-Assets @ main, `armoury/`, `lion/`).
 Paths below are relative to each repo. **[inferred]** marks my reading, not something the code or docs say.

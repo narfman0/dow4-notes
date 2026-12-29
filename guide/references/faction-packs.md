@@ -12,15 +12,19 @@ For the Ultimate Apocalypse races DoW4 lacks, after Tyranids. Read with
 - Every remaining race becomes a complete faction documented in its own repo like the Tyranid
   one: own models and animations for every unit, commander and building, unit and lobby
   pictures, HUD colour, voices, names, numbers, README with in-game screenshots. Order: Eldar
-  first, Imperial Guard skipped (a ModKit Guard pack exists on Nexus), Chaos Space Marines last.
+  first, Chaos Space Marines last. Imperial Guard was skipped at first (a ModKit Guard pack exists on Nexus) and later ordered as a
+  full pack of its own.
 - One shared plugin, not a plugin copy per race: seven copies would be ~30,000 duplicated lines,
   every fix applied seven times, and seven sets of hooks on the same hot methods. A faction repo
   stays self-contained for a reader (its pack, docs, screenshots) and uses the shared plugin.
 - Third-party art, pictures and voices stay out of git. Release zips do carry them (user's decision, see
   "README pictures and releases").
 - Split of work: the agent and its workers write the plugin, pack tables and tooling, review
-  results and run the game tests; the user starts the art build himself. Do not silently change
-  that arrangement.
+  results and run the game tests; the user starts the art build himself unless he tells you to start it.
+  Do not silently change that arrangement.
+- Before a pack borrows a stock unit (`units.json` `use`, plugin/Native.cs), look at its weapons in dow4-balance `private/sim_data.json`:
+  `Triggerable` = fires only as an ability (the Rogal Dorn's cannon: a tank given it shoots machine guns only), and a `_moving` twin whose
+  EnablingState is `Standing|Moving` fires together with the standing one (Cadian lasgun: double damage). Then run the simulator.
 - Rules that stay the donor's and should be said so: weapons and ability mechanics, effects and
   weapon sounds, single player only. Pack models with `.paint` files take three-colour schemes, own presets and the game's
   Army Painter included, but no decals or patterns (`references/army-painter.md`). Turrets do aim (`Combat.cs`); do not repeat the old limit.
@@ -33,8 +37,8 @@ For the Ultimate Apocalypse races DoW4 lacks, after Tyranids. Read with
 - `~/workspace/dow4-<race>` (`eldar`, `dark-eldar`, `tau`, `sisters`, `inquisition`, `daemons`,
   `chaos`): `pack/` holds the publishable JSON, `out/` the private built art.
 - Chaos legions: `dow4-world-eaters` (`wea`), `dow4-death-guard` (`dgu`), `dow4-thousand-sons` (`tso`), `dow4-emperors-children` (`emc`), all on
-  SpaceMarine. Check `git remote` before calling one "pushed": without a remote, `origin/main..main` counts 0 unpushed commits.
-- Pack ids and donors: `eld`, `sob`, `inq`, `csm` on SpaceMarine; `dke`, `dae` on Ork; `tau` on
+  SpaceMarine. `dow4-custodes` (`cus`, SpaceMarine) has units from print kits, not from UA. Check `git remote` before calling one "pushed": without a remote, `origin/main..main` counts 0 unpushed commits.
+- Pack ids and donors: `eld`, `sob`, `inq`, `csm` on SpaceMarine; `dke`, `dae` on Ork; `tau`, `gua` (`dow4-guard`, Imperial Guard) on
   AdeptusMechanicus; `tyr` (the pack in `dow4-tyranids/pack/`) on Ork.
 - Lobby faction values are handed out at run time (`Packs.Assign`): pack.json `value` is a wish, 10-30
   (Eldar 30 down to Tyranids 23). Ceiling 30 because the game keeps faction sets as bits of an int
@@ -117,6 +121,24 @@ For the Ultimate Apocalypse races DoW4 lacks, after Tyranids. Read with
   without a `hud` recolour block. `testrun.sh` installs `pack/` only, so a test snapshot copies
   the art into its `pack/hud/`; art derived from game sprites stays out of the public repos.
 - Lobby `value` must be 8-30: the loader refuses lower ones.
+
+## Stock units of another faction
+
+`plugin/Native.cs` (branch `guard` until merged; key table in the README, "Units of a faction that is not the donor") lets a pack use
+units the game ships without a skirmish faction, with their own models, weapons, animations and voices. Example: `dow4-guard/pack/units.json`.
+
+1. Dump the unit, model, weapon and projectile assets of BOTH factions with UnityPy (`index.jsonl` in `dow4-assets` names the bundles). Model
+   ids in the data drop `md_`/`vehicle_` (`imp_guardsman_lasgun`).
+2. `use`: donor model id -> stock model with multipliers. Cover the leader and every weapon-upgrade model of the donor unit too, or an upgrade
+   brings the donor's look back. `looks` = card, icon, voice name; `icons`/`useUpgrades` = upgrades; `drop` = upgrades that make no sense.
+3. `extra` + `offers`: units beyond the donor's roster and the building that sells them. The skirmish AI plans in the donor's roster and never
+   buys these: say so in the README and the report.
+4. `"game"` as the voice in `voices.json` keeps the unit's own lines.
+5. Choose `damage` from damage per minute, not from the raw `Damage` field: add weapon, blast AND projectile impact, divide by cooldown + charge +
+   shoot time, use the skirmish override where there is one. Campaign units have none of the skirmish tuning, and raw fields mislead badly
+   (much of a cannon's damage sits in its projectile). Then read the `native md_...` lines in `factions.log`.
+6. The pack's colour schemes do not reach stock models: they keep the colours they ship with. Tell the user before he picks a scheme.
+7. They have no overlay, so the showcase never lists them. How to picture them: "Showcase run" below.
 
 ## Test runs
 
@@ -285,6 +307,23 @@ are not ready yet`): ask again at the next look, never give up on the first refu
 falling back to puppets in the scene, drop positions beyond a few thousand metres (pooled puppets
 are parked at x = -100,000,000 and drag the camera off the map).
 
+## Parity check (one pack against the others)
+
+1. `/usr/bin/python3 scripts/pack_parity.py [race ...]` (this skill): commanders, models, clips, cards, schemes, voices, names, triangles side
+   by side. Compare with packs on the SAME donor first; then read the tables behind each number that stands out.
+2. From the tools checkout, for the pack and two siblings: `pack_check.py ../dow4-<race>` (with `SPEECH_ROOTS`), `aim_check.py ../dow4-<race>`,
+   `die_check.py ../dow4-<race>`, `sync_check.py <race>` (a bare name). A sibling with the same warning shows whether it is a fault or normal.
+3. Turrets: `aim_check.py` also catches a gun modelled facing backwards, which is easy to miss in still pictures. Settle it with a
+   front/side/top render, then `"front": 180` in that `aim` entry, in `sources.json` as well as `mapping.json`, or the next redraft drops it.
+4. Texts: compare `names.json` `prefixes` with a sibling's after replacing the pack id by a placeholder: keys only the sibling has, and names
+   still identical to the pack it was copied from.
+5. In-game half from existing logs, no new run: `decided` matches in `out/runs/*/match.md` (squads and kinds against same-donor packs with the
+   same enemy level), `STRIKE` lines with and without `SyncParent` (paired kills), `voices <id>: lines played`.
+   0 voice lines in one run is not a fault yet: see which units were on the field (some are mute on purpose) and read the pack's other runs.
+6. Only what no log answers gets a run, usually a commander's fall (`references/unit-film.md`, the tiny `hp` rule).
+7. Usual gaps of a new pack: leaders and weapon variants sharing the trooper's model, few voice sets, research and hero upgrade names, listening
+   post stages. Report them as gaps with the others' range; a fault found in ANOTHER released pack is reported, not changed on the side.
+
 ## Commanders and sister packs (the Chaos legions)
 
 - A won match does not prove the commander works: count `Trying to spawn Unit` lines with the chosen hero's id in `Player.log`.
@@ -304,6 +343,15 @@ are parked at x = -100,000,000 and drag the camera off the map).
 - `remake_colours.py` must read the colour map, never the preview picture: a preview as source gives washed-out, glowing buildings. Judge
   recolours in a base picture from the game, not only on the roster board.
 - See every leader walk, fight AND fall before calling him done: `references/unit-film.md`. A won match shows none of that.
+- See every leader's card in the unit bar too, on the player's own slot: `~/.cache/dow4-build/legions/leadhud.sh` (`SLOT=1`, `Census=true`, the leader
+  spawned at slot 1) and look for `card shown (tall) <id>_card_tall/<model>`; 0 such lines means another picture is shown. The card must come from
+  `pack.json` `heroes`: taken from the donor's name, a leader sharing a donor stem with another model (Abaddon, `primarch`) gets the wrong one, in
+  battle only, while the lobby looks right. `legions/herocards.py` lists such mismatches for all packs without the game.
+- Two pictures per unit: `CardSquareIdentifier` (square) and `CardIdentifier` (unit bar, slot 122 x 224, top tenth under the health bar).
+  `TallCard.cs` makes the tall one from `cards/cut/<model>.png` on a ground in the pack's HUD hue (`wash.to`, else `to`); without a cut-out the square
+  one is shown. Judge crops first with `legions/tallprev.py`, the same maths outside the game.
+- A dark part on a dark army (black helmet in a black collar) looks missing: brighten a close crop, and compare a pack with the same recipe in
+  another colour, before calling a model broken.
 - A fallen commander is a new entity and object (`DownedHero`), which lies there until revived: `Overlay.GoDown` plays his `die` clip once
   and holds it, `TyrModel.RestOnFloor` lifts or lowers the body to the floor (demons fall through it in their source clips). Without a `die`
   clip he stands in idle. Run `tools/die_check.py <pack repo>...` after every new commander: `NONE` needs a clip; `UNDER`/`STANDS` need a
@@ -319,6 +367,18 @@ are parked at x = -100,000,000 and drag the camera off the map).
 - Paired kills of a new pack: `tools/sync_check.py <folder name>`, then `tools/sync_fight.sh`; for deaths a copy of the pack with infantry at
   0.2 hp. No `close combat` in the log = the armies never met, run it again. New skeleton families go in `SyncMoves.cs` and `sync_check.py`.
 - Do not rebuild a pack's art while a queued run still has to copy it.
+
+## Showcase run
+
+    PACKS=<repo> PICTURE="1920x1080 high" SPEED=1 FOLLOW=0 SECS=240 SHOT=0 tools/boxmatch.sh <id> <out dir> Showcase=<id> SpawnSlot=<pack's slot>
+
+- `SpawnSlot` is the slot `boxmatch.sh` gives the donor (Ork 1, AdeptusMechanicus 2, SpaceMarine 3). All photos are taken within about 200 s of
+  play; a longer `SECS` only holds the shared sandbox.
+- It covers one unit per PACK model on the donor's roster. `extra` units, delivery buildings and stock units of another faction are left out:
+  picture those in a run of their own with `SpawnUnits`.
+- `ShowcaseNoAI` works only with `Showcase` set. With `SpawnUnits` alone the slot's AI walks the units off before any camera arrives and the
+  shots show empty ground; `GroupShot` and `UnitFilm` switch that AI off as well. `GroupShot` finds and frames pack models only.
+- Queue the showcase, the close-ups and the matches in one script as soon as the art is built, and cancel own waiting runs that predate it.
 
 ## Showcase with no photos
 
@@ -371,8 +431,8 @@ The user wants subagents per faction and one engine worker, with the coordinator
 6. Game runs: one at a time, merged across factions (six packs per lobby run), started with
    `background=true` + notify; put a `tail --pid=<build pid> -f /dev/null; <summary>` watcher on
    the user's build the same way instead of polling.
-7. Give each worker its own worktree and branch (`git worktree add -b <name>
-   ../dow4-factions-<name> main`) when another session may be using `dow4-factions-engine`. Fan
+7. Workers commit to `main` in small steps (`git pull --rebase`, self-test, push), each with its own set of files; no branch per
+   worker (the user's rule, see SKILL.md). Two workers that need the same file run one after the other. Fan
    out in waves: eight workers at once, with another session also working, used up the account's
    rate limit and killed a worker mid-task.
 8. A worker that dies (rate limit, stop) leaves commits plus a dirty tree in its worktree. Read
@@ -397,10 +457,11 @@ that live under another race's speech folder.
 
 ## Art build and review loop
 
-1. Tables ready and dry-checked, then the user runs `tools/pack_all.sh <repo>` (steps `models`,
-   `sheet`, `audio`, `cards`; logs in `<repo>/out/build-<step>.log`). The tools take
-   `/usr/bin/python3` first (numpy, Pillow); audio needs `vgmstream-cli` in scratch
-   (`tools/vgmstream_setup.sh`). A second pass over a built race only converts stale models.
+1. Tables ready and dry-checked, then the user (or you, once he says so: `background=true` + notify) runs
+   `export SPEECH_ROOTS=$HOME/soulstorm-speech; tools/vgmstream_setup.sh; tools/pack_all.sh <repo>` (steps `models`,
+   `sheet`, `audio`, `cards`; logs in `<repo>/out/build-<step>.log`). Without `SPEECH_ROOTS` most voice sets can be "not found" and the step
+   still says ok: read `dry-audio.log` first. The decoder lies in scratch, which is pruned, so the setup step belongs in every command.
+   36 models took under 20 minutes in all with `9900x` helping. The tools take `/usr/bin/python3` first (numpy, Pillow). A second pass over a built race only converts stale models.
 2. Read `build-models.log` (`ok <model> <bones> <tris> <clips>`, then `built N, missing GLB,
    failed`), each `out/glb/<model>.log`, and look at `out/cards/*.png` and the sheets: success
    lines say nothing about missing parts, doubled wargear or black materials. Checks that caught
@@ -422,7 +483,7 @@ that live under another race's speech folder.
    Contact sheets are ~1800 px wide and 10,000+ px tall and the image tool loads one file at
    most three times: review from the three-row pages (`out/sheet-units-01.png`, ...) or
    `out/portraits/<model>.png`, never the tall sheet.
-3. Fix through `sources.json` only, redraft, dry-check, and hand the user the rebuild command for
+3. Fix through `sources.json` only, redraft, dry-check, and hand the user the rebuild command (or run it, if he had you start the build) for
    the changed models (`tools/pack_convert.sh <repo> <model> ...`; it is incremental, `ADOPT=1`
    once for GLBs built before stamps existed).
 4. Game check with `tools/showcase.sh <pack id> <out dir>` from a snapshot; then heights/`fit`,
@@ -696,6 +757,28 @@ Pictures:
    The Tyranid README has its own gallery (`tools/docs_tables.py`).
 - `PICTURE=` runs switch off edge scrolling: the idle pointer otherwise scrolls the camera into the fog.
 
+Any release with changed unit numbers: the simulator run and the table rows come first (`references/balance-arena.md` "When a faction changes").
+
+First release of a new pack, before the steps below:
+
+- `pack_all.sh` does not make the colour files: run `tools/pack_paint.py <repo>` as well (~10 min for 36 models), else every scheme is a name that
+  changes nothing. `paint 0` in the parity table shows it.
+- `names.json` `words` needs every donor unit and building name (compare with a pack of the same donor; Guard has the Mechanicus list), or hints
+  and tooltips say "War Cohort Altar". Look at the objectives corner of a lobby match as the player's slot.
+- A photo counted by the showcase may be all wall: look at each one before writing "seen in the game".
+- Order of checks: weapon data and simulator first, then one match, one showcase, the zip test. AI matches end before late units appear; do not
+  repeat them for balance (the owner asked what they were for).
+
+- Scan the repo AND its history (`git log -p --all`) for host names, home paths, share paths, secrets and art files. Build scripts take the build
+  machine and the kit folder from the environment (`KITHOST`, `KIT_ARCHIVES`), never as a default in the code.
+- Ship the plugin DLL that is already public: `git fetch --tags`, look at the newest `dow4-factions` release (another session may be publishing
+  one right now), merge that tag, and when `git diff --quiet <tag> -- plugin` holds run `package_pack.py --dll <the released build> ../dow4-<race>`.
+  Every faction zip brings the shared plugin, so a different DLL would replace the one the player's other factions run on.
+- Run the parity check, fix what it finds, then test the final zip; any table change after the test means packing and testing again.
+- `gh repo create narfman0/dow4-<race> --public --source . --remote origin --push`, then fetch one picture by its raw URL.
+- Do not push `dow4-factions` main along with it when it holds other sessions' commits: name the missing README and credits entry instead.
+- Notes name the known gaps, the sculpt licences and the kits without one, with an offer to credit or remove.
+
 Release, in this order (README text rides in the zips, so commit it first):
 
 1. Build once, then `tools/package_pack.py --all` (never builds): one zip per faction WITH the plugin, models, cards,
@@ -705,7 +788,8 @@ Release, in this order (README text rides in the zips, so commit it first):
    user said so (the four Tyranid units; `references/stl-models.md`). `--tables` makes zips without art, for tests.
    Published (user's decision): the faction zips, each in its own repo, and `DoW4Factions-<version>.zip`, the plugin alone with links
    to them, in `dow4-factions`. The `-all.zip` is for the tests only and never uploaded: GitHub takes less than 2 GiB a file.
-   Publish script to copy: `~/.cache/dow4-build/release031.py` (notes, clean and pushed checks, upload, compare; `dow4-factions` last).
+   Publish scripts to copy: `~/.cache/dow4-build/release040.py` for all packs (`dow4-factions` last), `release_cus.py` for a single pack
+   (`notes` prints, `go` checks clean and pushed, uploads, downloads again and compares).
    Another session may still be changing a pack's art: check `find out -newermt` and its commits before the final build.
    Tyranid notes must say:
    delete the old `plugins/DoW4Tyranids/` first, the two clash. Bump the version (csproj and `Plugin.cs`) before building, else new zips
@@ -721,3 +805,17 @@ Release, in this order (README text rides in the zips, so commit it first):
    that the AI plans in the pack's own ids. Search the READMEs for known problems the release fixes.
 5. Push main, `gh release create vX.Y.Z <zip> --prerelease --target <head>` in every repo, download each asset again
    and `cmp` it, then update `docs/status.md`.
+   When the push is refused, read what came in: README or docs only = rebase, pack again (the README rides in the zips), tests still count;
+   anything under `plugin/` = build and test again.
+   Changing the notes of an existing release: read the current body from GitHub and edit that. Other sessions add paragraphs and assets, and
+   notes written from an own file wipe them.
+
+Patch release (only the plugin, or the plugin and one pack, changed): release just those zips, not all twelve again.
+
+1. Raise the version, build, one full AI match of the changed pack and one of another; push the code when both pass.
+2. `~/.cache/dow4-build/pack041.py` (plugin alone) or `pack042.py` (plugin and one pack) makes the zips, compares the pack with its last release (only
+   the intended files may differ) and builds a test zip: the last `-all` zip with the new files over it. Keep that `-all` zip for this.
+3. `release_test.sh` with the test zip and six packs in the lobby; choose packs whose HUD or cards have not been looked at yet.
+4. Publish with a copy of `release041.py` (plugin alone; `release042.py` extends it to a pack). Notes say to unpack the plugin zip LAST, since every
+   faction zip brings its own older plugin; put a "Newer:" line on top of the notes of the release it replaces.
+5. Copy the DLL to `9900x` when no game runs there; otherwise tell him it is still the old one.

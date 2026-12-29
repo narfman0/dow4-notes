@@ -2,14 +2,16 @@
 
 # When to Use
 
-**Launching DoW4 is allowed on `ai` (sandbox) and `9900x`** (the user lifted an earlier ban, 2026-12-25). The
-coordinator decides how to use the two machines: logs-only tests go to the `ai` sandbox, by-eye photos and HUD
-shots to `9900x`, both in parallel (see `references/test-speed.md` "Which machine for which test"). Still
-checked before every launch: no other session's run on either machine, `9900x` answers, the game stays
-playable afterwards (plugins removed, his settings restored), and `9900x` is his screen (short runs).
+**Launching DoW4 is allowed on the `ai` sandbox; all test runs and pictures belong there.** Do not run the game on `9900x`, even when it
+answers, unless he asks for it: he works and plays on that screen. Copying files or tidying plugins there over ssh is fine
+while no game runs. When a check seems to need it, look for a way on `ai` first (another map, slot or start mode). Before every launch check that no other session's run
+is going. Which test where: `references/test-speed.md`. Faction numbers, pack or `units.json` key changed: run/update the simulator, `references/balance-arena.md`.
 
-Any Dawn of War IV question about mods, maps, scenarios, player counts, game
-files or the mod scene. Scripted missions, campaigns: read `references/campaigns.md`. Lighting, time of day, sun: `references/lighting.md`; own lights, camera, fog, flares, filming, and the draft/tune/sweep order for mission cutscenes: `references/lighting-effects.md` (read it before writing or relighting any film). Sound, voices, score for cutscenes: `references/cutscene-audio.md`.
+**Blender and art conversion go to `9900x` by default** when no game runs there and it is awake: `references/blender-away.md`.
+
+Any question about DoW4 mods, maps, scenarios or game files. Transports: `references/transports.md`. Scripted missions, campaigns, single-fighter squads with a carried-over roster, pausing with orders, own menu screens: read `references/campaigns.md`. Lighting, time of day, sun: `references/lighting.md`; own lights, camera, fog, flares, filming, and the draft/tune/sweep order for mission cutscenes: `references/lighting-effects.md` (read it before writing or relighting any film). Sound, voices, score for cutscenes: `references/cutscene-audio.md`. 3D-print sculpts as units, the owner's local Tyranid pack: `references/stl-models.md`; own Blender sculpts of original leaders: `references/own-sculpts.md`; upgrades that swap a unit: `references/unit-upgrades.md`; video proof, melee strikes, unit panel picture, sliding feet: `references/unit-film.md`.
 
 Goal the user is working toward: new 6-player skirmish maps designed so they
 can grow to 8 players, plus general mods.
+
+Open work, closing or pausing a session: `references/task-board.md` (`dow4` project on the tasks server).

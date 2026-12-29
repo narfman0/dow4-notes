@@ -30,6 +30,22 @@ Working code: `~/workspace/dow4-summoning/tools/{extract_audio,arrival_mix,audio
 - Voices: Qwen3-TTS 1.7B on the CPU of `ai`, about 5 s per second of speech in batches of at most 64 words (longer ones ran out of 11 GB).
   Do not install it on srv. Its speaker embedding rates different people 0.92-0.98 alike: useless to compare voices, use pitch.
 
+## Unit voices for a pack without recorded speech
+
+Working example: `dow4-votann/voices/` (`cast.py` descriptions, `lines.json` texts, `speak.py` cast/choose/lines/check/index/report).
+560 lines in 14 sets took about 80 minutes, retries included.
+
+- `DTYPE=bfloat16` on a CPU with avx512_bf16 speaks at about real time (12 threads, 160 words per batch, 18 GB in use in all); float32 took 2.5 s per second of speech in one
+  small test. Do not set `HF_HUB_OFFLINE`: the tokenizer loader asks the hub and dies.
+- VoiceDesign turns "shouts", "roars", "manic", "loud" and exclamation marks into 300-400 Hz screaming, also for a "deep bass". Write
+  "raised, chesty voice, low-pitched, without screaming", use full stops in the clip's text, make 4-6 takes and choose by measured pitch.
+- Give every voice a wanted pitch and choose the calm clip nearest to it, shout about 1.5 times, hurt about 1.1 times: that keeps voices apart.
+- Whisper on srv answers one request at a time, about 2.3 s each: ask the second recogniser only when the first heard other words. Judge
+  homophones (sights/sites, hole/whole, ours/hours) by a table, not by speaking the line again. 97 % of the lines were right at the first take.
+- Besides words check: cut off at the end, a hole over 1 s, words per second, pitch far from the set's median (the voice slipped).
+- The plugin looks for the event first, then for the voice: a small commander set with a second set behind it changes voice in the middle of
+  a match for every event it lacks. Give it at least one line for each event.
+
 ## Proving that the game plays the mix
 
 1. `film.log` lines (`sound of <film>`, `talk <name>`, `ends: N jumps`) prove only that playback was started. Record with `hear.sh` and look at

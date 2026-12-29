@@ -27,20 +27,20 @@ never change a pack's numbers on the result without his word.
 
 ## Background
 
-Code: dow4-factions branch `balance` (worktree `~/workspace/dow4-factions-balance`) until merged. Results: main checkout `out/arena/`.
+Code: `plugin/Arena.cs`, `plugin/UnitCards.cs`, `tools/arena*.{sh,py}` on dow4-factions `main` (merged 2026-12-29, off unless `[Test] Arena=true`). Results: main checkout `out/arena/`.
 Owner's goal: numbers and confidence for EVERY matchup of all factions; he owns the balance of the packs.
 Owner's rule: balance work runs in OUR simulator, not in the engine (no more arena batches unless he asks); it is to be built from the decompiled
 combat code, not from tuned guesses. Repo `~/workspace/dow4-balance` = public github.com/narfman0/dow4-balance; holds simulator, planner, reports, results (`data/fights/`, 1,275 real
 fights = the check), `tools/extract.py` (run with DOW4_ASSETS=~/workspace/dow4-assets DOW4_CPP2IL=~/.cache/dow4-dump/cpp2il, UnityPy venv).
 Never commit `private/`. Owner put off more real-game fights and the comparison until there is capacity: ask first. dow4-factions keeps only the arena mode (`plugin/Arena.cs`,
-`tools/arena.sh`, `tools/arena_run.py`, branch `balance`) and a README link. The game's code, specs and full unit data stay local (`private/`).
+`tools/arena.sh`, `tools/arena_run.py`) and a README link. The game's code, specs and full unit data stay local (`private/`).
 `sim/battle.{c,py}` = the simulator from the code (`battle.py check` compares with the real fights, 10 s). Lessons: a gap between simulator and game is a
 missing RULE, never a factor: compare share of army alive over time (death times are in `out/runs/*/factions/arena_trail.txt`), then by unit, then read
 the code. Abilities matter without a player: `Execution: Passive` ones run (Necron reinforcement is passive and free, one member per 14/20 s; Necron
 machines repair 20/s in combat), `OnRegisterAbilityActions` can switch weapons off at spawn (Triarch Stalker's focused ray), bomb squigs do leap.
 Balance loop: edit `pack/units.json`, `python3 sim/battle.py pack <id>` (~5 s, no game): donor row, last commit, now. `sim/packs.py` mirrors the plugin's
 `Units.cs`/`Pack.cs` (rule order, float32 + half-to-even rounding): when the plugin learns a new units.json key, teach it there too (Guard's
-`use`/`extra`/`offers` are not supported yet and the pack is left out). Real fights are always judged with the frozen packs in `data/fights/packs`;
+`use`/`extra`/`offers` are in; its officers, which join a squad, are left out of armies like the heroes). Real fights are always judged with the frozen packs in `data/fights/packs`;
 add a dated copy with every new real batch. `tools/pack_table.py` makes the README table (also copied into dow4-factions' README, section Balance).
 Leave `stock1` out of strength percentages (uncalibrated budgets flatten the slope and inflate them). Compare simulator and real on the SAME
 armies first (0.98); with ~40 real fights per pack the draw of armies alone moves a strength by ~5 points.

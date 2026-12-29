@@ -22,7 +22,8 @@
   squads of shooting Orks (`unit_ork_shootaboy_shoota_default`) as `FOES`: melee squads lose to him, and a Deff Dread kills him but stands on
   the body. A leader who still wins gets eight squads with one Deff Dread among them. A scene lasts 16 s, and 7 s more after a death.
 - That `hp` goes on the unit's own entry in `units` (`"id": "unit_wea_angron", "hp": ...`): a `stats` rule named after the donor does not reach a
-  primarch. Check `md_<unit> hp 17500->N` in `factions.log`. Three Shoota squads take only about 35 points in 16 s, so use 0.001 (about 17 health).
+  primarch. Check `md_<unit> hp 17500->N` in `factions.log`. Three Shoota squads take only about 35 points in 16 s, so use 0.001 (about 17 health) or less on the FIRST take:
+  with 0.01 two commanders outlived the scene. No `died at` / `downed hero` line in `factions.log` = the take proves nothing about the fall.
 - `sandbox busy for 7200 s` in `<run>.film.log` = the run never started, while the summary line still counts frames of an OLD run in the same folder.
   Move the old folder away before queuing, and check the time stamps in `factions.log`.
 - After a death the unit's own model goes back to the pool far away: a camera that follows it swings off. Aim at the fallen body's object.

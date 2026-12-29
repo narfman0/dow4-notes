@@ -31,6 +31,32 @@ published). This replaces the effort estimate and the tool choice below.
   Ravener and Rippers are in SM2 and missing in Battlesector. Gargoyle and Ripper have few clips.
 - Open: any real file of the game, a converted model inside DoW4, frame time of marine rigs (107-238 bones).
 
+### Same day, with the game's files
+
+- Works on the real game (build 27227744). 358 of 361 clips with "warrior" in the name read. Quaternions are used as stored.
+- The tool is public: `tools/sm2.py`, `pack_sm2.py`, `sm2.json` in dow4-factions; `better_models.py` takes each model from the first
+  installed game that has it (Space Marine 2, Battlesector, Dawn of War III).
+- The skin's joint list leaves out bones in between (a Warrior's `CLAVICLE_legs_*`, `HIP_*`): keep every ancestor or the legs sink
+  a metre. Bones without weights can go (Warrior: 189 in the clips, 103 used).
+- Which parts belong together: `ssl/inst_constructor/inst_constructor_templates.sso` (`T_Warrior_Ranged_Assault`); the template of a
+  creature is named in its `npc_*_client.cls` or `librarium_character_*.cls`.
+- In DoW4: 12 Warrior squads seen running, standing, shooting. Posing 7.8 microseconds per model and frame against 4.1 for Battlesector's.
+- More Tyranids there than listed: `cc_neurothrope`, `cc_winged_tyranid_prime`, `cc_hierophant`, `cc_swarm_hormagaunt`.
+
+### All units (2026-12-27, evening)
+
+- Done: 13 Tyranids, 8 Chaos (Marine, Havoc, Berzerker, Raptor, Terminator, Helbrute as Dreadnought, lesser Sorcerer, Cultist), Lord of Change.
+- `cc_ch_constructor_soldier` holds the parts of all six player classes of plain Chaos Marines (ch_soldier/raider/tank/support/sniper/berserk
+  _..._01/02); Saber's converter needs 95 s for it, so a run converts it once (`Model.once`).
+- The rigs hold the skeleton twice. Weapon bones (GUN_R, GUN_L, GUN_L_StaffHolder) hang on the twin that never moves: attach them to the skinned
+  one. first/second/melee_weapon_pivot are holsters. Cultists carry the rifle on Gun_pose (below GUN_ANIM, not below the hand).
+- A held thing is hidden by dropping its bone 500 m (Lord of Change's staff in the daemonhost clips).
+- Clips of kind `AnimationOptimized`: Saber's own unpacking has a loop that never runs, `sm2anim` does it itself. 89 of 23,225 clips are a newer version.
+- `<texture>_cc`: r = plates, g = second colour, b = trim.
+- Rippers (`crawlinger_ripper`): no skeleton; `..._01_data` is 321 vertices x 201 frames, 8 bit, absolute places, frame 0 = the stored model.
+  Frames: 0-13 leap, 14-34 bite, 35-76 crawl, 108-138 raised idle, 170-200 low idle.
+- Not used: Tzaangors, Chaos Spawn, Heldrake, Vortex Beast, exalted Sorcerer, Neurothrope, winged Prime, Rubric Marines: no unit of ours fits them yet.
+
 ## Verdict (2026-12-22, partly replaced by the update above)
 
 **Feasible with effort. Not blocked.**

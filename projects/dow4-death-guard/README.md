@@ -65,11 +65,15 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 
 ## Install
 
-There is no download of this faction yet. With the tables alone it plays, but looks and sounds like the Space Marines.
-
-1. Install the DoW4 Factions plugin (see its README).
-2. Copy this repository's `pack/` folder to `BepInEx/plugins/DoW4Factions/packs/dgu/`.
+1. Install the **DoW4 BepInEx Pack** from Nexus Mods and start the game once.
+2. Download `DoW4DeathGuard-<version>.zip` from this repository's Releases page and unpack it into the game folder, next to
+   `DawnOfWar4.exe`. It holds the shared plugin and this pack (`BepInEx/plugins/DoW4Factions/packs/dgu/`). The zips of
+   several factions go over each other; unpack the one with the highest version last, because each brings its own plugin.
 3. Pick **Death Guard** in the skirmish lobby's faction list.
+
+The download brings the faction's models, unit pictures and voices. They are converted from Ultimate Apocalypse, the mods it
+carries and Dawn of War: Soulstorm, and are not ours: see
+[dow4-factions, Credits](https://github.com/narfman0/dow4-factions/blob/main/CREDITS.md).
 
 ## Better models, if you own Space Marine 2
 
@@ -83,10 +87,10 @@ They stay on your machine and are never part of a download.
 
 ## What is in this repository
 
-Data tables only: identifiers, donor links, names and numbers (`pack/*.json`), MIT licence. No models,
-pictures or audio are included or distributed. `mapping.json` and `voices.json` describe which model and
-voice set go with which unit; the files themselves are built locally with the DoW4 Factions tools from art
-you already have and stay on your machine.
+Data tables (identifiers, donor links, names and numbers, `pack/*.json`) and one script, MIT licence. Models, pictures and audio are in
+the release zips only and are not under that licence (the screenshots in `docs/` are captures of the running game).
+`mapping.json` and `voices.json` describe which model and voice set go with which unit; the DoW4 Factions tools build the files
+([dow4-factions, Art](https://github.com/narfman0/dow4-factions#art)).
 
 Unofficial fan project. Warhammer 40,000 and Dawn of War are trademarks of Games Workshop; Dawn of War IV
 is by KING Art Games.
@@ -127,7 +131,9 @@ is by KING Art Games.
 - **Models:** 37 of 37 photographed in the last tour.
 - **Skirmish AI:** check match **won** (this faction on VeryHard with two stock allies against three VeryEasy opponents, one map).
 - **Resource:** **Contagion**: Spreads with every point held and with time.
-- **Mortarion** is a stand-in in this pack: the model is Ultimate Apocalypse's Daemon Prince of Nurgle. A model of your own goes over it as `models/override/mortarion.tyrm` (`tools/pack_override.py`).
+- **Mortarion** is a 3D-print sculpt: "Smelly moth man" by **loveofthegame** ([Cults3D](https://cults3d.com/en/3d-model/game/smelly-moth-man)). Changed by this project: the rock and small extras left out, reduced for the game, coloured, given a skeleton and
+  animations. The sculpt stays loveofthegame's and is not under this repository's licence: ask the maker before using it for anything else.
+  In the Army Painter he keeps his own colours in every scheme.
 - **Buildings** are the Chaos Space Marines' in this legion's colours.
 
 Not tested: playing it by hand, the HUD colour, voices by ear, animations judged in motion, stratagem and ability names on screen, other maps, matches between two Chaos factions.

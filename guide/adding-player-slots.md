@@ -31,21 +31,7 @@
   `VisibleSlots`; the game then binds rows 7/8 itself (letters G/H, colour,
   team, faction, AI label) in a scrolling list. User-verified with the
   mouse: rows 7/8 dropdowns work, row 8 needs a scroll.
-- Lobby internals (ISIL, current build): `RefreshPlayerSlots` only sets
-  `IsTLS` (via SetProperty), n = TLS ? VisibleSlots : 6, trims
-  `_playerSlots` from the end to n, then for i < n wants type i >=
-  VisibleSlots ? EmptyPlayerSlotViewModel : (TLS ? TLSPlayerSlotViewModel :
-  PlayerSlotViewModel), Adds missing rows and RemoveAt+Insert(CreateSlot)
-  rows of the wrong type. Nothing else, so a skip-original prefix can redo
-  it for 8 rows. `OnUpdate`: when the mouse is off the panel and
-  `IsChangingPlayerColor()` is false the hover timer resets; IsHover
-  falling to false calls `HideAllContextMenus` and minimizes the panel.
-  `IsChangingPlayerColor` has that single caller. PR #1 (OverclockedTurtle,
-  reviewed) hooks exactly these: prefix on RefreshPlayerSlots (8 player + 2
-  blank rows, no rebuild) and postfix on IsChangingPlayerColor (true while
-  any row menu/dropdown is open, >6 rows), config `[Lobby]`
-  FixLobbyRows/FixLobbyMenus, tests in `tests/LobbyRows.Tests` (net8.0;
-  on a .NET 9-only box use `DOTNET_ROLL_FORWARD=Major dotnet test`).
+- Lobby row internals and their hooks: `references/multiplayer-slots.md`.
 - `ConvexPolygons` in the battlefield are the blocked areas; keep HQs ~15+
   units from them and off resource points.
 - Pass extra request fields to autorun.sh as a JSON object in `EXTRA`
@@ -78,7 +64,8 @@
   `autoplay/status.json` on the host, then rsync `autoplay/` by hand. If a launch ever sits in
   the menu (bad request), kill `DawnOfWar4.exe` on 9900x; never leave it up.
 - No xdotool/ydotool and the user is not in the `input` group, so skip
-  mouse/keyboard injection. Launch, 5x speed, simulations without the game: `references/test-speed.md`. Sync kills: `references/sync-kills.md`.
+  mouse/keyboard injection. Launch, 5x speed, simulations without the game: `references/test-speed.md`. Sync kills, paired melee moves, deaths and
+  donor remains, turning donor animations onto other skeletons: `references/sync-kills.md`.
 - Finer lobby control (untested):
   `LoadingManager.StartSingleplayerScenario(id, BattleSetup, ...)` where
   each `BattleSetup.Slot` has `BattleSlotId`, `ChosenFaction`, `ChosenTeam`,

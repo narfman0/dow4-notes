@@ -20,7 +20,21 @@ The owner's collection: `Media/Art/Warhammer 40000/<faction>/` on the file serve
 `Tyranids/other/VOD/*.7z` the kits have separate parts lying in place. Pilot script, GLB and picture:
 `~/.cache/dow4-build/stl/`.
 
-Art policy: a sculpt is other people's work: local only unless the owner says so for that unit (he did for the four above).
+Art policy: a sculpt is other people's work: local only unless the owner says so for that unit or pack (he did for the four above and for the whole
+Custodes pack). What goes out is the finished, baked model; original STLs never enter a repo or zip, and unpacked copies are deleted after the build.
+`CREDITS.md` names kit, maker, page and licence; CC BY-NC-SA also needs a link, a note of our changes and the same licence on the converted model.
+Kits whose maker forbids sharing stay out; kits with no licence found go in and are listed as such, in the notes too.
+Before telling him a kit's maker or terms are unknown, read the text files inside its archive (`unzip -l`, then `LICENSE.txt`, `README.txt`,
+`attribution_card.html`; a `.3mf` has `<metadata>` fields): the archive usually names maker and licence.
+Where the terms differ per kit give him one table (kit, terms, may it go public), publish what the terms allow, and offer a short message to the
+maker for the rest: free non-commercial fan mod, converted game model only, credit and link, no print files.
+
+| Chaos leader kit | Maker | Terms |
+|---|---|---|
+| Magnus | SebTheis, Thingiverse 3102374 | CC BY-NC-SA 3.0: may ship with credit, link, list of changes, same licence |
+| Fulgrim | terxpl, Cults3D | private use only |
+| Mortarion | loveofthegame, Cults3D | private use only |
+| Abaddon | Alexander Domenech Muñoz (`abaddon/b`) | file says only "cc", variant and page not found: his decision |
 
 Chaos kits (29 GB, `Chaos/`) were measured and rendered for the four legion factions: verdict per kit in
 `dow4-factions/docs/chaos-legions-plan.md` "Print kits". There is no Mortarion anywhere on the share, and the Fulgrim there is a
@@ -46,6 +60,14 @@ Votann kits (`Votann/`, loose STLs, one maker, The Exotic Greeble): roster, verd
   the real count into the header of the COPY; Blender then loads it. Check the face count of every part before judging a kit.
 - Pull one kit at a time and delete it after its render: `ai` is nearly full and other sessions' runs swing its free space by 10 GB and more.
 - `kits.py` + `sheet.py`: give `sheet.py` an output name ending in `.png` and keep the json beside it as `<name>.png.json`, else saving fails.
+
+Short, stocky figures on a human rig (`dow4-votann/art/`, public, own README; Hearthkyn pilot): choose the scale so that the kit's LEG is as long as the
+rig's, not its height; feet and stride then fit without stretching, `hipx` sets the hips wider, the mapping `height` brings it to size in the game.
+`left_hand` in `kits.py` keeps the second fist on a two-handed gun in every clip (its place on the gun is taken from the sculpt, two-bone reach, lets go
+softly where out of reach); `on_floor` lifts thick bodies that sink in borrowed die clips. A rig's bone can carry a blank at the end of its name
+(`'bip01 head '` in `storm_trooper`): the head then stays behind in clips while the rest pose looks right. Seat parts from peg spacing and socket
+centres read off `grid.py` pictures of the single parts: the first try fitted. Lobby values: check every pack.json right before the first commit, a
+value noted in a plan can be taken by another session by then.
 
 ## Own skeleton and own clips (no rig to borrow)
 
@@ -92,10 +114,18 @@ unsupported STLs. Best set to copy for a kit sculpted in a lunge with weapons, w
 - A physics loop does not close by itself: blend the last 16 frames into the cycle before; single moves blend into their own first frame.
 - `--opt` moves weapon keys until the weapon misses the body and wrist and forearm stay under about 60 and 80 degrees (2 min for six clips). Rerun it after changing arm keys.
 - Legs are named `leg1..3`/`hoof` on purpose: `thigh`/`calf`/`foot` would switch on two-legged paired moves.
+- A kit model needs cards of its own too, or the unit bar and lobby keep showing the pack's model: `out/override/cards/<model>.png` (square) and
+  `out/override/cards/cut/<model>.png` (source of the tall card and the unit panel). `~/.cache/dow4-build/legions/yawcards2.py` + `leadcrop.py`:
+  for winged leaders the cut picture is a close crop of the upper body with faded edges, else the wings push the body out of the tall card.
 - Decimated parts are cached in `low/`: a new paint job is one 5 min bake.
 - The owner keeps a kit model as an override beside the pack's model (`out/override/models`, and on 9900x), and asked for Angron as a separate public zip:
   `DoW4WorldEaters-Angron-optional.zip` on the world-eaters v0.4.0 release holds only `models/override/angron.*` and a README with credit and removal offer.
-  Other kits stay local until he asks for them too. A new release of that pack needs the optional zip uploaded again.
+  Other kits go public only as far as their terms allow (table above). A new release of that pack needs the optional zip uploaded again.
+- From local override to the pack's own model: `~/.cache/dow4-build/magnus_public.py` is the pattern. `"source": "stl_<model>"` with the override's
+  height, speed and clip names in BOTH `mapping.json` and `sources.json`; drop the model's row from `art.tsv`; GLB to `out/glb/stl_<model>.glb`; move the
+  old `.tyrm`, `.paint`, cards and portrait out of `out/`; new cards and portrait in; `pack_models.py <repo> <model>`; `pack_check.py`. Credit, link,
+  changes and licence go in the pack README, `CREDITS.md` and the release notes, and the old "stand-in" sentences come out. Then test WITHOUT
+  `OVERRIDE=1`: with it the game still loads the local copy and proves nothing about the download.
 
 - All parts lie in place except the right wing and its `Arm1`, which the maker re-saved centred; `seats.json` holds their shifts. `seat.py` finds
   such a shift by FFT voting of facing surfaces: check it on a part that is already in place (it must answer zero) before trusting it.
@@ -108,7 +138,7 @@ unsupported STLs. Best set to copy for a kit sculpted in a lunge with weapons, w
 ## Vehicles from print kits (hovering tanks, jetbike)
 
 Worked example: `~/workspace/dow4-custodes/art/vehicles/` (`vehicle.py` builder, `vkits.py` one table per kit: placement, paint zones, bones, clips).
-`build.sh <model>` on `9900x`, about 1 min a model. Seen in Blender only, not yet in the game.
+`build.sh <model>` on `9900x`, about 1 min a model. Seen in the game; the Coronus only in photos, not in a fight.
 
 - Look first for whole `Body`/`Pod` files in the kit: they beat the cut print halves. Halves stand on their joint: turn front halves +90 and rear
   halves -90 about x.
@@ -122,9 +152,22 @@ Worked example: `~/workspace/dow4-custodes/art/vehicles/` (`vehicle.py` builder,
 - Read paints from the infantry's `kits.py` at build time: a copied palette went stale within the hour.
 - `look.py` clip `aim<yaw>/<pitch>` turns turret and gun: check that barrels clear the hull. `check.py` reads the finished GLB (seams, bones, maps).
 
+Wheeled vehicles and hover trikes: `~/workspace/dow4-votann/art/vehicles/` (copy of the Custodes set, extended; `full.sh <model>` = bake, check, install).
+Not seen in the game yet.
+
+- Before turning anything, compare face normals of a loose part and its seat (`flats.py`): one maker files every part in the pose of the hull, so a
+  shift alone seats it. `loops.py` gives the middle and size of every rim and recess; pad in recess, stub in hub then fit to about 0.1 mm.
+- Judge seats in `over.py` (coloured cuts through all placed parts) and `view.py` (close-ups from any side) before any bake.
+- A folder marked untested may hold the whole assembled hull (Hekaton `Whole.stl`): it saves seating the cut sections.
+- `slice` cuts a wheel off its axle and closes the cut; `copies` reuses one baked wheel for all (turned 180 degrees for the other side, never mirrored).
+- Wheels are children of root, so they stay on the ground while the hull moves; `round.py` finds the axle, whole turns close the loop. Different radii:
+  take whole turns for both (9 in front, 8 behind). `moveSpeed` = tyre circumference x turns / clip seconds.
+- Broken STL header: a count of 0 or a little below the real one needs the same repair; the extra triangles are loose crumbs, drop them by shell.
+- `thin.py` first (300-400 thousand faces a part): every later step runs in seconds instead of minutes.
+
 ## Walkers with rigid armour (dreadnoughts)
 
-Worked example with its own README: `~/workspace/dow4-custodes/art/dreads/` (Achillus, Telemon; not seen in the game yet).
+Worked example with its own README: `~/workspace/dow4-custodes/art/dreads/` (Achillus, Telemon; both filmed in battle).
 
 - The Dark Crusade dreadnought rig is too squat for a Contemptor kit and has only 7 clips: own skeleton, own pose tables, one bone per part.
 - CAD kits: collapsing the STL directly tears it (long slivers). Voxel-remesh the part first (0.2 mm), then collapse; bake from the untouched STL.
@@ -143,6 +186,13 @@ Worked example with all scripts: `dow4-custodes/art/` (`kits.py` = files, joints
 
 - Read the joints off `grid.py` pictures (three sides with a millimetre grid), scale by leg length, pose the kit limb by limb onto the rig's
   rest pose. Armour bends only near the joint (narrow weight band); pads, plume, wings and weapon hang on one bone.
+- Before calling a one-file kit fused, count its closed shells: arms, coat, legs and pack often only touch. `dow4-votann/art/split_iron.py` writes one STL per
+  piece, so arms move freely and nothing has to be cut by distance.
+- Ball-and-socket kits: fit both sphere centres (`dow4-votann/art/pegs.py`) and put socket on ball; look at zones and weights with `tint.py` before the first fit.
+- Sleeves that touch the coat share faces after decimation: `fit_heroes.py` carries each vertex's sculpted place through the thinning and takes weights from
+  there. Bare arms get their weights by distance along the skin from the wrist, else the armpit tears.
+- A borrowed death that ends badly can be replaced by one of another rig: `borrow()` (turns per bone), `settle()` (rests on pack and pads), `lie()` (weapons may
+  dip into the ground) in `kits_heroes.py`. `sculpted()` keeps the maker's arm pose in idles, `level()` brings a heavy gun down in a pistol clip.
 - Kit in one piece (Sisters, Trajann): role `fused`; arms are cut out by distance to the arm bones, the head by height. Close the surface
   (voxel remesh) BEFORE cutting a part away, never after: cut first and the remesh throws the open shell out.
 - Touching parts (plume on axe, blade on pad) grow threads between two bones: drop the faces that bridge far-apart bones.
@@ -151,6 +201,11 @@ Worked example with all scripts: `dow4-custodes/art/` (`kits.py` = files, joints
 - Judge a sheet of rest, idle, run, strike, death per model before the game; then `UnitFilm`.
 - Films: `UnitFilm=<unit id>=<model>` needs the MODEL name (`custodian_guard`), not the unit stem; `unit_film.sh` passes the stem, which only
   works where both are equal (heroes). "no such unit, left out" and 0 frames is that fault.
+- Squad leaders cheaply: copy the trooper's `kits.py` entry, swap head/arm/weapon parts of the same maker's kits, plume and crest in white. Add the
+  model to `pack/sources.json` too, else `pack_cards.sh` makes no card for it. Mapping keys `spm_<unit>sgt*` and `mod_spm_<unit>sgt*`.
+- `UnitFilm` of a squad takes the TROOPER's model name; with the leader's name it says "not drawn, left out" though he stands there.
+- `aim_check.py` "looks +180 degrees" on a turret = it fires out of its back: `"front": 180` in `aim`. Prove it with `SpawnStructures` +
+  `StructPositions` beside a `UnitFilm` fight and look for the barrels, not only at the log.
 - Set `moveSpeed` for EVERY walking model: without it 3 m/s is assumed and an infantry run made for 6 m/s whirls at double speed.
   `dow4-custodes/art/footspeed.py` measures all move clips of a pack at once (real foot bones, not `marker_foot`).
 - Guns beside a keel need `arc` in `aim`, else they turn all the way round through the hull. Read a worker's report for such limits.

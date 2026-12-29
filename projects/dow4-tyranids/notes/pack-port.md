@@ -2,6 +2,10 @@
 
 # The Tyranids as a pack of dow4-factions
 
+> **The standalone Tyranid plugin was dropped on 2026-12-27.** This note was written before: `plugin/`, `data/` and the test and
+> packaging scripts it names are in the history (last release: tag `v0.2.0`). The Tyranids now exist only as the pack in `pack/` for
+> [dow4-factions](https://github.com/narfman0/dow4-factions), whose tools build and test them.
+
 Owner's decision (2026-12-25): the Tyranids become a faction pack of the shared plugin
 [dow4-factions](https://github.com/narfman0/dow4-factions), keeping this repository, its art, README and
 screenshots, so that they and the seven other packs are at the same level and can share a match. The standalone

@@ -2,12 +2,22 @@
 
 # Faster test runs
 
-Runs on `ai` and `9900x` are allowed (the earlier no-launch ban was lifted 2026-12-25). The coordinator allocates
-the two machines as it sees fit; use the split below as the default.
+Runs go on `ai`; when its sandbox is busy and `9900x` is free they may go there too (owner, 2026-12-29), but ONLY without a window:
+`tools/box_away.sh <pack id> <out dir> [key=value...]` (dow4-factions branch `votann` until merged; same arguments and env as `boxmatch.sh`,
+`PACKS=<one repo>` needed, `--status` = who is free). It uses the sandbox `~/dow4-test/box1` there, starts a Steam without a network for the run
+and closes it after. Free = no Steam, no game, 20 GB of memory; `~/.config/dow4/no-games` there switches it off. It gives way when he starts a game.
+`9900x` is the owner's own screen: runs WITH a window or in his installed game (`testrun.sh`, `matchrun.sh`, `showcase.sh`) only when he asks for
+one; what is written about 9900x runs below applies to those. A sandbox that was never used lacks `plugins/DoW4AutoPlay/` and the DLL and
+recipes of `DoW4CustomMaps` (sign: `scenario ... not found`); the script brings them. Film frames are GBs and come back over Wi-Fi.
+It also takes a release test: `RELEASE_ZIP=<zip> RELEASE_REQ='<AutoPlay json>' PACKS=<pack copy> tools/box_away.sh <id> <out> LobbySlots=1:<id>`.
+Never close a Steam under somebody else's game: other sessions start the installed game through whatever Steam is open. First-time dialogs
+(telemetry, painter tutorial) cover lobby and painter pictures there: judge those from the log or on `ai`.
+Deaths on film need a pack copy with tiny squad health and several enemy shooters; look for the body, not only for the log's "dying" count.
 
 Code: dow4-mods main (the `fast` branch was merged and deleted; the helper scripts in `~/dow4-test/` point at
 `~/workspace/dow4-mods`).
-AutoPlay request fields `"fast"` / `"speed"`.
+AutoPlay request fields `"fast"` / `"speed"`. Send `"seconds": 0` when a plugin or replay decides the end: left out it means 120 s and the
+game quits early with exit 0 (`run time over` in autoplay.log).
 
 ## Without graphics: does the question need the game at all?
 
@@ -70,8 +80,8 @@ called by us). It would save the launch for every fight after the first, not the
   9900x, so it runs BESIDE a 9900x queue: two machines halve a batch, and a fix can be tried the minute it
   compiles instead of waiting for the host.
 - Anything judged by EYE (showcase photos, screenshots for a README, model looks): the sandbox too, with
-  `PICTURE="1920x1080 medium"` in front of `boxmatch.sh` / `release_test.sh` (default is 720p, low). 9900x
-  (`showcase.sh` / `matchrun.sh`), when it is up, for the SpaceMarine and AdeptusMechanicus HUD.
+  `PICTURE="1920x1080 medium"` in front of `boxmatch.sh` / `release_test.sh` (default is 720p, low). For
+  the HUD of a SpaceMarine-donor pack see `references/faction-packs.md` "Repos".
 - `boxmatch.sh` installs only the pack under test from local disk (packs stay in the sandbox and are rsynced:
   seconds), picks the slot by donor (OrkTest: Ork 1, AdeptusMechanicus 2, SpaceMarine 3), starts the isolated
   Steam when none runs and refuses when a Steam with a network runs. `PACKS_FROM=<snapshot dir>` takes packs from
@@ -94,6 +104,13 @@ called by us). It would save the launch for every fight after the first, not the
   timeout kills the run before it has started.
   Waiters but no game running: look for `holds the sandbox` (another session's download or batch, read its log) and for a
   `boxrun.sh (installing)` process whose script is gone. That mark is a `sleep 900` and frees the sandbox by itself.
+- "Wait with tests until <time>": look whether the own run is waiting or already in the game, stop only a waiting one
+  (`systemctl --user stop <unit>`), and set it for the time with `systemd-run --user --on-calendar='<date time> America/New_York' ...`. Launch
+  nothing before that; work that needs no game may go on. Say that other sessions' runs are not affected.
+- Chain runs in ONE script file (`q.sh` with the runs one after the other) and start that in the background. Do not make a second waiter
+  that polls `pgrep -f`/`ps | grep` for the first: the pattern also stands in the waiter's own command line, so it waits on itself for
+  ever, and killing by the same pattern kills your own shell. To add runs, append a new script that waits on a PID or a result file
+  (`match.md`). After queueing, check that the first run's log file exists.
 - The plugin and packs are copied when a queued run gets its turn, not when it is queued: a rebuild in that worktree
   changes what the waiting runs test. Note which build a result belongs to before comparing two runs.
 - `OVERRIDE=1` (where the checkout's `boxmatch.sh` has it; `testrun.sh` always) installs the local stand-in models too.
@@ -107,10 +124,11 @@ called by us). It would save the launch for every fight after the first, not the
   preload setting is switched off for the run and put back).
 - A digest over several runs (one block per run: result, pack row, AI line, resource line, fault counts) goes in
   a script file, as `scripts/box_queue.sh` does at the end of each match. A long inline loop with nested quotes
-  and command substitutions is refused by the terminal's command guard, and the refusal costs the turn.
+  and command substitutions is refused by the terminal's command guard, and the refusal costs the turn. A refused background launch
+  comes back as `BLOCKED` among the other results and queues nothing: read each launch's own result before telling the user it is queued.
 - If the game host stops answering mid-run (`Connection closed`, then `No route to host`; the fetch rsync hangs:
   kill that one pid and the run script ends), the run could not clean up: the test plugin, its config with
-  `LobbySlots`, `PreloadIL2CPPInteropAssemblies = false` (FAST runs) and a set-aside Tyranid plugin stay on the
+  `LobbySlots`, and `PreloadIL2CPPInteropAssemblies = false` (FAST runs) stay on the
   host. Start `scripts/host_restore.sh` (background + notify; it waits for the host, never stops a running game)
   and TELL THE USER the host is not as he left it until it has run: his rule is that the game stays playable.
   The run's `match.md` then says "the game never started", which is false: rewrite it to what happened.
@@ -163,6 +181,29 @@ Battle maps: only what is in `~/dow4-test/game/biomes`.
 - Speed 5 is about 3.8x early and 2x late in a match: one simulation tick per frame at most. The `speed:` lines in
   autoplay.log give the real figure.
 - Steam's UI stalls at CreatingProcess while the monitor sleeps: `kscreen-doctor --dpms on` first.
+
+## The game is gone without a word
+
+`status.json` still says `Running`, no result, well under boxrun's 900 s limit (compare `launch` and `quit` in `matchrun.log` FIRST: about 912 s apart =
+`boxrun.sh` closed the game, whatever `MAXREAL` says; `status.json` then stops near 887 s. That is no crash):
+
+1. The same match with `tools/release_test.sh <name> none '<json>'`, three times: does it need our plugin at all?
+2. Catch it: write `+seh,+loaddll,+tid,+timestamp` to `~/dow4-test/box1/winedebug` once OUR boxrun has started (the next launch eats the file) and copy
+   `box1/run.log` right after the run (each launch overwrites it). The last `c0000005`: `virtual_unwind backtrace` gives DLL + offset, the registers
+   the arguments. An il2cpp invoker thunk (`GameAssembly+0x34....`) shows the argument types; search diffable-cs for that signature among the
+   hooked methods.
+3. A LONG conditional jump (`je near`) in a function's first 14 bytes is copied unchanged into a hook and fatal once taken: `SpawnFragments`
+   (`test rcx,rcx; je near`) killed about every second match of six VeryHard armies. `dow4-factions/tools/hook_check.py <factions.log>` lists doubtful
+   hooks: run it after adding one. Cure: a prefix that returns false in the case where the jump is taken, and a log line that shows the case came up.
+
+Even VeryHard matches (`ENEMIES=4`) reach rare code that a won check match against VeryEasy never does: run two before a release.
+Queue: `box_wait` picks a waiter at random. Record the PIDs of other sessions' waiting runs and let them go first, for 10 minutes at most.
+
+## Disk space: old runs
+
+Pictures and raw film frames (`.rgbz`) are about 96 % of a run's size. `/usr/bin/python3 ~/.cache/dow4-build/prune_runs.py` lists what can go,
+`--delete` clears it (`HOURS=24` = age limit). Logs, dumps, tables and mp4 stay, so an old run folder WITHOUT pictures is normal; runs named in a
+pack's `docs/shots.json`, or in a page or tool, stay whole. `pack_check.py` needs the `dump_<Faction>.txt` files in there: never remove whole folders.
 
 ## On 9900x
 

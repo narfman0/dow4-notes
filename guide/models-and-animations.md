@@ -69,4 +69,4 @@ Probe notes:
 - Bundles with one `<unit>_LODn_Mesh` + `_APnuv/_APmaskA/_APid` textures and a
   `_meshDataTexture` MonoBehaviour are Army Painter data, not the rig.
 - UnityPy reads Unity 6 packed vertex channels wrong (normal channel
-  dimension 52); use AssetRipper / AssetStudioMod for real mesh+clip export.
+  dimension 52).

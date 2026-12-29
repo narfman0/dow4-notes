@@ -3,8 +3,7 @@
 # Where the game is
 
 - Two installs: host `9900x` (Fedora, Proton; the player's machine) and a test copy on `ai` (`~/dow4-test`, see
-  `references/test-speed.md`). `9900x` is off the network and the owner does not expect it back: check that it
-  answers before planning anything on it, and do the work on `ai` instead of waiting for it. Every `9900x` path or
+  `references/test-speed.md`). `9900x` can drop off the network: check that it answers before using it for files. Every `9900x` path or
   recipe below assumes it is up.
 - Game root: `~/.local/share/Steam/steamapps/common/DawnOfWar4` (Steam app 2272360);
   the exe, `GameAssembly.dll` and `DawnOfWar4_Data/il2cpp_data/Metadata/global-metadata.dat`

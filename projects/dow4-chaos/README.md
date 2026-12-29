@@ -98,8 +98,10 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 ## State on 2026-12-25
 
 - **Models:** 40; all 24 unit models photographed on 2026-12-28, the 15 buildings and the rest on 2026-12-26.
-- **Abaddon** (since 2026-12-28): the AI fields him, one match won with him. In this pack his model is a stand-in, Ultimate Apocalypse's
-  Chaos Lord with a trophy rack and a daemon sword; a model of your own goes over it as `models/override/abaddon.tyrm`.
+- **Abaddon** (since 2026-12-28): the AI fields him, one match won with him.
+  He is a 3D-print sculpt by **Alexander Domenech Muñoz**. Changed by this project: reduced for the game, coloured, given a skeleton and
+  animations. The sculpt stays Alexander Domenech Muñoz's and is not under this repository's licence: ask the maker before using it for anything else.
+  In the Army Painter he keeps his own colours in every scheme.
 - **Skirmish AI:** last test match **won** (the pack on VeryHard with two stock allies against three VeryEasy opponents, one map, about ten minutes): 16 structures, 3 production buildings, 2 upgrade stages, 9 units of 5 kinds.
 - **Resource:** **Dark Glory** (in the command point slot; pays for stratagems). Earned from kills and ground taken: per kill 0.03 a model, 0.2 a vehicle, 0.15 a building, 0.05 a manned building, 0.4 a hero; 0.4 for each point captured. The donor's own income is off for this faction. The numbers live in `pack/pack.json` (`resource`) and nowhere else. They were scaled so the faction lands where its donor does after ten minutes; the last check match ended at 5.3 command points. One match is a range check, not proof of balance.
 - **Lobby number:** `value` in `pack/pack.json` is a wish. The plugin hands the numbers out when the game starts and moves the faction to a free one if another mod holds it.
@@ -117,7 +119,7 @@ Open:
 1. Install the **DoW4 BepInEx Pack** from Nexus Mods and start the game once.
 2. Download `DoW4Chaos-<version>.zip` from this repository's Releases page and unpack it into the game folder, next to
    `DawnOfWar4.exe`. It holds the shared plugin and this pack (`BepInEx/plugins/DoW4Factions/packs/csm/`). The zips of
-   several factions go over each other.
+   several factions go over each other; unpack the one with the highest version last, because each brings its own plugin.
 3. Pick **Chaos Space Marines** in the skirmish lobby's faction list.
 
 The download brings the faction's models, unit pictures and voices since 0.3.1 (0.3.0 and older hold code and tables only, so

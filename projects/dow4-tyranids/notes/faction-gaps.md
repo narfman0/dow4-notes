@@ -2,6 +2,10 @@
 
 # What is still Ork under the Tyranids
 
+> **The standalone Tyranid plugin was dropped on 2026-12-27.** This note was written before: `plugin/`, `data/` and the test and
+> packaging scripts it names are in the history (last release: tag `v0.2.0`). The Tyranids now exist only as the pack in `pack/` for
+> [dow4-factions](https://github.com/narfman0/dow4-factions), whose tools build and test them.
+
 Evidence: showcase runs `out/runs/p01..p04`, `v01..v08` (`tools/showcase.sh`, with enemy Ork units
 walking in at 22 s), decompiled code, `~/workspace/dow4-assets/index.jsonl`.
 

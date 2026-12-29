@@ -65,11 +65,15 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 
 ## Install
 
-There is no download of this faction yet. With the tables alone it plays, but looks and sounds like the Space Marines.
-
-1. Install the DoW4 Factions plugin (see its README).
-2. Copy this repository's `pack/` folder to `BepInEx/plugins/DoW4Factions/packs/tso/`.
+1. Install the **DoW4 BepInEx Pack** from Nexus Mods and start the game once.
+2. Download `DoW4ThousandSons-<version>.zip` from this repository's Releases page and unpack it into the game folder, next to
+   `DawnOfWar4.exe`. It holds the shared plugin and this pack (`BepInEx/plugins/DoW4Factions/packs/tso/`). The zips of
+   several factions go over each other; unpack the one with the highest version last, because each brings its own plugin.
 3. Pick **Thousand Sons** in the skirmish lobby's faction list.
+
+The download brings the faction's models, unit pictures and voices. They are converted from Ultimate Apocalypse, the mods it
+carries and Dawn of War: Soulstorm, and are not ours: see
+[dow4-factions, Credits](https://github.com/narfman0/dow4-factions/blob/main/CREDITS.md).
 
 ## Better models, if you own Space Marine 2
 
@@ -83,10 +87,11 @@ They stay on your machine and are never part of a download.
 
 ## What is in this repository
 
-Data tables only: identifiers, donor links, names and numbers (`pack/*.json`), MIT licence. No models,
-pictures or audio are included or distributed. `mapping.json` and `voices.json` describe which model and
-voice set go with which unit; the files themselves are built locally with the DoW4 Factions tools from art
-you already have and stay on your machine.
+Data tables (identifiers, donor links, names and numbers, `pack/*.json`) and one script, MIT licence. Models, pictures and audio are in
+the release zips only and are not under that licence (the screenshots in `docs/` are captures of the running game). Magnus has a
+licence of his own, see "State" below.
+`mapping.json` and `voices.json` describe which model and voice set go with which unit; the DoW4 Factions tools build the files
+([dow4-factions, Art](https://github.com/narfman0/dow4-factions#art)).
 
 Unofficial fan project. Warhammer 40,000 and Dawn of War are trademarks of Games Workshop; Dawn of War IV
 is by KING Art Games.
@@ -126,7 +131,11 @@ is by KING Art Games.
 - **Models:** 36 of 36 photographed in the last tour.
 - **Skirmish AI:** check match **won** (this faction on VeryHard with two stock allies against three VeryEasy opponents, one map).
 - **Resource:** **Cabal Power**: Gathered by study: it grows with time and with the places of research.
-- **Magnus** is a stand-in in this pack: the model is Ultimate Apocalypse's Daemon Prince of Tzeentch. A model of your own goes over it as `models/override/magnus.tyrm` (`tools/pack_override.py`).
+- **Magnus** is a 3D-print sculpt: "Offering to the Emperor for 1000th follower milestone (28mm)" by **SebTheis**
+  ([Thingiverse 3102374](https://www.thingiverse.com/thing:3102374)), licensed
+  [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/). Changed by this project: parts put together and the base left out,
+  reduced for the game, coloured, given a skeleton and animations. The changed model (`models/magnus.tyrm`), his cards and his picture here
+  are under the same licence: share them with credit, not for money, under the same terms. SebTheis does not endorse this mod.
 - **Buildings** are the Chaos Space Marines' in this legion's colours.
 
 Not tested: playing it by hand, the HUD colour, voices by ear, animations judged in motion, stratagem and ability names on screen, other maps, matches between two Chaos factions.

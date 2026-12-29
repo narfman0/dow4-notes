@@ -238,21 +238,65 @@ Before building an own strategic map, roster or experience system, look at `Dow4
 - `CrusadesManager.Override(BattlePlanConfig, BattleSetup)` prepares the battle; saves are `CrusadeWorldMapSave` / `CrusadeBattleSave`.
 - Scenarios carrying the `Crusade` type in `scenarios.tsv` are all 2-player maps. Untested: a custom config, a pack faction, an own map.
 
-Script actions for carried-over units: `SpawnUnit` has `VeterancyLevel` and `ModelCount` (we only ever sent 0 and -1); shipped missions also use
-`GrantUpgrade`, `SetScriptGroupHealthPercent`, `SetEntityMaxHealth` and the trigger `CrateCollected`.
+Script actions for carried-over units: `SpawnUnit` has `VeterancyLevel` (we only ever sent 0) and `ModelCount` (1 works, -1 = full squad);
+shipped missions also use `GrantUpgrade`, `SetScriptGroupHealthPercent`, `SetEntityMaxHealth` and the trigger `CrateCollected`.
 The hive worlds with content are Slums, Manufactorum and HighStratum; `TheMadmansLabyrinth` is an empty stub.
 
 ## Small fights with single fighters (dow4-necromunda, seen running 2026-12-27)
 
 - `SpawnUnit` with `ModelCount` 1 works for guardsmen, veterans and the commander: ten a side fight and die one by one, 3 clean runs.
-- `SetEntityMaxHealth` with 400 changed nothing (fight 48.25 s against 48.06 s). Give a unit more health through a copy of its data.
-- The slot `Color` only tints ground rings and markers; Imperial Guard bodies stay tan.
+- One unit per fighter: in the `Game.SetupBattle` prefix copy the unit, its models and its weapons under an own id per fighter, then put
+  those ids in the plan's `SpawnUnit` actions. Name = the text key ending in `_name` that holds the id (not yet seen on screen).
+- Raise health through that copy (`_maxHealth` and `OVERRIDE_KEY_Health`), not with `SetEntityMaxHealth`: 400 there changed nothing. Set hit
+  points per fighter type, not one multiplier: a guardsman has 45, veteran and commander 700, so x4 leaves three men deciding the fight.
+- Weapon damage needs own weapon copies, else every fighter with that gun changes. Skip guns that belong to a pair.
+- Who fell: `StatisticSystem.OnEntityRemoved` postfix; `Identifier` reads `Some(md_<id>)`, so search for the id inside it. It names the
+  attacker's slot only, not the fighter who made the kill.
+- Write the result when `NavigateToResult` fires. Give it a turn number: applying one result twice is otherwise only refused by luck.
+- The slot `Color` only tints ground rings and markers; Imperial Guard bodies stay tan. To colour uniforms, recolour `_BaseColorMap` on copies
+  of the materials and look at every body again a few times a second: the game swaps meshes with the camera distance, so painting once
+  at spawn colours a version nobody sees while the log says it worked. Judge it from a close crop of a screenshot.
 - The sandbox keeps the last faction test's plugin AND its `[Test]` keys (`SpawnUnits`, `EnemyUnits`, `LobbySlots`). They spawn into any
   mission run without a `stage.json`; one such run died with an index error in `RunAndGunSystem.GetGroupPath` (link not proven). Set both
   aside first, as `dow4-necromunda/tools/gangtest.sh` does, and count units in `spawns.tsv` that are not yours.
 - Point `CameraStartPosition` of slot 1 at the action, or the pictures show the canvas's old headquarters.
-- Keep campaign rules in a project without game references (`dow4-necromunda/core`): a balance question takes a second there and minutes
-  in the game. `Game.SetupBattle` makes `Battle` and `BattleView` together, so the game's own combat only runs inside the game.
+- Keep the campaign rules out of the game (`test-speed.md`, "Without graphics") and compile the same source file into the plugin, so screen,
+  simulation and command line cannot disagree. Run a few hundred campaigns before building screens: winning that pays money AND leaves the
+  stronger crew let one side take everything in 96-99 % of them.
+
+- Weapon squads are registered as `unit_imp_guardsman_<gun>-max` / `-mild`, not under the plain name the catalog strings show. The squad mixes
+  three kinds of model: keep only the one named after the gun, or a one-man unit may come out as a rifleman.
+- `EntityRemovedMessage.AttackerWeaponIdentifierOnDeath` names the weapon: with an own weapon copy per fighter it tells who made the kill.
+- A grenade launcher has damage 0; the numbers are on `WeaponSharedData.Projectile`. Copy and scale that before the weapon's `Register`.
+- The launcher man's body can be replaced mid-fight (`RemovalType` Replace) by the stock model, which drops the copy's name: match its death by
+  `TopEntityId`. What triggers it, and whether the health is lost, is not known.
+- `clearSlots` leaves the canvas's `BattleSlotBaseBlueprints`: 14 armed Ork banners shot at the crew. Empty that list and count `bdg_` in `spawns.tsv`.
+- One mission serves any roster: at `SetupBattle` give the spawn actions today's fighter ids and take out the spare ones. The plan object is
+  reused by the next fight, so put the spare ones back at their old index first.
+- Start a fight from an own menu screen with the debug command `Start_Scenario`; leave the result screen with `_returnToMenuButton`. Seen twice in a row.
+
+### Pausing with orders
+
+- Do not use the game's own pause (`ITimeScaleManager.Pause(PauseFeature)`) for this: while it lasts `Game.Select` answers -1 and nothing
+  enters the command queue. Set `Time.timeScale = 0` without telling the game, and set it again when the in-game menu closes. Seen: nobody
+  moves, all commands wait and all are taken on resume.
+- Seen: units obey `Game.Move` given during such a pause once time runs. A scripted `AttackMoveTo` on their group overrides every order again and
+  again, so give the player's group none. Test move targets against blocked ground.
+- To see how far an order got, read the game's own books, no hooks: `Battle.BattleParticipantSystem.TryGetOperatorForSelection(id, out op)`
+  gives `op.Selection.LastProcessedRequestId` and `MainSelection`; `LocalCommandHandler._commandBuffer._commands.Count` is what still waits.
+  A build with trace hooks on two command executors died silently while loading, without them it loaded (likely cause, not proven).
+- `SpatialService.TryGetPosition2D` gives world x,z; commands take map x,y: turn the sign of y before comparing.
+- Services throw "SystemActors are not ready yet" for a moment after setup: ask again later instead of switching the feature off.
+
+### Own screens in the menu (seen running)
+
+- An own `ScreenSpaceOverlay` canvas (`Image`, `TextMeshProUGUI`, `CanvasScaler` at 1920 x 1080, `GraphicRaycaster` so the menu below gets no
+  clicks) needs no asset and no injected class. Buttons = own rectangles checked against the mouse in the per-frame tick.
+- Open it only when the state is `IIS` or `MainMenu`, `IApplicationStateHandler.CurrentState` is `MainMenu` and
+  `IApplicationSequenceService.IsDone`: logos and loading also count as menu states, and an earlier test photographed those.
+- Test without a battle: AutoPlay request with `"scenario":"","mode":""`, a file of button names the plugin presses, a screenshot after each
+  (`dow4-necromunda/tools/screentest.sh`, about 70 s). Compare the pictures' checksums: equal files mean the screen was not there. Then read
+  the saved file. Presses from code do not prove mouse clicks: say so.
 
 ## Prior art
 
@@ -265,6 +309,7 @@ Nexus 46 Artificial Conquest (Dark Crusade-style conquest map, generated skirmis
 |---|---|
 | `~/workspace/dow4-campaign` (public `narfman0/dow4-campaign`) | mission specs, `tools/build_mission.py` (compiler; spec format in its docstring), `plugin/` (campaign screen), `tools/package.sh` |
 | `~/workspace/dow4-mods-campaign` (worktree, branch `campaign` of dow4-mods, pushed to `main` of `dow4-custom-maps`; the checkout `dow4-mods` needs a `git pull` afterwards, not while its scripts run) | CustomMaps (a pack's own `texts`, dialog folders), AutoPlay (`"campaign"`, `groups:` log lines), ScenarioDump (campaign plans, dialogs, timelines) |
+| `~/workspace/dow4-necromunda` (public `narfman0/dow4-necromunda`) | gang campaign: `core/` rules, `plugin/`, `tools/gangtest.sh <fight> <run>` (`CAMPAIGN=<file>` links fights, `ROSTER=`, `PAUSETEST=1`), `tools/screentest.sh`, plan in `docs/plan.md` |
 | `dow4-mods/dumps/build-27447005/` | the dump: all 233 battle plans, `dialogs/<plan>/`, `timelines/<plan>/` |
 
 - Always test in fast mode (the owner's wish): `tools/boxtest.sh <spec> <run> play|win|lose|scenes|ai|none [seconds] [shot interval]`; only

@@ -115,16 +115,38 @@ Open:
    several factions go over each other.
 3. Pick **Eldar** in the skirmish lobby's faction list.
 
-The download is code and tables only: it brings no models, unit pictures or voices, so the faction looks and sounds like
-the one whose rules it uses. The look in the pictures here comes from files you build yourself from your own copy of
-the source mod ([dow4-factions, Art](https://github.com/narfman0/dow4-factions#art)).
+The download brings the faction's models, unit pictures and voices since 0.3.1 (0.3.0 and older hold code and tables only, so
+the faction looks and sounds like the one whose rules it uses). They are converted from Ultimate Apocalypse, the mods it carries
+and Dawn of War: Soulstorm, and are not ours: see
+[dow4-factions, Credits](https://github.com/narfman0/dow4-factions/blob/main/CREDITS.md).
+
+## Better models, if you own Dawn of War III
+
+`python better_models.py` replaces 13 of the 23 unit models with models made from your own copy of Warhammer 40,000: Dawn
+of War III: Ranger, Howling Banshee, Striking Scorpion, Dark Reaper, Wraithguard, both Wraithlords, Falcon, Fire Prism,
+Phoenix Lord, Farseer, Autarch, and the Guardian (a Dire Avenger stands in). That game has no Storm Guardian,
+Swooping Hawk, Fire Dragon, Warlock, Avatar, jetbike, War Walker or Wave Serpent: those and the buildings keep the pack's
+models. The script finds both games through Steam (and offers to open Steam's install window if Dawn of War III is
+missing), asks before it does anything, and puts the models into this pack's `models/override/` folder in the game.
+`--check` only looks, `--remove` brings the pack's own models back. It needs Python 3 and
+[dow4-factions](https://github.com/narfman0/dow4-factions) cloned next to this repository.
+
+![Twelve units in the game, each with the pack's model and the one made from Dawn of War III](docs/better_models.jpg)
+
+Screenshots of two test runs of Dawn of War IV, same places and same light: left the pack's model, right the one the
+script makes. Not pictured: the Wraithguard, hidden by scenery in both runs. The replacements keep Dawn of War III's own
+designs, so some differ from the pack in more than detail: the Falcon and Fire Prism are mostly bone, the Autarch has
+wings, the Farseer is Macha and the Phoenix Lord is Jain Zar.
+
+Nothing of Dawn of War III is in this repository. Its licence ([section 6(e)](https://store.steampowered.com/eula/285190_eula_1))
+does not allow copying, modifying or derivative works, so using this is your decision; do not pass the converted models on.
 
 ## What is in this repository
 
-Data tables only: identifiers, donor links, names and numbers (`pack/*.json`), MIT licence. No models,
-pictures or audio are included or distributed (the screenshots in `docs/` are captures of the running game). `mapping.json` and `voices.json` describe which model and
-voice set go with which unit; the files themselves are built locally with the DoW4 Factions tools from art
-you already have and stay on your machine.
+Data tables (identifiers, donor links, names and numbers, `pack/*.json`) and one script, MIT licence. Models, pictures and audio are in
+the release zips only and are not under that licence (the screenshots in `docs/` are captures of the running game).
+`mapping.json` and `voices.json` describe which model and voice set go with which unit; the DoW4 Factions tools build the files
+([dow4-factions, Art](https://github.com/narfman0/dow4-factions#art)).
 
 Unofficial fan project. Warhammer 40,000 and Dawn of War are trademarks of Games Workshop; Dawn of War IV
 is by KING Art Games.
