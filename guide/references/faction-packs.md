@@ -53,20 +53,22 @@ For the Ultimate Apocalypse races DoW4 lacks, after Tyranids. Read with
   Pictures still missing are listed in `docs/status.md`. Pack
   READMEs are hand-edited since generation: do NOT rerun `tools/pack_readme.py` over them (it drops the
   "Better models" and state sections).
-- GAME PC DOWN since 2026-12-25 17:50 (needs a repair by hand; treat as gone until the user says it is back).
-  All testing is on `ai` meanwhile, pictures included: `PICTURE="1920x1080 medium"` before `boxmatch.sh` or
-  `release_test.sh` gives shots good enough for the READMEs. It went away
-  mid-run with the test plugin and config on it: the FIRST step when it is back, before anyone starts the
-  game there, is `dow4-factions/tools/host_restore.sh` (a pending AutoPlay request would drive the game).
-  Do not leave a watcher polling for it; do not report "waiting for 9900x" as progress.
+- All testing is on `ai`, pictures included: `PICTURE="1920x1080 medium"` before `boxmatch.sh` or
+  `release_test.sh` gives shots good enough for the READMEs. Do not plan a step around `9900x` or report "waiting for 9900x" as progress.
+  If a run there was ever cut off, `dow4-factions/tools/host_restore.sh` comes before anyone starts the game on it (a pending AutoPlay
+  request would drive the game).
 - HUD tint shift (`Hud.GameArt`): only images whose sprite texture starts `sactx-` (the game's atlases), is
   named in the pack's `hud.sprites`, or is the plugin's own; a sprite-less panel only inside the donor's own
   HUD object. So another mod's element keeps its colour. Cannot tell a mod element that reuses a game sprite.
   `[Test] HudForeign=true` plants three fake images and logs `hud foreign test: ... kept its colour`.
   Read `hud tint left alone:` lines (distinct images) to see whether a game image lost its tint; the
   tinted counter is per scan and grows with match length, so never compare it across runs.
-- On the `ai` sandbox only Ork-donor packs sit on the local player's slot (slot 1), so HUD code runs there only
-  for dke, dae, tyr. SpaceMarine and AdeptusMechanicus HUDs need the game PC.
+- On OrkTest only Ork-donor packs sit on the local player's slot (slot 1), so HUD code runs there only for dke, dae, tyr. That is the map's
+  doing, not the sandbox's: the scenario dumps give slot 1 to SpaceMarine on nearly every two-player map (`HiveCity_HighStratum_mp_2p_01`,
+  `Iceland_FrozenTombs_mp_2p_01`). For a SpaceMarine-donor HUD run `boxmatch.sh` with `SLOT=1` and that `scenario` in `EXTRA`
+  (`~/.cache/dow4-build/legions/hud.sh`). Seen to work for all five Chaos packs. Look at every pack as its PLAYER once: the AI matches
+  never showed that each building was in the build menu twice (`Whitelists.BuildMenu` now hides the donor's) or that the unit bar kept
+  its gold eagle (one LayeredStateImage on its own atlas, `HudBar.cs`).
 - `boxmatch.sh` refuses to start while an online Steam is open on `ai` (another session may have opened it to
   install a game): wait for it to close, never close a Steam you did not start.
 - Tyranids are a pack like the others (standalone plugin dropped at the user's word, code at dow4-tyranids tag
