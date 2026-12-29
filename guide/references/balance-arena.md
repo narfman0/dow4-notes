@@ -1,0 +1,113 @@
+<!-- Copy of ~/.hermes/skills/software-development/dow4-modding/references/balance-arena.md. Edit the source, then run tools/sync.py. -->
+
+# Balance between factions: the simulator, and arena fights in the real game
+
+## When a faction changes (do this every time, no game launch)
+
+Owner's rule: a changed faction gets a simulator run, and the simulator is kept in step with the factions. All in `~/workspace/dow4-balance`
+(`git pull` first). Use `/usr/bin/python3`: the shell's own `python3` has no numpy.
+
+| what changed | do |
+|---|---|
+| numbers in a pack's `units.json` | BEFORE committing the pack: `/usr/bin/python3 sim/battle.py pack <id>` (~5 s) shows donor, last commit, now. After the commit the "last commit" row is gone. Put before -> after in the commit message or report |
+| a new pack | the same command; it is found by itself as `../dow4-<name>/pack`. Add its row to the tables, real-fight columns empty |
+| `units.json` in a worktree or another folder | `DOW4_PACKS=<folder holding pack.json, or a folder of packs>` in front |
+| "left out: its units.json uses ..." or "does not know ..." | the plugin learned a key the simulator lacks: add it to `sim/packs.py` (mirror `Units.cs`/`Pack.cs`), then to `add()` in `sim/battle.py` if it changes fighting. Never report a pack that was left out as checked |
+| plugin code that applies unit numbers (`Units.cs`, `Pack.cs`) | same change in `sim/packs.py`, then `battle.py check` |
+| simulator code | `battle.py check` before and after: about 86 % winners, margin error 0.31; explain any drop |
+| a game patch | `private/unitcards.json` again (arena mode, needs ONE game launch: ask the owner first) and then `tools/extract.py`; `config()` in it holds addresses of build 27447005 |
+| new real fights | results into `data/fights/`, and the packs they were fought with frozen beside them: `check` and `pack_table.py` read one copy, `data/fights/packs`, so overwriting it breaks the older fights |
+
+Published table: README of dow4-balance and section Balance of the dow4-factions README. `tools/pack_table.py` always uses the FROZEN packs of
+29 December, so it does not show later changes. After a pack change is committed, take `all`/`early`/`late` of its `now` row from `battle.py pack <id>`,
+put them in the simulator columns of both READMEs, and mark that row's real-fight numbers as measured with the old stats. Commit and push both.
+
+Reading it: compare with the donor row, not with zero; under ~5 points means nothing; `vs nec` reads high. The run informs, the owner decides:
+never change a pack's numbers on the result without his word.
+
+## Background
+
+Code: dow4-factions branch `balance` (worktree `~/workspace/dow4-factions-balance`) until merged. Results: main checkout `out/arena/`.
+Owner's goal: numbers and confidence for EVERY matchup of all factions; he owns the balance of the packs.
+Owner's rule: balance work runs in OUR simulator, not in the engine (no more arena batches unless he asks); it is to be built from the decompiled
+combat code, not from tuned guesses. Repo `~/workspace/dow4-balance` = public github.com/narfman0/dow4-balance; holds simulator, planner, reports, results (`data/fights/`, 1,275 real
+fights = the check), `tools/extract.py` (run with DOW4_ASSETS=~/workspace/dow4-assets DOW4_CPP2IL=~/.cache/dow4-dump/cpp2il, UnityPy venv).
+Never commit `private/`. Owner put off more real-game fights and the comparison until there is capacity: ask first. dow4-factions keeps only the arena mode (`plugin/Arena.cs`,
+`tools/arena.sh`, `tools/arena_run.py`, branch `balance`) and a README link. The game's code, specs and full unit data stay local (`private/`).
+`sim/battle.{c,py}` = the simulator from the code (`battle.py check` compares with the real fights, 10 s). Lessons: a gap between simulator and game is a
+missing RULE, never a factor: compare share of army alive over time (death times are in `out/runs/*/factions/arena_trail.txt`), then by unit, then read
+the code. Abilities matter without a player: `Execution: Passive` ones run (Necron reinforcement is passive and free, one member per 14/20 s; Necron
+machines repair 20/s in combat), `OnRegisterAbilityActions` can switch weapons off at spawn (Triarch Stalker's focused ray), bomb squigs do leap.
+Balance loop: edit `pack/units.json`, `python3 sim/battle.py pack <id>` (~5 s, no game): donor row, last commit, now. `sim/packs.py` mirrors the plugin's
+`Units.cs`/`Pack.cs` (rule order, float32 + half-to-even rounding): when the plugin learns a new units.json key, teach it there too (Guard's
+`use`/`extra`/`offers` are not supported yet and the pack is left out). Real fights are always judged with the frozen packs in `data/fights/packs`;
+add a dated copy with every new real batch. `tools/pack_table.py` makes the README table (also copied into dow4-factions' README, section Balance).
+Leave `stock1` out of strength percentages (uncalibrated budgets flatten the slope and inflate them). Compare simulator and real on the SAME
+armies first (0.98); with ~40 real fights per pack the draw of armies alone moves a strength by ~5 points.
+A correct fix can make the total score worse when two errors cancelled; keep the fix and look for the other error.
+Readable C of the battle code (local only, never publish): `~/workspace/dow4-decomp` (`read.py Type::Method`, specs in `spec/`), made with
+Ghidra from an address/type map: `~/.cache/dow4-dump/{addrmap,ghidra}`; `ghidra/dec.sh` decompiles more. Project paths must not hold a dot folder.
+Member movement, charge, reactions, vehicles and the melee director are in Assembly-CSharp (`Assets.Code.Gameplay.*`), BattleLib only has their
+interfaces. In the pseudo-C check every branch that decides a rule against the raw assembly: `if (find < 0) return` after an inlined ContainsKey
+and inlined clamps read the wrong way round easily, and float arguments are lost. Decompile more only on a COPY of the Ghidra project, `-readOnly`.
+Other sessions re-price packs: compare `unitcards.json` of the run with the plan's before scoring.
+Fast path: `tools/sim/sim.py` (C + numpy, `/usr/bin/python3`, no game, no GPU) runs 100,000 squad fights in ~16 s. `fit` tunes it on real
+arena fights, `check` compares with fights it never saw, `run` fights an `arena_plan.py` plan, `unseen.py` hides whole matchups. Pack units
+take their donor's corrections. Take the stock rates from the simulator itself before a pack matrix. The report's interval covers chance
+only: add the simulator's own error (first measured ~12 % of a budget per unseen matchup). The real arena tunes and confirms it.
+No full engine of our own: the combat code is compiled into the game and a rebuilt one would have to be calibrated against it anyway. There is no
+known mode without rendering, and it would gain little: the simulation tick itself caps the speed at about 4x.
+
+## Order of work
+
+1. Paper check, no game, seconds: `tools/balance_calc.py <unitcards.json> [out.md]`, pack unit against donor unit for the same money. Finds
+   outliers; says nothing about speed, range, abilities. Change no numbers on it alone.
+2. Smoke test with units of ALL four stock factions, vehicles and builders included: a few kinds miss crashes. Count a fight only when both
+   sides appeared (`want` against the lists `a`/`b`): a wrong unit id looks like a won fight. Check this BEFORE reporting a clean run.
+3. Stock exchange rates: `arena_plan.py <cards> <plan> --pairs stock --n 24 [--rates <last rates>] --seed <n>` -> `arena_run.py <plan>
+   <results>` -> `arena_report.py rates <cards> <rates.json> <results>`. Repeat with the new rates and another seed until the fights are
+   no longer one-sided (0 of 24 wins = the budgets were far off, and the margin saturates, so the rate is only a direction) and two rounds
+   agree. `DEFAULT` in `arena_plan.py` is a rough guess: always pass `--rates` once there is a round.
+4. All pairs: the same with `--pairs all --rates`, then `arena_report.py matrix` (table per matchup) and `units` (which unit pulls its faction
+   up or down). Even = the whole 95 % interval inside +-10 %; close pairs need more fights than the first pass.
+5. Propose stat changes, re-test them. `tools/arena_selftest.py <unitcards.json>` checks the statistics on made-up fights after any change to
+   the report.
+
+`arena_run.py` can be stopped and started again (finished fights are kept); a launch does up to ~220 fights in ~14 min and it gives the
+shared sandbox free in between, so quote sandbox time and queue time apart. Plugin side: `[Test] Arena=true` + `arena.tsv`
+(`plugin/Arena.cs`), 9 spots at once on OrkTest, slots 1 and 4, no AI, all packs' units made in one launch, no art; writes `arena.jsonl` and
+`unitcards.json` (every unit's live numbers and prices).
+
+## Unattended chains, pausing
+
+- Run chains with `systemd-run --user --unit=arena-<x>`; a later step waits on the unit of the earlier one and checks its line count first.
+- Before leaving a chain alone, run every step of it that does not start the game, in the same kind of shell, with outputs in scratch: a
+  missing executable bit or file otherwise shows up only hours later, when the chain reaches that step.
+- Pause = stop the units that are waiting, let a launch that is already playing finish (or ask AutoPlay to `quit`), look that nothing of
+  ours queues for the sandbox any more, and leave other sessions' runs alone. Resume at a time: the same `systemd-run` with `--on-calendar=`
+  and `--timer-property=AccuracySec=1s`; such a timer does not survive a reboot, say so.
+
+## Reading the results
+
+- Equal price is not equal strength between STOCK factions (9-10 Rangers 100 requisition, 5 Intercessors 400, Necrons pay Dominion): give a
+  pack its donor's rate. This assumes the stock game is level; say so in every report.
+- VeryHard-against-VeryEasy AI matches say nothing about balance.
+- Swapping sides gives nearly the same fight (mirror fights often tie exactly), so repeats of one army pair add little: vary the armies.
+- Read the margin (worth left standing), not only the winner, and offset the budgets at random: that gives "needs N % more to be even".
+- Health can end above its start: a squad gains a veterancy level in the fight. Cap at 1.
+- Results of a batch that kept crashing are biased to short fights: throw them away, do not top them up.
+- `Hive.Translate` turns a pack's unit into the donor's on a stock slot; it is switched off while the arena is on.
+- Not covered: commanders, abilities used by hand, upgrades, economy, map control, retreat and reinforcing.
+
+## The game dies without a message
+
+1. Launches that end early with the same fights still open = a repeatable crash: put just those fights in a small list and replay it.
+2. `boxmatch.sh` keeps the game's stderr as `game_stderr.log`; `WINEDBG='+seh,+loaddll,+tid'` in front adds the exception, registers and module
+   load addresses. `factions/arena_trail.txt` = the arena's last actions.
+3. Crash `addr` in an unknown module, called from `GameAssembly.dll` on the main thread = a detour whose opening jump was broken. The
+   disassembly of the calling invoker shows the argument layout, which names the method's signature; then list all hooked methods whose first
+   instructions hold a jump (ISIL dump).
+4. If that jump is only a null check that returns, a prefix returning false on null keeps the hook safe (`SyncMoves.Fragments`:
+   `SpawnFragments` opens with `test rcx,rcx; je`).
+5. Proof = the replay list finishes completely, then a long batch. A hook that is on by default crashes players' matches too: say which
+   branches, releases and zips have it, and check for a release being uploaded from an older build before calling the fix out.
