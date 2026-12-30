@@ -40,7 +40,9 @@ Each faction's own state, with its screenshots, is in its repository's README.
 | A pack's commander is fielded by the AI also when no building of the donor makes him | `Hive.OfferHeroes`, `Graph.LoadData` | 2026-12-28: all five Chaos packs, Sisters, Tau, Dark Eldar, one match each |
 | A fallen commander lies where he fell until he is revived (the game's `DownedHero`, an entity and object of its own; it stood there in idle before) | `Overlay.GoDown`, `TyrModel.RestOnFloor`, `tools/die_check.py` | 2026-12-28: all five Chaos leaders in the sandbox; reviving not seen. The body is gone for a moment before the fall. Bloodthirster, Juggernaut lord and the Heralds of Slaanesh sink upright in their source clips, so they stand on the floor when down |
 | Vehicles of a pack die when they die: death clip at once, one body, the donor's wreck not drawn. Up to 0.5.0 every walker and tank stood idle for 2-16 s and then blew up. In no release yet | `Overlay.cs` (`DestructionStarted`, `HideRemains`), `DeathTest.cs`, `tools/death_test.sh`, [vehicle-deaths.md](vehicle-deaths.md) | 2026-12-30: 49 deaths over every vehicle type of all three donors, ten models filmed under fire; one AI match without a fault, in which no pack vehicle died |
+| Commander boxes in the lobby show the commander's head (they showed the middle of the whole body): 63 pictures `cards/lobby/<model>.png`; the cards in a match are as before. In no release yet; an older plugin ignores the pictures | `tools/render_portraits.py --heads`, `tools/lobby_heads.json`, `HEADS=1 tools/pack_cards.sh`, `Cards.LobbyKey`, `[Test] LobbyClicks` (`row:small`) | 2026-12-30: all 58 commanders the lobby offers seen in the sandbox in the closed box, the opened list and the collapsed row (run `heads-all`), the 5 primarchs only on the sheet; a Chaos Lord bought in a match keeps his old card (run `heads-csm`). Not played by hand. Open: the Broodlord's model in the download has no head (`broodlord_head_*` were left out when it was converted); his lobby picture is made from the file with all parts |
 | Weapon upgrades that put another model into a squad can be bought by pack squads (they were greyed out) | `Wargear.cs`, `tools/wargear_test.sh`, `tools/pack_check.py` section 8, [weapon-upgrades.md](weapon-upgrades.md) | 2026-12-30: bought by order with Dark Eldar, Tyranids, Sisters and Inquisition; two AI matches |
+| Larger pack squads have enough places behind low walls and in garrisons; before, two of nine models stayed outside and the wall was lost for the rest of the match (thousands of `does not exist anymore` lines in `Player.log`). In no release yet | `Cover.cs`, `[Test] CoverWatch`, `tools/cover_test.sh`, [garrisons.md](garrisons.md) | 2026-12-30: whole matches with Death Guard, the same with the old behaviour, and with stock factions only |
 
 Multiplayer (experimental, on for private lobbies): a battle with packs gives the same checksums again on one PC, also with other packs
 installed that nobody plays, and with a human player's scripted orders on a Dark Eldar slot. Not so when another pack was loaded earlier in the session: restart first. **No online match has been
@@ -124,10 +126,10 @@ person at the keyboard: build order, the resource meter filling, stratagem and a
   and dying were only seen in Blender. The Windows build of that game was never read, only the Linux one.
 - `SlotLookups=all`.
 
-**5. Planned, not started: transports**
+**5. Begun: transports**
 
-Vehicles that carry squads, for the stock Space Marines and Orks and 13 packs, 12 of which have a hull already. Read from the
-code only, nothing run. Plan and to-do list: [transports-plan.md](transports-plan.md).
+Vehicles that carry squads, for the stock Space Marines and Orks and 13 packs, 12 of which have a hull already. The Imperial Guard
+Chimera does it since 2026-12-30, seen in the game; the others are open. Result, plan and to-do list: [transports-plan.md](transports-plan.md).
 
 ## Rules that hold
 

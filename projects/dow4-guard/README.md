@@ -34,7 +34,7 @@ easy matches with allies and lost two even ones, in which stock Mechanicus lost 
 | Cadian Castellan | extra unit, joins Cadian squads | the game's own |
 | Commissar | extra unit, joins Cadian squads | Ultimate Apocalypse model, rules of the game's Veteran |
 | Leman Russ, Vanquisher, Hydra | `unit_adm_dunecrawler*` | Ultimate Apocalypse models; Leman Russ and Vanquisher fire the Skorpius' shell cannon, the Hydra keeps the donor's anti-air guns |
-| Chimera (no transport) | extra unit | Ultimate Apocalypse model, multilaser of the Sentinel |
+| Chimera (carries one squad on foot) | extra unit | Ultimate Apocalypse model, multilaser of the Sentinel |
 | Basilisk | `unit_adm_skorpius_belleroscannon*` | Ultimate Apocalypse model, donor's weapon |
 | Baneblade | `unit_adm_knightcastellan*` | Ultimate Apocalypse model, donor's weapons |
 | Rough Riders | `unit_adm_sicarian*` | Ultimate Apocalypse model, donor's weapons |
@@ -99,7 +99,7 @@ No usable picture yet: Primaris Psyker, Lord General, Leman Russ Vanquisher, Voi
 ## Limits
 
 - The colour schemes change the Ultimate Apocalypse models only. The game's own models keep the Cadian colours they come with.
-- The Chimera carries nobody.
+- The Chimera carries one squad on foot (right click on it to board, button "Unload" to get out). Rough Riders and vehicles stay outside, nobody shoots from inside, and the computer player does not load it. Loading a saved game with a squad aboard was never tried.
 - Weapon numbers of the game's own units were made for the campaign and are scaled here with the simulator of [dow4-balance](https://github.com/narfman0/dow4-balance); nobody has balanced them in play.
 
 ## Install

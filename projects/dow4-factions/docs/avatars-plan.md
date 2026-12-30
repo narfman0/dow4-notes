@@ -55,7 +55,7 @@ First version: the same rule for every pack (squads in, meter up). The differenc
 | Limit for the avatar | the condition `IsLimitedUnitSpawnable`: enters any unit in the same `LimitedUnitSystem` [code] | works: `"limit": 1` in `units.json` [game] |
 | Population per unit | an entry in the unit's system data, `PopulationCostSimulationData`, with `OVERRIDE_KEY_PopulationCost` [data]; the stock commanders and the Lion have none | works: `"population"` in `units.json` [game] |
 | Upkeep per unit | requisition and power per minute on the unit [data] | works: `"upkeep"` in `units.json` [game]; without it `cost` scales the requisition upkeep as before |
-| Squads into a building | `ReserveSystem.AddUnit` takes a squad off the field, `OrderMoveTo` walks it to an entity (docs/transports-plan.md) [code] | best candidate; share the work with transports |
+| Squads into a building | `ReserveSystem.AddUnit` takes a squad off the field, `OrderMoveTo` walks it to an entity | works for a vehicle [game]; `PutIn`, `LetOut` and `Reach` in `plugin/Transports.cs` take a building too ([transports-plan.md](transports-plan.md)) |
 | Lose the squad, bring the avatar | `DestroyThisUnit`, `AbstractSpawnUnitScriptingActionConfig` [name] | to be tried |
 | An extra building | the plugin makes twins of the donor's buildings and construction options only [code] | **biggest unknown** |
 | AI | `HeroAgent` keeps one `_heroToSpawn` [code] | plugin work for the second hero and the building |
@@ -179,9 +179,8 @@ Not proven, or open:
 - Clicking the buttons with a mouse, and a person playing a match with him: nobody has.
 - Removing a leftover primarch in `SetupBattle` itself: in the runs the lobby had replaced him before.
 - Any online match; a recorded battle with a primarch played again.
-- `av1b-dgu-ai` has 7,897 lines `ManableStructureSystem: We have a unit that does not exist anymore!`. Not from this change: the release
-  matches of 0.4.2 and 0.4.7 on the same map (Labyrinth of Steel) have over 2,200 each. Beside them the game complains that a garrison
-  with 7 places holds 8 or 9: probably our large squads in a garrison. Not looked into.
+- The 7,897 lines `ManableStructureSystem: We have a unit that does not exist anymore!` in `av1b-dgu-ai` were not from this change: squads of
+  nine on seven places behind low walls. Fixed 2026-12-30, [garrisons.md](garrisons.md).
 - Whether 700 requisition and 60 power is the right price for a hero everybody can now add to his commander: step 6.
 
 ## Result of steps 2 and 3: the avatar as a purchase
