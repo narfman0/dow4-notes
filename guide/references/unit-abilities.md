@@ -38,7 +38,9 @@ is merged; order per pack: table (now / fits / proposal) -> his yes -> build -> 
   Outriders have no upgrade slots (no button, so passives only); no building sells the Infernus squad; `text_check.py` skips titles ending in
   `reinforcement` or `repair` (its `PLAIN` list; read those by hand), so "Power of the Machine Spirit" stays; the primarch's passive is taken off as a campaign ability.
 - How a squad fights and hides is a table entry (`units.json`, `plugin/Fighting.cs`): `stealth` (true/false/[invisible, concealed]), `style` (melee/ranged at the start),
-  `silent` (guns the model lacks). `concealed` leaves `InvisibleRange` alone: use `stealth` to give or take Stealth. `calls` = which unit an ability brings; `leaders` = own leader
+  `silent` (guns the model lacks). `Register()` copies the object's own fields over `SimulationData` (`UnitData.CombatStyleChange`): set the clone's field, and trust only
+  the live battle (order `members`: `style Melee (fixed)`), never the `stats` line, which is written before it. Order `style <unit> ranged` presses the switch; a
+  scripted slot 1 cannot spawn another pack's units, so give its own pack the trial entry. `concealed` leaves `InvisibleRange` alone: use `stealth` to give or take Stealth. `calls` = which unit an ability brings; `leaders` = own leader
   figure, `dropResearch`, `ownUpgrades` = name for another faction's upgrade (README "Squad leaders ..."). One match with all of it: `tools/additions_test.sh`,
   trial packs from `tools/trial_packs.py`; new addition = extend both, never a pack on main.
 - `damage` scales areas, projectiles and the ability's own hits (`DamageTarget`, `CreateDamageCircle`). Rule limit: `by` needs an
