@@ -81,7 +81,7 @@ table behaves as before.
 - Numbers: `cooldown`, `duration`, `radius`, `range`, `amount`, `period`, `charges`, `damage` (a multiplier; also on the
   hit a charge or bite deals by itself), `buff` (the stat
   changes by name, 0 takes one out), `with` (a stat change copied from another stock buff), `stack`, `fallen`, `without` (an action left
-  out, such as an effect), `auto` (when the computer player uses it), `icon`.
+  out, such as an effect; since 2026-12-30 also one in a step of the ability, such as its damage), `auto` (when the computer player uses it), `icon`.
 - `fallen: true` is for healing given to a squad (new 2026-12-30). Many stock healing abilities stop at what the members still standing can hold; "at 30 %
   health" means one of three stands, so the Possessed got 6 health instead of 500. With it the health goes on rising; the fallen do not get up. [checked,
   `csmpass-heal1` and `heal3`] An `amount` counts per simulation tick, 16 a second, when the period is 0.1 s.
@@ -96,6 +96,12 @@ table behaves as before.
 
 What was learned from the game:
 
+- **An area bonus cannot shorten waiting times.** The game applies `AbilityCooldownSpeedMultiplier` to one unit, a whole player or by unit type, never to
+  an area round somebody. [read in the code, `StatsSystemsCenter`; Thousand Sons' pass]
+- **Shares of damage taken add up**, they are not multiplied, but at least 10 % of every blow gets through, whatever armour and bonuses come to together. The
+  stock Lion's battle cry (-80 % within 30 m) with two area bonuses of -10 % gives `x0.00` in the `damage taken` lines of `[Test] AbilityLog`: that is the bonuses'
+  sum, before the minimum. A unit there still lost exactly 20 health to a blow of 200, with armour 3 to 9, pierced or not. So `x0.00` is no fault and no
+  reason to lower a number; it means that a further bonus on that unit is wasted. The order `hit unit damage [ap]` in `PlayerOrders` measures it. [checked, run `tsopass-least`]
 - **An ability alone has no button.** Given as a plain entry on the unit it works and the computer player uses it, but the
   unit panel only draws abilities that sit in an upgrade slot (seen in run `abi-01`). So `give` adds a slot that comes
   filled, as the Gorkanaut has for its charge (more than five places: [unit-panel.md](unit-panel.md)). A unit without upgrade slots gets the plain entry, and the log says "no button".
@@ -107,7 +113,9 @@ What was learned from the game:
   only on the optional list, which it starts on with a full army and its required upgrades bought. That list never held a pack's ids;
   now it does, for packs with this table (`plugin/Ai.cs`, `OptionalUpgrades`).
 - **Area buffs that count once** (`stack: false`) work only for armour, damage taken, speed and the damage stats: the game
-  has no code for the others.
+  has no code for the others. It also passes over a buff that is marked as a whole as "processed by its owner" (`abi_spm_termcptuniq_offense_debuff`,
+  `..._battlecry`): with `stack: false` such a copy did nothing to damage taken, armour or speed until 2026-12-30, now the plugin moves the mark
+  (run `taupass-final`). `[Test] AbilityLog` logs each unit whose share of incoming damage changes, so an effect like this can be read off.
 
 Tools: `tools/ability_list.py` (the list in section 5), `tools/ability_match.sh` (one match with chosen units and enemies next to
 them, logs who uses what), `[Test] AbilityLog`, and `tools/pack_check.py`, which checks the table and finds missing texts.
@@ -172,10 +180,28 @@ Not proven:
 - **The strength of the buffs in a fight.** The numbers were set and read back, only the damage abilities were measured.
 - Balance of the abilities somebody has to use: only play can tell.
 
-**Later packs.** Tested: Dark Eldar, [passes/dke.md](passes/dke.md), and Chaos Daemons (8 new, 6 swapped, 2 changed, [passes/dae.md](passes/dae.md)).
-Built on 2026-12-30 and not tested yet: Tau (8 new, 2 swapped, [tau](passes/tau.md)), Imperial Guard (9 new, 7 swapped, [gua](passes/gua.md)). The Daemons are the first to use
-Creeping Rot (`abi_nec_skorpekhlduniq_auradot_burst`) and Blind Rage (`..._madness`; `duration` sets only the time without control, the damage keeps
-its 30 s).
+**Later packs.** Tested: Dark Eldar, [passes/dke.md](passes/dke.md), Tau (8 new, 2 swapped, [passes/tau.md](passes/tau.md)), Chaos Daemons (8 new, 6 swapped, 2 changed, [passes/dae.md](passes/dae.md))
+and Imperial Guard (9 new, 7 swapped, [passes/gua.md](passes/gua.md)). The Daemons are the first to use
+Creeping Rot (`abi_nec_skorpekhlduniq_auradot_burst`; `radius` does nothing to it, its 15 m stay) and Blind Rage (`..._madness`; `duration` sets only the
+time without control, the damage keeps its 30 s).
+
+Built and tested on 2026-12-30, the first on Space Marine rules: Chaos Space Marines (11 new, 1 swapped, [csm](passes/csm.md)). The Noise Marines lost their Stealth, the
+Icon Bearer calls Cultists instead of charging, and the Possessed's healing brought the key `"fallen"` (section 2). Its result page ends with a list for the other packs on
+these rules.
+
+Built and tested the same day: World Eaters (11 new, 6 swapped, 2 changed, [wea](passes/wea.md)). On a squad Blind Rage needs `"auto": "gorkanaut_selfDmgBuff"`, else
+the computer player leaves it alone (the Bloodthirster uses it as it is).
+
+Tested the same day: Thousand Sons (10 new, 3 swapped, [tso](passes/tso.md)), Emperor's Children (10 new, 3 swapped, 2 changed, [emc](passes/emc.md))
+and Death Guard (9 new, 1 swapped, 3 changed, [dgu](passes/dgu.md)). **Shares of damage taken add up**: a primarch's Battlecry (-80 %) and bonuses of 20 % together
+come to the game's minimum, 10 % of every hit (measured, section 2, "Shares of damage taken add up"). `x0.00` in `AbilityLog` is the buffs' share only.
+
+Also tested: Eldar (10 new, 6 swapped, 1 changed, [eld](passes/eld.md)). A commander who has joined a squad takes orders only through that squad: in a test give the order
+to the squad, its list holds his abilities.
+
+Built the same day and not tested yet either: Sisters of Battle (11 new,
+5 swapped, 3 changed, [sob](passes/sob.md)), Inquisition (11 new, 2 swapped, 3 changed, [inq](passes/inq.md)), Adeptus Custodes (10 new, 8 swapped, 2 changed,
+[cus](passes/cus.md)) and Leagues of Votann (13 new, 1 swapped, 4 changed, [vot](passes/vot.md)).
 
 ## 4. The next pack
 
