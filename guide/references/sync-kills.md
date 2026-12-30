@@ -36,6 +36,18 @@ Strikes of models that cannot show a paired move: `plugin/CodiMoves.cs`. Offline
   failed every time: a weapon in an outstretched hand is a metre off, and a stock enemy dies closer than that. `Destroy` of both classes
   starts with a jump and must not be hooked. Set the hidden flag again each time a pooled piece is handed out.
 
+## Vehicles (walkers, tanks, bikes, and commanders who are vehicles in the data)
+
+- The unit is gone from the simulation at once, but the vehicle's own entity and object stay 2-16 s for the wreck animation, so "entity gone"
+  is far too late as the moment of death. Hook `VehicleVisualPuppet.StartDestruction` (entity 0xF0, wreck type 0x1CC, seconds 0x1D4).
+- With the explosion the game puts a `<donor>_destruction_set` there: a real obstacle until destroyed. It is drawn by the game's entity
+  renderer through `ArmyPainterDestructible.SetVisibility(true)`; `forceRenderingOff`, `enabled` and `SetActive` on its renderers do nothing.
+  Skip that call for ours, leave the obstacle alone and let our body lie there while the object is active.
+- Those objects are pooled: judge a hidden one anew on every use, or a stock wreck disappears later.
+- When something stays visible, look for a component that hands it to the entity renderer before trying more renderer switches.
+- Test: `tools/death_test.sh <out>` + `tools/death_sheet.py <out>` (dow4-factions; films per donor in one launch). A clean log said "not drawn"
+  while the wreck stood in the picture: judge by the sheets. List and times: `dow4-factions/docs/vehicle-deaths.md`.
+
 ## Showing a donor move on another skeleton
 
 1. Full donor skeleton: instantiate the live donor's Animator object under an INACTIVE parent, destroy its scripts and any `fac_*` children,
