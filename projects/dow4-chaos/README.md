@@ -86,6 +86,9 @@ and texts; their effects and sounds are stock. **New** ones are in bold.
 
 Upgrades, research, stratagems and abilities have pictures of the pack's own; none of the Space Marines' is left.
 
+A bought weapon is seen on the model: the Terminators' autocannon and heavy flamer, the Dreadnought's plasma cannon, the Chaos Lord's daemon maul
+and autocannon.
+
 ![Chaos units and commanders with their ability buttons](docs/abilities.jpg)
 
 *From a test match, 2026-12-30.*
