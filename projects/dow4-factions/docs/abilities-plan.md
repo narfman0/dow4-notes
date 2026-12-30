@@ -53,7 +53,7 @@ Reinforce, healing out of combat, retreat and joining a squad stay as they are o
 
 What the player will notice:
 
-- **Pictures:** new and swapped abilities show the icon of the stock ability they come from, for now.
+- **Pictures:** every ability has one of the pack's own since 2026-12-30 ([passes/tyr.md](passes/tyr.md)).
 - **Effects and sounds** are stock too, and an ability from another faction may show no effect at all (section 3).
 - **Yellow rings** under squads inside a Synaptic Web: probably the game's own mark for a buff. They were not there without the table.
 - **Strength:** eight kinds of unit and the Neurothrope gain something for free. Both kinds of Tyranid Warriors cost 1.2 times as much for it (section 3, balance).
@@ -78,9 +78,12 @@ table behaves as before.
 - `by` names a donor upgrade that brings an ability. The `give` units are then offered a copy of that upgrade which brings the new
   ability instead. Needed where two squads share an upgrade: Termagants keep the grenade, Hormagaunts get the leap. The copy is
   called `upg_<pack>_<ability>` and needs its name and description.
-- Numbers: `cooldown`, `duration`, `radius`, `range`, `amount`, `period`, `charges`, `damage` (a multiplier), `buff` (the stat
+- Numbers: `cooldown`, `duration`, `radius`, `range`, `amount`, `period`, `charges`, `damage` (a multiplier; also on the
+  hit a charge or bite deals by itself), `buff` (the stat
   changes by name, 0 takes one out), `with` (a stat change copied from another stock buff), `stack`, `without` (an action left
   out, such as an effect), `auto` (when the computer player uses it), `icon`.
+- `calls` names the unit an ability brings to the field instead of its own: a donor unit's id or one of the pack's. The game's ability for it
+  is `abi_nec_skorpekhlduniq_spawn_skorpekh` (free, cooldown 120 s, the squad appears 10 m in front, the computer player uses it).
 - Texts go into `names.json`: `tooltip_abi_<pack>_<ability>_title` and `_content`. When an upgrade brings the ability, its
   `upg_<pack>_..._name` and `_description` too.
 
@@ -163,7 +166,7 @@ Not proven:
 
 ## 4. The next pack
 
-Tyranids need nothing more here but their own ability pictures, which are the icon plan's work ([icons-plan.md](icons-plan.md)).
+Tyranids need nothing more here; their ability pictures are done too ([icons-plan.md](icons-plan.md), [passes/tyr.md](passes/tyr.md)).
 
 1. List what its units have, as in section 1, from the donor's unit data and `tools/ability_list.py`.
 2. Fill the table with keep, change, swap, new or remove. Prefer stock abilities with the right effect; check "Needs" in section 5.
