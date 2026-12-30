@@ -15,11 +15,11 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 
 | Commander | Rules of | |
 |---|---|---|
-| Trajann Valoris | `unit_spm_primarch_lion` | Captain-General of the Ten Thousand, bearer of the Watcher's Axe (Primarch rules). |
-| Shield-Captain | `unit_spm_phoboscptuniq_default` | Master of the stances, sent ahead of the host (Phobos Captain rules). |
-| Allarus Shield-Captain | `unit_spm_termcptuniq_default` | Strikes from golden light in Allarus plate (Terminator Captain rules). |
-| Shield-Captain on Dawneagle Jetbike | `unit_spm_chaplainuniq_default` | Leads the charge from the saddle (Chaplain rules). |
-| Knight-Centura | `unit_spm_chflibruniq_default` | Sister of Silence whose presence smothers the warp (Chief Librarian rules). |
+| Trajann Valoris | `unit_spm_primarch_lion` | Captain-General of the Ten Thousand, bearer of the Watcher's Axe. |
+| Shield-Captain | `unit_spm_phoboscptuniq_default` | Master of the stances, sent ahead of the host. |
+| Allarus Shield-Captain | `unit_spm_termcptuniq_default` | Strikes from golden light in Allarus plate. |
+| Shield-Captain on Dawneagle Jetbike | `unit_spm_chaplainuniq_default` | Leads the charge from the saddle. |
+| Knight-Centura | `unit_spm_chflibruniq_default` | Sister of Silence whose presence smothers the warp. |
 
 ## Units
 

@@ -15,11 +15,21 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 
 | Commander | Rules of | |
 |---|---|---|
-| Abaddon the Despoiler | `unit_spm_primarch_lion` | Warmaster of Chaos, with the Talon of Horus and Drach'nyen (Primarch rules). |
-| Chaos Lord | `unit_spm_termcptuniq_default` | Warlord of the traitor legions (Terminator Captain rules). |
-| Sorcerer | `unit_spm_chflibruniq_default` | Master of the warp (Chief Librarian rules). |
-| Icon Bearer | `unit_spm_chaplainuniq_default` | Carries the warband's icon into battle (Chaplain rules). |
-| Aspiring Champion | `unit_spm_phoboscptuniq_default` | Raider captain (Phobos Captain rules). |
+| Chaos Lord | `unit_spm_termcptuniq_default` | Warlord of the traitor legions. |
+| Sorcerer | `unit_spm_chflibruniq_default` | Master of the warp. |
+| Icon Bearer | `unit_spm_chaplainuniq_default` | Carries the warband's icon into battle. |
+| Aspiring Champion | `unit_spm_phoboscptuniq_default` | Raider captain. |
+
+### Abaddon the Despoiler: bought during the match
+
+Warmaster of Chaos, with the Talon of Horus and Drach'nyen (Primarch rules, `unit_spm_primarch_lion`).
+
+He is not on the lobby's commander list. Pick one of the commanders above; in the match your headquarters, the Desecrated Stronghold,
+sells Abaddon too, so you can have both on the field, one of each. He costs 700 requisition and 60 power and takes 45 seconds. If he
+falls, you can buy him again for the same price (is the headquarters still selected, select something else first, or his button does
+not show). Computer players do not get him yet.
+
+This comes with the first release after plugin 0.4.7. In the downloads up to then Abaddon is the first commander on the lobby's list.
 
 ## Units
 
@@ -41,7 +51,7 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 | Chaos Vindicator | `unit_spm_gladiator_valiant*` |
 | Chaos Land Raider | `unit_spm_repulsorexec*` |
 | Daemon Prince | `unit_spm_primarch*` |
-| Abaddon the Despoiler | commander only, `unit_spm_primarch_lion` |
+| Abaddon the Despoiler | bought in the match, `unit_spm_primarch_lion` |
 | Chaos Lord | `unit_spm_termcptuniq*` |
 | Sorcerer | `unit_spm_chflibruniq*` |
 | Icon Bearer | `unit_spm_chaplainuniq*` |
@@ -98,7 +108,7 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 ## State on 2026-12-25
 
 - **Models:** 40; all 24 unit models photographed on 2026-12-28, the 15 buildings and the rest on 2026-12-26.
-- **Abaddon** (since 2026-12-28): the AI fields him, one match won with him.
+- **Abaddon** (since 2026-12-28): one AI match won with him. From the first release after plugin 0.4.7 only players get him.
   He is a 3D-print sculpt by **Alexander Domenech Muñoz**. Changed by this project: reduced for the game, coloured, given a skeleton and
   animations. The sculpt stays Alexander Domenech Muñoz's and is not under this repository's licence: ask the maker before using it for anything else.
   In the Army Painter he keeps his own colours in every scheme.

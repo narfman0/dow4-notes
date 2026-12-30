@@ -15,8 +15,8 @@ skirmish lobby, playing on the Adeptus Mechanicus rules. Single-player skirmish 
 
 | Commander | Rules of | |
 |---|---|---|
-| Tau Commander | `unit_adm_skimarshaluniq_default` | Battlesuit commander of the cadre (Skitarii Marshal rules). |
-| Ethereal | `unit_adm_tchnoarchuniq_default` | Caste leader who steadies the line (Technoarcheologist rules). |
+| Tau Commander | `unit_adm_skimarshaluniq_default` | Battlesuit commander of the cadre. |
+| Ethereal | `unit_adm_tchnoarchuniq_default` | Caste leader who steadies the line. |
 
 ## Units
 

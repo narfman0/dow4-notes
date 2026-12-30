@@ -15,11 +15,21 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 
 | Commander | Rules of | |
 |---|---|---|
-| Angron | `unit_spm_primarch_lion` | The Red Angel, Daemon Primarch of Khorne (Primarch rules). |
-| Lord of Khorne | `unit_spm_termcptuniq_default` | Axe and fury at the head of the warband (Terminator Captain rules). |
-| Daemon Prince of Khorne | `unit_spm_chflibruniq_default` | Raised by slaughter (Chief Librarian rules). |
-| Blood Apostle | `unit_spm_chaplainuniq_default` | Preaches the red creed (Chaplain rules). |
-| Skull Hunter | `unit_spm_phoboscptuniq_default` | Takes the heads that matter (Phobos Captain rules). |
+| Lord of Khorne | `unit_spm_termcptuniq_default` | Axe and fury at the head of the warband. |
+| Daemon Prince of Khorne | `unit_spm_chflibruniq_default` | Raised by slaughter. |
+| Blood Apostle | `unit_spm_chaplainuniq_default` | Preaches the red creed. |
+| Skull Hunter | `unit_spm_phoboscptuniq_default` | Takes the heads that matter. |
+
+### Angron: bought during the match
+
+The Red Angel, Daemon Primarch of Khorne (Primarch rules, `unit_spm_primarch_lion`).
+
+He is not on the lobby's commander list. Pick one of the commanders above; in the match your headquarters, the Desecrated Stronghold,
+sells Angron too, so you can have both on the field, one of each. He costs 700 requisition and 60 power and takes 45 seconds. If he
+falls, you can buy him again for the same price (is the headquarters still selected, select something else first, or his button does
+not show). Computer players do not get him yet.
+
+This comes with the first release after plugin 0.4.7. In the downloads up to then Angron is the first commander on the lobby's list.
 
 ## Units
 

@@ -15,10 +15,10 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 
 | Commander | Rules of | |
 |---|---|---|
-| Farseer | `unit_spm_chflibruniq_default` | Seer of the craftworld, reading the skein of fate (Chief Librarian rules). |
-| Autarch | `unit_spm_phoboscptuniq_default` | Master of every path of war, striking from the webway (Phobos Captain rules). |
-| Warlock | `unit_spm_chaplainuniq_default` | Battle seer who walks beside the Guardians (Chaplain rules). |
-| Avatar of Khaine | `unit_spm_termcptuniq_default` | The Bloody-Handed God made manifest in burning iron (Terminator Captain rules). |
+| Farseer | `unit_spm_chflibruniq_default` | Seer of the craftworld, reading the skein of fate. |
+| Autarch | `unit_spm_phoboscptuniq_default` | Master of every path of war, striking from the webway. |
+| Warlock | `unit_spm_chaplainuniq_default` | Battle seer who walks beside the Guardians. |
+| Avatar of Khaine | `unit_spm_termcptuniq_default` | The Bloody-Handed God made manifest in burning iron. |
 
 ## Units
 

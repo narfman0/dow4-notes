@@ -15,10 +15,10 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 
 | Commander | Rules of | |
 |---|---|---|
-| Canoness | `unit_spm_phoboscptuniq_default` | Commander of the order (Phobos Captain rules). |
-| Confessor | `unit_spm_chaplainuniq_default` | Preacher who drives the faithful on (Chaplain rules). |
-| Living Saint | `unit_spm_chflibruniq_default` | Miracle of the battlefield (Chief Librarian rules). |
-| Palatine | `unit_spm_termcptuniq_default` | Veteran field commander (Terminator Captain rules). |
+| Canoness | `unit_spm_phoboscptuniq_default` | Commander of the order. |
+| Confessor | `unit_spm_chaplainuniq_default` | Preacher who drives the faithful on. |
+| Living Saint | `unit_spm_chflibruniq_default` | Miracle of the battlefield. |
+| Palatine | `unit_spm_termcptuniq_default` | Veteran field commander. |
 
 ## Units
 

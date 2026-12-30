@@ -15,10 +15,10 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 
 | Commander | Rules of | |
 |---|---|---|
-| Grand Master | `unit_spm_termcptuniq_default` | Terminator-armoured lord of the Grey Knights (Terminator Captain rules). |
-| Inquisitor Lord | `unit_spm_phoboscptuniq_default` | Daemonhunter with a retinue (Phobos Captain rules). |
-| Grey Knight Librarian | `unit_spm_chflibruniq_default` | Battle psyker (Chief Librarian rules). |
-| Brother-Captain | `unit_spm_chaplainuniq_default` | Leads the strike force from the front (Chaplain rules). |
+| Grand Master | `unit_spm_termcptuniq_default` | Terminator-armoured lord of the Grey Knights. |
+| Inquisitor Lord | `unit_spm_phoboscptuniq_default` | Daemonhunter with a retinue. |
+| Grey Knight Librarian | `unit_spm_chflibruniq_default` | Battle psyker. |
+| Brother-Captain | `unit_spm_chaplainuniq_default` | Leads the strike force from the front. |
 
 ## Units
 

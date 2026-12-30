@@ -3,7 +3,7 @@
 # Imperial Guard for Dawn of War IV
 
 A faction pack for [DoW4 Factions](https://github.com/narfman0/dow4-factions): **Imperial Guard** as its own entry in the
-skirmish lobby, built on the Adeptus Mechanicus rules. Single-player skirmish only.
+skirmish lobby, built on the Adeptus Mechanicus rules. Skirmish; online play is experimental, read [the warnings](https://github.com/narfman0/dow4-factions#multiplayer-experimental-read-this-first) first.
 
 The game ships Cadians, Scout Sentinels and the Rogal Dorn for its campaign, with models, weapons, animations and voices, but no
 Guard faction to play. This pack puts them into one. What the game does not have comes from Ultimate Apocalypse.
@@ -19,8 +19,8 @@ easy matches with allies and lost two even ones, in which stock Mechanicus lost 
 
 | Commander | Rules of | |
 |---|---|---|
-| Lord General | `unit_adm_skimarshaluniq_default` | Commander of the regiment, with a plasma gunner bodyguard (Skitarii Marshal rules). |
-| Primaris Psyker | `unit_adm_tchnoarchuniq_default` | Sanctioned battle psyker who throws lightning (Technoarcheologist rules). |
+| Lord General | `unit_adm_skimarshaluniq_default` | Commander of the regiment, with a plasma gunner bodyguard. |
+| Primaris Psyker | `unit_adm_tchnoarchuniq_default` | Sanctioned battle psyker who throws lightning. |
 
 ## Units
 
