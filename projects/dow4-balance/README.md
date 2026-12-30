@@ -16,7 +16,7 @@ against each other, measured, and the tools that measure it.
 | Tyranids | **+8** | +9 | +7 | +16 (±9) | +17 | 40 |
 | Death Guard | **+8** | +11 | +4 | +6 (±9) | +6 | 39 |
 | World Eaters | **+6** | +9 | +3 | +14 (±8) | +15 | 40 |
-| Chaos Space Marines | **+6** | +7 | +4 | +10 (±8) | +12 | 41 |
+| Chaos Space Marines (30 December) | **+4** | +5 | +4 | +10 (±8), old numbers | +12 | 41 |
 | Emperor's Children | **+5** | +7 | +4 | +4 (±8) | +2 | 44 |
 | Eldar | **+5** | +5 | +5 | +9 (±8) | +7 | 45 |
 | Adeptus Custodes | **+4** | +5 | +4 | +5 (±6) | +5 | 96 |
@@ -79,8 +79,9 @@ Fighting in the real game needs the arena mode of dow4-factions (`[Test] Arena=t
     python3 sim/battle.py units                      # what the simulator made of every unit
 
 **To balance a pack:** clone its repository next to this one, change numbers in its `pack/units.json`, run `battle.py pack <id>`. The game is
-not needed. `$DOW4_PACKS` names another folder of packs. All combat keys of `units.json` count; a pack that uses keys the
-simulator does not know is left out with a message.
+not needed. `$DOW4_PACKS` names another folder of packs. All combat keys of `units.json` count, `stealth`, `style` and `silent`
+included; a pack that uses keys the simulator does not know is left out with a message. Not in the fights: squad leaders bought later (`leaders`)
+and units an ability calls (`calls`).
 
 
 Needs Linux, gcc with OpenMP, Python 3 with numpy, and the unit numbers.
@@ -110,5 +111,8 @@ Both hold for one version of the game and need making again only after a patch.
 ## What is not here
 
 The game's files, code and unit tables. Nothing here is made or endorsed by the game's makers.
+
+A pack's own abilities (`units.json` `"abilities"`) count as far as they work unasked: members that come back, and areas that
+strengthen their own side (damage dealt and damage taken only). Abilities somebody has to use are left out, like the stock ones.
 
 Not measured: commanders, abilities used by hand, upgrades, economy, map control, retreating and reinforcing.

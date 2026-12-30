@@ -32,9 +32,15 @@ From 0.4.6 on (older versions play no packs online), packs can be picked in **pr
    online match out of sync, even one between stock factions. The plugin warns you when it sees this.
 2. **Every player needs this plugin and the same version of each pack that is played.** Extra packs that nobody plays do no harm.
 3. **The host sets the lobby to Private.** New lobbies are public; the packs appear in the faction list after the switch.
-4. **Compare the codes.** In the lobby every pack has a code behind its name, like `Eldar [4F2A]`. It must be the same on every player's
-   screen. If it is not, somebody has another version of the plugin or the pack, or changed a setting under `[Test]`.
+4. **Watch for the warning.** The players' plugins compare their versions through the lobby, and a message says who has something else, for
+   example "Alex has another version of Death Guard". Do not start then. Whether the game's server passes this on is not tested yet, so also
+   compare the code behind each faction's name, like `Eldar [4F2A]`: it must be the same on every player's screen.
 5. **Do not start when a player's faction shows no proper name.** One of you does not have that pack.
+
+For the comparison the plugin sends one line to the lobby, only in private lobbies and only once somebody has picked a pack: the plugin's version, the
+packs picked or played earlier, and check codes. No names, no folders, nothing about the PC. `Check = block` under `[Multiplayer]` makes a match with
+differences impossible to start instead of only warning. If a part of the plugin fails during an online match, the match ends with a message that names it.
+(All of this comes after version 0.5.0.)
 
 To keep packs out of online lobbies altogether: `Packs = false` under `[Multiplayer]` in `BepInEx/config/narfman0.dow4.factions.cfg`.
 What was tested and what was not: [docs/multiplayer.md](docs/multiplayer.md).
@@ -83,7 +89,7 @@ real game to check it. Unit numbers of 29 December 2026.
 | Tyranids | **+8** | +9 | +7 | +16 (±9) |
 | Death Guard | **+8** | +11 | +4 | +6 (±9) |
 | World Eaters | **+6** | +9 | +3 | +14 (±8) |
-| Chaos Space Marines | **+6** | +7 | +4 | +10 (±8) |
+| Chaos Space Marines (30 December) | **+4** | +5 | +4 | +10 (±8), before the abilities |
 | Emperor's Children | **+5** | +7 | +4 | +4 (±8) |
 | Eldar | **+5** | +5 | +5 | +9 (±8) |
 | Adeptus Custodes | **+4** | +5 | +4 | +5 (±6) |
@@ -115,9 +121,9 @@ A pack is a folder `BepInEx/plugins/DoW4Factions/packs/<id>/`:
 | file | what it holds |
 |---|---|
 | `pack.json` | `id` (2-8 letters, used in identifiers), `name`, `value` (optional: the lobby faction value the pack would like, 10-30; it gets that one when no other pack or mod has it, else the highest free one, see "Lobby faction values"), `donor` (`SpaceMarine`, `Ork`, `Necron`, `AdeptusMechanicus`), `heroes` (own id, donor commander, name, blurb, card; the first is the lobby's default; `"primarch": true` takes one off the lobby's list, a person's slot can then buy him in the match beside its commander, computer players do not get him), optional `subfaction`, optional `hud` (donor HUD sprite name parts, the hue band to replace and the hue it becomes; `minSat` and `wash` for donor HUDs that are grey, see below), optional `hideEffects` / `keepEffects` (donor status effects, see below), optional `resource` (the pack's own name and income rule for the donor's faction resource, see "A resource of its own" below) |
-| `units.json` | own units: `id`, `donor` unit, multipliers `squad`, `hp`, `speed`, `damage`, `cost`, `time` and combat keys `armor`, `invuln`, `ap`, `melee`, `tag`, `concealed`, `aoc`, `population`, `upkeep`, `limit`, `transport`, `boards` (see "Unit numbers" below); `stats`: the same keys for every donor unit whose id starts with a prefix (longest prefix wins, a `units` entry wins over both); `buildings` multipliers |
+| `units.json` | own units: `id`, `donor` unit, multipliers `squad`, `hp`, `speed`, `damage`, `cost`, `time`, `spacing` and combat keys `armor`, `invuln`, `ap`, `melee`, `tag`, `concealed`, `aoc`, `population`, `upkeep`, `limit`, `transport`, `boards` (see "Unit numbers" below); `stats`: the same keys for every donor unit whose id starts with a prefix (longest prefix wins, a `units` entry wins over both); `buildings` multipliers |
 | `names.json` | `names`: text key -> text; `prefixes`: id prefix -> name for every `_name` key starting with it; `words`: replacements applied to donor texts the pack has no text for (whole words; a plural s is carried over; the `resource` name of `pack.json` stands in for the donor's resource by itself); `weapons`: donor weapon -> name, read by `tools/pack_words.py` only; `keep`: names of the donor that suit the pack as they are, read by `tools/text_check.py` only. See "Texts" below |
-| `mapping.json` | which model (`models/*.tyrm`, own skeleton and clips) is drawn over which donor unit or building, and which clip plays when; a key whose model is not built gives way to the next longest key that fits, and only when none is built does the unit keep its donor look. Wrecks (`..._wreck`) are only dressed by a key that names them whole. A key may give `"none"` instead of a model: that puppet is hidden and nothing is drawn in its place (`"tau_commander_escort*": "none"`: the two escort models of a commander cloned from a vehicle-with-escort unit, whose puppets are called `md_<unit id without unit_>_escort`). Keys are tried against a clone's own puppet name first, then against the donor model it was cloned from. Per model: clip lists `idle`, `move`, `melee`, `fire`, `die`; `yaw`, `lift`, `moveSpeed`; `aim`: the guns that follow the target (see "Attacks and guns" below); size: by default the model is drawn as tall as the donor unit or building it stands on (measured in the game), `fit` multiplies that (default 1.0), and `height` (metres) sets the size outright instead |
+| `mapping.json` | which model (`models/*.tyrm`, own skeleton and clips) is drawn over which donor unit or building, and which clip plays when; a key whose model is not built gives way to the next longest key that fits, and only when none is built does the unit keep its donor look. Wrecks (`..._wreck`) are only dressed by a key that names them whole. A key may give `"none"` instead of a model: that puppet is hidden and nothing is drawn in its place (made-up example: `"xyz_leader_escort*": "none"` hides the models that walk beside a commander `unit_xyz_leader` cloned from a vehicle-with-escort unit; their puppets are called `md_<unit id without unit_>_escort`; no pack does this now). Keys are tried against a clone's own puppet name first, then against the donor model it was cloned from. Per model: clip lists `idle`, `move`, `melee`, `fire`, `die`; `yaw`, `lift`, `moveSpeed`; `aim`: the guns that follow the target (see "Attacks and guns" below); size: by default the model is drawn as tall as the donor unit or building it stands on (measured in the game), `fit` multiplies that (default 1.0), and `height` (metres) sets the size outright instead |
 | `voices.json` | which voice set (a folder of `audio/speech/`) answers for which units |
 | `icons.json`, `icons/` | the pack's own pictures for upgrades, research and stratagems (see "Icons" below) |
 | `sources.json` | for the art tools only: which of your source files each model is built from |
@@ -234,9 +240,10 @@ included. `tools/pack_check.py <pack repo>` reports values the plugin would refu
 | `squad` | multiplier | member count of each model line that has more than one member |
 | `hp` | multiplier | `ModelSimulationData` / `VehicleSimulationData._maxHealth` and `OVERRIDE_KEY_Health` |
 | `speed` | multiplier | run, charge and combat speed of models, motion speed of vehicles |
-| `damage` | multiplier | everything the twin's weapons deal: `WeaponSharedData.Damage` (`OVERRIDE_KEY_Damage`), `AreaBlastDamage` (`OVERRIDE_KEY_BlastDamage`), `DamagePerSec` (and `DamageDecreasePerSec`, so the fall-off lasts as long), the weapon's projectile (`ProjectileSimulationData` impact and blast damage, `OVERRIDE_KEY_ImpactDamage` / `_BlastDamage`) and through it the projectile's explosion (the game builds that from the projectile's own numbers, see below), adaptive projectile sets and the attached combi (alternate fire) weapon |
+| `damage` | multiplier | everything the twin's weapons deal: `WeaponSharedData.Damage` (`OVERRIDE_KEY_Damage`), `AreaBlastDamage` (`OVERRIDE_KEY_BlastDamage`), `DamagePerSec` (and `DamageDecreasePerSec`, so the fall-off lasts as long), the weapon's projectile (`ProjectileSimulationData` impact and blast damage, `OVERRIDE_KEY_ImpactDamage` / `_BlastDamage`) and through it the projectile's explosion (the game builds that from the projectile's own numbers, see below), adaptive projectile sets and the attached combi (alternate fire) weapon. Not a weapon that only an ability fires (Fragstorm, overcharged plasma): the ability finds it by the game's id, so it stays as it is, and so does a gun it aims with (the Cadian commander's plasma gun: his ordinary shots keep the game's damage too) |
 | `cost` | multiplier | purchase price: every resource of `UnitBuildOptionSimulationData._buildCost` and of `OVERRIDE_KEY_ResourceCost` in the build options of the pack's own buildings that make this unit (and the same fields of `ReserveBuildOptionSimulationData`), rounded to whole numbers like the game's; plus requisition upkeep (`UnitSimulationData._requisitionUpkeep`, override dropped as before) |
 | `time` | multiplier | build time: `UnitBuildOptionSimulationData._buildTime` and `OVERRIDE_KEY_Duration` (same in `ReserveBuildOptionSimulationData`), and `UnitRestorationOptionSimulationData.RestorationTime` (bringing a fallen unit back) |
+| `spacing` | multiplier | only for a unit that is a vehicle with models beside it (the Skitarii Marshal; the Tau Commander uses it): how much room he gets. The models appear that many times farther from his middle (the donor's ring is 1.2 m, right for a man and inside a battlesuit; 2.2 makes it 2.7 m), and when the squad stands, his own or one joined with him, a model nearer than 0.76 m times this (1.7 m) is given a place at 0.95 m times this (2.1 m). On the move the squad keeps the donor's spacing (`plugin/Escort.cs`). Test: `tools/escort_test.sh` |
 | `armor` | points added | `UnitSimulationData._armor` and `OVERRIDE_KEY_Armor`, kept within 0-10; -10 to 10 |
 | `invuln` | set, 0-1 | `UnitSimulationData._invulnerabilitySave` and `OVERRIDE_KEY_InvulnerabilitySave` |
 | `ap` | points added | `ArmorPenetration` (`OVERRIDE_KEY_ArmorPenetration`) of every weapon, projectile and explosion of the twin, never below 0; -10 to 10 |
@@ -332,7 +339,7 @@ their models, weapons, animations and voices, and no file of its own (`plugin/Na
 |---|---|
 | `use` | donor model or vehicle id -> `{ "model": <stock id>, ...stats }`. A scaled copy of that stock model takes the donor's place in every unit and in every upgrade that swaps a model |
 | `useUpgrades` | donor upgrade id -> stock upgrade id that stands in for it (keeps the donor's slot and price rule) |
-| `icons` | donor upgrade id -> stock upgrade whose icons it shows |
+| `icons` | donor upgrade id -> stock upgrade whose icons it shows, or a picture of the game by its key (`UpgradeIconsAtlas$$Icon_upg_imp_sentinel_multilaser`) |
 | `looks` | donor unit id prefix -> stock unit whose card, icon, voice name and `Attach_*` tags it takes |
 | `drop` | donor unit id prefix, or an extra unit's id -> upgrade ids it does not offer; `"*"` = all |
 | `extra` | new unit id -> `{ "donor": <any stock unit>, "card": ..., "cardFrom": ..., ...stats }`: a unit beyond the donor's roster. Its picture: `card` = a pack model's, `cardFrom` = a stock unit's (the game's own Cadian commander has none and shows a white box) |
@@ -447,7 +454,10 @@ A GLB material's normal, metallic-roughness and occlusion pictures are used too 
 ### Feet that keep up
 
 `moveSpeed` in `mapping.json` is the ground speed (m/s, at the model's size in the game) at which the `move` clip's feet do
-not slide; the clip is played faster or slower to match the unit, up to `maxRate` times (2.2 when not given). `run` names
+not slide; the clip is played faster or slower to match the unit, from 0.45 up to `maxRate` times (2.2 when not given). Give it for
+every model with a `move` clip: without it 3 m/s is taken, and as most run clips are made for 4 to 12, the legs race.
+`tools/leg_speed.py <pack repo>` measures it from the built models (`--override` for your own ones), `tools/pack_check.py` (2f) names the
+models that lack it; a model that floats gets its unit's run speed. More: [docs/leg-speed.md](docs/leg-speed.md). `run` names
 clips for a fast unit and `runSpeed` their ground speed. A clip loops when its name contains idle, move, run or walk. When no
 clip can keep up, lower the unit's `speed` in `units.json`.
 
@@ -468,7 +478,8 @@ Upgrades, research, stratagems and abilities show the donor's picture until `ico
 thing; a picture (`Icon_upg_ork_moremodels1`) changes everything that shares it, neutral points included. Abilities go by id, the pack's
 own ones too (`abi_tyr_leaping_assault`), and the upgrade that brings one gets the same picture under its own id. `"keep"` lists donor
 pictures that stay on purpose, with the reason. Size: 200 x 200, or 400 x 200 where the donor's name ends in `_wide`.
-Buildings show their card.
+Buildings show their card. One without a model of its own, such as a cover wall that stays the donor's, takes a picture for the build menu by
+its construction option's id (`con_ork_cover_s1`; style `card` of `draw_icons.py` gives it the ground of the cards).
 
 - `tools/icon_check.py <icons.json> <pack repo>... [--list] [--census <imagekeys.tsv>]` lists what is still the donor's, without the
   game; `--census` compares that with what a match really showed (a run with `Census=true`). Its first
@@ -685,7 +696,8 @@ per model and names the ones it did not find.
 `tools/pack_check.py <pack repo>` checks a pack's tables without any art: donor units and buildings that no
 mapping key matches, keys that match nothing, commander pictures, voice sets and name prefixes that point nowhere.
 It reads a donor dump (`DumpFaction=<donor>`) and a twin list (`Census=true`) from an earlier test run when there
-is one. `tools/selftest.py` runs the art tools' own checks on made-up files.
+is one. Section 9 names the units whose buttons need more than the five places of the unit panel's WARGEAR row; the plugin
+draws such a row smaller ([docs/unit-panel.md](docs/unit-panel.md)). `tools/selftest.py` runs the art tools' own checks on made-up files.
 
 The skirmish AI of a pack slot plans in the pack's own ids: at battle start the plugin copies the donor's build
 order (the seven phases, the army compositions they name) with every id swapped for the pack's, rewrites the base

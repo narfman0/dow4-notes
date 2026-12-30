@@ -80,10 +80,17 @@ table behaves as before.
   called `upg_<pack>_<ability>` and needs its name and description.
 - Numbers: `cooldown`, `duration`, `radius`, `range`, `amount`, `period`, `charges`, `damage` (a multiplier; also on the
   hit a charge or bite deals by itself), `buff` (the stat
-  changes by name, 0 takes one out), `with` (a stat change copied from another stock buff), `stack`, `without` (an action left
+  changes by name, 0 takes one out), `with` (a stat change copied from another stock buff), `stack`, `fallen`, `without` (an action left
   out, such as an effect), `auto` (when the computer player uses it), `icon`.
+- `fallen: true` is for healing given to a squad (new 2026-12-30). Many stock healing abilities stop at what the members still standing can hold; "at 30 %
+  health" means one of three stands, so the Possessed got 6 health instead of 500. With it the health goes on rising; the fallen do not get up. [checked,
+  `csmpass-heal1` and `heal3`] An `amount` counts per simulation tick, 16 a second, when the period is 0.1 s.
 - `calls` names the unit an ability brings to the field instead of its own: a donor unit's id or one of the pack's. The game's ability for it
   is `abi_nec_skorpekhlduniq_spawn_skorpekh` (free, cooldown 120 s, the squad appears 10 m in front, the computer player uses it).
+- An ability that fires a weapon (`TriggerWeapon` in section 5) finds it by the game's id among the unit's weapons. Since 2026-12-30 such a weapon is
+  not copied when the unit's `damage` or `ap` is scaled, so the button works on a scaled unit too; the shot deals the game's damage.
+- An extra unit of the pack shares its donor's id. To leave it out of a `give`, name the pack's own id there (`unit_gua_ironstrider`: the Scout Sentinel,
+  not the Chimera). `drop` with `*` leaves the slot of an ability the pack gives itself.
 - Texts go into `names.json`: `tooltip_abi_<pack>_<ability>_title` and `_content`. When an upgrade brings the ability, its
   `upg_<pack>_..._name` and `_description` too.
 
@@ -91,10 +98,11 @@ What was learned from the game:
 
 - **An ability alone has no button.** Given as a plain entry on the unit it works and the computer player uses it, but the
   unit panel only draws abilities that sit in an upgrade slot (seen in run `abi-01`). So `give` adds a slot that comes
-  filled, as the Gorkanaut has for its charge. A unit without upgrade slots gets the plain entry, and the log says "no button".
+  filled, as the Gorkanaut has for its charge (more than five places: [unit-panel.md](unit-panel.md)). A unit without upgrade slots gets the plain entry, and the log says "no button".
 - **The computer player needs a fitting `AutoAbilityInfo`.** It holds the distance at which it looks for a target. `melee_damage`
   on an ability used on oneself (reach 0) is never triggered; `aoe_debuff` looks only at 70 % of the ability's radius, too
-  near for a unit that shoots from far away. `gorkanaut_selfDmgBuff` (an enemy within 52 m, in combat) suits both cases.
+  near for a unit that shoots from far away. `melee_damage` looks at half the reach and only while held in melee: at 6 m of reach it was
+  never used. `ranged_damage_model_count_prio` looks at the whole reach and cured four abilities. `gorkanaut_selfDmgBuff` (an enemy within 52 m, in combat) suits both cases.
 - **The computer player buys by list.** Each phase of its plan has required and optional unit upgrades, by id. Commanders' equipment is
   only on the optional list, which it starts on with a full army and its required upgrades bought. That list never held a pack's ids;
   now it does, for packs with this table (`plugin/Ai.cs`, `OptionalUpgrades`).
@@ -164,6 +172,11 @@ Not proven:
 - **The strength of the buffs in a fight.** The numbers were set and read back, only the damage abilities were measured.
 - Balance of the abilities somebody has to use: only play can tell.
 
+**Later packs.** Tested: Dark Eldar, [passes/dke.md](passes/dke.md), and Chaos Daemons (8 new, 6 swapped, 2 changed, [passes/dae.md](passes/dae.md)).
+Built on 2026-12-30 and not tested yet: Tau (8 new, 2 swapped, [tau](passes/tau.md)), Imperial Guard (9 new, 7 swapped, [gua](passes/gua.md)). The Daemons are the first to use
+Creeping Rot (`abi_nec_skorpekhlduniq_auradot_burst`) and Blind Rage (`..._madness`; `duration` sets only the time without control, the damage keeps
+its 30 s).
+
 ## 4. The next pack
 
 Tyranids need nothing more here; their ability pictures are done too ([icons-plan.md](icons-plan.md), [passes/tyr.md](passes/tyr.md)).
@@ -172,7 +185,8 @@ Tyranids need nothing more here; their ability pictures are done too ([icons-pla
 2. Fill the table with keep, change, swap, new or remove. Prefer stock abilities with the right effect; check "Needs" in section 5.
 3. Show the owner the table before building.
 4. Build `units.json` and `names.json`, run `tools/pack_check.py`, then ONE `tools/ability_match.sh` with every changed unit. Look at
-   the log for an ability nobody used and at the pictures for effects that carry the wrong faction's look.
+   the log for an ability nobody used and at the pictures for effects that carry the wrong faction's look. Equipment a commander must buy
+   first: `PlayerOrders="700 grant 9000 5000|730 upgrade <unit>#1 <upgrade>"` buys it for the computer player too, who then uses it.
 5. An upgrade that two squads share and that should bring them different abilities needs `by` (section 2). Leader upgrades can only be
    bought from the first veterancy level on: a test raises it with the order `veteran <unit>`.
 6. Read the units' short descriptions again: one that names an ability the unit lost is wrong (the Hive Tyrant's "Can teleport to

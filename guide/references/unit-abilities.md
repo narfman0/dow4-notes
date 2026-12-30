@@ -7,14 +7,27 @@ is merged; order per pack: table (now / fits / proposal) -> his yes -> build -> 
 
 - An ability given as a bare `AbilityLinkData` works and the computer player uses it, but the unit panel shows NO button. A button needs an
   upgrade slot that comes filled with an upgrade assigning the ability (`give` does this). So check the panel (`SelectShots=`), not only the log.
-- The unit panel draws FIVE places in that row. A sixth has no button (the ability runs all the same) or lies over a stance button. Count the places a unit can
-  reach with every upgrade bought before giving it another ability, and look at the panel in that state.
+- The game's panel row has FIVE places (a leader's `Loadout` slot takes two). `plugin/PanelRow.cs` lifts that to ten buttons and draws a wider row smaller, so six
+  or seven places are fine. `tools/pack_check.py` section 9 names such units; picture test: `tools/panel_test.sh` (`HUD=sm` = Space Marine panel); how the row is filled: `docs/unit-panel.md`.
+  Any change to a panel's layout: photograph it with the wargear menu open too, with a commander alone and in a squad (the row grows upwards then). Unity layout groups:
+  scaled children need `childScaleWidth` only; `childScaleHeight` with force-expand sinks every child that is lower than the row.
+  Every commander has five already, so any `give` or `stealth` on one makes six. When testing with scripted upgrades, grant the faction's resource too
+  (`grant req power own`): without it the upgrade is refused and the state you wanted to photograph never happens.
 - Ability pictures: one shared set of flat signs (`abi_leap`, `abi_charge`, `abi_rally` ...) on a dark disc, rim in the pack's colour, for all packs, drawn by
-  `tools/icons/draw_icons.py`; own sculpts only for what one faction has. Use an existing sign before adding one; `tools/icon_check.py` counts open ones.
+  `tools/icons/draw_icons.py`; own sculpts only for what one faction has (`tools/icons/subjects_<pack>.py`, functions `<pack>_...`). Use an existing sign before adding one; `tools/icon_check.py` counts open ones.
 - An upgrade the slot's whitelist does not name is not registered: own upgrades must be added there too (`Whitelists.One`).
 - The computer player uses an ability only when its `AutoAbilityInfo` finds a target at the distance it looks: `melee_damage` on an ability
   with reach 0 never fires, nor on a unit whose data says `CanBeMeleeBound: false` (the Ork walker `unit_ork_deffdread`), because it waits until the unit
   is held in melee: give those another `auto`, such as `ranged_damage_model_count_prio`; `aoe_debuff` looks at 70 % of the radius. `gorkanaut_selfDmgBuff` (52 m, in combat) suits self buffs.
+  `melee_damage` looks at HALF the reach: a commander's 6-8 m ability (squig bite, stun) is never used either. Same cure; a unit that shoots needs 12 m of reach too.
+- A button's title that ignores the pack's name comes from a shared text entry (`ToolTipLocaKeyNameOverride`); `Names.OwnTooltip` clears it when the pack has a name.
+  `text_check.py` and `lockeys.tsv` say the right name all the same: only the tooltip shows it. Read it with `tips <name> ActiveAbility` in `PlayerOrders`;
+  without that last word the tour reads all ~56 tooltips and eats the run. It also reads hidden buttons left from units selected before ("Pounce" on a tank): go by
+  the picture `order_<name>.png` for what a unit really has. `tips strat Stratagem` finds nothing; stratagem names stand in `lockeys.tsv`.
+- Proving a landing or area hit: film it with target `enemy` and foes that shoot (they stand still); squads that charge have left the spot. Proving a phase
+  without control: `track`, then `wait 48` + `move`, `wait 176` + `move` after the ability. Space such orders with `wait`, not with ticks: once one is late, the rest follow at once.
+- New models that wait for his yes: put them in a trial copy of the pack (pack/ copied and patched, `out/` as links) and let the film run play that copy, so no extra match is needed.
+- Commander equipment in a computer player's match: leave `HumanPlayer` out and buy by `PlayerOrders` (`700 grant 9000 5000|730 upgrade <unit>#1 <upgrade>`); it then uses it by itself.
 - Taking an ability off a unit does not reach one that an upgrade brings (the Orks' leader upgrade brings the grenade and two squads share it).
   Cure: rule key `by` (the `give` units get a copy of the shared upgrade with another ability).
 - `[StartUpgradeAction] Conditions failed for upg_...` in `Player.log`: the slot option has a condition, for leader upgrades veterancy level 1,
@@ -62,5 +75,19 @@ is merged; order per pack: table (now / fits / proposal) -> his yes -> build -> 
   `attach_buff`) then does nothing for it. Repair works only on units whose data says `Repairable` (walkers, tanks, buildings; not Outriders).
 - Votann has no UA source: spare weapons are parts of the print kits on srv (`Media/Art/Warhammer 40000/Votann/*/Unsupported`); look at a part before promising it.
 - Which weapons a UA kit still holds: `tools/whm_info.py` (meshes and `fire*`/`vis_*` clips); often a "missing" weapon variant is only hidden.
+- A unit with `damage`/`ap` in `stats` AND an ability that fires a weapon (`TriggerWeaponAbilityData`: Seeker Missile, Fragstorm, Overcharge): the plugin
+  must not copy that weapon, or the button does nothing (`Units.AbilityGuns`). Check such kept abilities too, not only the new ones. A gun the ability's weapon AIMS with stays unscaled as well: `damage` then does
+  nothing for that unit's ordinary shots (Cadian commander's plasma gun). The log says `an ability names it, not copied`.
+- Before a pass's test scripts are run, look at their `DRY=1` output: `LobbySlots`, `SpawnSlot` and the human's slot 1 must name the same slot (`boxmatch.sh` puts a
+  Mechanicus pack on slot 2 when `SLOT` is left out), and the checkout they `cd` into must hold the plugin that is to be tested.
+- Film and order tests of a Mechanicus pack: slot 1 of `HiveCity_Manufactorum_Custom_AdmTest_6P` (`SLOT=1`, `EXTRA` with that scenario). A pass's matches as
+  one script with `DRY=1`: `dow4-factions/tools/pass_test_tau.sh` (film, panels, ai, final), copy it for the next pack and check its ids against `twins_<pack>.tsv`.
+- An ability that starts is not yet one that works: read its effect off a number. A healing ability copied from a single figure logged its use and gave a squad
+  6 health instead of 500 (`LimitAidToModelsHealth`; key `"fallen": true` lifts it, and `amount` counts 16 times a second). Measure with `PlayerOrders`
+  `hurt <unit> 0.25` plus a `shot` of the panel every 40 ticks (`dow4-factions/out/passes/csm/heal.sh`).
+- Click and hotkey tests without a window: `xdotool` reaches the sandbox's own X server through `nsenter` into gamescope's namespaces
+  (`dow4-factions/out/passes/csm/click.sh`); hold a key for 0.2 s, a tap is missed. Only for runs on `ai`.
+- Orders for slot 1 need a map whose slot 1 carries the pack: Space Marine rules `HiveCity_HighStratum_mp_2p_01` with `SLOT=1`.
+- Icon sculpts: a boolean cut needs closed solids (a slab open at the back turns the cut into an extra bar); a ring needs its last face left out, else it is a disc.
 - The simulator counts abilities that work unasked (own-side areas, members coming back), no clicked ones and no commanders. Set prices so that
   the pack returns to the strength it had before the table.

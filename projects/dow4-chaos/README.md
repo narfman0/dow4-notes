@@ -57,6 +57,39 @@ This comes with the first release after plugin 0.4.7. In the downloads up to the
 | Icon Bearer | `unit_spm_chaplainuniq*` |
 | Aspiring Champion | `unit_spm_phoboscptuniq*` |
 
+## Abilities
+
+*On `main`, not in a release yet; it needs a shared plugin newer than 0.4.7.* Every unit has abilities that fit the Traitor Legions, and Chaos buys
+power at a price: some of them make the unit easier to hurt. They are built from abilities of the stock game (all factions) with own numbers, names
+and texts; their effects and sounds are stock. **New** ones are in bold.
+
+| Who | Ability |
+|---|---|
+| Cultists | Shroud of Shadow (unseen from a distance); equipment: Praise the Dark Gods (more Dark Glory) or Fresh Converts (lost members come back) |
+| Chaos Space Marines | Frag Grenades; **Dark Bargain**: +30 % damage and more armour penetration for 8 s, but 15 % more damage taken |
+| Khorne Berzerkers | **Blood Rage**: +25 % damage and 25 % faster for 8 s |
+| Raptors | Jump Pack Assault |
+| Possessed Marines | **Warp-Knit Flesh** (always on): badly hurt, the squad heals |
+| Noise Marines | **Wall of Noise**: enemies within 45 m are slower and deal less damage for 8 s. They are no longer invisible from a distance |
+| Havocs | **Braced Fire**: 35 % faster fire and more armour penetration for 10 s, but much slower on their feet |
+| Chaos Terminators | **Warp Step**: gone, and there again within 45 m |
+| Chaos Bikers | **Run Them Down** (always on): +50 % damage to retreating enemies |
+| Chaos Dreadnought | Frag Launcher or Plasma Cannon: Overcharge; **Fire Frenzy**: 50 % faster attacks for 8 s, but 20 % more damage taken |
+| Defiler | Frag Launcher; **Claw Rush**: a charge of up to 35 m that knocks enemies down |
+| Chaos Predator, Chaos Vindicator | **Smoke Launchers**: 35 % less damage taken for 8 s |
+| Chaos Land Raider | Frag Launcher, Plasma Destroyer Overcharge |
+| Abaddon the Despoiler | Warmaster's Command, Despoiler's Onslaught; **Warmaster's Will** (always on): Chaos units near him deal 10 % more and take 10 % less damage |
+| Chaos Lord | Call to Slaughter; equipment: Dread Presence, Warp Withdrawal, Fire Overwatch with the autocannon |
+| Sorcerer | Doombolt; equipment: Warp Lightning, Chains of Torment, Warp Shield |
+| Icon Bearer | Icon of the Dark Gods (always on); equipment: **Gather the Faithful** (calls a squad of Cultists), Dark Sermon, Litany of Endurance |
+| Aspiring Champion | Killing Shot, Shroud of Shadow; equipment: Blight Charge |
+
+Upgrades, research, stratagems and abilities have pictures of the pack's own; none of the Space Marines' is left.
+
+![Chaos units and commanders with their ability buttons](docs/abilities.jpg)
+
+*From a test match, 2026-12-30.*
+
 ## Buildings
 
 | Chaos Space Marines | Space Marines building it is a twin of |
