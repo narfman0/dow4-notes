@@ -8,6 +8,10 @@ State, faction table, to-do list: `dow4-factions/docs/transports-plan.md`. Read 
 - The stock game has no carrying unit. `Battle.ReserveSystem.AddUnit(..., isUsingSlot: false, deployTypeId: <own mark>)` takes a squad off
   the field with its entity kept, `SpawnReservist` puts it back anywhere. It is off the field only at the END of the tick (`FinalizeTick`), and
   `SpawnReservist` returns silently before that: check the model's `ReadyToDeploy`.
+- The record of a squad let out stays in the reserve until `Plan` of the NEXT tick, with `ReadyToDeploy` already false: anything that reads
+  passengers from the reserve must skip records that are not ready, else a squad just let out counts as aboard again (wounded twice, hull "full").
+- Code that looks only every n-th tick hides faults from runs whose events miss that tick: hit it on purpose. Order verbs `phase r m` and
+  `fell unit r`; `WHAT=tick4 tools/transport_test.sh`. A replay verdict SAME does not show such a fault, both sides have it: read the log lines too.
 - Pass `DeploymentType.Thunderhawk`: the kind the game shows and plays nothing for on the way out.
 - Boarding order = `Game.Move(.., target entity, ..)`, a `MoveCommand` with a target, not `EnterStructureCommand` (buildings only). Tell it from an
   ability that walks its user to the same target (repair!) by `OrderSystem.GetType(active order) == Move`; the behaviour's
