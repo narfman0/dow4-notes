@@ -115,8 +115,8 @@ A pack is a folder `BepInEx/plugins/DoW4Factions/packs/<id>/`:
 | file | what it holds |
 |---|---|
 | `pack.json` | `id` (2-8 letters, used in identifiers), `name`, `value` (optional: the lobby faction value the pack would like, 10-30; it gets that one when no other pack or mod has it, else the highest free one, see "Lobby faction values"), `donor` (`SpaceMarine`, `Ork`, `Necron`, `AdeptusMechanicus`), `heroes` (own id, donor commander, name, blurb, card; the first is the lobby's default; `"primarch": true` takes one off the lobby's list, a person's slot can then buy him in the match beside its commander, computer players do not get him), optional `subfaction`, optional `hud` (donor HUD sprite name parts, the hue band to replace and the hue it becomes; `minSat` and `wash` for donor HUDs that are grey, see below), optional `hideEffects` / `keepEffects` (donor status effects, see below), optional `resource` (the pack's own name and income rule for the donor's faction resource, see "A resource of its own" below) |
-| `units.json` | own units: `id`, `donor` unit, multipliers `squad`, `hp`, `speed`, `damage`, `cost`, `time` and combat keys `armor`, `invuln`, `ap`, `melee`, `tag`, `concealed`, `aoc`, `population`, `upkeep`, `limit`, `transport`, `boards` (see "Unit numbers" below); `stats`: the same keys for every donor unit whose id starts with a prefix (longest prefix wins, a `units` entry wins over both); `buildings` multipliers |
-| `names.json` | `names`: text key -> text; `prefixes`: id prefix -> name for every `_name` key starting with it; `words`: replacements applied to donor texts the pack has no text for (whole words; a plural s is carried over; the `resource` name of `pack.json` stands in for the donor's resource by itself); `weapons`: donor weapon -> name, read by `tools/pack_words.py` only; `keep`: names of the donor that suit the pack as they are, read by `tools/text_check.py` only. See "Texts" below |
+| `units.json` | own units: `id`, `donor` unit, multipliers `squad`, `hp`, `speed`, `damage`, `cost`, `time` and combat keys `armor`, `invuln`, `ap`, `melee`, `tag`, `concealed`, `aoc`, `population`, `upkeep`, `limit` (see "Unit numbers" below); `stats`: the same keys for every donor unit whose id starts with a prefix (longest prefix wins, a `units` entry wins over both); `buildings` multipliers |
+| `names.json` | `names`: text key -> text; `prefixes`: id prefix -> name for every `_name` key starting with it; `words`: replacements applied to donor texts the pack has no text for (whole words; a plural s is carried over; the `resource` name of `pack.json` stands in for the donor's resource by itself); `weapons`: donor weapon -> name, read by `tools/pack_words.py` only. See "Texts" below |
 | `mapping.json` | which model (`models/*.tyrm`, own skeleton and clips) is drawn over which donor unit or building, and which clip plays when; a key whose model is not built gives way to the next longest key that fits, and only when none is built does the unit keep its donor look. Wrecks (`..._wreck`) are only dressed by a key that names them whole. A key may give `"none"` instead of a model: that puppet is hidden and nothing is drawn in its place (`"tau_commander_escort*": "none"`: the two escort models of a commander cloned from a vehicle-with-escort unit, whose puppets are called `md_<unit id without unit_>_escort`). Keys are tried against a clone's own puppet name first, then against the donor model it was cloned from. Per model: clip lists `idle`, `move`, `melee`, `fire`, `die`; `yaw`, `lift`, `moveSpeed`; `aim`: the guns that follow the target (see "Attacks and guns" below); size: by default the model is drawn as tall as the donor unit or building it stands on (measured in the game), `fit` multiplies that (default 1.0), and `height` (metres) sets the size outright instead |
 | `voices.json` | which voice set (a folder of `audio/speech/`) answers for which units |
 | `icons.json`, `icons/` | the pack's own pictures for upgrades, research and stratagems (see "Icons" below) |
@@ -133,9 +133,8 @@ per slot. Nothing of the donor faction changes, so stock and pack players of the
 - The donor's own units keep their names and cards while a stock slot of that faction is in the battle.
 - `tools/pack_words.py <pack repo>` writes the `words` that turn the donor's units, buildings and weapons into the pack's, from
   `prefixes`, `weapons` and `tools/donor_names.json`. A pair you wrote yourself is kept.
-- `tools/text_check.py [<texts.tsv>] <pack repo>... [--list] [--all]` says without the game what the pack's player still reads of the donor. It
-  needs a dump of the game's texts (dow4-mods `tools/textdump.sh`; one beside this checkout is found by itself). A donor name that suits the pack
-  goes on its `keep` list. `tools/package_pack.py` runs the check first and packs nothing while it finds something.
+- `tools/text_check.py <texts.tsv> <pack repo>... [--list] [--all]` says without the game what the pack's player still reads of the donor. It
+  needs a dump of the game's texts (dow4-mods `tools/textdump.sh`).
 - `tools/make_hud.py <pack repo>...` (Ork donor) draws the pack's own seven-letter word for the meter (`"word"` in `pack.json` `hud`) and puts
   its badge over the Ork skulls, from the game's own pictures: the result in `out/hud/<id>/` is not for a repository.
 
@@ -247,8 +246,6 @@ included. `tools/pack_check.py <pack repo>` reports values the plugin would refu
 | `upkeep` | set, per minute | what the unit costs while it lives: requisition, or `[requisition, power]` (`UnitSimulationData._requisitionUpkeep`, `_powerUpkeep` and their overrides). With it `cost` no longer scales the upkeep |
 | `limit` | `1` | one at a time: while one lives or is being built, a second one cannot be bought. Every build option of the unit gets the game's own condition `IsLimitedUnitSpawnable` (the Necron headquarters uses it). Per unit id, so not for a unit whose upgrades turn it into another unit |
 | `aoc` | multiplier, 0 = none | Armour of Contempt: `ModelSimulationData` / `VehicleSimulationData._armourOfContempt` with `OVERRIDE_KEY_ArmourOfContempt`, and `CombatSimulationData.ArmorOfContemptMultiplierPerModelKill`; 0 also clears `GainArmorOfContemptPerKill` |
-| `transport` | `{"squads": N}` | the unit carries N squads of its player: right click on it with infantry selected = they board, a button "Unload" lets them out ([docs/transports-plan.md](docs/transports-plan.md)). Tried on a pack of the AdeptusMechanicus donor only; on the SpaceMarine donor passengers would show in the reserve bar |
-| `boards` | `false` | this unit is never carried: for cavalry and bikes, which can have an infantry tag. Vehicles, walkers and monsters are refused anyway |
 
 Projectiles and combi weapons are assets shared by every unit that fires them, so a twin whose `damage` is not 1 or
 whose `ap` is not 0 gets its own copies (`prj_`, `apj_`, `wpc_<pack>_<unit>_<n>`, weapons `wpn_<pack>_<unit>_<n>` as
@@ -428,11 +425,7 @@ clip can keep up, lower the unit's `speed` in `units.json`.
 
 `cards/<model>.png` is the unit's card. `cards/cut/<model>.png`, the same creature without a background, is shown in the
 panel of the selected unit, where the game would film the donor's own portrait; without it the card is used.
-`cards/lobby/<model>.png` is a commander's head and shoulders for the commander boxes of the lobby, which show only the middle of a
-picture: 57 % of its width and height in the closed box and the collapsed row, 43 % in the opened list. Without it the card is
-used, and a card of the player's own (`cards/override/<model>.png`) wins unless `cards/override/lobby/<model>.png` exists too.
-`tools/pack_cards.sh` makes all three; `HEADS=1 tools/pack_cards.sh <pack repo>` only the lobby pictures. It finds the head by the
-skeleton's head bone; `tools/lobby_heads.json` holds the angle, size and place for the models where that is not enough.
+`tools/pack_cards.sh` makes both.
 
 ### Icons
 
@@ -681,8 +674,6 @@ A voice set from another race's speech folder is written `race/set` in `voices.j
   each value comes from; the per-slot whitelists and what a missing entry means.
 - [docs/game-mechanics.md](docs/game-mechanics.md): combat math, the 31 skirmish override keys, faction mechanics a
   pack can borrow, faction-value checks outside ModKit's list, skirmish AI facts.
-- [docs/vehicle-deaths.md](docs/vehicle-deaths.md): how the game destroys a vehicle, how long each donor vehicle stays after its
-  death, which pack models stand on them.
 - [docs/dow-study.md](docs/dow-study.md): what we took from DoW-study, where it went, what is tested, what was not
   taken and why.
 
