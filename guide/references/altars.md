@@ -2,8 +2,18 @@
 
 # A building of the pack's own that takes squads (avatars step 4)
 
-Code `plugin/Altars.cs`, key `"altars"` in `units.json` (README table), test `tools/altar_test.sh` with `WHAT=all|near|bell|save|load|enemy`, test pack
-`tools/avatar_pack.py --belfry`. Result and what is unproven: `docs/avatars-plan.md` "Result of step 4".
+Code `plugin/Altars.cs`, key `"altars"` in `units.json`, test `tools/altar_test.sh` with `WHAT=all|near|bell|save|load|both|enemy`. The Death Guard pack has the first one
+(Rotting Belfry, The Last Toll), numbers included; `tools/avatar_pack.py` only copies a pack for the tests. Result and what is unproven: `docs/avatars-plan.md` "Result of step 4" and "step 7".
+
+**The next avatar (own model, own building), in this order:** recipes in `art/leaders/<name>`; `tools/avatar_art.py <pack repo> <avatar> <building>`; looks in `mapping.json` (`stages`, `cast`,
+`quiet`; `plugin/Stages.cs`), `sources.json`, `voices.json`; then `altars`, `extra`, `drop` with `loadout`, abilities (`take` the donor's button and `abi_com_retreat`), names, and a picture in
+`icons.json` for each new ability, else the donor's shows; owner's yes; `WHAT=both` once (a person and a computer player in one match, a site destroyed half built, narrow passages).
+
+- Unit panel: a description line longer than about 22 characters runs into the figure's picture; a building's text has room for about 120 characters, the rest needs scrolling.
+- `tools/pack_cards.sh <repo> <model>` writes EVERY card again from the portraits it finds and spoils cards made another way (Mortarion's). Keep a copy of `out/cards`, compare afterwards;
+  the asset server's `_files/<race>/cards` has the last published ones. `avatar_art.py` puts the others back itself.
+- A creature's way is decided by the donor's circle (Dreadnought 3.2 m), not by its model. Skirmish maps have no passage under 14 m but for one dead end (reckoned from `ConvexPolygons`).
+- Look at a building destroyed during construction too: it has its own path (`Stages.NeverStood`); the donor's fire balls showed only there. Half the price comes back.
 
 - A pack CAN have a building its donor lacks: copy a donor `StructureData` and its `ConstructionOptionData` a second time under a new id, run the normal
   rewrite, then turn the first twin's id into the new one inside the copies. The build menu, plots and delivery then work by themselves. Unknown

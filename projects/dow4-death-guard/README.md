@@ -34,6 +34,25 @@ do not get him.
 This is so since 0.6.0. In 0.5.0 he cost 700 requisition and 60 power, could be bought from the start, and computer players did not
 get him.
 
+### The Rotting Belfry and The Last Toll
+
+Not in 0.6.0; needs a shared plugin newer than that. The Last Toll is the Death Guard's avatar: a hollow giant inside a cracked bronze bell, 12 m high, the biggest thing on the
+field. No building sells him. You pay for him in squads:
+
+1. Own an **upgraded Daemon Pit** and build the **Rotting Belfry**: 800 requisition, 120 power, 60 seconds. Everybody sees it, from the first moment, and gets a message.
+2. Select infantry and right-click on the belfry. The squads go in and are gone for good; each fills it by its price, less for men already lost. It is full at 1500.
+   Commanders, Mortarion, vehicles and Blight Drones stay outside.
+3. The bell tolls for 30 seconds, then he comes and the belfry is used up. If it is destroyed before that, everything you gave is lost.
+
+One belfry at a time, and none while he lives. He takes 40 population, and 150 requisition and 6 power a minute. His blows hit whole groups and hurt buildings even more; **Creeping Rot** (always on) and
+**Death Knell** (enemies within 40 m are 30 % slower and deal 20 % less damage for 10 seconds). He is slow, cannot retreat or be revived, and where he falls the ground is
+blighted for 30 seconds, for your troops too. He beats a mixed army of his price; anti-tank troops of his price are about even with him. Computer players build the
+belfry and use him on Hard and Very Hard.
+
+![The Rotting Belfry and The Last Toll in a match](docs/last-toll.jpg)
+
+Model, animations and sounds are this project's own. He keeps his own colours in every scheme of the Army Painter.
+
 ## Units
 
 | Death Guard | Space Marines unit it is a twin of |
@@ -54,6 +73,7 @@ get him.
 | Chaos Vindicator | `unit_spm_gladiator_valiant*` |
 | Chaos Land Raider (carries two squads) | `unit_spm_repulsorexec*` |
 | Chaos Rhino (carries two squads) | extra unit, on sale in the first vehicle building |
+| The Last Toll (not in 0.6.0) | extra unit, comes out of the Rotting Belfry |
 | Mortarion | `unit_spm_primarch*` |
 | Lord of Contagion | `unit_spm_termcptuniq*` |
 | Malignant Plaguecaster | `unit_spm_chflibruniq*` |
@@ -99,6 +119,7 @@ effects and sounds are stock. **New** ones are in bold.
 | Chaos Predator, Chaos Vindicator | **Smoke Launchers**: 35 % less damage taken for 8 s |
 | Chaos Land Raider | Frag Launcher, Plasma Destroyer Overcharge |
 | Mortarion | Daemonic Roar (+75 % damage, 80 % less damage taken near him for 15 s), Daemonic Charge; **Death Lord's Endurance** (always on): Death Guard near him take 20 % less damage |
+| The Last Toll (not in 0.6.0) | **Creeping Rot** (always on); **Death Knell**: enemies within 40 m are 30 % slower and deal 20 % less damage for 10 s |
 | Lord of Contagion | Call to Slaughter; equipment: Choking Miasma, Warp Withdrawal, Fire Overwatch |
 | Malignant Plaguecaster | Doombolt; equipment: Warp Lightning, Plague Wind, Warp Shield |
 | Herald of Nurgle | Nurgle's Blessing (always on); equipment: **Raise the Dead** (calls a squad of Poxwalkers), Dark Sermon, Litany of Endurance |
@@ -114,6 +135,7 @@ Upgrades, research, stratagems and abilities have pictures of the pack's own; no
 | Chaos Temple | `bdg_spm_production1*` |
 | Machine Pit | `bdg_spm_production2*` |
 | Daemon Pit | `bdg_spm_production3*` |
+| Rotting Belfry (not in 0.6.0) | extra building, on the rules of `bdg_spm_production3_s1` |
 | Sacrificial Circle | `bdg_spm_researchcenter*` |
 | Warp Gate | `bdg_spm_redeployment*` |
 | Dreadclaw | `bdg_spm_droppod*` |
@@ -131,7 +153,7 @@ Upgrades, research, stratagems and abilities have pictures of the pack's own; no
    several factions go over each other; unpack the one with the highest version last, because each brings its own plugin.
 3. Pick **Death Guard** in the skirmish lobby's faction list.
 
-The download brings the faction's models, unit pictures and voices. They are converted from Ultimate Apocalypse, the mods it
+The download brings the faction's models, unit pictures and voices. All but The Last Toll and the Rotting Belfry are converted from Ultimate Apocalypse, the mods it
 carries and Dawn of War: Soulstorm, and are not ours: see
 [dow4-factions, Credits](https://github.com/narfman0/dow4-factions/blob/main/CREDITS.md).
 
