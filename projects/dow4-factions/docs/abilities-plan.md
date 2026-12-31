@@ -85,6 +85,8 @@ table behaves as before.
 - `fallen: true` is for healing given to a squad (new 2026-12-30). Many stock healing abilities stop at what the members still standing can hold; "at 30 %
   health" means one of three stands, so the Possessed got 6 health instead of 500. With it the health goes on rising; the fallen do not get up. [checked,
   `csmpass-heal1` and `heal3`] An `amount` counts per simulation tick, 16 a second, when the period is 0.1 s.
+- `smoke: true` shows smoke round the unit for the ability's `duration` (new 2026-12-30, `plugin/Smoke.cs`): section 3, "Smoke". Only for a tank or walker; an
+  older plugin leaves out an ability with a key it does not know, so pack and plugin have to be put in together.
 - `calls` names the unit an ability brings to the field instead of its own: a donor unit's id or one of the pack's. The game's ability for it
   is `abi_nec_skorpekhlduniq_spawn_skorpekh` (free, cooldown 120 s, the squad appears 10 m in front, the computer player uses it).
 - An ability that fires a weapon (`TriggerWeapon` in section 5) finds it by the game's id among the unit's weapons. Since 2026-12-30 such a weapon is
@@ -109,9 +111,15 @@ What was learned from the game:
   on an ability used on oneself (reach 0) is never triggered; `aoe_debuff` looks only at 70 % of the ability's radius, too
   near for a unit that shoots from far away. `melee_damage` looks at half the reach and only while held in melee: at 6 m of reach it was
   never used. `ranged_damage_model_count_prio` looks at the whole reach and cured four abilities. `gorkanaut_selfDmgBuff` (an enemy within 52 m, in combat) suits both cases.
+  For a bonus on oneself of a unit that shoots from farther away take `allied_target_buff`: whenever the unit fights, at any distance. [checked, `eldpass-ai2`: Dark Reapers at about 80 m]
 - **The computer player buys by list.** Each phase of its plan has required and optional unit upgrades, by id. Commanders' equipment is
   only on the optional list, which it starts on with a full army and its required upgrades bought. That list never held a pack's ids;
   now it does, for packs with this table (`plugin/Ai.cs`, `OptionalUpgrades`).
+- **Several squads with the Skorpekh aura count once, measured** (Purifying Fire; also Creeping Rot and Burning Aura): with `stack: false` one blow does the same on a target beside one
+  squad and beside three, 2 armour less, though the game lists up to nine entries. The entries come from the members, so do not read the `buffs` line as a sum. [checked, `inqpass-final`]
+- **A repair on a commander works only while he walks alone** (`abi_adm_datasmith_repair` on the Iron-master). Joined to a squad it heals nothing: with the stock reach of 0.5 m the squad never
+  gets near enough to begin, with `"range": 6` it begins on the way, walks on past the vehicle and is out of reach at the first healing step. Say so in the ability's text.
+  When measuring it, look who else repairs: an allied Datasmith healed the same vehicle. [checked, `votpass-panels`, `votpass-final`]
 - **Area buffs that count once** (`stack: false`) work only for armour, damage taken, speed and the damage stats: the game
   has no code for the others. It also passes over a buff that is marked as a whole as "processed by its owner" (`abi_spm_termcptuniq_offense_debuff`,
   `..._battlecry`): with `stack: false` such a copy did nothing to damage taken, armour or speed until 2026-12-30, now the plugin moves the mark
@@ -199,9 +207,35 @@ come to the game's minimum, 10 % of every hit (measured, section 2, "Shares of d
 Also tested: Eldar (10 new, 6 swapped, 1 changed, [eld](passes/eld.md)). A commander who has joined a squad takes orders only through that squad: in a test give the order
 to the squad, its list holds his abilities.
 
-Built the same day and not tested yet either: Sisters of Battle (11 new,
-5 swapped, 3 changed, [sob](passes/sob.md)), Inquisition (11 new, 2 swapped, 3 changed, [inq](passes/inq.md)), Adeptus Custodes (10 new, 8 swapped, 2 changed,
-[cus](passes/cus.md)) and Leagues of Votann (13 new, 1 swapped, 4 changed, [vot](passes/vot.md)).
+Also tested: Inquisition (11 new, 2 swapped, 3 changed, [inq](passes/inq.md)). A match with two slots of the same pack (`tools/box_away.sh`, `LobbySlots=1:inq,3:inq` on
+the six-player Labyrinth) shows orders and the computer player at once: `foes <unit> x y 3` puts squads into the computer player's hands.
+
+Also tested: Sisters of Battle (11 new, 5 swapped, 3 changed, [sob](passes/sob.md)). `abi_nec_chronomancuniq_emergencyholo` works on a commander of another faction
+and shows no hologram there: at a deadly blow she stays alive, disarmed, and is back at full health after 20 s. The order `hit unit 100000 100` sets it off; `fell` would strike
+again and again.
+
+Also tested: Adeptus Custodes (10 new, 8 swapped, 2 changed,
+[cus](passes/cus.md); the order `buffs unit` also says how fast its men or its vehicle are now, so a slowing ability can be read off) and Leagues of Votann (13 new, 1 swapped, 4 changed, [vot](passes/vot.md)).
+
+### Smoke (30 December)
+
+![Smoke Barrage and Smoke Launchers](img/smoke.jpg)
+
+*Smoke Barrage* (Guard) and *Smoke Launchers* (tanks of the Guard, the five Chaos Marine packs, Inquisition and Sisters) stand in smoke as long as they protect.
+
+- **How:** the game shows a status by an entry in the effect list of the unit's model. *Smoke Barrage* is the Mechanicus' Shroudpsalm, and only Mechanicus models have an
+  entry for that status, a blue mist. Now every man, rider and tank of the Guard has one, with two steam effects the game ships (`Steam_Pressurised_falling_wide`, on tanks
+  also `Steam_Pressurised_Base`); the blue mist on Ogryns and others is out. *Smoke Launchers* give the tank the same status for their 8 s. Nothing new is shipped, no number changed.
+- **The mist's length:** the game shows its own for 20 s and protects for 15. The Guard's smoke lasts 15. The stock Mechanicus and the Tau keep their mist and its 20 s.
+- **Looked at and left:** more than a dozen other smokes of the game. The dark ones cannot be seen on dark ground, the white columns of `Smoke_Exhaust_adm_prod3` hide the squad.
+- **Seen** at the usual camera height, protection measured beside it (`damage taken` lines): Guard, `out/runs/smoke-gua3` and `smoke-gua4` (Cadians, Ogryns, Leman Russ,
+  Chimera; the smoke goes along with a moving squad and tank); Chaos Predator and Vindicator, `out/runs/smoke-csm4`.
+- **The end:** *Smoke Barrage* protects for 15 s; the picture 14.0 s after its start shows smoke on every unit, the one at 16.2 s none (`smoke-gua4`). *Smoke Launchers*
+  protect for 8 s; the first picture after the end shows none.
+- **Same battle on replay:** `out/runs/smoke-det3`, two Smoke Barrages, 1601 of 1601 ticks the same. No *Smoke Launchers* were ordered in it.
+- **Cost:** 14.5 ms a frame with six units in smoke, 10.0 before and 12.0 after it (`smoke-gua4`, one match, 1080p medium, game speed 5).
+- **Not seen:** the other six packs (same tanks, same code, tables checked by `tools/pack_check.py`); an ability broken off by a retreat (its smoke is told to stop too);
+  a saved game loaded while smoke stands; buildings inside a Smoke Barrage, which show nothing.
 
 ## 4. The next pack
 
@@ -219,6 +253,7 @@ Tyranids need nothing more here; their ability pictures are done too ([icons-pla
    safety"). Keep them under about 25 letters, or they run into the portrait.
 7. Film each ability: `[Test] UnitFilm` with `unit id=model=ability id>self|enemy|metres[>upgrade[>own units beside it]]`, `HumanPlayer`,
    `AbilityLog`, `UnitFilmFoes`, on open ground (`SpawnPos=-32;-198` on the test map; beside the base the turrets' shots hide everything).
+   A weapon that is bought: `unit id=model=bought>upgrade id>model it becomes` shows before, after, a walk and a fight, with `HumanPlayer`; `tools/bought_film.py` cuts it.
    Spells and grenades are refused to a unit held in melee, by the game's own rule. `tools/ability_film.py` cuts film and stills.
 8. Run the simulator (`dow4-balance`, `sim/battle.py pack <id>`) and set prices for the abilities that work unasked.
 

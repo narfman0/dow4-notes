@@ -100,22 +100,8 @@
   `--sites "x,y x,y"` (optionally `team:x,y`) drafts around hand-picked
   HQ sites; slot numbers follow the order given. draw_map.py colours are
   its own palette, not the recipe colours: name bases by number/position
-  when talking to the user. Frost Complex: the two teams sit in opposite
-  corners and the mirror line runs through the empty bottom-left block, so
-  a true mirrored pair there would be ~110 apart; best even layout found
-  (walking distances, `diag/survey/drafts/FrostComplexB.json`): team 1 at
-  (323,-433) + (247,-621), team 2 at (475,-685) + (183,-901), nearest
-  enemy 254-334 walking. Judge 4->8 layouts by walking distance (Dijkstra
-  over the clearance grid), not straight lines. `--free` with 4 new players picks two sites per
-  team; `--depth 0.3` lowers the enemy-distance floor (share of the map's
-  own closest enemy HQ gap), `--out FILE` keeps a draft out of `recipes/`
-  (drafts in `diag/survey/drafts/`). 4 -> 8 drafts on paper, not built:
-  Badzones (new bases 583-632 from an enemy, 40k room/player), Cold Haven
-  (368-388, 32k), Ruin's Promise (376-430, 27k, tight clearance 22-23),
-  Frost Complex (280-364, 25k, bases fill the middle, few spots for extra
-  requisition). Factory Assault cannot take 8: two spots per team and one
-  enemy pair is 88 apart. Yardstick: Shallow Crossing's original enemies
-  start 302 apart; Labyrinth 8P has 24.6k room/player.
+  when talking to the user. 4 -> 8 players (how to judge a layout, more
+  `propose.py` options, drafts per map): `references/map-drafts.md`.
 - Base blueprints: some maps (Shallow Crossing, Cold Haven, Factory
   Assault, PrismSite 4p perf, several 2P) list `BattleSlotBaseBlueprints`
   in the plan: per slot and faction a file

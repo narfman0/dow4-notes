@@ -2,6 +2,8 @@
 
 # Transports (units that carry units)
 
+A building of the pack's own that takes squads for good, the avatar's tower: `references/altars.md`.
+
 State, faction table, to-do list: `dow4-factions/docs/transports-plan.md`. Read it before proposing one; its section "Rules, decided by the owner" settles room, unloading, damage, prices and the Rhino, so do not ask those again. Code `plugin/Transports.cs`, tables
 `"transport": {"squads": N}` and `"boards": false` in `units.json`, test `tools/transport_test.sh`. All transports come out together in 0.7.0 (0.6.0 has none).
 On `main` the Guard Chimera carries a squad and the plugin keeps passengers off the reserve bar; entries for the other hulls may go to `main` too. A release

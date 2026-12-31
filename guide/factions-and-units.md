@@ -26,10 +26,8 @@
   with it: the user does not want to duplicate a mod that exists, and new faction mods appear weekly.
   Say what the mod lacks, and offer that gap (or other work) instead of a rival version.
   Mod 126 Chaos Rises (zorelmo; read from its page, never run here): Chaos Space Marines faction with its
-  own `Addressables/ChaosRises` folder, god picked in the stratagem bar in the match (1.1.1); Khorne gives a Lord,
-  Berzerkers, Terminators, Dreadnought, Predator, Leviathan and melee blessings; no separate World Eaters
-  faction, no Angron, Eightbound, Jakhals or daemon units, its AI always plays Undivided; planned: daemon
-  engines, unique stratagems per god. It overlaps `dow4-chaos`.
+  own `Addressables/ChaosRises` folder, god picked in the match (Khorne gives Lord, Berzerkers, Terminators, vehicles, melee blessings);
+  no separate World Eaters faction, no Angron, Eightbound, Jakhals or daemon units, its AI always plays Undivided. It overlaps `dow4-chaos`.
   DoW4 ModKit (mod 12,
   ToasterOven0714, source zip on its Files tab, login needed): JSON+model
   packs for new factions, units, buildings, research, skinned infantry,
@@ -88,7 +86,10 @@
   (thousands of pooled objects): never per frame. Use postfixes on
   `KingArt.Dow.Pool.ModelInstance.OnRetrieveInstance` / `RefreshID(int,
   KingArt.BattleLib.Factions.FactionSchemeID, string)` and read the
-  EntityInfoComponent a frame later. Posing 50 overlays with own transforms
+  EntityInfoComponent a frame later. Those hooks hear only of objects handed out by the pool. Infantry goes back to the pool out of
+  view; a building (`StructureVisualInstance.Hide`/`Show`) is only switched off where it stands and on again, with no hook firing, and
+  `VehicleVisualPuppet` has the same pair. So "inactive" does not mean "gone": `references/faction-packs.md` "The donor's look comes back".
+  Posing 50 overlays with own transforms
   costs ~0.4 ms/frame. CombatLayer weights: shooters report melee weight 1
   while firing; unused inputs are NaN. Heroes and vehicles (warboss,
   deff dread, gorkanaut, gunwagon, kopta) have NO VisualPuppetController:
@@ -173,8 +174,8 @@
   `Image.sprite` keeping rect/pivot/border/ppu (`plugin/Hud.cs`). Stratagems:
   per-faction `StratagemCollectionData`, slot registration via private
   `StratagemSystem.RegisterStratagem(string, BattleSlotId, status)` (prefix
-  it; it runs after the whitelist check, so translate there, not in
-  `RegisterStratagemToBattleSlot`). Unit voices = `ModelData.Shouts`
+  it, not `RegisterStratagemToBattleSlot`; that alone leaves them dead:
+  `references/unit-abilities.md` "Stratagems"). Unit voices = `ModelData.Shouts`
   (ShoutAssignment -> AudioCollection of Addressables clip refs). DoW1 `.fda`
   decodes with vgmstream-cli (build with cmake, all codecs OFF). The plugin's
   photo camera draws some ground effects as white quads that the game camera
@@ -213,8 +214,8 @@
   does nothing for it. `StratagemData.SimulationData.Sequences` is empty at
   setup (built from Steps on Register).
 - Screenshots (dow4-tyranids `tools/gallery.sh <run> units|buildings`, config
-  `PhotoGallery`): models off the game camera's screen are pooled away (no
-  puppet, no overlay), so spawn within slot 1's start view (around the HQ).
+  `PhotoGallery`): units off the game camera's screen are pooled away and buildings switched off (nothing
+  to photograph), so spawn within slot 1's start view (around the HQ).
   A plugin photo camera must copy `Camera.main.cullingMask` (else helper
   meshes `InvisibleFloorHeight` render as white quads) and must NOT render
   through the main camera or copy its HDAdditionalCameraData (motion blur).
@@ -231,21 +232,17 @@
   Lobby dropdown pictures (faction, commander) are NOT ImageBinding: prefix
   `DropdownImageBinding.AsyncLoadCaptionImage` (set
   `Dropdown.captionImage/OpenStateCaptionImage/DisabledStateCaptionImage`
-  sprites, return `Task.CompletedTask`) and `AsyncLoadImage` (set
-  `OptionData.image`).
-- Commander entries: a `PlayerSlotViewModel.RefreshFactionHeroes` postfix adds them (Lion Commander pattern); the shown icon is
-  set before the postfix runs, so set `FactionHeroSetting.Icon` yourself.
+  sprites and activate their GameObjects, return `Task.CompletedTask`) and `AsyncLoadImage` (set
+  `OptionData.image`, for the shown entry the caption images too).
+- Commander entries: a `PlayerSlotViewModel.RefreshFactionHeroes` postfix adds them (Lion Commander pattern). The column (CMDR) shows
+  `FactionHeroSetting.SelectedEntry`, not `FactionHeroSetting.Icon`: for a faction value the game does not know, it has emptied the list, selected
+  nothing and locked it before the postfix runs, so adding entries and choosing a hero id alone leaves the column blank until something
+  refreshes the row; the closed box's picture and the collapsed row's portrait each need their own step. Mechanism and cures:
+  `references/multiplayer-slots.md` "Commander column".
   Text keys are `<unit or bdg id>_name/_description/_role`; card image keys
   look like `UnitCardSpriteAtlas$$Icon_UnitCard_ORK_Chopaboy` (sic).
 - Open-source precedent for new units with custom models in battle (brief with
   file/line refs: `~/workspace/dow4-tyranids/notes/model-injection.md`):
-  infinity-xhrh/DawnOfWar4-Assets (Killa Kans = own 32-bone skinned rig + baked
-  pose tracks sampled by the plugin; Trazyn, Morkanaut; NO licence, read only),
-  iwan0129/DOW4-Lion-Commander (MIT, `ProductionSystem.RegisterProducer`
-  postfix), Uriel1339/dow4-armoury (Army Painter bake of custom pieces, painter
-  screen only, all rights reserved). Pattern: `Instantiate` donor `UnitData` +
-  `VehicleData` (`md_*`) in a `Game.SetupBattle` prefix, rename `_identifier`,
-  `Register()`; overlay own runtime-built Mesh under the donor
-  `VehicleVisualPuppet` (`VehicleSystem.CreateVisualPuppet`/`Interpolate`/
-  `VehicleVisualPuppet.Reset`), hide donor with `forceRenderingOff`. No mod uses
-  AnimationClip/Playables/AssetBundles; none has team colours in battle.
+  infinity-xhrh/DawnOfWar4-Assets (Killa Kans, Trazyn, Morkanaut; NO licence, read only),
+  iwan0129/DOW4-Lion-Commander (MIT), Uriel1339/dow4-armoury (painter screen only, all rights reserved).
+  Their vehicle puppet hooks are dead on Patch 2 (see above); hide a donor with `forceRenderingOff`.

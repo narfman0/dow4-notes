@@ -15,7 +15,7 @@
   is assembled by hand around the exact DLL that was tested on 9900x
   (compare sha256), then `gh release create vX.Y.Z <zip> --prerelease`.
   Releases so far are GitHub pre-releases; publishing is the user's call each time and Nexus uploads
-  are his (mod 101, his login).
+  are his (map pack: mod 101).
   Release pass: one lobby run per map (`tools/batchrun.sh <dir>
   lobby:<id>:<dir>/<name>:150 ...`, ~5.5 min each, `STOP_AFTER=1159` for
   daytime runs since the default 0615 skips everything after 06:15) and
@@ -85,7 +85,7 @@
   Serialize game objects with the game's own `Newtonsoft.Json.JsonConvert`
   and `BattleSerializationUtil.SerializerSettings`.
 - Check for a running game with `ps ... | grep '[D]awnOfWar4.exe'`;
-  `pgrep -f` over ssh matches its own command line.
+  `pgrep -f` over ssh matches its own command line, inline `ssh host '...'` scripts included: send the script with `ssh 9900x 'bash -s' < file`.
 - A multi-GB Steam download right after an update is usually Proton's
   shader pre-cache (`shadercache/2272360/transcoded_video.foz`), not the game.
   `logs/content_log.txt` says which.

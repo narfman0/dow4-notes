@@ -32,9 +32,9 @@ skirmish lobby, playing on the Orks rules. Single-player skirmish only.
 | Kabalite Trueborn | `unit_ork_flashgitz*` |
 | Khymerae Pack | `unit_ork_beastboy*` |
 | Reaver Jetbikes | `unit_ork_squighogboy*` |
-| Shredder Drone | `unit_ork_bombsquig*` |
-| Wracks | `unit_ork_mekboy*` |
-| Mandrakes | `unit_ork_wurrboy*` |
+| Shredder Drones | `unit_ork_bombsquig*` |
+| Wrack | `unit_ork_mekboy*` |
+| Mandrake | `unit_ork_wurrboy*` |
 | Talos | `unit_ork_deffdread*` |
 | Hellions | `unit_ork_deffkopta*` |
 | Raider | `unit_ork_gunwagon*` |
@@ -44,7 +44,40 @@ skirmish lobby, playing on the Orks rules. Single-player skirmish only.
 | Haemonculus | `unit_ork_wurrboyuniq*` |
 | Beastmaster | `unit_ork_bbosssquiguniq*` |
 | Alpha Khymera | `unit_ork_alphasquiguniq*` |
-| Devouring Shadow | `unit_ork_wurrboyjaw*` |
+
+## Abilities
+
+*On `main`, not in a release yet; it needs a shared plugin newer than 0.4.7.* Every unit has abilities that fit the Dark Eldar, and the
+computer player uses them too. They are built from abilities of the stock game (all factions) with own numbers, names and texts; their
+effects and sounds are stock.
+
+| Who | Ability |
+|---|---|
+| Tormented Slaves | Forced Labour: repairs vehicles and buildings, the only unit that does |
+| Kabalite Warriors | Plasma Grenades with the Sybarite; the member bought with the splinter cannon carries it |
+| Wyches | **Combat Drugs** with their leader, the Hekatrix: 25 % faster, in walking and in attacks, for 10 s |
+| Scourges | Skyleap |
+| Incubi | **Perfect Stroke**: +25 % damage and more armour penetration for 8 s |
+| Kabalite Trueborn | **Lance Volley**: 35 % faster fire for 8 s |
+| Khymerae Pack | **Pounce**: a jump of up to 25 m onto the enemy |
+| Reaver Jetbikes | **Razor Pass**: a charge of up to 40 m through the enemy, knocks him down |
+| Wrack | **Paralysing Vapours**: enemies within 25 m are slower and deal less damage for 8 s |
+| Mandrake | **Shadow Step**: gone, and there again within 45 m |
+| Talos | **Reap**: kills one enemy near it and heals itself |
+| Hellions | **Hit and Run**: faster and harder to hurt for 6 s |
+| Raider | **Night Veil**: takes 35 % less damage for 8 s |
+| Dais of Destruction | Shock Prow (charge); **Splinter Racks**: double fire for 8 s, no longer at the cost of its own health |
+| Archon | Webway Strike; **Soul Trap** (equipment): takes one life and heals him |
+| Succubus | **Cult Fury**: more damage around her; **Arena Leap** (trait): a jump of up to 30 m; Shardnet (equipment) |
+| Haemonculus | **Crucible of Malediction**: area damage at up to 50 m; **Dulled Nerves** (always on): Dark Eldar near him take 10 % less damage |
+| Beastmaster | **Blood Frenzy**: more damage around him; **Loose the Pack** (trait): calls a Khymerae Pack; Howl of the Pack (equipment) |
+
+Upgrades, research, stratagems and abilities have pictures of the pack's own; none of the Orks' is left. The research *Soul Thirst*, which did
+nothing for this faction, is off the menu.
+
+![Dark Eldar units and commanders with their ability buttons](docs/abilities.jpg)
+
+*From a test match, 2026-12-30.*
 
 ## Buildings
 
@@ -106,10 +139,9 @@ skirmish lobby, playing on the Orks rules. Single-player skirmish only.
 Open:
 
 - Nobody has played this faction by hand yet: everything here is from AI matches and showcase runs.
-- The meter's word is a picture and still reads "WAAAGH!", in the pack's colours.
 - The building `bld_dais` never appears in the game.
 - The AI upgrades its production buildings only in some matches, which thins its unit variety.
-- Not judged yet: animations in motion, voices by ear, unit pictures in the HUD, stratagem and ability names on screen.
+- Not judged yet: animations in motion, voices by ear, unit pictures in the HUD.
 
 ## Install
 

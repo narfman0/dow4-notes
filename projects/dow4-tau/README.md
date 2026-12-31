@@ -39,6 +39,33 @@ skirmish lobby, playing on the Adeptus Mechanicus rules. Single-player skirmish 
 | Ethereal | `unit_adm_tchnoarchuniq*` |
 | Earth Caste Overseer | `unit_adm_tchpriestuniq*` |
 
+## Abilities
+
+*Not in a release yet; it needs a shared plugin newer than 0.4.7.* The bold ones were all tested in matches on 2026-12-30, and the computer
+player uses them. They are built from abilities of the stock game (all factions) with own numbers, names and texts; their effects and sounds are stock.
+
+| Who | Ability |
+|---|---|
+| Fire Warrior Strike Team | **Photon Grenades**: enemies within 30 m are slower and deal 20 % less damage for 6 s |
+| Pathfinders | **Markerlights**: enemies within 50 m take 15 % more damage for 10 s |
+| Kroot Carnivores | Kroot Fieldcraft: unseen from a distance; Hunter's Reflexes |
+| Vespid Stingwings | **Diving Strike**: a jump of up to 35 m onto the enemy |
+| Builder Drone | Field Repair; Switch Support System (bought) |
+| Crisis Battlesuits | **Jet Pack Jump**: up to 40 m; Shield Generator or Target Lock |
+| Krootox Riders | **Trample**: a charge of up to 30 m that knocks enemies down |
+| Broadside Battlesuits | **Braced Fire**: 35 % faster fire and more armour penetration for 10 s, but 60 % slower on foot |
+| Piranha | **Hit and Run**: faster and harder to hurt for 6 s |
+| Sky Ray | **Missile Salvo**: 35 % faster fire for 8 s |
+| Hammerhead | Seeker Missile |
+| Riptide | Nova Charge, Seeker Missile Strike |
+| Tau Commander | Command and Control, Bodyguard, Added Bodyguards, Markerlit Targets, Battle Records, Bonding Ritual |
+| Ethereal | Marker Drone, Shared Sight; one of **Storm of Fire** (30 % more damage around him), **Calm of Tides** (30 % less damage taken around him), Sense of Stone |
+
+Bold = new or changed. The Hammerhead starts with the ion cannon against infantry; the railgun is its upgrade against vehicles. Upgrades, research,
+stratagems and abilities have pictures of the pack's own; none of the Mechanicus' is left.
+
+![Wargear of the Commander, the Ethereal and the Crisis Battlesuits; research; turret upgrades](docs/panels.jpg)
+
 ## Buildings
 
 | Tau Empire | Adeptus Mechanicus building it is a twin of |

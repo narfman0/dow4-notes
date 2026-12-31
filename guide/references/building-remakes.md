@@ -38,6 +38,10 @@ sharper textures alone do not (see `faction-packs.md`, "Raising model quality").
    without that some remakes are drawn at another scale. Compare height, footprint and ground level of the old and new
    `.tyrm` files before the match: a wrong scale is cheap to see there and easy to miss in a photo. Update `mapping.json`: add the name of a new own clip (a model
    listed with `"idle": []` never plays one); an idle name a static model lost is only reported, not an error.
+   **A building that had no pack model (cover walls):** the plugin draws a model at the donor's own origin and never centres it, so build it on
+   the donor's ground plan or squads take cover beside it. Read that plan from the donor's idle prefab with UnityPy (mesh vertices by world
+   transform, seen from above; `dow4-factions/out/passes/dae/models/donor_footprint.py`). The census size includes the ground plate and reads
+   larger than the wall. A finished piece repeated along that line keeps the original's `.paint` file valid, since its texture layout is the same.
 5. In-game check: one `basepics.sh` run per faction (~5 min each), then compare the plugin's photo of each building with an
    older run's. The showcase leaves out drop-in pieces (`structures left out` in `factions.log`), so those are NOT covered;
    `aim check` lines only exist for guns that found a target. Name both gaps in the report. The isolated Steam and test

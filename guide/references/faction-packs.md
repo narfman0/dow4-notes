@@ -57,7 +57,7 @@ For the Ultimate Apocalypse races DoW4 lacks, after Tyranids. Read with
   Pictures still missing are listed in `docs/status.md`. Pack
   READMEs are hand-edited since generation: do NOT rerun `tools/pack_readme.py` over them (it drops the
   "Better models" and state sections).
-- All testing is on `ai`, pictures included: `PICTURE="1920x1080 medium"` before `boxmatch.sh` or
+- Test runs, pictures included, go through `tools/box_away.sh` (`references/test-speed.md`): `PICTURE="1920x1080 medium"` before it, `boxmatch.sh` or
   `release_test.sh` gives shots good enough for the READMEs. Do not plan a step around `9900x` or report "waiting for 9900x" as progress.
   If a run there was ever cut off, `dow4-factions/tools/host_restore.sh` comes before anyone starts the game on it (a pending AutoPlay
   request would drive the game).
@@ -70,7 +70,9 @@ For the Ultimate Apocalypse races DoW4 lacks, after Tyranids. Read with
 - On OrkTest only Ork-donor packs sit on the local player's slot (slot 1), so HUD code runs there only for dke, dae, tyr. That is the map's
   doing, not the sandbox's: the scenario dumps give slot 1 to SpaceMarine on nearly every two-player map (`HiveCity_HighStratum_mp_2p_01`,
   `Iceland_FrozenTombs_mp_2p_01`). For a SpaceMarine-donor HUD run `boxmatch.sh` with `SLOT=1` and that `scenario` in `EXTRA`
-  (`~/.cache/dow4-build/legions/hud.sh`). Seen to work for all five Chaos packs. Look at every pack as its PLAYER once: the AI matches
+  (`~/.cache/dow4-build/legions/hud.sh`). Seen to work for all five Chaos packs. For an AdeptusMechanicus-donor HUD (Guard, Tau) put the pack on
+  slot 1 of `HiveCity_Manufactorum_HiveCity_01_Skirmish_6P_01` in lobby mode WITHOUT `fast` (seen with `release_test.sh`, `LobbySlots=1:gua`);
+  the AI has a barracks there about 20 s into play. Look at every pack as its PLAYER once: the AI matches
   never showed that each building was in the build menu twice (`Whitelists.BuildMenu` now hides the donor's) or that the unit bar kept
   its gold eagle (one LayeredStateImage on its own atlas, `HudBar.cs`).
 - `boxmatch.sh` refuses to start while an online Steam is open on `ai` (another session may have opened it to
@@ -122,6 +124,29 @@ For the Ultimate Apocalypse races DoW4 lacks, after Tyranids. Read with
   the art into its `pack/hud/`; art derived from game sprites stays out of the public repos.
 - Lobby `value` must be 8-30: the loader refuses lower ones.
 
+## Own icons (upgrades, research, stratagems)
+
+Plan, state per pack and style: `dow4-factions/docs/icons-plan.md`. The owner approved the style for ALL packs: do not ask again per pack.
+
+- Table `pack/icons.json`, pictures `pack/icons/` (own drawings, so they may go into the repo, unlike cards and models). Check `git ls-files pack/icons`: most packs'
+  `.gitignore` has `*.png`, so a commit "80 icons" held none of them until `!pack/icons/*.png` was added; the worktree would have taken them with it.
+- `icon_check.py` alone believes the table. Run it again with `--census <run>/factions/imagekeys.tsv`: that names pictures the match still took from the donor.
+  A building without a card gets its build-menu picture by `con_...` id (style `card` of `draw_icons.py`).
+- `tools/icons/draw_icons.py <repo> [names] --out <scratch>` then `tools/icons/sheet.py`: judge the 56-pixel copy, not the large one. What
+  failed there: many small parts, a subject as bright as its ground, glowing dots that read as eyes, stage marks and chevron shapes together.
+- The research signs (`sign_*`) are general: a new pack needs a palette and the table, then sculpts for weapons, points, bonuses, stratagems.
+- `tools/icon_check.py ... --census <run>/factions/imagekeys.tsv` compares the rules with what a match asked for. ALWAYS run it: the check alone
+  called ten Ork buildings in the build menu "own". Look at the build menu too (`SelectShots=<builder>:closed`; an open wargear menu dims it).
+- Ability signs `abi_*` (15, style `ability`) are general too: a pack needs its palette and table rows. Key abilities by id, the pack's own `abi_<pack>_*`
+  included, and give the upgrade that brings one the same picture under its own id: two abilities can share one stock picture.
+- To see every ability button: spawn one copy of a commander per ability of his equipment place (it holds one), buy by order, photograph the panels.
+  Example to adapt: `dow4-factions/out/passes/tyr-abilities/panels-run.py` and `panels-page.py`.
+- The unit panel draws five places; a sixth is missing or lies over a stance button. Check that before giving a unit with five an ability.
+- A pack worktree has no `out/`: link the main checkout's `out` into it before a run, and check that the link exists. Without it the match runs without
+  a complaint and shows the donor's units. Remove the link before removing the worktree.
+- The stratagem bar holds three, chosen by the commander: `[Test] Stratagems=<donor ids>` shows the others.
+- In `Hive.FixUp` a clone's `SimulationData` is still empty for fields that `Register()` fills from other assets: read them from the source (`it.Src`).
+
 ## Stock units of another faction
 
 `plugin/Native.cs` (branch `guard` until merged; key table in the README, "Units of a faction that is not the donor") lets a pack use
@@ -129,10 +154,27 @@ units the game ships without a skirmish faction, with their own models, weapons,
 
 1. Dump the unit, model, weapon and projectile assets of BOTH factions with UnityPy (`index.jsonl` in `dow4-assets` names the bundles). Model
    ids in the data drop `md_`/`vehicle_` (`imp_guardsman_lasgun`).
+   An upgrade that logs "no conditions" can still be unbuyable: with `AvailableIfAnyEffectCanExecute` the game also asks whether its effect can run.
+   `ReplaceModelInUnit` with a filled `ReplaceableModelDatas` (Ork `shootaboy_bigshoota`, `choppaboy_burna`) wants a squad member with that model id,
+   and pack squads have cloned ids. `plugin/Wargear.cs` puts the copies on those lists and makes the new member a copy with the pack's numbers (bought in
+   matches on Ork and Space Marine rules); `pack_check.py` section 8 lists upgrades that still name a stock model. Compare the wargear "+" with the stock
+   donor: yellow = open, grey = not. The new member looks like the rest of the squad until the pack maps a model of its own for it. Test:
+   `tools/wargear_test.sh`, facts: `dow4-factions/docs/weapon-upgrades.md`.
+   Abilities of borrowed units and upgrades: check two things in the data before calling one working. A buff with `ApplyToTags` (`Faction_ImperialGuard`
+   on `buff_imp_commander_battlecry`) reaches no pack squad, because twins and `extra` units carry the DONOR's faction. `useUpgrades` changes an
+   upgrade for every unit that shares it, so a `TriggerWeapon` ability can land on a vehicle without that weapon (Basilisk with the Rogal Dorn's shot).
+   `drop: ["*"]` also removes a slot that `abilities.give` has just added: name the upgrades instead. (Read from code and data, not seen in a match.)
 2. `use`: donor model id -> stock model with multipliers. Cover the leader and every weapon-upgrade model of the donor unit too, or an upgrade
    brings the donor's look back. `looks` = card, icon, voice name; `icons`/`useUpgrades` = upgrades; `drop` = upgrades that make no sense.
 3. `extra` + `offers`: units beyond the donor's roster and the building that sells them. The skirmish AI plans in the donor's roster and never
    buys these: say so in the README and the report.
+   A unit NO stock building sells: `references/unsold-units.md` first.
+   Check the stock unit's pictures first: `CardIdentifier` and `CardSquareIdentifier` in its asset (UnityPy) against `m_PackedSpriteNamesToIndex`
+   of the `UnitCards` atlas (bundle `1ec1cc23...`). Campaign units can have an empty key or one that names no sprite (`unit_imp_commander`), and
+   the build menu and unit bar then draw a white box without any log line. Cure: `card` (a pack model's picture, which also replaces the moving
+   portrait in the unit panel) or `cardFrom` (a stock unit's two cards; ships no game art and keeps the portrait; needs a plugin newer than
+   0.4.5, so release the pack together with the plugin). `[Test] SelectShots=<id prefix>,...` selects the local player's first unit or building
+   of each id and saves the screen (`debug/select_<id>.png`), which shows a build menu or a card in the unit bar.
 4. `"game"` as the voice in `voices.json` keeps the unit's own lines.
 5. Choose `damage` from damage per minute, not from the raw `Damage` field: add weapon, blast AND projectile impact, divide by cooldown + charge +
    shoot time, use the skirmish override where there is one. Campaign units have none of the skirmish tuning, and raw fields mislead badly
@@ -142,7 +184,7 @@ units the game ships without a skirmish faction, with their own models, weapons,
 
 ## Test runs
 
-FASTEST FIRST: for anything read from logs use `tools/boxmatch.sh <pack id> <out dir>` on `ai` (sandbox, no
+FASTEST FIRST: for anything read from logs use `tools/box_away.sh <pack id> <out dir>` (sandbox, no
 window, speed 5, ~6 min a match, runs beside a 9900x queue); 9900x only when pictures matter. Rules, limits and
 the Steam trap: `references/test-speed.md`. A launch that "never started" (no autoplay.log, exit 1 after 5 min)
 is a Steam matter, not the mod: a Steam with a network open on `ai`, or Steam restarting.
@@ -315,6 +357,12 @@ are parked at x = -100,000,000 and drag the camera off the map).
    `die_check.py ../dow4-<race>`, `sync_check.py <race>` (a bare name). A sibling with the same warning shows whether it is a fault or normal.
 3. Turrets: `aim_check.py` also catches a gun modelled facing backwards, which is easy to miss in still pictures. Settle it with a
    front/side/top render, then `"front": 180` in that `aim` entry, in `sources.json` as well as `mapping.json`, or the next redraft drops it.
+   A whole model that walks tail first: pose its `.tyrm` and read where head and tail lie (`load`/`pose` in `tools/remake/tyrm.py`; import only
+   the part above its last loop, which expects tank joints). Head at +Z = already right, so no `yaw`; compare with a model known to be right.
+   Correct `yaw` in `mapping.json` AND `sources.json`, in every pack that borrowed the model. The census line `facing ... moves BACKWARDS`
+   compares the holder, `yaw` included, with the travel direction and never looks at the mesh: `yaw` 180 always reads about -1 and 0 about +1,
+   so it neither finds a backwards source nor proves a fix. Showcase photos follow the holder too and look right on a wrongly turned model.
+   Proof = the unit seen moving.
 4. Texts: compare `names.json` `prefixes` with a sibling's after replacing the pack id by a placeholder: keys only the sibling has, and names
    still identical to the pack it was copied from.
 5. In-game half from existing logs, no new run: `decided` matches in `out/runs/*/match.md` (squads and kinds against same-donor packs with the
@@ -323,6 +371,43 @@ are parked at x = -100,000,000 and drag the camera off the map).
 6. Only what no log answers gets a run, usually a commander's fall (`references/unit-film.md`, the tiny `hp` rule).
 7. Usual gaps of a new pack: leaders and weapon variants sharing the trooper's model, few voice sets, research and hero upgrade names, listening
    post stages. Report them as gaps with the others' range; a fault found in ANOTHER released pack is reported, not changed on the side.
+
+## Donor words left in a pack's texts
+
+- `/usr/bin/python3 tools/text_check.py [<texts.tsv>] <pack repo>... --list` (dow4-factions; finds the newest dump beside the checkout by itself) lists every name and description that is still the donor's,
+  without the game; its prediction matched all 279 logged texts it was compared with. `texts.tsv` = every English text of the game,
+  `dow4-mods/dumps/build-<n>/texts.tsv`, made by `dow4-mods/tools/textdump.sh` (~2 min in the sandbox; again after a game patch). Use it instead of Census
+  runs: an AI match asks for few tooltips, so commander abilities and upgrades never show there.
+- Order for a pack: `prefixes` and `weapons` in names.json, then `tools/pack_words.py` (pairs from `tools/donor_names.json`, all three donors), then `text_check.py --list`
+  until it is empty, then `--all` once and READ the swapped names: a swap can be right word by word and still be nonsense. Leave the donor's resource out of
+  `words`: the name in pack.json stands in for it by itself.
+- Names for many packs at once: group the `--list` output by TEXT, not by key and pack. Hundreds of leftovers shrink to about fifty texts, because sister
+  packs share a donor and one name sits on several keys. Then, in this order:
+  1. A tooltip (`tooltip_abi_<donor>_X_title`) takes the name the pack already gave its upgrade (`upg_<id>_X` in `prefixes`). This settles more than half;
+     the ids differ in places (`global_offense` = `strategist`, `solo_sniper` = `bettersniper`), so map them by hand.
+  2. Neutral names ("Lightning Deployment") stay and go on the pack's `keep` list; so do texts no commander of the pack can reach.
+  3. Only the rest gets a new name. Read the effect in `texts.tsv` (`..._content`, `..._description`) first and name what it DOES, in the pack's voice.
+  4. Weapon names follow the model that is drawn: check it before the name goes in.
+  Lobby blurbs lose the donor note ("(Chaplain rules)"). The owner wants all names of a batch in one document for approval, old name, effect and new name
+  side by side (`dow4-factions/docs/donor-names.md` is the pattern), not pack by pack.
+- `tools/package_pack.py` runs this check first and packs nothing while it finds something: a new unit, research or upgrade name is part of the change.
+  A donor name that suits the pack goes on `keep` in names.json, never into a loosened check.
+- Keys without a faction in them slip through both the plugin's swap and the check (Mechanicus `noosphere` network tooltips, `condition_override_spm_...`).
+  Only a tooltip run on that donor's rules shows them: do one per donor, read every line of the log, then teach `Names.FactionText` and the check together.
+- A script that rewrites names.json keeps the file's own indentation (the packs differ), else the diff hides the change and collides with other sessions.
+- Check pushed tables from detached worktrees of each pack's `origin/main`, not from the main checkouts: those hold other sessions' edits.
+- `Names.cs` and `text_check.py` hold the same swap rules: change both, then compare with a Census run (`--census <run>/factions/lockeys.tsv`, 0 may differ).
+- Texts that state the donor's income rule are wrong for a pack with `donorIncome: false`: write own ones.
+- A Mechanicus pack on the LOCAL slot needs `HiveCity_Manufactorum_Custom_AdmTest_6P` (OrkTest with slot 1 = Mechanicus; local in `dow4-mods/packs`).
+  Test squads must be spawned beside slot 1's own base, whose place differs per map: put into an enemy base they end the match in two minutes.
+- Tooltips in the game without a mouse: `[Test] PlayerOrders` verbs `select`, `selectfoe`, `tips <name>` log and photograph every tooltip on the screen
+  (`plugin/TipTour.cs`; SPEED=2, FOLLOW=0). It found a bare text key that the text dump could not show. Its log has a line per PLACE: subtract the
+  `nothing shown` ones (or count `tip_*.png`) before calling a number "tooltips", and look per tour name that build menu, research and equipment opened.
+- Ork meter word and emblems are pictures: `tools/make_hud.py` (`"word"`, 7 letters, in pack.json `hud`) writes `out/hud/<id>/`; the test scripts install it.
+  The letter overlay is a see-through face with a dark side: drawn opaque it hides the fill. Look at the meter half full, not only empty.
+- The local player sits in slot 1: to see a Space Marine pack's HUD or result screen use a map whose slot 1 is Space Marine
+  (`SLOT=1 EXTRA='{"scenario":"HiveCity_HighStratum_mp_2p_01","difficulty":{"1":4,"2":0}}'`), not OrkTest.
+- Findings and order of work: `dow4-factions/docs/donor-text-plan.md`.
 
 ## Commanders and sister packs (the Chaos legions)
 
@@ -333,6 +418,21 @@ are parked at x = -100,000,000 and drag the camera off the map).
 - The id rewrite (`Graph.cs`) sees only classes whose assembly .NET has loaded; anything else is walked as its base class and its own
   fields are passed over without an error. `Graph.LoadData` loads `Dow4.Data.*`. Suspect this first for any id left unrenamed.
 - `unit_spm_primarch_lion` is a campaign unit no building makes: `Hive.OfferHeroes` copies another commander's build option.
+- `"primarch": true` on a hero in `pack.json` (the five Chaos packs): off the lobby's list, buyable on a person's slot beside the commander, never
+  for the two easy computer levels. How to see a computer player buy him, the `needs` condition: `references/balance-arena.md` "Primarchs".
+- Limit of one for a unit that is no listed hero: `units.json` `"limit": 1` (the game's condition `IsLimitedUnitSpawnable`, counts production too). `IsHeroUnspawned`
+  always fails for such a unit. `population` and `upkeep` are keys there too; stock commanders carry no population entry, the plugin adds one.
+  Read them back in a battle with the PlayerOrders verb `unit <id>`; worked example `tools/avatar_test.sh` (test copy of a pack by `tools/avatar_pack.py`).
+- Every donor vehicle (Squighog, Outriders and commanders that are vehicles in the data included) keeps its entity 2-16 s after death for its own wreck.
+  So a dying body must start at `VehicleVisualPuppet.StartDestruction`, not when the entity goes; `Overlay.cs` does that and hides the donor's wreck, which
+  stays an obstacle. Off camera the donor's wreck still shows. A model that ends upright has such a `die` clip: look at the clip before the plugin.
+  Test: `tools/death_test.sh`, then `tools/death_sheet.py`; table per vehicle and open points: `dow4-factions/docs/vehicle-deaths.md`.
+- Is a person playing the slot? Ask `BattleSetup.OperatorsConfig` (`HumanOperatorConfig`), not `Slot.AIType`: that says `Skirmish` for the player too.
+- A building's build menu is filled on selection, purchase and finished production, not when a hero falls. Before a picture select something
+  else, then the building; a simulation condition that says "can be bought" does not prove the button is there.
+- A slot can only buy heroes that stand in `BattleSetup.Slot.ChosenHeroIdentifiers` (a list, limit one of each): any other hero has a build
+  option whose `IsHeroUnspawned` always fails. The lobby writes one name; adding a second in the `SetupBattle` prefix fields both. A fallen
+  hero counts as unspawned: buying him again revives him, same unit id. Run: `tools/two_heroes.sh`, results in `docs/avatars-plan.md`.
 - A mapping key that is a twin's whole name (`csm_abaddon`) wins over the donor key: use it when two looks share a donor.
 - Sister pack from an existing one: full tables of its own, buildings with `tools/remake_colours.py <from> <to>`; a borrowed model
   of another race names its `"race"` in `sources.json`. Look at every roster picture after recolouring: a source team colour with
@@ -367,6 +467,21 @@ are parked at x = -100,000,000 and drag the camera off the map).
 - Paired kills of a new pack: `tools/sync_check.py <folder name>`, then `tools/sync_fight.sh`; for deaths a copy of the pack with infantry at
   0.2 hp. No `close combat` in the log = the armies never met, run it again. New skeleton families go in `SyncMoves.cs` and `sync_check.py`.
 - Do not rebuild a pack's art while a queued run still has to copy it.
+- Card for ONE new model: `pack_cards.sh <repo> <model>` renders one portrait but writes every card again. Run it on a scratch folder that links the
+  repo's `pack`, `out/glb` and `out/surface` (own `out/portraits`, `out/cards`), look, then copy that model's portrait, card and `cut/` picture over.
+- One match for a merged pack: computer player on slot 1, one of each unit (`SpawnUnits`), the commanders' equipment by order, foes at 80 s,
+  `AbilityLog=true`; the `ability uses: slot 1` lines show in 4 minutes whether every ability still works. Example: `out/passes/dke/merged.sh`.
+
+## Squad size, walls and garrisons
+
+- A larger `squad` needs more places behind low walls and in garrisons (`UnitData.CoverConfigurations`, a list per kind of wall: 7 for a squad of 5,
+  12 for 10, 25 in garrisons). `plugin/Cover.cs` swaps in the game's longer list. Too few places = models left outside and a wall that is never
+  free again; once the squad is dead `Player.log` gets `We have a unit that does not exist anymore!` every tick. No such line proves nothing while the
+  squad lives: use `[Test] CoverWatch=true` ("held by a squad that is gone", "more models than places") and `already full` in `Player.log`.
+- `tools/cover_test.sh match|stock|staged`, facts: `dow4-factions/docs/garrisons.md`. The Labyrinth of Steel and OrkTest have 14 low walls and no garrison;
+  High Stratum has both (`Covers`, `Garrisons` in the battlefield dump).
+- `SpawnUnits` spawned 21 of a squad of 29; larger squads cannot be staged that way.
+- PlayerOrders `fell <unit id>` kills ALL units of that id one after the other when it is no hero; the slot's starting squad is `#1` of its id.
 
 ## Showcase run
 
@@ -473,7 +588,9 @@ that live under another race's speech folder.
    - black parts. Causes measured on the built GLBs: faces whose UVs lie outside the texture's
      0..1 square (tiled or offset coordinates; the bake never wrote them), a hidden mesh that the
      last animation fades baked over a shown one, one faceless mesh failing the whole bake, a
-     material with no source picture. `tools/glb_black.py <repo>` lists affected models by shown
+     material with no source picture. (Missing heads or a gap at the neck: `tools/head_check.py <out dir> [repo]`, then LOOK at its pages, no
+     number shows a floating helmet; before calling a head missing look from the front and at the whole figure, a hood, a hunched pose or the crop hides it.)
+     `tools/glb_black.py <repo>` lists affected models by shown
      surface (the converter's own warning used to count image pixels and missed most), and
      `tools/pack_rebake.sh <repo>...` reconverts only those. The new bake has run on a made-up
      Blender scene only until a real re-bake is reviewed. Dark is not always a bake fault: a weak
@@ -642,8 +759,47 @@ adjust live on `9900x`.
   went through a 36-model build (Dark Eldar) with no failure and clean contact sheets.
   `--allparts 0` is in the tables and still unexercised.
 
+## The donor's look comes back
+
+Symptom: a building shows the donor's graphics after the camera was away, then turns into the pack model by itself. Read from the game's code
+and from a player's log:
+
+- `StructureVisualInstance.Hide` switches the building's root object off (a power node: its children one by one), `Show` switches the same
+  object on. Neither goes through `ModelInstance.OnRetrieveInstance` / `RefreshID`. An overlay that is dropped when its donor is inactive gives
+  the donor its meshes back, and only the scene scan (every 3 s) notices the return. A click that "cures" it is most likely just the scan's turn.
+- Same gap: an object handed out while switched off (a building finished or upgraded out of view), and a pooled object that gets a new entity
+  while an old overlay still holds its key.
+- Sign in `factions.log`: `scan finds N` in the `status:` line climbs through the match (7 to 87 in ten minutes). The hooks should find nearly all.
+- Rule for the overlay: switched off, same parent transform, same `EntityId`, entity still alive = keep it, donor stays hidden. Another parent
+  (`ModelInstance.Disable` reparents into the pool), another entity or a dead one = let go. Never judge by `activeInHierarchy` alone.
+- Code: `Overlay.IsParked`, `Wait`/`TickWaiting`; `[Test] KeepParked=false` brings the old behaviour back, `[Test] DonorWatch=true` logs each time
+  a donor is drawn where a pack model belongs, with its length (`donor watch:` lines). Written and compiled in the worktree
+  `dow4-factions-culled`; look for it on main and for the runs `out/runs/culled-old` and `culled-new` before calling it proven or released.
+- Comparison run: `SPEED=1 SECS=270 tools/boxmatch.sh <id> <out> KeepParked=<bool> DonorWatch=true FollowEvery=4` (the Follow camera leaves the
+  base and returns). A clean result counts only when `came back into view` is well above 0.
+
 ## Effects, escorts, key lookup
 
+- Buildings and vehicles that leave the camera's view are NOT pooled: `StructureVisualInstance.Hide()`/`Show()` (and
+  `VehicleVisualPuppet`'s) switch the same root object off and on, and neither `OnRetrieveInstance` nor `RefreshID` fires on the
+  return. Treat "inactive" as gone only when the parent changed (`ModelInstance.Disable` reparents to the pool), the EntityId
+  changed or the entity is dead (`Overlay.IsParked`); else the donor shows until the 3 s scan. An object can also be handed out
+  while switched off (finished out of view): keep it waiting, do not drop it. Infantry is pooled. `[Test] DonorWatch=true` logs
+  every time a donor is drawn, `KeepParked=false` is the old way (owner confirmed the fix by playing; the watch was never run).
+- Before copying a plugin DLL to 9900x compare the installed DLL's hash with every `dow4-factions*/build` DLL: other sessions install there too,
+  and a build without their uncommitted change silently undoes it. No match: copy it here, decompile it and the nearest build with `ilspycmd`
+  and diff (the informational version names its base commit). Build on that commit plus that session's `git diff`, and diff again: only your
+  lines may differ. The install command itself must stop when the hash is no longer the one you compared (another session can install within
+  minutes), check that no game runs, and back up each replaced file. Compare the pack tables there with the repo's HEAD the same way.
+  When the installed DLL is a plain release (its decompiled source equals a clean build of the commit it names), put your patch on THAT commit in a
+  fresh detached worktree and install that build: your topic worktree may be older than the release he plays, and main may hold untested features.
+  Leave a worktree alone while queued runs still have to copy its build. `ilspycmd` lies in `~/.cache/dow4-dump/ilspy/` (`DOTNET_ROLL_FORWARD=Major`).
+  When the "game runs" check stops the install, list the matching processes first: a pattern can match the install command itself.
+- "Animations look jerky": measure the pose rate before touching clips. The game camera stands 105-155 m from the units, so any distance step on the
+  pose update hits nearly everything in view (up to 0.4.6 82-100 % of models were posed every 3rd frame). Since 0.4.7 (`Overlay.Smooth`): every frame,
+  curves between the 30 fps keys, live blends (`Leave`). The log line `poses smooth: ...` gives models on screen, share skipped, camera distance;
+  `[Test] Smooth=false` is the old way. Costs ~0.4 ms a frame for 55 models on the owner's machine. Clip loops are closed (one exception: Trygon walk).
+- Checking over ssh for a running game: the pattern matches the ssh command itself; send the script on stdin (`bash -s < file`).
 - Key lookup order for a clone's puppet: the DONOR model's keys decide. The clone's own name
   (`md_<pack>_<unit stem>...`, a squad leader is `..._1`) is looked at first only to say `"none"`,
   and otherwise last. Unit-stem keys (`<pack>_<stem>*`, which `draft_art.py` writes for every model)
@@ -660,8 +816,8 @@ adjust live on `9900x`.
 - The blue dome around AdMech shield buildings is the game's own `ShieldedAreaData.VisualEffect`
   (`ShieldingSystemService`), not a pack mesh: run `whm_info.py` and read the GLB's mesh list before
   blaming a model.
-- Squad members are spaced by the donor's `BodyRadius` / `BodyToSpacing`, so an escort stands inside a wide
-  commander model. Mapping value `"none"` hides a puppet; escort clone puppets are `md_<unit stem>_escort`.
+- An escort stands inside a wide commander model: see "Members of a squad stand inside each other" below. A hook that changes the simulation gets a
+  recording and its replay (`tools/determinism.sh` step H; `GRANT="20 grant 3000 2000"` pays for what the test has to buy). Mapping value `"none"` hides a puppet; escort clone puppets are `md_<unit stem>_escort`.
 - A photo camera test that skips boxes containing the camera ("a shell") puts the camera inside
   neighbouring buildings: count it as the worst fault instead.
 - In a lobby start on OrkTest slot 1 has a skirmish AI and takes a difficulty (run43), so
@@ -674,7 +830,59 @@ adjust live on `9900x`.
   `hud.wash`. Tint shifts hit EVERY image under the HUD root, so keep bands off hue 182 (HP bar) and 356
   (warnings).
 
+## Bought weapons as models of their own: keys and hand-held banners
+
+- Key such a model by `spm_<stem>*`, `mod_spm_<stem>*` and `<pack>_wg_<stem>*`, never by `<pack>_<stem>*`: in the twins' tables a plain squad's
+  model can carry an upgrade's name (`md_<pack>_intercessor_auxgrenade` is the plain bolt rifle).
+- New box, same size: height = today's height x (new built height / today's built height), both from `pack_models.height_of(<glb>)`.
+- A Dawn of War 1 banner is often held level in the hand and lifted only by clips the pack does not use. Turn its meshes upright in the GLB
+  and hang them on the spine: `dow4-factions/out/passes/inq/models/banner_up.py`, after the conversion, then `pack_convert.sh` again.
+
+## A bought weapon in hand without a new conversion
+
+`out/glb/<model>_allparts.glb` holds every weapon of the source model, painted and animated. Cut the wanted meshes out of it
+(`dow4-factions/out/passes/sob/models/from_allparts.py <allparts> <out.glb> <meshes>`), then `pack_surface.py`, `pack_models.py`, `pack_paint.py`, `pack_cards.sh`
+on a copy of the pack: no `.whm`, no team colours needed for the conversion (`pack_paint.py` still wants the `.teamcolour`, `TC_ROOT=`).
+- Print-kit figures have no `_allparts.glb` and the kits may be on no machine you can reach: `dow4-custodes/art/swap_arm.py <body.glb> <arm.glb> <out.glb> --paint ...` puts
+  the arm and weapon of one finished figure on another (same rig: whole arm, re-bound; other rig: `--weapon-only --scale`). Look at idle, run, melee and fire after it.
+- `pack_paint.py` writes `pack/schemes.json` anew from the source's colour folder and drops schemes that came from elsewhere (Thousand Sons in the Chaos pack): leave that
+  file out of the patch.
+- Bringing approved models in with one match: computer player on slot 1, weapons bought by order, `members` pictures before and in the fight. Example:
+  `dow4-factions/out/passes/csm/last.sh`. "NO PACK MODEL" for a member far from the camera only means that it is not drawn; `models <id>: drawn` settles it.
+- A trial pack whose `out/` holds links to the real files: never run `pack_cards.sh` or `pack_paint.py` on it, they write through the links into the real pack.
+- Compare the built box height with the base's: a raised sword counts, so another weapon changes the figure's size. New `height` = old height x new box / old box.
+- `pack_check.py` may call the key of such a figure dead (`spm_intercessorsgt_hmrplasma*`): its list lacks figures only an upgrade brings in. Look in the
+  upgrade's data before removing the key.
+
+## A part the game camera does not show
+
+- `tools/turn_shots.sh <pack copy> <unit id> <out> SlotSchemes=1:<scheme>` (Ork-donor packs) photographs a unit from the game camera: running and standing to
+  four sides, then firing at enemies on the camera's side. Only the firing shots show faces: a squad that has arrived mostly turns its back.
+  Run it for the old and the new model with the same orders and put the crops side by side; `MODEL=<model>` adds close pictures for a README.
+- Dark part under a dark hood: `"surface": {"lighten": "<joint pattern>:<times>:<plus of 255>"}` in `sources.json`, or `"lighten"` in `battlesector.json` /
+  `dow2.json` for stand-ins. Then `pack_surface.py`, `pack_models.py`, `pack_paint.py`, cards. Stand-ins with pale skin burn out near 1.9; 1.5 was enough.
+- `pack_paint.py` on `dow4-tyranids`: models made by that repo's own `tools/convert_all.sh` need `pack/art.tsv` moved aside first, else the colour shares
+  come from a conversion with another picture layout and are wrong in every scheme but the first, without an error. After any repaint compare the
+  share picture with the old one outside the part you changed. The right way takes about 5 min for one model.
+
 ## Plugin and tool features
+
+- Members of a squad stand inside each other: measure first (player order `track <unit> <seconds>` logs metres from the vehicle to each model, once a
+  second), separately for appearing, resting and walking. `SpawnUtil` places models in a ring without a look at the vehicle's size; on the first steps
+  they spread by themselves. So widen the ring (units.json `spacing`, `plugin/Escort.cs`).
+  At rest the game packs a squad's infantry around its middle (`RunAndGunSystem.ConsolidateGroup`) and leaves a vehicle in the squad out of it, so a big
+  commander ends up with models inside him once he JOINS a squad: test joined, by his own ability, not only alone (`WHAT=joins`, then
+  `tools/escort_rests.py <log>`; `StockEscort=true` is the old way). A case that failed once is run again in the same setup before the report, and named in it. Raising `BodyToSpacing` widens the squad circle too: the
+  escort trails 5-9 m behind and narrow places are given up. Test with `tools/escort_test.sh` (`WHAT=gaps|stops|joins|dies`), always against a copy of the
+  pack without the key. In scripted orders `unit-id` means the FIRST such squad on the map: write `#2` for the one you spawned.
+- The Marshal's (Tau Commander's) weapon upgrades replace the whole vehicle, so numbers on the pack's vehicle copy are gone at once.
+- "The factions are missing from the dropdown": scroll it first. The game's list was four rows tall; since 0.4.5 `FactionList.Shown` (postfix
+  on `SingleSelectDropdown.Show`) makes it up to 10.5. `[Test] FactionLists=true` opens every row's list and saves `debug/list_N.png`; run it in
+  the sandbox with AutoPlay `"start": false` and without `fast` (fast makes no rows). Object names can hold a slash (`Faction/HeroSelection` is
+  ONE object), so recognise UI by its content, not by a path read from a dump.
+- Compare the DLL's sha256 before saying which build he plays on `9900x` (installing there: "Effects, escorts, key lookup"). When he says he
+  tests it himself, install only, launch nothing there. Before taking a session of his as the test, read in that `factions.log` which packs
+  were played (`slot N plays ...`): he may have run the new build with factions the fix does not touch. Then name the faction and the click.
 
 Status per request, with cause and commit: `dow4-factions/docs/requests.md`. Usage: its README.
 
@@ -779,7 +987,8 @@ First release of a new pack, before the steps below:
 - Do not push `dow4-factions` main along with it when it holds other sessions' commits: name the missing README and credits entry instead.
 - Notes name the known gaps, the sculpt licences and the kits without one, with an offer to credit or remove.
 
-Release, in this order (README text rides in the zips, so commit it first):
+Release on GitHub, in this order (README text rides in the zips, so commit it first; the Nexus set has zips without the plugin,
+`references/nexus.md`):
 
 1. Build once, then `tools/package_pack.py --all` (never builds): one zip per faction WITH the plugin, models, cards,
    voices and HUD pictures. The user decided this ("Include everything"), told that 37 of 176 units and about half the voices
@@ -795,7 +1004,7 @@ Release, in this order (README text rides in the zips, so commit it first):
    delete the old `plugins/DoW4Tyranids/` first, the two clash. Bump the version (csproj and `Plugin.cs`) before building, else new zips
    look like the old release.
 2. Test the zips with `tools/release_test.sh <run> <zip> '<AutoPlay json>' key=value...`: a lobby start on a stock map
-   with a pack actually picked (`LobbySlots=1:csm,4:csm`). It counts only with
+   with a pack actually picked (`LobbySlots=1:csm,4:csm`) and `Follow=<id>`, else the pictures show empty ground. It counts only with
    `phase Running`, a non-empty `dll.sha256` and `debug/<plugin>.log` showing the slots switched.
    `release_test.sh` takes one zip: to test several, or one pack without art beside others with it, merge them into one file
    and fail on any path whose content differs between them.
@@ -810,11 +1019,30 @@ Release, in this order (README text rides in the zips, so commit it first):
    Changing the notes of an existing release: read the current body from GitHub and edit that. Other sessions add paragraphs and assets, and
    notes written from an own file wipe them.
 
-Patch release (only the plugin, or the plugin and one pack, changed): release just those zips, not all twelve again.
+Asked "time for a patch release?": `git fetch` in every repo, list the commits since each repo's newest GitHub release (`gh release list`; local tags
+can be missing), and answer yes or no first, then what would ship, which zips, and which open tasks do not block it. Everything on `main` rides along,
+other sessions' features too: read what each does by default and put a risky default to him as the ONE question, with a recommendation.
+
+Patch release (only the plugin, or the plugin and some packs, changed): release just those zips, not all of them again.
+
+- When the owner has played the change himself, that IS the test (his rule): run no match and no zip test, release at once. Be sure he played it: his
+  `factions.log` shows the build and the feature running, or he says so. Only cheap checks remain: the release DLL decompiled equals the build he
+  played apart from the version, the zip's file list equals the last release's, the download is identical. The notes say what he played.
+- Commit the version BEFORE the build that is packed: the DLL carries its commit, and every zip must hold the same DLL.
+- When another session's change to the same files was merged after a feature's test, repeat that test on the release build.
+- Correct README lines the release makes untrue ("single-player only") in the released packs before packing.
+- The shared `dow4-mods` checkout can lag behind its `main` or hold someone's edits: use a detached worktree of `origin/main`, link `ref` into it and
+  build `AutoPlay CustomMaps` there, since `boxrun.sh` installs AutoPlay from its own checkout.
+- Plugin and several packs: `~/.cache/dow4-build/pack046.py` packs them and compares each with its last release (ran, right). `test046.sh` (pretended
+  online lobby, then a six-pack match from the zips over links to the other packs) and `release046.py` (`notes`/`go`) belong to it: look in
+  `test046.log` and `gh release list` whether they went through before copying them.
 
 1. Raise the version, build, one full AI match of the changed pack and one of another; push the code when both pass.
 2. `~/.cache/dow4-build/pack041.py` (plugin alone) or `pack042.py` (plugin and one pack) makes the zips, compares the pack with its last release (only
    the intended files may differ) and builds a test zip: the last `-all` zip with the new files over it. Keep that `-all` zip for this.
+   Plugin alone, newest and simplest: `pack045.py`, `zip045.sh` (unpacks the zip over all 15 packs linked from the repos, no `-all` zip needed; a
+   six-pack match takes 11 min) and `release045.py`; build in a detached worktree of the version commit. `git fetch --tags` fails on an old local
+   `v0.4.0` tag, so never chain the publish step behind it with `&&`; push "published" to `status.md` only after `gh release list` shows it.
 3. `release_test.sh` with the test zip and six packs in the lobby; choose packs whose HUD or cards have not been looked at yet.
 4. Publish with a copy of `release041.py` (plugin alone; `release042.py` extends it to a pack). Notes say to unpack the plugin zip LAST, since every
    faction zip brings its own older plugin; put a "Newer:" line on top of the notes of the release it replaces.

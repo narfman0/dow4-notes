@@ -32,11 +32,40 @@ Made and tested on Linux (Proton), game Patch 2 (build 27447005).
 - **The skirmish AI plays Tyranids too.**
 - **Tyranid models and animations, unit pictures, voices**, and the BIOMASS lettering of the meter.
 
-Underneath they still use the Ork rules: the same shape of tech tree, research, abilities and weapons, with Tyranid numbers.
+- **Abilities of their own** for almost every unit and commander ([list](#abilities)), used by the computer player too.
+
+Underneath they still use the Ork rules: the same shape of tech tree, research and weapons, with Tyranid numbers.
+
+### Abilities
+
+*Since 0.5.0; pictures of their own for all of them since 0.6.0.* Built from abilities of the stock game (all factions) with own numbers, names and texts; their effects are stock.
+
+| Who | Ability |
+|---|---|
+| Termagants | **Restless Brood** (always on): lost members come back for free. Spore Sac (grenade) with the leader upgrade |
+| Hormagaunts | **Leaping Assault** with the leader upgrade: a jump of up to 25 m onto the enemy |
+| Genestealers | **Tearing Frenzy**: faster attacks that pierce more armour for 8 s |
+| Tyranid Warriors (both kinds), Neurothrope | **Synaptic Web** (always on): Tyranids within 20 m deal 10 % more and take 10 % less damage |
+| Raveners | **Burrow**: down, and up again within 45 m |
+| Zoanthropes | **Mind Lance**: one strong psychic hit |
+| Carnifex, Norn | **Battering Charge**: up to 35 m, knocks enemies down |
+| Harpy | **Shrill Cry**: enemies around it deal 20 % less damage for 8 s |
+| Biovore | **Birth Spore Mines** |
+| Lictor | **Scent Trail**: Tyranids around it are faster and deal more damage for 10 s. It no longer repairs; Rippers do (Knit Flesh) |
+| Trygon | **Undermining Charge**; **Static Discharge**: area damage, stops vehicles for 4 s |
+| Hive Tyrant | **Hive Will**: +30 % damage, +20 % speed around him for 10 s (in place of the teleport home); **Mind Shriek** (equipment): enemies around him deal 35 % less damage |
+| Broodlord | **Brood Fury**: more damage around him; **Unseen Approach** (equipment): vanish and appear within 45 m |
+| Swarmlord | **Rising Frenzy**: more damage around him |
+| Neurothrope | **Mind Storm**: psychic lightning on an area |
+
+A squad can buy its leader once it has its first veterancy level, as with the Orks. Tyranid Warriors cost 20 % more than before,
+for the Synaptic Web.
 
 ## Screenshots
 
-Pictures are from test runs of 0.1.0 and 0.2.0. The buildings have been remodelled since.
+Pictures are from test runs of 0.1.0 and 0.2.0, the Broodlord's and the Warriors' from 2026-12-30. The buildings have been remodelled since.
+The Broodlord has his head, its horn and the claws of his upper arms since 0.6.0; up to 0.5.0 all three were missing.
+The Tyranid Warriors' heads are lighter since 0.6.0: under the hood nobody could make them out from the game camera.
 
 ### Heroes and units
 
@@ -91,9 +120,9 @@ four 3D-print sculpts (Zoanthrope, Swarmlord, Old One Eye, Norn) and are not our
 - Part of the unit bar's outer border stays Ork yellow, and the opening objective hint still says "Build a Boyz Fort!".
 - The faction has not been played by a person, nor on Windows. A game update that renames the game's methods will break the
   plugin.
-- Campaign, Last Stand and multiplayer are untouched.
+- Campaign and Last Stand are untouched. Private multiplayer lobbies are experimental.
 
-## Better models, if you own Battlesector or Space Marine 2
+## Better models, if you own Dawn of War II: Retribution, Battlesector or Space Marine 2
 
 `python better_models.py` makes better models from your own copy of these games:
 
@@ -101,18 +130,24 @@ four 3D-print sculpts (Zoanthrope, Swarmlord, Old One Eye, Norn) and are not our
 |---|---|
 | Warhammer 40,000: Space Marine 2 | 13: Termagant, Hormagaunt, Warrior, Gargoyle, Rippers, Ravener, Lictor, Zoanthrope, Biovore, Spore Mines, Carnifex, Trygon, Hive Tyrant |
 | Warhammer 40,000: Battlesector | 11: Termagant, Hormagaunt, Warrior, Gargoyle, Genestealer, Broodlord, Biovore, Spore Mines, Carnifex, Trygon, Hive Tyrant |
+| Warhammer 40,000: Dawn of War II: Retribution | 17, all but the Gargoyle: Termagant, Hormagaunt, Genestealer, Broodlord, Warrior, Zoanthrope, Lictor, Rippers, Spore Mines, Ravener, Trygon, Carnifex, Old One Eye, Hive Tyrant, Swarmlord, Biovore, Norn. Also all 14 buildings |
 
-One of them is enough. With both, Space Marine 2 makes its 13 and Battlesector the Genestealer and the Broodlord.
-Buildings keep the pack's models.
+One of them is enough. With several, each model comes from the first game in this list that has it;
+`python better_models.py --first dow2` takes Dawn of War II's first, so the whole army has one look. Its Broodlord, Trygon,
+Biovore and Norn are that game's nearest relatives (Genestealer, Ravener, a small Carnifex, Tyrant Guard). Only Dawn of
+War II has buildings; without it they keep the pack's models. It also replaces the voices: its creature calls for the units
+and its Tyranid announcer ("Our base building is under attack") as the advisor; `--no-voices` keeps the pack's. The voices
+need the plugin 0.6.0 or newer. Unit pictures always stay the pack's.
 
 The script finds the games through Steam, asks before it does anything, and puts the models into this pack's
 `models/override/` folder in the game. `--check` only looks, `--remove` brings the pack's own models back, `--without
-sm2` or `--without battlesector` leaves a game out. It needs Python 3 and
+sm2`, `--without battlesector` or `--without dow2` leaves a game out. It needs Python 3 and
 [dow4-factions](https://github.com/narfman0/dow4-factions) cloned next to this repository. Space Marine 2 also needs its
 free Mod Tools (in Steam under Tools) and the .NET 8 SDK.
 
-Nothing of either game is in this repository. Their licences (Battlesector: section 3.4 of the End Users Agreement in
-its folder; Space Marine 2: its EULA in Steam) do not allow copying or reusing their content, so using this is your
+Nothing of these games is in this repository. Their licences (Battlesector: section 3.4 of the End Users Agreement in
+its folder; Space Marine 2: its EULA in Steam; Dawn of War II:
+[Modding Terms 2 and 3(c)](https://store.steampowered.com/eula/15620_eula_0)) do not allow copying or reusing their content, so using this is your
 decision; do not pass the converted models on.
 
 ## Your own models

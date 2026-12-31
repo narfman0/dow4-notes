@@ -93,6 +93,9 @@ NO HEAD from the tool can be a real fault: the conversion took only some of the 
 
 Prove this before any lobby work: a pack battle that does not replay the same alone cannot stay in sync between two PCs.
 
+Step H with staged money: what `GRANT` holds runs in the replay too, so only money belongs there; `raise` is a recorded command and goes in `ORDERS`. Orders run in
+list order, all of `GRANT` first. Stopping the script leaves its game running and the sandbox blocked: end that `DoW4Test.exe` too, after checking it is yours.
+
 `dow4-factions/tools/determinism.sh <absolute out dir>` (`STEPS=`, `DRY=1`; its header lists the steps; an out dir used before keeps its OLD plugin,
 so a new build needs a new out dir: compare the checksum in the `start:` line with your build before reporting)
 records a match, replays it in a fresh launch and compares every system per tick (`tools/checksum_compare.py`). Run `tools/build.sh` first after

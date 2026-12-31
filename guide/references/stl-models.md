@@ -33,7 +33,7 @@ maker for the rest: free non-commercial fan mod, converted game model only, cred
 |---|---|---|
 | Magnus | SebTheis, Thingiverse 3102374 | CC BY-NC-SA 3.0: may ship with credit, link, list of changes, same licence |
 | Fulgrim | terxpl, Cults3D | private use only |
-| Mortarion | loveofthegame, Cults3D | private use only |
+| Mortarion | loveofthegame, Cults3D | private use only; both he and Fulgrim ship in their packs, settled by the owner: do not raise it again |
 | Abaddon | Alexander Domenech Muñoz (`abaddon/b`) | file says only "cc", variant and page not found: his decision |
 
 Chaos kits (29 GB, `Chaos/`) were measured and rendered for the four legion factions: verdict per kit in
@@ -56,6 +56,15 @@ Custodes kits (`Adeptus Custodes/`, ~100 archives): 17 part sets rendered, verdi
 Votann kits (`Votann/`, loose STLs, one maker, The Exotic Greeble): roster, verdict per kit and stages in `dow4-factions/docs/votann-plan.md` (branch
 `votann` until merged); sheets and the pull-and-render script in `~/.cache/dow4-build/votann/`. None lies assembled: seat the parts first.
 
+Genestealer Cults kits (`Genestealer Cult/`, 42 archives, leaders in `other/VoD/`): roster, verdict and licence per kit in `dow4-factions/docs/genestealer-cults-plan.md`; sheets
+and the unpack-and-render script (`go.sh`, reads single parts out of the zips over ssh) in `~/.cache/dow4-build/gsc/`. No kit for Aberrants or Metamorphs.
+
+Guard kits lie in `Imperial Guard/<01_HQ ... 08_Lord of War>/`, not in the nearly empty `Astra Militarum/`. The file name starts with the regiment and unit
+(`Krieg - Combat Engineer Squad_...`, also `DKoK`, `Kreig`, `trench`, `shovel`): search for all spellings. About 60 are Krieg: infantry, Grenadiers, Engineers, Death Riders,
+heavy weapons, leaders, carriage crews. Known by file name only; long coats and wide strides are the risk on a borrowed skeleton.
+
+- A licence with ND (no derivatives) rules a kit out of any download: a rigged game model is an altered version.
+- VoD zips hold each part twice, the second with a leading `_` = with print supports: leave those out before rendering, or the sheet is unreadable.
 - An STL that imports with 0 faces and no error: compare the header's triangle count (bytes 80-83) with (file size - 84) / 50. Where they differ write
   the real count into the header of the COPY; Blender then loads it. Check the face count of every part before judging a kit.
 - Pull one kit at a time and delete it after its render: `ai` is nearly full and other sessions' runs swing its free space by 10 GB and more.
@@ -208,6 +217,14 @@ Worked example with all scripts: `dow4-custodes/art/` (`kits.py` = files, joints
   `StructPositions` beside a `UnitFilm` fight and look for the barrels, not only at the log.
 - Set `moveSpeed` for EVERY walking model: without it 3 m/s is assumed and an infantry run made for 6 m/s whirls at double speed.
   `dow4-custodes/art/footspeed.py` measures all move clips of a pack at once (real foot bones, not `marker_foot`).
+- A `moveSpeed`/`runSpeed` that was measured right can still race: divide the unit's real speed (`speed a -> b` lines in factions.log) by it and count steps a second.
+  Above ~1.3x or ~3.5 steps the walk looks like scurrying; a small walker on a fast donor needs more height or a longer stride, not another number.
+- Size infantry by the helmet WITHOUT plume, spear or wings against the donor's (stock Intercessor 2.44 m, Terminator 2.56, Redemptor 6.8, Invictor 7.2): `height` is the
+  whole box and hides that a figure is only marine-sized.
+- `mirror=True` in `kits.py` puts sword and shield into the other hands. The model's own clips look right, but `SyncMoves` copies the donor limb by limb, so in paired
+  moves the shield cuts and the sword blocks. Check which hand holds what against the donor before the first film.
+- Walkers get `clip length / action duration` as attack speed, never below 0.6x: a donor action of 3 to 4 s turns one 1.7 s blow into slow motion. Look at the longest
+  `close combat ... STRIKE` durations in the log, not only at the usual one.
 - Guns beside a keel need `arc` in `aim`, else they turn all the way round through the hull. Read a worker's report for such limits.
 - A pack with third-party sculpts carries its own `CREDITS.md`; `package_pack.py` puts it in the zip.
 - Who made an unnamed kit: compare file checksums with the archives that do name their maker.
@@ -241,7 +258,7 @@ Worked example with all scripts: `dow4-custodes/art/` (`kits.py` = files, joints
    the file (`basepics.sh` pattern with its own `PRE` and `ROOTDIR`): `loaded model tyr/<x> (override)` in `factions.log`.
 
 8. When the model goes into the pack, replace everything that belongs to the old one: `.tyrm`, `.paint`, portrait, card and cut-out
-   (`tools/pack_cards.sh <pack> <model>`). An old `.paint` follows the old texture layout and would smear the army colours; none at all
+   (`tools/pack_cards.sh <pack> <model>`; it draws the cards of ALL models again, slightly different: put the others back). An old `.paint` follows the old texture layout and would smear the army colours; none at all
    leaves the unit in its own colours under every scheme.
 9. Army colours: `~/.cache/dow4-build/stl/paint_stl.py <pack> <model>=<glb>` splits the baked palette by hue into the three shares (bone,
    chitin, green) and saves `share_<model>.npy`; `pack_paint.write` makes the `.paint`. Look at its recoloured texture, then run a match
@@ -262,6 +279,14 @@ A kit sculpted mid-stride must be unbent onto the rig's REST pose; moving joints
 - Hips and tail in one piece: the first segment follows the pelvis at the sculpted angle, then eases into the rig's tail.
 - A part lying away from the rest: check whether an alternative part is already in place, then try the part's own
   orientation on the centre line. A free 6-axis contact fit finds false seats; judge against the kit maker's pictures.
+- Ball-jointed kits: never seat by contact or by eye. `~/.cache/dow4-build/stl/balls.py` fits spheres to the balls of the limbs and the sockets of
+  the body; every pair must give the same shift (Swarmlord: six pairs within 0.14 mm). The contact fit had put his torso 14 mm too low, so
+  that the head floated over an empty chest bowl, and it shipped in 0.3.1 and 0.4.0. An empty round socket in the finished model = a wrong seat.
+- `pivots.json` holds the ball centres: `fit.py` turns neck, shoulders and torso about them. `HIPS` in `fit.py` = tail pieces that hold the hips too
+  (first share on the pelvis), else the waist opens in the clips. `rename_clip.py` renames `fb_charge_forward` to `run_charge_forward` after a build.
+- Check a finished walker with `cull.py` (back faces culled as in the game, five views per clip) and look at the FRONT close up; the side
+  and game views hid the fault. `drift2.py` lists how far each limb's joint leaves the body part it sits in, per clip: over about 7 % of the height shows.
+  Old One Eye's front arms leave the shell by 31-36 % in `move_all_1` (collarbones swing on the rig, the shell does not): open.
 - David Martin's Swarmlord and Old One Eye kits lie flat for printing, every part apart: use the VOD kits.
 - A new model needs entries in a snapshot's `mapping.json` (`models` and the three `units` key forms), not an override: an
   override only replaces a model name that exists.

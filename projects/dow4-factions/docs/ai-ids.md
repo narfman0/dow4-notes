@@ -110,7 +110,7 @@ same id space. Offsets are `Blackboard` fields unless said.
 
 | Place | Operands | Donor ids (before) | Pack ids (now) |
 |---|---|---|---|
-| `BombardmentStratagemAgent`, `DropStratagemAgent`: `_whitelist` made in the constructor from `strat_adm_attack_radbombard`, `strat_nec_attack_gravity`, `strat_spm_attack_orbitalbeam`, `strat_ork_attack_rokdrop`; `StratagemAgentContext.FindAvailableStratagem` looks each id up in the stratagem system's own (slot, id) table, not through a method | constant donor, table twin (the slot registers the twin) | **missed**: a pack's AI never used a bombardment or drop stratagem | the twins of the listed ids are added to each agent's list (both modes) |
+| `BombardmentStratagemAgent`, `DropStratagemAgent`: `_whitelist` made in the constructor from `strat_adm_attack_radbombard`, `strat_nec_attack_gravity`, `strat_spm_attack_orbitalbeam`, `strat_ork_attack_rokdrop`; `StratagemAgentContext.FindAvailableStratagem` looks each id up in the stratagem system's own (slot, id) table, not through a method | constant donor, table **donor** (corrected 2026-12-30: the slot's stratagem carries the twin's id, the table entry kept the donor's) | **missed**: a pack's AI never used a bombardment or drop stratagem. With the twins on the lists it chose one and ordered it over and over, and nothing came of it | the twins of the listed ids are added to each agent's list (both modes), and the table knows the twin's id too: [Stratagems](#stratagems-the-slots-table) |
 | `TemplateStructureSolver`: `NoosphereNetworkSimulationPlacementRule._forStructureIdentifier = "bdg_adm_pylon_s1"`; `QueryLegalStatus(plot, structure id, slot)` | constant | donor ids asked: OK | prefix asks in the donor id (no caller of `QueryLegalStatus` is named in the dump: the template's stored legal results are what the agents use) |
 | `AbstractBuildingAgent.IsRelay`, `IsSteele` | constants | no caller in the dump | no caller |
 | `UtilityCalculator`, `CombatTaskForceBuilder`, `AttackAssignment`, task forces | entity ids (ints) and unit settings | unit settings missed (above) | OK |
@@ -203,7 +203,7 @@ structure, the construct order is by entity. Not seen in a run: no human-played 
 | Gap (fallback) | Evidence | Batch 7 |
 |---|---|---|
 | Production building tiers are never bought: `BuildingUpgradeAgent.ChooseBestOption` walks `phase.DesiredBuildingUpgrades` (donor ids) and takes the first id `TryFindOption` finds among the slot's options (twin ids, inline compare) | every pack run: `production buildings 3 (0 upgraded)` to the end with `building upgrades wanted [upg_spm_production2_upgrade1, ...]`; the stock slot of the same match `3 (3 upgraded)` (`m03-eld`, `m02-csm`) | `[Test] AiUpgrades`: the pack's ids are appended to `DesiredBuildingUpgrades` and `RequiredUnitUpgrades` of the phases the pack slot's blackboard uses (`ai <pack> slot N: M upgrade ids of the pack appended ...`). These lists are the donor faction's data, shared with stock slots of that faction: a stock slot walks past the appended ids (it has no such option), the donor's entries stay first. `TryFindOption` is not hooked: its `out PurchaseOption<UpgradeOptionId>` is a struct with a text field, which the interop layer hands out boxed |
-| `UnitUpgradeAgent`: `WantToUpgrade(id, unit)` is `IndexOf` in the required list; `ChooseBestOption`, `AllowOption` compare inline | same lists | covered for `RequiredUnitUpgrades` by the same append; `OptionalUnitUpgrades` is a list of `PrioritizedOption<string>` structs and stays donor-only |
+| `UnitUpgradeAgent`: `WantToUpgrade(id, unit)` is `IndexOf` in the required list; `ChooseBestOption`, `AllowOption` compare inline | same lists | covered for `RequiredUnitUpgrades` by the same append; `OptionalUnitUpgrades` is a list of `PrioritizedOption<string>` structs: for packs with `"abilities"` in units.json the agent's own sorted copy is rewritten in the pack's ids (`Ai.OptionalUpgrades`, seen in run `abi-12`), for others it stays donor-only |
 | `Blackboard.CanStructureProduceUnit(structure id, unit id)`: only the unit id was translated; `ProductionBuildingAgent.ComputeUtilityValue` and `GetOptionUrgencyValue` pass the option's structure id (donor) and a posted unit id (twin) | always false: no production building was ever urgent for a planned unit | `[Test] AiProducers`: both ids in the slot's own |
 | `GetDesiredStructureCount`, `TryGetDesiredStructureCount`, `TryGetDesiredFortificationCount`: id turned into the twin, phase table has donor keys | no named caller in the ISIL (the agents read the tables inline, with donor ids: fine) | `[Test] AiDesiredCounts`: asked in the id space of the phase table; no visible effect expected |
 | More power generators than the control (`m02-csm` 6 against 3) | not an id gap: census `resource points 4 req 3 power` for the pack slot against `2 req 1 power` for the stock slot; two generators per captured power node against three | nothing changed |
@@ -252,7 +252,7 @@ with an id that is not listed:
 | Research | `ResearchSystem.InitializeResearchOptions` | an asset error (`No Research Whitelist entry found for`), then set up anyway |
 | Production | `AbstractProductionSystem..ctor` builds a (slot, id) -> status table | the option keeps its default; pack slots have always produced units |
 | **Upgrades** | `UpgradeSystem..ctor` (`InitializeUpgradeOptions`): **if the slot's list is not empty, exactly the listed upgrades are registered** (`RegisterUpgradeOptionModel(slot, entry.Identifier, entry.Status)`); only an empty list registers every upgrade of the slot's faction | **the upgrade does not exist for that slot.** `RegisterUpgradeOptionsOnSlot` asks `TryGetUpgradeOption(slot, id)` for each upgrade of a spawned entity and skips what is not registered |
-| Stratagem | `StratagemSystem.RegisterStratagemToBattleSlot` | checked with the donor id before the plugin's `RegisterStratagem` prefix swaps in the twin: fine as it is |
+| Stratagem | `StratagemSystem.RegisterStratagemToBattleSlot` | checked with the donor id before the plugin's `RegisterStratagem` prefix swaps in the twin. The check is fine as it is; the table entry written after it was not: [Stratagems](#stratagems-the-slots-table) |
 
 So on every map that lists upgrades (all shipped skirmish maps), **nothing a pack slot owned could be upgraded**, for
 the AI and for a human player alike: a twin listening post found no stage 2, a twin power node no generator, a twin
@@ -270,6 +270,63 @@ donor's status. Stock slots get the construction entries only (silences the warn
 
 The Tyranid plugin (`dow4-tyranids`) has the same fault: its runs show `con_tyr_*` warnings and no upgraded Tyranid
 structure. Not touched here.
+
+## Stratagems: the slot's table
+
+Until 2026-12-30 no stratagem of any pack did anything: it could be chosen and placed, cost nothing, started no cooldown and had no effect. Fixed in
+`plugin/Stratagems.cs`; the fault was there since the first commit (0.1.0 to 0.5.0).
+
+**Cause.** `StratagemSystem.RegisterStratagemToBattleSlot(id, slot)` makes the stratagem through `RegisterStratagem`, where the plugin puts the twin's id
+in, and then writes (slot, id) into `_identifierToStratagemId` with its own copy of the id, the donor's. The button, the placing and the computer player send
+the stratagem's own id, the twin's. `TriggerStratagemAction.Execute` does not find that in the table and returns without a word, before anything is paid.
+
+**Fix.** A postfix enters the twin's id for the same stratagem; the donor's entry stays. A second one behind `StratagemSystem.Deserialize` does the same for a
+saved game that was made without the fix. Do not translate in front of `RegisterStratagemToBattleSlot`: the slot's whitelist holds donor ids.
+
+**A hole in the game's own data (Patch 2).** Every step of `strat_adm_buff_electricity` (Guard: Inspired Volley) pushes with `force_adm_strat_electricity`.
+That object ships inside the stratagem's bundle without an address, so the game never loads it as data. The first step throws a `KeyNotFoundException` in the
+simulation's tick, does not count as done, and is repeated every tick with everything it did before. **The stock Mechanicus have it too**: a stock slot using it
+gave 1429 exceptions and 20 GB of memory within 20 seconds (run `strat-18-stock`, closed by the guard in `boxrun.sh`; the same took the game PC down
+earlier that day). The plugin now registers the object from the stratagem that holds it, as soon as a Mechanicus pack is made. In a match with
+no Mechanicus pack the stock fault is still there. How it ends without our test hooks on the tick (memory, or the battle just stopping) was not tried.
+No other stratagem of the four factions has such a hole.
+
+**Tests.** `tools/stratagem_test.sh <pack id> <out dir>`: a scripted player uses the stratagems, by the mouse of the test's own Windows session (`pick`: the
+button, then the ground) or through `Game.TriggerStratagem` (`stratagem`). `[Test] StratagemIds=false` is the plugin before the fix, `StratagemForces=false`
+leaves the hole open (only with the memory guard), `StratagemLog=true` logs every use by any slot with price, cooldown and the health around the target before and
+35 s after. All runs are in `out/runs/`; build `1e2ef1e5` is the pushed code of this fix (commit `b208d6b`; the last rebase only brought
+other people's `Abilities.cs` and `Units.cs`), `de2302e8` the same without a line of the test log and before a merge, `a088f1e0` the last one before the test tools were done.
+
+| Stratagem | By | Paid | Seen | Run (build) |
+|---|---|---|---|---|
+| Guard, before the fix | mouse, order | nothing | no cooldown, no effect | `strat-03-before` |
+| Smoke Barrage | mouse, order | 3 | the squads inside take 0.7 of the damage for 15 s, one outside all of it; same as the stock faction (`strat-29-stock`) | `strat-22-gua`, `strat-31-final` (1e2ef1e5) |
+| Earthshaker Barrage | mouse, order | 9 | Orks near the target 5100 -> 2026 health, 360 s cooldown | `strat-24-oldsave`, `strat-31-final` |
+| Inspired Volley | mouse | 5 | own army takes 0.5 of the damage for 16 s, no exception | `strat-25-gua`, `strat-31-final` |
+| Gun Platform Drop | mouse | 6 | the platform and its crew stand there | `strat-25-gua` (de2302e8) |
+| Leman Russ Reinforcements | mouse | 4 | the tank is in the unit bar | `strat-26-gua` (de2302e8) |
+| Baneblade Deployment | mouse | 22 | building and tank (7000 health); wants network strength 9 | `strat-27-gua` (de2302e8) |
+| Tyranids (Ork rules), all three | mouse, order | nothing: the Waaagh meter is only asked for | Rok Drop slot: Orks 5185 -> 0 | `strat-17-tyr` (a088f1e0) |
+| Sisters (Space Marine rules), both | mouse, order | 13 and 2 | the beam kills the squad under it (it hits friends too); Veterancy 1372 -> 1646 health | `strat-23-sob` (de2302e8) |
+| Saved without the fix, loaded with it | | 9 | nothing before the load, Earthshaker works after it | `strat-24-oldsave` (de2302e8) |
+| Recorded and replayed (`tools/determinism.sh`, step H) | order | yes | two Smoke, one Earthshaker: 3841 of 3841 ticks the same | `strat-mp2` (1e2ef1e5) |
+
+**Computer players.** They use their one bombardment or drop now, about as often as the stock ones. That makes packs a little stronger than in every balance run
+before 2026-12-30; no price or number was changed. One match each, so these are samples, not rates:
+
+| Match (slots 1-3 Tyranids, Guard, Sisters; 4-6 Ork, Necron, Ork) | Packs | Stock |
+|---|---|---|
+| before the fix, VeryHard against VeryEasy (`strat-ai-false`) | the Tyranids order Rok Drop 399 times, 0 carried out | 2 ordered, 2 carried out |
+| after, VeryHard against VeryEasy, 2.9 min (`strat-ai-true`) | Tyranids 1 of 1 | 1 of 1 |
+| after, all VeryHard, 12.8 min, not decided (`strat-ai-even`) | Tyranids 2 of 2, Guard 1 of 1, Sisters 1 of 1, the last two after 12 min | Ork 2 and 3, Necron 1, all carried out |
+
+Enemy health within 30 m of the target, before and 35 s after, everything in that fight included: Tyranids 2937 -> 2859 and 9204 -> 0, Guard 12630 -> 5644,
+Sisters 7390 -> 5392.
+
+**Open.**
+
+- Smoke Barrage showed nothing on Guardsmen. Done the same day: [abilities-plan.md](abilities-plan.md#smoke-30-december).
+- Loading a saved game made every pack's slot a stock one. Repaired on 2026-12-30: `saved-games.md`.
 
 ## What one match shows
 

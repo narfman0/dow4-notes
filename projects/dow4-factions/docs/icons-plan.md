@@ -23,16 +23,16 @@ upgrades that share one picture count once. [checked]
 | Chaos Daemons | Ork | 53 own | 17 own | 6 own | 10 own | 26 own |
 | Dark Eldar | Ork | 55 own | 17 own | 6 own | 10 own | 24 own |
 | Tyranids | Ork | 55 own | 18 own | 6 own | 10 own | 24 own |
-| Adeptus Custodes | SpaceMarine | 25 ability, 41 card, 9 DONOR | 2 card, 17 DONOR | 1 card, 5 DONOR | 8 DONOR | 16 ability |
+| Adeptus Custodes | SpaceMarine | 85 own | 19 own | 6 own | 8 own | 28 own |
 | Chaos Space Marines | SpaceMarine | 79 own | 19 own | 6 own | 8 own | 26 own |
-| Death Guard | SpaceMarine | 25 ability, 41 card, 9 DONOR | 2 card, 17 DONOR | 1 card, 5 DONOR | 8 own | 16 ability |
-| Eldar | SpaceMarine | 25 ability, 41 card, 9 DONOR | 2 card, 17 DONOR | 1 card, 5 DONOR | 8 own | 16 ability |
-| Emperor's Children | SpaceMarine | 25 ability, 41 card, 9 DONOR | 2 card, 17 DONOR | 1 card, 5 DONOR | 8 own | 16 ability |
-| Inquisition | SpaceMarine | 25 ability, 41 card, 9 DONOR | 2 card, 17 DONOR | 1 card, 5 DONOR | 8 own | 16 ability |
-| Leagues of Votann | SpaceMarine | 25 ability, 41 card, 9 DONOR | 2 card, 17 DONOR | 1 card, 5 DONOR | 8 own | 16 ability |
-| Sisters of Battle | SpaceMarine | 25 ability, 41 card, 9 DONOR | 2 card, 17 DONOR | 1 card, 5 DONOR | 8 own | 16 ability |
-| Thousand Sons | SpaceMarine | 25 ability, 41 card, 9 DONOR | 2 card, 17 DONOR | 1 card, 5 DONOR | 8 own | 16 ability |
-| World Eaters | SpaceMarine | 25 ability, 41 card, 9 DONOR | 2 card, 17 DONOR | 1 card, 5 DONOR | 8 own | 16 ability |
+| Death Guard | SpaceMarine | 79 own | 19 own | 6 own | 8 own | 24 own |
+| Eldar | SpaceMarine | 80 own | 19 own | 6 own | 8 own | 25 own |
+| Emperor's Children | SpaceMarine | 80 own | 19 own | 6 own | 8 own | 27 own |
+| Inquisition | SpaceMarine | 82 own | 18 own | 6 own | 8 own | 24 own |
+| Leagues of Votann | SpaceMarine | 80 own | 18 own | 6 own | 8 own | 26 own |
+| Sisters of Battle | SpaceMarine | 83 own | 19 own | 6 own | 8 own | 26 own |
+| Thousand Sons | SpaceMarine | 80 own | 19 own | 6 own | 8 own | 27 own |
+| World Eaters | SpaceMarine | 80 own | 18 own | 6 own | 8 own | 30 own |
 
 The Tyranid row is the state after step 4; before step 3: 30 card, 8 DONOR and 14 ability upgrades, 2 and 16 research, 5 and 1 stratagems.
 
@@ -41,8 +41,8 @@ The Tyranid row is the state after step 4; before step 3: 30 card, 8 DONOR and 1
 - `DONOR`: the donor's picture. `stock`: another stock faction's (two Guard weapons).
 - `ability`: a stock ability's picture, on an ability or on the upgrade that brings it. Counted as open since 2026-12-30. For a pack with an
   ability table of its own the check follows that table: what was swapped, what is new.
-- Found on the way: the Custodes have models for all their buildings but no cards of them, so their build menu shows eight Space Marine
-  buildings. `tools/pack_cards.sh` makes such cards. The Daemons' cover wall has no model of its own either.
+- Found on the way: the Custodes had models for all their buildings but no cards of them, so their build menu showed eight Space Marine
+  buildings. `tools/pack_cards.sh` makes such cards; theirs are made since 2026-12-30 and seen in the build menu (`cuspass-last`). The Daemons' cover wall has no model of its own either.
 
 The numbers in the task text (50 / 41 / 41 upgrades) counted the unit dumps; the table counts what a skirmish player reaches.
 
@@ -155,8 +155,9 @@ open; the ability pictures followed in step 4. [checked]
 **Chaos Daemons: done** (2026-12-30), 80 pictures, 78 of them seen in a match: [passes/dae.md](passes/dae.md). A building without a card (the cover wall) takes its
 build-menu picture from `icons.json` too, by `con_...` id; style `card` of `draw_icons.py`.
 
-**Tau Empire, Imperial Guard: drawn** (2026-12-30), 88 and 76 pictures, `tools/icon_check.py`: 0 open in each [checked]; only two of the Guard's menus seen in the
-game yet. The Guard keeps ten of the game's own Guard pictures: [passes/tau.md](passes/tau.md), [passes/gua.md](passes/gua.md).
+**Tau Empire: done** (2026-12-30), 88 pictures, 75 of them seen in a match. **Imperial Guard: done** (2026-12-30), 77 pictures, 63 of them seen in a
+match. `tools/icon_check.py`: 0 open in each [checked]. It misses a weapon the unit starts with when its upgrade is under `drop`, and an upgrade that borrows another one's
+picture: look at the panels too. The Guard keeps ten of the game's own Guard pictures: [passes/tau.md](passes/tau.md), [passes/gua.md](passes/gua.md).
 
 **Chaos Space Marines: done** (2026-12-30), 97 pictures: 64 sculpted (33 weapons, points and buildings, 21 lasting bonuses, 6 stratagems, 4 abilities;
 `subjects_csm.py`) and 33 shared signs:
@@ -165,7 +166,16 @@ game yet. The Guard keeps ten of the game's own Guard pictures: [passes/tau.md](
 sculpts are for all five Chaos legions: they take them in their own colours (`"subject": "csm_..."`). `"bone"` in a palette's `sculpt` is new and may be
 left out: skulls beside a trim of metal.
 
-**Later, tasks of their own:** the other 9 packs. The 18 research signs and 17 ability signs are done for them too: a pack needs only its
+**World Eaters, Death Guard, Thousand Sons, Emperor's Children: drawn** (2026-12-30), 96, 97, 97 and 98 pictures, of them 13, 15, 16 and 20 for that pack alone; the rest are shared
+signs and the Chaos Space Marines' sculpts in the pack's colours. `tools/icon_check.py`: 0 open in each [checked]; seen in the game: the World Eaters' (84 of 96 seen), the Thousand Sons' (90 of 97), the Death Guard's (90 of 97) and the Emperor's Children's (91 of 98).
+Whoever changes a part of `subjects_csm.py` redraws all four: [passes/wea.md](passes/wea.md), [passes/dgu.md](passes/dgu.md), [passes/tso.md](passes/tso.md), [passes/emc.md](passes/emc.md).
+
+**Eldar, Sisters of Battle, Inquisition, Adeptus Custodes, Leagues of Votann: drawn** (2026-12-30), 91, 96, 92, 100 and 95 pictures, of them 58, 63, 60, 65 and 57
+sculpted for the pack (`subjects_<pack>.py`), the rest mostly shared signs. `tools/icon_check.py`: 0 open in each [checked]; seen in the game: the Eldar's (84 of 91), the Inquisition's (84 of 92) the Sisters' (91 of 96) and the Custodes' (93 of 100). Sisters, Inquisition and
+Custodes use parts of `subjects_csm.py` and `subjects_gua.py`, Votann of the first: whoever changes those redraws them. The Custodes' 8 missing building cards are made. [passes/eld.md](passes/eld.md),
+[passes/sob.md](passes/sob.md), [passes/inq.md](passes/inq.md), [passes/cus.md](passes/cus.md), [passes/vot.md](passes/vot.md).
+
+**All 15 packs have their pictures now.** For a new one: the 18 research signs and 17 ability signs are done: a pack needs only its
 colours (`"palette"`) and the tables. Tried with the Dark Eldar's trial colours: all 15 ability signs come out right. [checked] The Tau's pass added the signs the Mechanicus
 research needed. The Space Marine packs' signs are drawn too. Weapons, squads, points,
 commanders' bonuses and stratagems are sculpted per faction (Tyranids: 38 upgrade pictures from 33 sculpts, 6 stratagems).

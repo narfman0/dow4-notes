@@ -1,3 +1,5 @@
+<!-- Copy of ~/workspace/dow4-factions/docs/vehicle-deaths.md. Edit the source, then run tools/sync.py. -->
+
 # How a pack's vehicles die
 
 Until 0.5.0 a walker or tank of a pack stood in its idle clip after its death, for 2 to 16 seconds, until the wreck of the donor vehicle under

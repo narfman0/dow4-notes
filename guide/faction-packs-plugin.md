@@ -82,7 +82,7 @@ pack, no lobby), `LobbySlots=1:eld`, `HiveSkip=<kinds>`, `HiveTrace`, `Census`, 
   the simulation; weapon `Damage`/`AreaBlastDamage` scale. `cost`/`time` proven too.
 - Faction packs, user's standing rules: package or publish nothing until he asks; when he does, follow
   `references/faction-packs.md` "README pictures and releases" to the end, publishing included (one zip per
-  faction repo plus the plugin alone, art and voices included).
+  faction repo plus the plugin alone, art and voices included). Nexus pages, Discord posts: `references/nexus.md`.
   Every completed step is reported with a screenshot from the game. For a faction that means its commander, a unit and a building together in
   its own colours, one picture per faction (`scripts/groupshots.sh`, `references/unit-film.md` "Group picture"). He wants subagents
   coordinated per faction; the `ai` sandbox is shared and queued, and only the coordinator launches the game. Plan: `dow4-factions/docs/faction-plan.md`. Once he approves a plan he expects it
@@ -116,7 +116,9 @@ pack, no lobby), `LobbySlots=1:eld`, `HiveSkip=<kinds>`, `HiveTrace`, `Census`, 
   and keep shell commands short.
 - Work on `main`, no feature branches (the user's rule: they slow things down and conflict). `git pull --rebase` first,
   small commits, self-test, pull again, push at once. Unfinished features go in switched off by default, not onto a branch.
-  Commit only your own files: other sessions share the checkout. Game runs and art builds use a frozen DETACHED checkout
+  Commit only your own files: other sessions share the checkout. When it holds another session's uncommitted `plugin/` edits, work in
+  `git worktree add --detach ../dow4-factions-<topic> origin/main`: a build in the shared checkout would test their half-done code too.
+  The build needs a .NET SDK outside scratch: `DOW4_SCRATCH=~/.cache/dow4-dump tools/build.sh`. Game runs and art builds use a frozen DETACHED checkout
   (`~/workspace/dow4-factions-build`), so that work on main cannot change a run; if one is running from the main checkout, wait to edit
   the files it uses. Where two sessions built the same thing keep the
   better-tested one and drop the other. Useful scratch scripts go into `tools/`, because scratch is pruned daily. What the
@@ -132,6 +134,19 @@ pack, no lobby), `LobbySlots=1:eld`, `HiveSkip=<kinds>`, `HiveTrace`, `Census`, 
 - Plan with the factions he names, not invented replacements: he rejects a plan that swaps them. Use shipped models, colours and own
   numbers, characters and texts; no rulebook text, no sculpted copies of official miniatures. Say that limit up front in one line.
 - Plan the smallest thing he can play first: one faction against itself in other colours, one map, a few linked fights.
+- He reports something that looks wrong in his game: read HIS log first, read-only over ssh, also while he plays (`9900x`, game folder,
+  `BepInEx/plugins/DoW4Factions/debug/factions.log`): it names the plugin version, pack and counters of that very match.
+  Install nothing and start nothing there meanwhile. Then find the cause in the game's code, and prove the fix on `ai` with one run of the
+  old behaviour and one of the new (a `[Test]` switch) and a counter for the fault itself; screenshots miss a fault that lasts a second.
+- Lobby and menu features: test them through the control the player clicks. `LobbySlots=` switches the faction in code from inside the row's own
+  refresh, which refreshes the row again and hides faults that a pick from the list shows. A good `lobby.png` from such a run does not prove the click.
+  A log line that the right thing is selected does not prove it is drawn: look at the picture (crop and brighten a dimmed one) before
+  calling a visual fault fixed.
+- He often tests a fix himself before the sandbox run is through. Stage the DLL and an install script in his home on `9900x`, outside the game
+  folder (refuses while the game runs, keeps the old DLL, compares the copy); install at his word. Say what has not been run yet, what to click and what
+  he should see. Asked for fixes "now", send the newest build that compiles. Push once his check or the sandbox picture confirms it; after his own "works" cancel your queued run of the same thing.
+- He may call the skirmish setup screen "the multiplayer screen": settle which one he means first (`Player.log` has
+  `Entering state: ScenarioSetup` for skirmish).
 - Test what a player downloads: run a feature once from the release zip itself, not only from the working folders.
 - New or changed units: show the owner a video from a running match (walk, fight, upgrade, the game's own panel) and wait for his yes
   BEFORE merging, unless he has already ordered the merge; stills hide missing strikes, a donor picture and sliding feet. Name every
@@ -149,9 +164,7 @@ pack, no lobby), `LobbySlots=1:eld`, `HiveSkip=<kinds>`, `HiveTrace`, `Census`, 
   null, true, false)`. Its 2D position is world x,z, so a plugin "map" position (spawn coordinates, y = -world z)
   must go in as `(x, -y)`: sent unturned, every place in slot 1's half of OrkTest lay past the far edge, the
   screen's middle stuck at map y +220 whatever was asked and screenshots showed fogged ground (showcase tour and
-  Follow logs; fixed in `SpawnTest.Look`, seen working: it then lands within ~25 m of the place asked). Building overlays only ever get idle: attack states
-  come from a unit's `VisualPuppetController`. `mod_<word>_*` UnitData are one-model test squads (`vet_debug`)
-  and never get `stats`.
+  Follow logs; fixed in `SpawnTest.Look`, seen working: it then lands within ~25 m of the place asked).
 - Python for the art tools is `/usr/bin/python3` (numpy, Pillow; the Hermes shell's own `python3` has
   neither). Never point a long job at something under scratch that the system provides: scratch is
   pruned while the job runs.

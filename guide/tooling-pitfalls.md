@@ -23,6 +23,9 @@
   ISIL per method; `Call <Type.Method>` lines and field offsets (match them
   against `//Field offset` in the diffable-cs dump) are enough to follow logic.
   `scripts/isil_calls.py <Type.txt> <max lines> <method>...` prints just those lines.
+  Unity engine calls (`SetActive`, `set_enabled`, ...) go through a pointer and show as a bare `Call 0` or `Call rax`, so a search by name
+  finds no caller and proves nothing: take the pointer from the method's `Disassembly:` block (`call qword ptr [188DF5180h]` is
+  `GameObject.SetActive` in build 27447005) and `grep -rl` that address over the dump.
 - Interop assemblies add a managed-array convenience overload for methods
   with array parameters, so `AccessTools.Method` throws AmbiguousMatch;
   pick the overload without a managed array parameter.

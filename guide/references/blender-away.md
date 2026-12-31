@@ -2,6 +2,9 @@
 
 # Blender jobs on 9900x
 
+Switched off by the owner while `~/.config/dow4/no-blender` exists on `9900x` (`no-games` does the same for test runs): everything runs on `ai`,
+the tools fall back by themselves. Remove the files only at his word.
+
 Owner's decision: `ai` is the bottleneck (one game sandbox, Blender beside it), so Blender and conversion work runs on `9900x` when he is not
 gaming there. Game runs stay on `ai`.
 
@@ -16,6 +19,7 @@ gaming there. Game runs stay on `ai`.
   check: a script that reads `~/dow4-test` or `~/soulstorm-speech` needs `BLENDER_HOST=local`.
 - A game started there stops the job, which starts again from zero on `ai`; so does a lost connection. A job must be fit to run twice.
 - Force local: `BLENDER_HOST=local`. Switch off from his side: `touch ~/.config/dow4/no-blender` on `9900x`.
+- A second helper machine without a graphics card takes jobs too: `references/blender-away-helper.md`.
 - Files stay on `ai` (sshfs in a bwrap sandbox, same paths). sshfs traps: newer versions refuse absolute symlinks (`no_contain_symlinks`), and
   Blender's add-on wheel reinstall breaks the user folder over the network, so that folder goes along as a throwaway copy.
 - Measured: a final building remake 114-127 s there, 152 s on `ai`, files byte for byte the same; about 1 s extra per start.

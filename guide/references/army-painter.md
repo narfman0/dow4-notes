@@ -28,7 +28,14 @@ scheme, Daemons by the player's config.
 - Remade building: `pack/paint.json` maps Blender material names to 0/1/2. To choose them, ask the OLD building: nearest
   old surface point in 3D and colour votes for its zone. Do not guess from names. Needs the `.blend` beside the GLB.
 - Cap a share at what the picture holds of the default colour, else a pale scheme over a red default turns cyan.
-- Tyranids have no `art.tsv`; their list is `tools/convert_all.sh` in their own repo with its own converter.
+- Tyranids come from `tools/convert_all.sh` in their own repo with its own converter; a generated `pack/art.tsv` may lie beside it.
+  `pack_paint.py` goes by `out/glb/<model>.job` (there = `pack_convert.sh` made it) and refuses a model whose shares do not give its
+  own picture back (limit 8 %).
+- After a change to the tool: `pack_paint.py <repo> --compare <dir> [model ...]` makes the shares afresh beside the shipped ones. About
+  50 s a model, 1.6 GB, all packs over an hour: run it as a `systemd-run --user` unit (a child of the code kernel dies with it).
+- Models converted in a colour file of their own (`sources.json`; the legions' daemons) are off in every other scheme, because the
+  plugin counts from the pack's first scheme. New shares do not cure that: compare with the scheme's true colour and look at a
+  render before replacing files that merely "differ".
 
 ## Testing: mostly WITHOUT the game
 

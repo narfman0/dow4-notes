@@ -68,8 +68,21 @@
   - DoW3: `infinity-xhrh/DawnOfWar4-Assets` `assets/KillaKans/source/` reads `DoW3/archives/Art*.sga` (`extract.py`,
     `textures.py`), RGM meshes and BC1/3/7 textures (`relic.py`) and Havok 2014.2 clips (`hk.py`, `motion.py`). Offsets,
     file numbers and the 32-bone count are hard-coded for one unit, and it has NO licence: use it as a format reference, write own code.
-  - DoW2: Blender add-on `atmalto/dow2-blender` (no licence file) imports `.model` and `.hkx`/`.hkanim`. Clips go through a
-    bundled Windows `havok_io_cli.exe`, so Linux needs Wine for it (untested).
+  - DoW2: use Retribution (56400, 6 GB, installed on `ai`); it carries the Tyranids. Own reader and converter on dow4-factions main, no Blender or
+    Wine: `tools/dow2_files.py` (SGA v5, `.model`, Havok 4.5.1 clips), `dow2_glb.py list|show|convert`, `pack_dow2.py`, table `dow2.json`.
+    Player side: `better_models.py --first dow2`. Tyranids: 17 units and all 14 buildings, no Gargoyle there. All 31 seen in a Showcase.
+    Licence: `store.steampowered.com/eula/15620_eula_0`, Modding Terms 2: mods for that game only, so scripts only, never the art.
+    Unit pictures for stand-in models: a throwaway repo (`pack/` with `mapping.json` cut to `source` + the override's `idle`, `out/glb` = the GLBs of
+    `pack_dow2.py`, an empty `lobby_heads.json` beside a copy of `render_portraits.py`), then `make_cards.py`; result to `out/override/cards`
+    (`cut/` and `lobby/` included), in the game `cards/override`. Play version on `9900x`: `~/.cache/dow4-build/dow2play` (zip, `inst.sh`), adds only the
+    two `override` folders, which `playtest.sh` leaves alone.
+    Voices: `tools/pack_dow2_voices.py` + `dow2_voices.json` -> `out/override/audio`, in the game `audio/override` (index.json, voices.json, WAV; needs a
+    plugin with `2996e9d`, an older one ignores the folder and plays the pack's own voices). DoW2 sorts its calls by size (tsm/tme/tbi), the `.bsc` lists in
+    `gamespeechcontainers.sga` say which sound serves which event, `tvg` is the spoken announcer (text = line number in `dow2.ucs`). FSB4 = mono IMA ADPCM,
+    36-byte blocks of 64 samples; ffmpeg cannot read it. Nobody can listen here: check speech with Speaches (the speech server at home) against the `.ucs` text
+    (short distorted lines fail there although they are right). A spoken advisor needs `advisorExact`, else the plugin guesses a line that says something else.
+    `pack_dow2.py` defaults to 1024 textures, `better_models.py` to 2048: files of the two differ although the models are the same.
+    Its Tyranid sounds are 253 `.fsb`, mono IMA ADPCM; no decoder written, voices and cards still come from the old mods.
   - Use: Eldar first (Battlesector has none), then what `battlesector.json` lists under `_none` for Tyranids. Neither game has a
     Dark Eldar or Sisters army.
 - Also in his Steam library, not looked at yet: Rogue Trader (Unity; candidate for Eldar and Dark Eldar, which neither SM2 nor

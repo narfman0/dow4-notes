@@ -2,14 +2,67 @@
 
 # Faster test runs
 
-Runs go on `ai`; when its sandbox is busy and `9900x` is free they may go there too (owner, 2026-12-29), but ONLY without a window:
-`tools/box_away.sh <pack id> <out dir> [key=value...]` (dow4-factions branch `votann` until merged; same arguments and env as `boxmatch.sh`,
-`PACKS=<one repo>` needed, `--status` = who is free). It uses the sandbox `~/dow4-test/box1` there, starts a Steam without a network for the run
-and closes it after. Free = no Steam, no game, 20 GB of memory; `~/.config/dow4/no-games` there switches it off. It gives way when he starts a game.
+**A scripted run needs no timing by hand** (2026-12-30, `plugin/Pace.cs`): with `UnitFilm=`, or `HumanPlayer=true` and `PlayerOrders=`, `boxmatch.sh` plays at speed 5, drops to normal
+speed only while something is filmed or a tooltip is read, and closes the game 20 s of game time after the last order. So no `SLOW`, no `SPEED=1`, no reckoned `SECS`; idle orders such as
+`wait 1500` at the end only cost time. `Pace=false` for a run that has to play on. Measured on the Dark Eldar panels: launch to closed game 3 min 13 s instead of 6 min on `9900x`,
+all 93 pictures and 62 tooltips the same. A film of 18 abilities ends after 6 min of battle, not after the 640 s that were asked for. Needs a checkout from e57dd7a on.
+- **Panels, menus and tooltips: `PICTURE="1920x1080 low"`.** Text and icons are as sharp as with `medium`, and two such runs fit side by side on `9900x` (14.8 of 15.9 GB of graphics
+  memory). `medium` only for looks: of those only one runs there at a time, and until 2026-12-30 that left the second place empty while seven runs waited.
+- At speed 5 several orders fall into one frame. `PlayerOrders` therefore waits for the screen after `select`, `look` and `shot`; without that four pictures were missing and
+  one tooltip was of the wrong unit. After speeding anything up compare the NUMBER of pictures and the tooltip texts with a slow run, not only the time.
+- **Orders and the computer player in ONE match:** `LobbySlots=1:<id>,3:<id>` on `HiveCity_Manufactorum_HiveCity_01_Skirmish_6P_01` (packs on Space Marine rules), `HumanPlayer=true`,
+  `ALLIES=4 ENEMIES=0`: slot 1 obeys `PlayerOrders`, slot 3 is played by the computer, and `foes <unit> x y 3` hands it squads (`... 4` = Orks to fight). Needed for abilities the
+  computer player missed in a short match, because `HumanPlayer` holds for the whole match. On the two-player map slot 2 is Ork, a Space Marine pack cannot sit there.
+- Orders after a `UnitFilm`: give their first tick later than the film's end (16 scenes: about 6700), else the film's clean-up removes the squads of the same kind (`W=`) you just spawned.
+- **Memory:** `boxrun.sh` closes a game above 17 GB (`ai`) or 20 GB (`9900x`), log line `MEMORY: ...`. That is a finding: a stratagem whose data is missing filled 60 GB
+  in half a minute and `9900x` had to be restarted. Never go round the guard, `ai` has half the memory and runs Hermes itself.
+- A place that is `free` while runs end in "could not start" there: a leftover process keeps the service's name (`systemctl --user kill dow4-away.service` on 9900x). `box_away.sh` does that itself now.
+
+## A play version for the owner, before any release
+
+`tools/playtest.sh [pack worktree ...]` (env `PLUGIN=<checkout>` for another build) puts the newest plugin and all packs beside his game on `9900x`, seconds, no change to the game.
+`INSTALL=1`, or `install.sh` in `~/.local/share/dow4-playtest` there, puts it in; `undo.sh` goes back. Only with his word, and never while he plays. Tell him what is in it, what no
+match has shown yet, and what to look at. He wants to try things himself as early as possible (2026-12-30): offer it as soon as a build is merged and has survived ONE match,
+not only when the pack is through its review. What he finds goes on the task as a comment.
+Installing it, in this order:
+1. Read `next/VERSION.txt` there NOW, not the version you offered: workers replace `next` at any time. If it differs, check that its plugin hash stands in the `build.txt` of a
+   clean run (`grep -l <hash> out/runs/*/build.txt`) and tell him that he got a newer one. When `main` has a fix that he needs and `next` lacks, build in a worktree
+   of `origin/main`, play one match, then `playtest.sh`. "Install pack X" can already be done: compare with the installed `VERSION.txt` first.
+2. In that match's `match.md` read BOTH lines, "plugin faults" and "`<Error>` lines naming a `_<id>_` id", and report both. Judge an error by whether earlier runs of the
+   pack and the stock unit or building log it too. Harmless: `Could not find Target Transform for VisualEffect Idle on bdg_<id>_production3` (brazier fires; the stock
+   Space Marine building logs it as well).
+3. **His Tyranids there are a private build** (`packs/tyr/PRIVATE-TEST.txt`, art and voices converted from his own games, never to be published). Unless he asks for the
+   public ones, copy the installed `packs/tyr` over `next/packs/tyr` before `install.sh`, note it in `VERSION.txt`, and compare a checksum of the folder before and after.
+4. No game running, `install.sh`, then check the plugin hash, 15 packs, no broken links. Add a line to `~/.local/state/task-pipeline/batch/playtest.md`: what is installed, by whose word.
+
+His installed game has no memory guard and stays at the build he got: name the orders or stratagems he should avoid because of a known fault, and when something is taken out
+or repaired on `main` later, tell him in what way his play version still differs.
+
+`9900x` takes no runs while the owner's `~/.config/dow4/no-games` exists there (`box_away.sh --status` says "switched off there"): do not remove it
+without his word, do not go round it with `testrun.sh`, `matchrun.sh` or `showcase.sh`. Read the file: a session can have set it too, and then it
+says why and what has to be done first.
+
+Start every match with `tools/box_away.sh <pack id> <out dir> [key=value...]` (same arguments and env as `boxmatch.sh`; `--status` = who is free,
+what runs, who waits). It waits in line for both machines and takes the first free one: `ai`, or `9900x`, where runs are allowed ONLY without a
+window (owner, 2026-12-29). Several packs, `SPIKE` and `DOW4_BOX` stay on `ai`.
+TWO matches fit side by side on `9900x` (places 1 and 2: sandboxes `box1`/`box2`, folders `away`/`away2`, services `dow4-away`/`dow4-away2`, one shared Steam that the
+last one closes), measured 2026-12-30: both keep 5.0x, 177 s against 172 s alone; graphics memory 13.0 of 16.3 GB at 720p, 16.2 with two at 1080p medium, so only one
+run with a `medium` `PICTURE` at a time. `ai` (8 GB, 7.3 in use by one game) takes one.
+What one more place needs, on any machine: x86 with Proton, about 7.3 GB of graphics memory of its own at low settings (cards do not pool: a second card means a second place, not a
+bigger one), about 10 GB of RAM with peaks to 18, about 4.5 CPU cores, a sandbox on disk. `srv` has no GPU, so it can take builds and offline checks, not matches. Steam starts a game only once: a later copy is started by the running `steam-wrap.sh`, which
+reads `~/.config/dow4-test/next` again. After a game update run `sandbox.sh setup` for BOTH boxes there, else place 2 stays shut ("another game build"). A run from a
+checkout older than b5a997d has 9900x to itself. Testing these scripts: a queue of your own (`XDG_RUNTIME_DIR=<dir>`, `ONLY_AWAY=1`), or a pretended game stops workers' runs. There it uses the sandbox `~/dow4-test/box1` and a Steam without a
+network that it closes after the run. Free = no Steam, no game, 20 GB of memory; `~/.config/dow4/no-games` there switches it off, a run in progress
+too. When he opens Steam or a game the run stops and starts again on `ai`, at its old place in the line. A lost connection does not end the run.
+The run there is the user service `dow4-away`; `build.txt` in the results names the machine and the plugin's checksum. The GPUs differ: keep runs you
+compare picture by picture, or for determinism, on one machine. A checkout whose `tools/box_wait.sh` has no `box_join` is older and jumps the line: rebase it.
 `9900x` is the owner's own screen: runs WITH a window or in his installed game (`testrun.sh`, `matchrun.sh`, `showcase.sh`) only when he asks for
 one; what is written about 9900x runs below applies to those. A sandbox that was never used lacks `plugins/DoW4AutoPlay/` and the DLL and
 recipes of `DoW4CustomMaps` (sign: `scenario ... not found`); the script brings them. Film frames are GBs and come back over Wi-Fi.
 It also takes a release test: `RELEASE_ZIP=<zip> RELEASE_REQ='<AutoPlay json>' PACKS=<pack copy> tools/box_away.sh <id> <out> LobbySlots=1:<id>`.
+When he says he is done with `9900x`, his idle Steam is usually what still keeps runs away. Check over ssh that no game, download or cloud sync
+runs and that no other session tests there, close it with `steam -shutdown` (session variables set: `DISPLAY`, `XDG_RUNTIME_DIR`), confirm with
+`--status`, and tell him that you closed it and how to keep runs off. Without his word leave it open.
 Never close a Steam under somebody else's game: other sessions start the installed game through whatever Steam is open. First-time dialogs
 (telemetry, painter tutorial) cover lobby and painter pictures there: judge those from the log or on `ai`.
 Deaths on film need a pack copy with tiny squad health and several enemy shooters; look for the body, not only for the log's "dying" count.
@@ -91,11 +144,11 @@ called by us). It would save the launch for every fight after the first, not the
   merge to main first. Give an ABSOLUTE out dir under the main checkout's `out/runs/`: a worktree has no `out/`,
   (a relative path fails at once), and results written inside a worktree are deleted with it (one Tyranid match's
   logs were lost that way).
-- One sandbox = one run at a time; `boxmatch.sh` waits for a running one. Queue several with this skill's
+- One sandbox = one run at a time (`ai` has one, `9900x` two); `boxmatch.sh` waits for a running one. Queue several with this skill's
   `scripts/box_queue.sh <checkout> <prefix> <pack id>...` (`background=true` + notify; one digest per pack).
   `boxmatch.sh` and `release_test.sh` take their turn through `tools/box_wait.sh` (look and claim in one step under
   `flock`), so several callers, other sessions included, can wait at once; a script that launches the sandbox any
-  other way must call `box_wait` first or two runs install over each other. Order between waiters is not kept.
+  other way must call `box_wait` first or two runs install over each other. First come, first served (a ticket file per waiter, locked).
   A campaign session reserves the sandbox for whole batches (up to 90 min) and can win it again before you: check `ps` for
   `holds the sandbox` first, prepare and check everything offline, queue ALL the runs a question needs behind each other
   (`systemd-run --user`), start one `background=true` + notify waiter on them and end the turn with a status. Do not sit in
@@ -103,7 +156,7 @@ called by us). It would save the launch for every fight after the first, not the
   Never start `boxmatch.sh` in a foreground call at all: the wait for the sandbox can outlast the call's time limit, and the
   timeout kills the run before it has started.
   Waiters but no game running: look for `holds the sandbox` (another session's download or batch, read its log) and for a
-  `boxrun.sh (installing)` process whose script is gone. That mark is a `sleep 900` and frees the sandbox by itself.
+  `boxrun.sh (installing)` process whose script is gone. From an old checkout that mark is a `sleep 900`; the new one ends with its script.
 - "Wait with tests until <time>": look whether the own run is waiting or already in the game, stop only a waiting one
   (`systemctl --user stop <unit>`), and set it for the time with `systemd-run --user --on-calendar='<date time> America/New_York' ...`. Launch
   nothing before that; work that needs no game may go on. Say that other sessions' runs are not affected.
@@ -146,6 +199,7 @@ Measured, Eldar pack match on OrkTest: 110 s launch to battle, 5 min 36 s launch
 pack match on 9900x at normal speed). Sandbox: `~/dow4-test/box1`, own BepInEx, prefix, settings (720p, low).
 Battle maps: only what is in `~/dow4-test/game/biomes`.
 
+- `steam-isolated.sh stop` closes EVERY Steam of the user, `stop own` only the one without a network: on `9900x` always `stop own`.
 - NEVER have a normal Steam running on ai while tests run on 9900x. Steam there sees that ai has the game and answers
   each launch with a "Steam Remote Play: stream it from ai" prompt: nothing starts, the run ends `exit 1` after 5 min
   with no autoplay.log. Cost another session two matches. Remote Play off on ai does not stop the announcements;
@@ -178,8 +232,17 @@ Battle maps: only what is in `~/dow4-test/game/biomes`.
   (`scripts/box_queue.sh` prints a `STALLED` line). A run with `SPEED=1 MAXREAL=1500` is the normal-speed check.
 - Eldar matches sometimes end without a result screen, at normal speed too (m03-eld); AutoPlay takes 25 s of ending
   sequence as finished.
-- Speed 5 is about 3.8x early and 2x late in a match: one simulation tick per frame at most. The `speed:` lines in
-  autoplay.log give the real figure.
+- Speed 5 is about 4.3x early and 2.6x late in a match on `ai` (2.7x and 1.7x before 2026-12-29), 5x to 3.4x on `9900x`: a whole match takes 5.5 min
+  and 3.5 to 4 min from launch to closed game, 2 min and 80 s of it the start. The `speed:`
+  lines in autoplay.log give the real figure. The game cuts every frame down to one tick (`LocalCommandHandler.Update`); AutoPlay's `ticksPerFrame`
+  (8 with `speed`) hands the rest back through `Game.Update` and poses the units once a frame (posing after every tick logs thousands of `Failed to update beam-target`). What is left is the simulation itself, 7 ms a tick early and 14 ms late.
+  Low `fps` in the `speed:` lines (4 to 20) is normal now. `ticksPerFrame: 1` is the old way; `determinism.sh` records with it.
+- `SPEED=1` for a whole match is a waste: 13 of 32 runs on 2026-12-29 did it for a few pictures. `SLOW="110-125 700-760"` plays only these seconds of
+  game time at normal speed. `SPEED=1` only when the whole run is a film. Logs, orders at ticks and still pictures do not need it.
+- Tried without gain, do not repeat: not drawing most frames (`OnDemandRendering`). Drawing is about 10 % of the main thread, loading did not get
+  shorter. Not done on purpose: skipping `PrewarmPoolsTask` (20-30 s of loading), it is the players' own loading path and pack faults show there.
+- What the main thread does: `perf record -e cycles:u -F 299 -t <pid of DoW4Test.exe>`; names of `GameAssembly.dll` from `addrmap/addr.tsv`, of
+  `UnityPlayer.dll` from Unity's symbol server (`http://symbolserver.unity3d.com/<pdb>/<GUID+age>/<pdb>`, both stand behind `RSDS` in the dll).
 - Steam's UI stalls at CreatingProcess while the monitor sleeps: `kscreen-doctor --dpms on` first.
 
 ## The game is gone without a word
@@ -201,13 +264,53 @@ Battle maps: only what is in `~/dow4-test/game/biomes`.
    hooks: run it after adding one. Cure: a prefix that returns false in the case where the jump is taken, and a log line that shows the case came up.
 
 Even VeryHard matches (`ENEMIES=4`) reach rare code that a won check match against VeryEasy never does: run two before a release.
-Queue: `box_wait` picks a waiter at random. Record the PIDs of other sessions' waiting runs and let them go first, for 10 minutes at most.
+The line is first come, first served, whoever started the run; `tools/box_away.sh --status` shows it.
+
+## A run takes the machine down
+
+A test match normally peaks at 9 to 18 GB of memory, but a broken one can fill the whole machine within a minute or two and freeze the owner's desktop.
+The 20 GB check in `box_away.sh` looks only before the start, so it does not protect against that. Before running orders that `save` and `load` in
+a match, or new hooks in the simulation, check that the launcher has a working memory limit (`grep -n BOX_MEM tools/boxrun.sh` in the dow4-mods
+checkout it uses) or cap the run's scope with `MemoryMax`. Test the limit with a dummy process: a quoting fault in it fails silently.
+
+1. Stop new runs on that machine first (`~/.config/dow4/no-games` with who, when and why in it): the waiting ones start again right after the reboot.
+2. The result never comes back (`no result from 9900x`), and the next run in that box overwrites the logs. Copy from `~/dow4-test/box<N>/` at once:
+   `game/DawnOfWar4/BepInEx/LogOutput.log` (the head is enough when it is huge), `Player.log` in the prefix, and `run.log`.
+3. Count repeated lines: `cut -c1-110 LogOutput.log | sed 's/[0-9]\+/N/g' | sort | uniq -c | sort -rn | head`. An exception thrown inside
+   `Battle.ComputeTick` comes back on every tick, so thousands of copies are ONE fault; read the first one's stack. `KeyNotFoundException: The key '<id>'`
+   there means that a twin or a donor id (force, projectile, ability) was never registered.
+4. `LogOutput.log` has no times: it shows that a fault occurred, not that it used up the memory. Say so, and give the finding to the task that owns the run.
+
+General steps for a frozen `9900x`: skill `homelab-docker-services`, `references/fleet-overview.md`.
+
+## Many approved models into their packs at once
+
+56 in nine packs took 2.5 min a match. Scripts in `dow4-factions/out/passes/sheet/`: `match.py <pack id>` puts every model in a lane of its own, buys its weapon by order and logs what is
+drawn and which weapons are on; `match_read.py <run>` sums it up; `clips.py` checks offline that every named clip is in the built file; `putin.sh` brings art and commit in.
+
+- The log is enough proof for the owner (2026-12-30): one short match per pack, close looks only at what has never been in a match in its present form.
+- Test on a worktree with its OWN copy of `out/` (`cp -a --reflink=auto`), else other sessions' waiting runs get half the change.
+- The photo camera stands on the +y side: let the units walk 16 m towards it before the picture, or every picture shows backs.
+- Files handed over for later must hold `glb`, `surface`, `paint` and their stamps, not only `models` and `cards`: without the surface file the next `pack_models.py` silently builds
+  the plain model.
+- "Seen in a match" and "seen fighting" are two things: count the states in the `photo` lines (Idle, Fire, Melee) per model before writing either.
 
 ## Disk space: old runs
 
+A film run (`UnitFilm=`) leaves 7 to 12 GB of raw frames: make the film with `tools/ability_film.py` at once and delete your own run's `uf_*.rgbz`, else four packs
+side by side fill the disk of `ai`. `match.md` and the `.out` file are there minutes before the frames are: build the film only when the `box_away.sh` process has ended.
+In order scripts a squad changes its id when it buys another weapon (`unit_x_eliminator_boltsniper_default` becomes `unit_x_eliminator_lasfusil`): address it by the new id
+afterwards. The old one is waited for 800 ticks per order, and the enemies are dead before the script goes on.
 Pictures and raw film frames (`.rgbz`) are about 96 % of a run's size. `/usr/bin/python3 ~/.cache/dow4-build/prune_runs.py` lists what can go,
 `--delete` clears it (`HOURS=24` = age limit). Logs, dumps, tables and mp4 stay, so an old run folder WITHOUT pictures is normal; runs named in a
 pack's `docs/shots.json`, or in a page or tool, stay whole. `pack_check.py` needs the `dump_<Faction>.txt` files in there: never remove whole folders.
+
+The age limit does not protect a day with several film runs side by side (2 to 10 GB of `.rgbz` each), and a full disk on `ai` also endangers Hermes and its workers:
+
+1. Before a film run `df -h ~` has to show at least 40 GB free; else clear old frames first or film less.
+2. Delete the frames of your own run as soon as its film is made, those of failed and repeated takes too.
+3. Clearing other runs' frames: only where the finished film exists, is newer than its frames and decodes to the end (`ffmpeg -v error -i film.mp4 -f null -` prints nothing),
+   and no process or running card uses the folder. Remove the `.rgbz` files only. Frames without a finished film stay: name them and their size to the owner.
 
 ## On 9900x
 
@@ -229,3 +332,5 @@ all 16 GB of VRAM, so two copies need low settings for both. `testrun.sh` resend
 - Load tasks advance per frame, so the 60 fps cap slows them (`PrewarmPoolsTask` 2026 frames = 34.7 s).
 - Per-task times: `grep -E '^[0-9]{6} ms' Player.log`; `tools/probe_start.py` adds wall-clock time per log line.
 - `DawnOfWar4.exe` started directly asks Steam to launch it and quits: always start through Steam.
+- Checking which commit a run used (`build.txt`): the DLL's checksum depends on the commit AND on the checkout folder's path. Rebuild the commit in
+  a worktree with the same path as the one the run was built in, else a right build looks wrong.

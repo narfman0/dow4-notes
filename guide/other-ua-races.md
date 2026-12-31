@@ -58,6 +58,3 @@ appearing mid-task): check `git status`/`git log` before and after, keep changes
 with defaults unchanged (prove it: reconvert one Tyranid model and compare the GLB bytes), stay
 out of `plugin/`, and commit with explicit paths only. New untracked files may get swept into the
 other session's commit; say so rather than recommitting.
-
-Nexus mod 13's file is "DoW4 UA FactionPacks" (UA Guard via ModKit): check it for new UA races
-before building one.

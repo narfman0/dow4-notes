@@ -13,5 +13,16 @@
 - Test: `[Test] BuyUpgrade=<unit id>:<upgrade id>:<unit id it becomes>` with `BuyAt`, together with `Showcase`. It buys through
   `Game.StartUpgrade`, as the player's button does; `NEW UNIT` in factions.log gives the id and the health. The replacement
   keeps the old unit's entity number, so compare unit ids, not numbers.
+- Upgrades that swap a MODEL inside a squad (big shoota, sergeant's weapon) carry a list of models they may take out, matched by id. Squads
+  with own numbers are made of `md_<pack>_*` copies, so the list must name those copies, else the game greys the upgrade out with no log line.
+  `plugin/Wargear.cs` does it; check with `tools/pack_check.py` section 8, test with `tools/wargear_test.sh`. An empty list means any model.
+  Never copy a weapon that an ability names by id (sergeants' plasma pistol). `dow4-factions/docs/weapon-upgrades.md`.
+- What vanishes is not always dead. A weapon upgrade makes a NEW entity (new number) and removes the old one: commanders and the Kastelan get a
+  new vehicle in the same unit, dreadnoughts, tanks, walkers and some squads become another unit. All end in `UnitSystem.RemoveMember(entity,
+  EntityRemovalType)`: `FatalDamage` = death, `Replace` / `Converted` = swapped. Ask that, never "the entity is gone". `Wargear.OnRemove` does.
+- Which units have such upgrades, and whether a run left a body: `tools/swap_upgrades.py` (`--md`, `--log <factions.log>`); test with
+  `tools/swap_test.sh`, the fault back with `[Test] SwapBodies=true`. A commander's weapon place is always taken, so an order needs
+  `Game.ReplaceUpgrade`; `StartUpgrade` is sent and silently does nothing (test builds before `dbdda07`).
+- Once a leader's weapon is in, the other one is refused for stock squads too: compare with a stock run before calling it a fault.
 - Code: on `main` of dow4-factions (`Hive.RepairUpgrades`, `Units.PriceUpgrade`, `SpawnTest.Buy`). Before pushing from a worktree
   look at `git log origin/main..HEAD`: local `main` often carries another session's unpushed commit; rebase onto `origin/main`.

@@ -45,6 +45,34 @@ easy matches with allies and lost two even ones, in which stock Mechanicus lost 
 
 The computer player plans in the donor's roster: it fields everything but the Castellan, the Commissar, the Chimera and the Basilisk.
 
+## Abilities
+
+*New in 0.6.0; it needs the shared plugin 0.6.0, so update both together. Tested in matches on 2026-12-30.* Every unit has abilities that fit the
+Guard. They are built from abilities of the stock game (all factions) with own numbers, names and texts; their effects and sounds are stock.
+
+| Who | Ability |
+|---|---|
+| Cadian Shock Troops | **Frag Grenades**: thrown up to 25 m, a krak grenade against vehicles |
+| Cadian Infantry Platoon | **Fresh Recruits** (always on): lost men come back one by one, free |
+| Heavy Weapons Team | **Suppressing Fire**: enemies within 45 m are slower and deal less damage for 8 s |
+| Kasrkin | **Storm Assault**: +25 % damage and more armour penetration for 8 s |
+| Ogryns | **Thick Skulls**: take 35 % less damage for 8 s |
+| Rough Riders | **Lance Charge**: up to 35 m, knocks enemies down; Outriders: unseen from a distance until they attack; Ride Through |
+| Scout Sentinel | **Target Spotted**: enemies within 50 m take 15 % more damage for 10 s |
+| Armoured Sentinels | **Overwatch**: 35 % faster fire for 10 s, but slow; Hold the Line (always on) |
+| Leman Russ, Vanquisher, Hydra, Chimera | **Smoke Launchers**: take 35 % less damage for 8 s |
+| Rogal Dorn | Oppressor Cannon Shot |
+| Basilisk | **Earthshaker Salvo**: 16 shells at one target, up to 70 m |
+| Baneblade | High-Explosive Shell; Hunter-Killer Missiles |
+| Techpriest Enginseer | Field Repair |
+| Cadian Castellan | **For Cadia!**: Guard within 25 m are faster and hit harder for 10 s; **Lead by Example** (always on): the squad he joins deals 15 % more damage and takes 10 % less |
+| Commissar | **Stand Fast!**: Guard within 25 m take 25 % less damage for 10 s; **Iron Discipline**: his squad resists psychic attacks; Overcharged Shot |
+| Lord General | First Rank, Fire!; Voice of Command; Command Squad and its improvements |
+| Primaris Psyker | **Psychic Storm**: area damage around him, stops vehicles; **Terrifying Visions**: enemies near him deal 35 % less damage; Open to the Warp; Servo-Skull; Prescience |
+
+Upgrades, research, stratagems and abilities have pictures of the pack's own, or the game's own Guard pictures where it has them; none of the
+Mechanicus' is left.
+
 ## Buildings
 
 | Imperial Guard | Adeptus Mechanicus building it is a twin of |
@@ -99,7 +127,7 @@ No usable picture yet: Primaris Psyker, Lord General, Leman Russ Vanquisher, Voi
 ## Limits
 
 - The colour schemes change the Ultimate Apocalypse models only. The game's own models keep the Cadian colours they come with.
-- The Chimera carries one squad on foot (right click on it to board, button "Unload" to get out). Rough Riders and vehicles stay outside, nobody shoots from inside, and the computer player does not load it. Loading a saved game with a squad aboard was never tried.
+- Not in 0.6.0, whose Chimera carries nobody: the Chimera carries one squad on foot (right click on it to board, button "Unload" to get out). Rough Riders and vehicles stay outside, nobody shoots from inside, and the computer player does not load it. The card of a squad inside stays in the unit bar, grey. A saved game with a squad aboard loads.
 - Weapon numbers of the game's own units were made for the campaign and are scaled here with the simulator of [dow4-balance](https://github.com/narfman0/dow4-balance); nobody has balanced them in play.
 
 ## Install
@@ -113,7 +141,7 @@ No usable picture yet: Primaris Psyker, Lord General, Leman Russ Vanquisher, Voi
 
 ## What is in this repository
 
-Data tables (`pack/*.json`, MIT licence) and pictures of test runs. The models, unit pictures and voices are in the release zip only; they
+Data tables (`pack/*.json`) and our own icons (`pack/icons/`), both MIT licence, and pictures of test runs. The models, unit pictures and voices are in the release zip only; they
 are not ours and not under the MIT licence, see [CREDITS.md](CREDITS.md).
 
 Unofficial fan project. Warhammer 40,000 and Dawn of War are trademarks of Games Workshop; Dawn of War IV

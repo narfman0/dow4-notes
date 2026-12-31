@@ -15,4 +15,8 @@ character publishable, so do not sculpt named Games Workshop characters, and do 
 - Clips were keyed for the first weapons: re-check floor and weapon collisions for each new weapon.
 - Budget 50,000 triangles; the stock `spm_primarch_lion` has 54,000 and is the quality yardstick.
 - The plugin plays only idle, move, melee, fire and die lists, but each list takes several clips: variety comes from idle_2, melee_3, die_2.
+- Drafts to choose from come first (several shapes, close and at about 45 degrees beside pack models for size): `art/avatars/` (`parts.py` = cracked bell, chain,
+  timber, twisted roots, moss, water, pit; `drafts.py`, `sheet.py`). Cycles through `tools/blender_away.py` runs on `srv`, 15 s a rough picture, and leaves `ai` free.
+  Copy monster-forge's `kit.py` under `~/.cache/dow4-build/`: the worker on `srv` does not see that repository. Look at every draft from the game's angle
+  too: a hood or roof hides what the close picture shows.
 - Nothing goes into a pack before the owner has seen it.

@@ -6,7 +6,7 @@ Written 2026-12-29 from the game's code (Game Patch 2). Packs are on in private 
 as an experiment (`plugin/Online.cs`): **no online match has been played**. Marks: **[code]** read in the dump or in this repository, **[inferred]**
 concluded from it, **[unknown]** nobody has looked or it cannot be seen from here.
 
-## Where it stands (2026-12-29)
+## Where it stands (2026-12-30)
 
 | Question | State |
 |---|---|
@@ -18,14 +18,15 @@ concluded from it, **[unknown]** nobody has looked or it cannot be seen from her
 | Is it enough that everyone always loads the same packs? | Yes, on one PC, for the four packs tested, always loaded in one fixed order (step F, run twice) |
 | Do a human player's orders on a pack slot give the same battle again? | Yes, on one PC, for scripted orders: build, produce, research, move, attack-move, capture, an ability (step H) |
 | Does the server take our faction numbers and our lobby property? | Not tried. The lobby probe is built, not run |
-| Lobby gate | A small one is built, see "What is switched on". The full one below is not |
+| Lobby gate | Built and tested offline with made-up players (2026-12-30), see "The gate as built". Whether the server passes its line on is not known |
 | The plugin's way for online battles | The same as single player, offline (step L) |
-| A real online match, two real PCs, a person with a mouse | Not tried |
+| Do two different PCs compute the same? | Yes for two Linux PCs, computer players only, offline, 12 minutes, all systems (2026-12-30). Windows not tried |
+| A real online match, a person with a mouse | Not tried |
 
 The test code named here (`plugin/Determinism.cs`, `plugin/PlayerOrders.cs`, `plugin/LobbyProbe.cs`, `tools/determinism.sh`,
 `tools/checksum_compare.py`, `tools/replay_commands.py`, `tools/lobby_probe.sh`) is on `main`, all of it off by default.
 
-**To pick this up again:** the replay steps are done; go on with "Order of work", step 3. After a change to the hooks or to the
+**To pick this up again:** the replay steps are done; next is the evening with two PCs, [online-evening.md](online-evening.md). After a change to the hooks or to the
 pack data, `STEPS="B F H" tools/determinism.sh <new out dir, absolute>` checks the rule again (six launches, about 30 minutes and
 the sandbox to itself).
 
@@ -133,11 +134,29 @@ What was ordered and what became of it, in the recording and at the same ticks i
 | `AttackMove`, first squad to the west (950) | fought on the way (1536), arrived (1988) |
 | `UseAbility`: `abi_dke_stormboy_rocketjump` (1451) | jumped 28 m, in cooldown (1520) |
 | `AttackMove`, second squad to the middle (1600) | fought on the way (2324), did not arrive in the 1600 ticks it was watched |
-| `StartUpgrade`: `upg_dke_boy_nob` (1701) | **refused** by the game in both runs ("Conditions failed", `Player.log`); which condition was not looked into |
+| `StartUpgrade`: `upg_dke_boy_nob` (1701) | **refused** by the game in both runs ("Conditions failed", `Player.log`), and rightly: the squad had no veterancy level yet (below) |
 
 The recorded stream itself holds these commands, read from `mp_replay.json` and not from a log (`tools/replay_commands.py`, `H.commands.txt`):
 24 commands beside the ticks. Six of them the game's interface sends by itself, a notification when something is finished or taken
 (`TriggerNotificationReceived`). In the replay `PlayerOrders` and `HumanPlayer` were not set; the human player came from the recording.
+
+**Why the Sybarite was refused: a stock rule, no fault of the pack** (2026-12-29). The squad leader upgrade of the Ork infantry has one condition,
+`HasVeterancyLevel` with `Level` 1, on all 12 Ork units that offer it (raw game data); the two "more models" upgrades want levels 3 and 6.
+The condition holds no id, so there is nothing in it the pack could have failed to translate. A human player's slot, `upgrade` ordered at
+tick 1700 as in H, once with the pack and once as stock Orks, plugin `006b4c609db1d2b9`:
+
+| | Dark Eldar (`out/runs/syb-a2-dke`) | stock Orks (`out/runs/syb-b2-ork`) |
+|---|---|---|
+| Condition as the battle holds it | `Level=1 CheckExactLevel=False` | the same, with the same `UniqueId` |
+| Order at tick 1700, squad at level 0 | refused, "Conditions failed for upg_dke_boy_nob" | refused, "Conditions failed for upg_ork_boy_nob" |
+| Order at tick 3420, squad raised to level 1 by the test | installed, 8 -> 9 members, grenade in the panel | installed, 10 -> 11 members, grenade in the panel |
+
+In a normal match the level comes from fighting: the computer player of the pack bought `upg_dke_boy_nob` for five squads within three minutes,
+and seven "more models" upgrades (`out/runs/syb-c-ai`, `upgrade log` lines, no refusal in `Player.log`). [seen]
+The Dark Eldar run was repeated with the code as merged (commit `99c5c55`, plugin `74e212271048eec8`, `out/runs/syb-a3-dke`): the same.
+The option's status is `Visible` whether or not the condition holds, so that status says nothing about it. `PlayerOrders` now writes the conditions
+into the line of every `upgrade` order and has the verb `conditions <unit>`. Not looked at: the leader and weapon upgrades of packs on other
+donors, whose conditions can name a research.
 
 What H does not show: real mouse input (the game's own input code and its checks for a legal building place come before these methods and
 were passed over), two different PCs, the multiplayer path (`isMultiplayer` was false), orders for the other packs (only Dark Eldar had
@@ -187,8 +206,8 @@ What the test cannot show, whatever it says:
 
 ## What is switched on
 
-`plugin/Online.cs`, setting `[Multiplayer] Packs` (on by default). It sends nothing of its own to the server: only the faction number and the
-commander's id, in the two properties the game sends anyway.
+`plugin/Online.cs`, setting `[Multiplayer] Packs` (on by default). The faction number and the commander's id travel in the two
+properties the game sends anyway. Since 2026-12-30 the gate adds one line of its own, in private lobbies where somebody picked a pack.
 
 - **Where.** Setup type and lobby type `Multiplayer`, and `LobbyClient.Settings.Visibility` (the server's value) `Private`. Looked at four
   times a second. When that changes, the lobby's rows are filled again; when the lobby stops being private, our own slot (and as host the
@@ -196,11 +215,12 @@ commander's id, in the two properties the game sends anyway.
 - **Numbers.** A pack is offered online only under the number its `pack.json` asks for, so a number means the same pack on every client. A pack
   that had to give its number to another mod is not offered. A number that is no pack here brings up a warning.
 - **Codes.** Behind each pack's name: 4 characters of a hash over the plugin's DLL, the `[Test]` settings in use, and the pack's id, number and
-  tables. Players compare them by eye. It is a check, not a lock: a match with different codes can be started.
+  tables. Players can compare them by eye; the gate compares by machine.
 - **Warnings.** A popup at the first multiplayer lobby of a session, and one whenever a pack was played earlier in the session.
-- **Battle start.** Decided by the slots alone, not by the lobby's visibility or the setting: all clients see the same slots, and packs on for
+- **Battle start.** Decided by the slots alone, not by the lobby's visibility or the setting (the primarch of a Chaos pack also by the
+  battle's list of operators, which the game makes from the server's list of players): all clients see the same slots, and packs on for
   one client only is a certain desync. The packs are prepared in id order. Test slots, missions and the arena are left out.
-- **Not done:** blocking the start, comparing by machine, ending the match when a hook fails (6 below), unloading a pack.
+- **Not done:** unloading a pack.
 
 Tests without going online: `[Test] PretendOnline` makes a skirmish lobby count as an online one. `tools/online_lobby.sh` for the lobby,
 step L of `tools/determinism.sh` for the battle. Results (2026-12-29):
@@ -213,7 +233,70 @@ step L of `tools/determinism.sh` for the battle. Results (2026-12-29):
 - What this leaves out is everything the server does. **[unknown]** still: does it pass on a pack's number and commander, does the game start
   such a lobby, do two PCs agree.
 
-## The lobby gate
+## The gate as built
+
+`plugin/Gate.cs` (sending, reading, blocking), `plugin/GateRules.cs` (the comparison, no game types), `plugin/FaultWatch.cs` (6 below).
+
+- **The line**, user property `dow4factions`:
+  `1;<plugin version>;<DLL code>;<code of the [Test] settings and of hooks that could not be set>;<number>=<pack id>.<code>,...;<packs left from earlier battles>`.
+  No name, folder or anything about the PC. It is sent only in a private lobby where somebody picked a pack, and taken back when the lobby
+  becomes public. The pack code leaves out `voices.json`, `icons.json` and `schemes.json`, and all art.
+- **`[Multiplayer] Check`** = `warn` (default: a popup says who and what, the match can be started) or `block`. `block` is for the test evening and
+  comes from `online-test.txt` beside the DLL; it becomes the default when an evening has shown that the server passes the line on.
+- **Blocked** means: the host's start button is off, `RequestGameStart` does nothing, a popup says why (the
+  reason is also handed to the lobby screen; the skirmish screen of the tests does not show it, the multiplayer screen was not seen), and a player whose host starts
+  all the same (he has no plugin) leaves the lobby before anything is loaded.
+- A player has 10 s to answer. After that he counts as one without the plugin. When the server refuses the line three times, nothing is blocked and a
+  popup asks to compare by eye. When it takes the line and tells nobody, that looks like a player without the plugin: set `Check = warn`.
+- Packs left from earlier battles only count when the players do not all have the same ones left.
+- **After a battle** everything that was said and seen in the lobby is forgotten (`Online.BattleOver`), because "return to lobby" opens a new one that is
+  private from its first moment.
+- When the check itself fails on a PC (an exception, the lobby cannot be read), that counts as a difference: with `block` no start, and a guest leaves.
+- With `warn` nobody is made to leave a lobby whose host has no plugin; the popup says it. [owner's decision]
+- **Not seen by the gate:** other plugins and their settings (their hooks can change a battle as well as ours), custom maps (another version of a map or of the
+  map plugin; the game's own checksum covers only its own files), and, in a lobby where nobody picked a pack, packs left from an earlier battle: then no
+  line is sent, there is only the popup "Restart the game first". For the evening all other plugins are set aside.
+- **A part of ours that fails** in the simulation of an online battle ends the match with a message that names it. Every managed exception
+  thrown inside a tick or a command, or while the battle is set up (all of `Game.SetupBattle`), with our code on the stack counts. Not counted: `Graph.Index` and
+  `Ai.Canary`, which try something out on purpose, and what only reads the simulation (the recorders, `Combat` for the animations).
+- **`[Multiplayer] Record`** (off; on in the test version) writes each online battle to `online/<date time>`: checksums, orders, the game's replay,
+  our log. `tools/online_compare.py` compares two PCs.
+- The numbers are those of `pack.json`, not handed out per lobby as 4 below proposed: a pack without its number is not offered online at all.
+
+Tests: `tools/gate_check.sh` (the rules), `tools/online_compare.py --selftest`, `tools/online_evening_check.sh` (every command of the script for the owner's PC,
+also cut off in front of each line and inside its slow steps), and in the game `MODE=block|warn|guest|start|rematch tools/online_lobby.sh`, where made-up players are put among the lobby client's users and their lines go in through the
+game's own `OnUserPropertyChanged`.
+
+Results (2026-12-30, offline, runs under `out/runs/`; plugin checksum in brackets):
+
+| Run | What was seen |
+|---|---|
+| `gate-noplugin` [99cd5a45] | a made-up player who never answers: after 10 s a popup says he does not have the plugin; his host starts all the same: lobby left |
+| `gate-block2` [99cd5a45] | a made-up player with another plugin, other test settings, a missing pack, another version of a pack, a pack left over: each named in a popup; the start was asked for and blocked; start button grey in the picture |
+| `gate-guest2` [9a4d7c38] | the host starts all the same: lobby left before anything was loaded, main menu, popup "You left the lobby" |
+| `gate-start2` [9a4d7c38] | difference put right, start works; a part made to fail at tick 1200 ended the match, popup names it; recording complete with replay |
+| `gate-warn` [c5c5a85d] | `warn`: the popup comes, the match starts |
+| **`gate-two-here`, `gate-two-away`** [d6f0257c] | the test evening's zip on **two different PCs** (Ryzen 5900X and 9900X, both Linux with Proton), one seed, Dark Eldar, Tau, Death Guard and three stock slots, all computer players: **same**, 11582 ticks (12 min), the four shipped systems |
+| `gate-two2-here`, `gate-two2-away` [99cd5a45] | the same with Eldar for Death Guard, all 51 systems summed: same, 11579 ticks. **Not two PCs**, as this page said at first: `box_away.sh` had sent both runs to the 9900X, into two sandboxes |
+| **`gatefix-two-here`, `gatefix-two-away`** [83002744] | the new zip on the **two PCs** (CPU line of both `Player.log` checked), all four packs of the evening and two stock slots, computer players, **all 51 systems**: **same**, 11561 ticks (12 min); the fault watch, now over the whole setup, stayed quiet |
+| **`gatefix-rematch-old`** [ceef86fb] | the fault as it was: back to the lobby during a battle, same packs, same players: our line is not sent again, the other's is missing, **start wrongly blocked** |
+| **`gatefix-f-rematch`** [83002744] | the same way with the repair: line sent again, versions compared anew, the second match starts and is recorded |
+| `gatefix-main` [79734bbc] | the rematch once more on the merged code of `main` (`4f8db43`): the same |
+| `gatefix-f-block` [83002744] | all differences of `gate-block2` once more, and at last our own check made to fail: popup, start button off, start blocked |
+| `gatefix-guest-fail` [ceef86fb] | the check made to fail on a guest's PC while his host starts: lobby left, nothing loaded |
+| `gatefix-setup` [ceef86fb] | a part made to fail at the very end of `Game.SetupBattle`, after our own hook there is through: the match ends with the message |
+| `gate-L` [99cd5a45] | `STEPS=L tools/determinism.sh`, the online way against the usual way: same, 3841 ticks |
+
+`ceef86fb` and `83002744` are the same source, built before and after its commit (now `651f62a`; the commit's number is part of the DLL), without the two later changes on `main` in `Units.cs` and `Native.cs`. How the rematch test differs
+from a real one: offline the game does not make the next lobby by itself, so the test opens it.
+
+**Not shown by any of this:** that the server passes on our line, a pack's number or its commander; a person's orders between two PCs; a PC with
+Windows; leaving a real online lobby or match (the menu way is the game's own, the server's side was not seen).
+
+Found on the way: `Game.UnloadBattle` was hooked to forget a battle, and that hook had never run in any match, because the game overrides the method.
+So after a battle the menus still counted as the battle. Now the application's state is asked (`Lobby.WatchEnd`).
+
+## The lobby gate: how it was planned
 
 **A lobby is not private by default.** `LobbyVisibility` is `Public` = 0, `Private` = 1. `LobbyClient.CreateLobby` fills in
 the name, type, scenario, rank name and savegame flag of its `CreateLobbyRequest` and never the visibility, and the
@@ -341,12 +424,11 @@ minutes, and the game reports its launch as it always does.
 
 1. Done: steps F, I and K. It is enough that everyone loads the same packs, those being played, as far as one PC can show it.
 2. Done: step H. Scripted orders of a human player on a pack slot (Dark Eldar) replay the same.
-3. The lobby probe, or simply two players in a private lobby: does a pack's number and commander reach the other one? Then the gate: send
-   the line, read it back, block.
-4. Private lobbies, humans only. Open as an experiment since 2026-12-29, not tried.
+3. Built 2026-12-30: the gate. The lobby probe is dropped (owner's decision); the first minutes of the evening answer the same.
+4. Next: the evening with two PCs, [online-evening.md](online-evening.md): private lobby, two people, then two people against two pack computer players.
 5. Computer players on stock slots, then on pack slots: they are computed on every client and use most of our hooks.
 
-Only two PCs with two accounts can settle: whether another player gets the property and the faction numbers, whether two
-different machines compute the same, what differs by local slot and view, how the game leaves a blocked start, and what
+Only two PCs with two accounts can settle: whether another player gets the property and the faction numbers, whether a PC with
+Windows computes the same, what differs by local slot and view, how the game leaves a blocked start, what "return to lobby" brings back, and what
 happens when one player drops out. The recorder has a mode for that: `Checksums = watch` writes the same file on both
 PCs without changing a game setting, and `tools/checksum_compare.py` compares the two.

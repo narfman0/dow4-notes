@@ -30,7 +30,10 @@ never change a pack's numbers on the result without his word.
 Code: `plugin/Arena.cs`, `plugin/UnitCards.cs`, `tools/arena*.{sh,py}` on dow4-factions `main` (merged 2026-12-29, off unless `[Test] Arena=true`). Results: main checkout `out/arena/`.
 Owner's goal: numbers and confidence for EVERY matchup of all factions; he owns the balance of the packs.
 Owner's rule: balance work runs in OUR simulator, not in the engine (no more arena batches unless he asks); it is to be built from the decompiled
-combat code, not from tuned guesses. Repo `~/workspace/dow4-balance` = public github.com/narfman0/dow4-balance; holds simulator, planner, reports, results (`data/fights/`, 1,275 real
+combat code, not from tuned guesses. This holds for the strength of a computer player and its build orders too: do not propose batches of whole matches. When the
+simulator lacks something (economy, build times), teach it that first, then let the armies a build order has at given minutes fight in it. Real matches only prove
+that something works (it is bought, used, replays the same): as few as possible, several packs in each. What it cannot know (commanders, primarchs, avatars) may be
+fought in the game once he has said yes for that task. Repo `~/workspace/dow4-balance` = public github.com/narfman0/dow4-balance; holds simulator, planner, reports, results (`data/fights/`, 1,275 real
 fights = the check), `tools/extract.py` (run with DOW4_ASSETS=~/workspace/dow4-assets DOW4_CPP2IL=~/.cache/dow4-dump/cpp2il, UnityPy venv).
 Never commit `private/`. Owner put off more real-game fights and the comparison until there is capacity: ask first. dow4-factions keeps only the arena mode (`plugin/Arena.cs`,
 `tools/arena.sh`, `tools/arena_run.py`) and a README link. The game's code, specs and full unit data stay local (`private/`).
@@ -98,6 +101,20 @@ shared sandbox free in between, so quote sandbox time and queue time apart. Plug
 - Results of a batch that kept crashing are biased to short fights: throw them away, do not top them up.
 - `Hive.Translate` turns a pack's unit into the donor's on a stock slot; it is switched off while the arena is on.
 - Not covered: commanders, abilities used by hand, upgrades, economy, map control, retreat and reinforcing.
+
+## Primarchs
+
+- From Medium up a computer slot saves for him and buys him (`plugin/Primarch.cs`), but only once it owns the upgraded third production building, which many
+  slots never reach in a whole match. To see the purchase use `tools/primarch_test.sh gifts` (money every 30 s), not `ai`; `player` shows a person's side.
+- A building set down by order (`raise`) must stand in slot 1's own base, on the six-player Manufactorum map at `-131.0 185.8`. At `102.8 -354.7` it is beside the
+  enemy and gone within 20 s: the condition fails again and the run looks like a fault of the button. Name the commander the lobby gives (Death Guard: `unit_dgu_lord`).
+- `offers` `"needs": "bdg_spm_production3_s2"` = a condition on the button: grey with a reason, not hidden. Only `HasStructure` conditions show a text of their own;
+  the base class (`IsHeroUnspawned` and others) answers an empty string whatever `LocaOverride` says and leaves a blank coloured line in the tooltip.
+- The skirmish AI buys the option worth most, and worth falls with the time needed to save (half at 40 s): anything much dearer than a squad is never bought
+  unless its agent's `UtilityValue` is lifted.
+- Test fights of one leader against an army of his price: `tools/primarch_fights.py plan|report` (real game; the simulator leaves heroes out). Set `abilities 1` and
+  `hands 1` in the list, else nobody casts anything and a hero reads far too weak; check the `ability uses` lines of the first minutes before trusting a batch.
+  Give each pack a run of its own: several packs in one arena run can only wait for `ai`, single ones also go to `9900x`.
 
 ## The game dies without a message
 
