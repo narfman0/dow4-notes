@@ -59,10 +59,14 @@ destroyed its passengers are thrown out with 40 % less health. The computer play
 | Eldar | Falcon | Wave Serpent |
 | Dark Eldar | Raider | |
 | Inquisition | Razorback | Land Raider |
-| Sisters of Battle | Immolator | |
+| Sisters of Battle | Immolator | Rhino |
 | Adeptus Custodes | | Coronus Grav-Carrier |
 | Leagues of Votann | Sagitaur | Hekaton Land Fortress |
-| Chaos Space Marines, World Eaters, Death Guard, Thousand Sons, Emperor's Children | | Chaos Land Raider |
+| Chaos Space Marines, World Eaters, Death Guard, Thousand Sons, Emperor's Children | | Chaos Land Raider, Chaos Rhino |
+| Tau Empire | | Devilfish |
+
+The Rhinos and the Devilfish are bought for carrying: cheap, fast, lightly armed, from the first vehicle building (Rhino, 280 requisition and 20 power) and from
+the Fire Caste Barracks (Devilfish, 200 and 15). Computer players do not buy them.
 
 **The game's own Space Marines and Orks** have them in skirmish, as soon as one faction pack is installed. `StockTransports = false` under `[General]` in
 `BepInEx/config/narfman0.dow4.factions.cfg` leaves both as the game made them. Campaign, crusade and Last Stand are never changed; online it counts only
@@ -132,6 +136,7 @@ real game to check it. Unit numbers of 29 December 2026.
 | Imperial Guard | **-2** | -2 | -2 | |
 | *Necrons (stock)* | *-5* | *-4* | *-6* |  |
 
+The table does not count the flamer squads and transports on sale since 31 December; each moves a faction by 2 points at most ([measured](https://github.com/narfman0/dow4-balance#readme)).
 Differences under about 5 points mean nothing, and the stock rows show the simulator's own lean (it underrates Necrons). The real fights are
 few per faction (± = 95 % range). Squad fights only: no commanders, upgrades, economy or map control, and pack against pack is not
 measured yet. To try other numbers, change a pack's `units.json` and run `battle.py pack <id>` there: seconds, without the game.
@@ -370,7 +375,7 @@ their models, weapons, animations and voices, and no file of its own (`plugin/Na
 | `icons` | donor upgrade id -> stock upgrade whose icons it shows, or a picture of the game by its key (`UpgradeIconsAtlas$$Icon_upg_imp_sentinel_multilaser`) |
 | `looks` | donor unit id prefix -> stock unit whose card, icon, voice name and `Attach_*` tags it takes |
 | `drop` | donor unit id prefix, or an extra unit's id -> upgrade ids it does not offer; `"*"` = all |
-| `extra` | new unit id -> `{ "donor": <any stock unit>, "card": ..., "cardFrom": ..., ...stats }`: a unit beyond the donor's roster. Its picture: `card` = a pack model's, `cardFrom` = a stock unit's (the game's own Cadian commander has none and shows a white box) |
+| `extra` | new unit id -> `{ "donor": <any stock unit>, "card": ..., "cardFrom": ..., ...stats }`: a unit beyond the donor's roster. Its picture: `card` = a pack model's, `cardFrom` = a stock unit's (the game's own Cadian commander has none and shows a white box). `equipment` = an id of your own (`upg_<pack>_...`) for the weapon shown in its panel: names.json gives it `<id>_name` and `<id>_description`, icons.json a wide picture under that id; without it the panel names the donor's weapon |
 | `offers` | `{ "at": <donor building prefix>, "like": <donor unit it makes>, "unit": <extra or donor unit>, "price": [requisition, power], "time": s }`. Also for a hero no building of the donor makes (`"primarch"` in `pack.json`): `at` the headquarters, `like` one of the commanders; he then has this price in place of a multiple of theirs. `"needs"`: the donor id of a building the slot must own, finished and at exactly that stage (`bdg_spm_production3_s2` = the third production building, upgraded). Until then the button is grey and its text says `Requires an upgraded <building>`. `"marks": true`: whoever may join the `like` unit may join this one too, and it can bleed like that one (the game's flamer squad lacks the marks for both). `"rating"`: how much a unit is worth to an enemy computer player, for one the game gave 0 (the Space Marines' main squad has 8; the number stands as written, `stats` do not scale it). The price stands as written only when the unit has no `cost` in `stats`, which would multiply it: give its running cost as `upkeep` |
 | `altars` | new building id -> `{ "donor": <donor building>, "needs": <donor building>, "price": [requisition, power], "time": s, "unit": <extra unit>, "full": worth, "bell": s }`: a building beyond the donor's that takes squads and brings one unit for them (`plugin/Altars.cs`). It has the donor building's health, size and delivery, and sells nothing. The player sends infantry in by right click; each squad is gone for good and adds its price (1 power = 5 requisition, less for men lost; a commander who leads it stays outside and does not count). At `full` a bell tolls for `bell` seconds, then the unit comes and the building is used up. If it falls before, all is lost. One at a time, none while the unit lives, only for a person's slot. Everyone sees it, with a message and a mark on the map. Its model goes into `mapping.json` under the new id. No released pack has one yet |
 
@@ -680,6 +685,11 @@ The two extra conversions have to go the way the model itself went. A model with
 through `pack/art.tsv` (`pack_convert.sh`); one without came from the Tyranid repository's older converter
 (`tools/convert_all.sh`), also when a generated `art.tsv` names it. The tool then checks that the shares give the model's
 own picture back and reports the model as `FAILED`, with the reason, when more than 8 % of its painted surface does not fit.
+The shares then take the light and shade the finished model has. `tools/surface_glb.py --keep` writes the factor it put on the colour
+of every point (`times.npy`), and that factor is used, not the change in brightness: the step also lays a little grey over dark places,
+and counted as army colour it made grey armour teal on models converted in a dark red. For a grey or black army colour the factor is
+held at 1.1, or dark armour would come out too bright in every lighter scheme.
+
 `pack_paint.py <pack repo> --compare <folder>` makes every `.paint` afresh into that folder, leaves the pack alone and says
 which of the pack's files differ and by how much. Models built outside `pack_convert.sh` (print kits, sculpts) are listed
 as `FAILED` there: this tool cannot measure them.

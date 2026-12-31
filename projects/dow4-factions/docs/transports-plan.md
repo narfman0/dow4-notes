@@ -1,6 +1,6 @@
 <!-- Copy of ~/workspace/dow4-factions/docs/transports-plan.md. Edit the source, then run tools/sync.py. -->
 
-# Transports: plan, steps 1 to 3 done
+# Transports: plan, steps 1 to 4 done
 
 **For 0.7.0 (the owner, 2026-12-31), all transports together.** 0.6.0 has none. The Chimera's entry was out of the Guard pack for that release
 (dow4-guard `8e67fb9`) and is back on its `main` since 2026-12-31, so `tools/transport_test.sh` runs with the pack as it is.
@@ -8,7 +8,7 @@
 Written 2026-12-29 from the game's code (Game Patch 2), DoW4 ModKit 0.5.0 (decompiled, read only) and the pack tables.
 **The Imperial Guard Chimera carries a squad since 2026-12-30: [result of step 1](#result-of-step-1-the-guard-chimera). Slots with a real reserve and saved games
 since 2026-12-31: [step 2](#result-of-step-2-the-reserve-filter). Every hull that is built carries since 2026-12-31, the game's own Space Marines and Orks included:
-[step 3](#result-of-step-3-every-built-hull).** Still a plan: the Devilfish, the Rhinos, the computer player. Marks: **[code]** read in the dump, **[inferred]** concluded from it, **[page]** another mod's own
+[step 3](#result-of-step-3-every-built-hull).** The Rhinos and the Devilfish are in since 2026-12-31: [step 4](#result-of-step-4-rhino-and-devilfish). Still a plan: the computer player. Marks: **[code]** read in the dump, **[inferred]** concluded from it, **[page]** another mod's own
 description, **[game]** seen in a run.
 
 **The owner's decision (2026-12-29):** go. The stock Space Marines and Orks get transports too, with a switch to turn that off,
@@ -78,8 +78,8 @@ Approved 2026-12-30, with the numbers in "Who gets what".
 | Adeptus Custodes | Coronus | 2 | built |
 | Leagues of Votann | Hekaton / Sagitaur | 2 / 1 | built |
 | Chaos and the four legions | Land Raider | 2 | built |
-| Tau | Devilfish | 2 | to convert: `devil_fish_codex.whm` |
-| Chaos and legions, Sisters | Rhino, a cheap second transport | 2 | to convert: `chaos_rhino_codex.whm`, `rhino_tank.whm` |
+| Tau | Devilfish | 2 | done, new hull: [step 4](#result-of-step-4-rhino-and-devilfish) |
+| Chaos and legions, Sisters | Rhino, a cheap second transport | 2 | done, new hull: [step 4](#result-of-step-4-rhino-and-devilfish) |
 
 Left out: Daemons and Tyranids (no such vehicle, no model), Necrons (they already teleport), AdeptusMechanicus (its
 transport, the Dunerider, is not in the game; the Skorpius there is the gun tank).
@@ -98,7 +98,7 @@ strong when the owner plays. The Rhino is cheap, fast, lightly armed and availab
 - [x] **Stock Repulsor Executioner and Gunwagon**, with the switch (2026-12-31, same section).
 - [x] **Save and load** with passengers aboard (2026-12-31: Guard and Inquisition in step 2, both stock factions in step 3).
 - [x] **Balance.** Prices stay (decided 2026-12-30); simulator run 2026-12-31: no pack's strength changed.
-- [ ] **New art:** Devilfish, then Rhinos: model, card, build option (`extra` / `offers`, on branch `guard`).
+- [x] **New art:** Devilfish and Rhinos: model, card, build option. Built, tested, seen by the owner and merged 2026-12-31.
 - [ ] **Computer player** loads and unloads squads: a proposal first, after all hulls carry.
 - [x] **READMEs.** Each pack's unit table and a section "Transports", the same in this repository's README (2026-12-31).
 - [x] **Show who is inside** (2026-12-31): the squad's card stays in the unit bar, grey.
@@ -268,3 +268,43 @@ The simulator knows the two new keys now.
 After joining the day's other changes on `main` (teleporters, new squads on sale), one more match with the pushed code and tables: `tr3-final`, `434f5b1e`, Custodes by orders,
 Inquisition in slot 3, same results.
 In the `hulls` runs an empty hull dies with the unit beside it: the test kills with the game's `KillEntityWithDebugExplosion`.
+
+## Result of step 4: Rhino and Devilfish
+
+![The seven new hulls in the game, and the Chaos Rhino's panel](img/transports-hulls.jpg)
+
+| Pack | Hull | Sold by | Price, time | Health, armour, speed | Gun |
+|---|---|---|---|---|---|
+| Chaos, World Eaters, Death Guard, Thousand Sons, Emperor's Children | Chaos Rhino | first vehicle building, without its upgrade | 280 / 20, 20 s | 3400, 7, 9.75 | combi-bolter |
+| Sisters | Rhino | the same | 280 / 20, 20 s | 3400, 7, 9.75 | storm bolter |
+| Tau | Devilfish | Fire Caste Barracks, no network level needed | 200 / 15, 20 s | 3150, 7, 9.6 | burst cannons |
+
+All carry two squads, take 6 population and cost 8 % of their requisition a minute. The Rhino is a second unit made from the Gladiator, the Devilfish from the Skorpius,
+each with the big gun silent. For comparison: the Gladiator has 6800 health, armour 9, speed 7.5, 12 population. The Rhinos have Smoke Launchers, as the packs' other tanks do.
+Models: Ultimate Apocalypse, `chaos_rhino_codex` (tracks and death from `chaos_vindicator`: its own clips leave the tracks beside the hull), `rhino_tank`, `devil_fish_codex`.
+
+**Seen in one match per pack** (`tools/hull_test.sh`, slot 1 a person's slot with scripted orders) [game]: the button in the build menu with card, name and price; the money taken;
+the hull comes out with its own model, card, panel, weapon entry and voice; two squads board, a third finds no room; it drives off with them; the button lets both out with full health;
+when it is destroyed both lose 40 % of their health. Films of the drive and a fight: Chaos, Sisters, Tau.
+
+**New for pack makers:** `equipment` on an `extra` unit: its own name and picture for the weapon in the panel, which else shows the donor's.
+
+**Who stays outside the Devilfish:** Crisis and Broadside Battlesuits, the Commander in his battlesuit, Krootox Riders, by the rule for walkers and cavalry. Kroot and Vespid may board.
+
+**Balance** (`battle.py pack`, strength against all others for the same money): Chaos, Death Guard, Thousand Sons, Emperor's Children and Sisters as before, World Eaters +1 -> +2, Tau +3 -> +2;
+chance alone is 1. The simulator does not know what carrying is worth. At 260 / 20 the Devilfish pulled Tau down to -1, so it costs 200 / 15.
+
+**Not proven:** a click by hand (the tests give the button's command in code); a long match; an online match; the recorded-battle replay with these hulls.
+The computer player does not buy them: they stand in no list of the packs' `pack/ai.json`. For that each needs a list of its own under `lists` with the pack's own id
+(`unit_csm_rhino`, `unit_wea_rhino`, `unit_dgu_rhino`, `unit_tso_rhino`, `unit_emc_rhino`, `unit_sob_rhino`, `unit_tau_devilfish`) and a weight in `phases`; there is no use in it before computer
+players load squads. On the Chaos Rhino the tracks do not turn: the model has no clip for driving, like the packs' other Chaos tanks.
+
+**After the owner's yes (2026-12-31, "yes to all": models, prices, the Devilfish from the start, who stays outside), on the merged build** [game]: `SAVE=1 tools/hull_test.sh` for the Sisters'
+Rhino and the Devilfish. The game was saved with both squads aboard and loaded: the same two squads are inside, their cards grey in the unit bar, a third still finds no room, the hull drives
+with them, lets both out with full health, takes them in again and throws them out when it is destroyed; then another hull was bought in the loaded game. The Tau passengers lost 40 %, the
+Sisters' 36 %, because a Celestian Squad stood beside them, whose aura takes 10 % off all damage. Their colour files were made afresh with the
+repaired `pack_paint.py`; the World Eaters' Rhino seen in Iron Warriors (grey, no teal) and Alpha Legion. The five Chaos packs were not played again on the merged build with their whole script.
+
+**Runs** (`out/runs/`): `rhino3-csm`, `-wea`, `-dgu`, `-tso`, `-emc`, `-sob`, `devilfish3-tau`, all on plugin `0c887f97`; the films of the Rhinos are from `rhino2-csm` and `rhino2-sob` (`60526a80`),
+where the panel still lacked the weapon entry. After the runs only the first line of the hulls' description was shortened ("Carries two squads").
+Merged build: `hull5-sob`, `hull5-tau`, `hull5-wea-colours`, plugin `a236be6f`, no plugin faults.

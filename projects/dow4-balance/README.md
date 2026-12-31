@@ -45,6 +45,9 @@ How to read it:
   before and after, ±1: Chaos +3 / +4, World Eaters 0 / +1, Death Guard +4 / +4, Thousand Sons +4 / +5, Emperor's Children +2 / +4,
   Eldar +4 / +6, Sisters +5 / +6, Inquisition +3 / +4, Custodes +3 / +3, Votann +1 / +3.
   How the prices were found: [flamer-squads.md](https://github.com/narfman0/dow4-factions/blob/main/docs/passes/flamer-squads.md).
+- **31 December: seven packs sell a transport**, also not counted above. Same command, before / after, ±1: Chaos +4 / +4, World Eaters +1 / +2, Death Guard +4 / +4,
+  Thousand Sons +5 / +5, Emperor's Children +4 / +4, Sisters +6 / +6, Tau +3 / +2. Only the hull as a fighter: what carrying squads is worth the simulator does not know.
+  The hulls: [transports-plan.md](https://github.com/narfman0/dow4-factions/blob/main/docs/transports-plan.md#result-of-step-4-rhino-and-devilfish).
 - Pack against pack is not measured yet. Early = headquarters and first production building, late = everything.
 
 ## How far to trust the simulator

@@ -6,8 +6,8 @@ A building of the pack's own that takes squads for good, the avatar's tower: `re
 
 State, faction table, to-do list: `dow4-factions/docs/transports-plan.md`. Read it before proposing one; its section "Rules, decided by the owner" settles room, unloading, damage, prices and the Rhino, so do not ask those again. Code `plugin/Transports.cs`, tables
 `"transport": {"squads": N}` and `"boards": false` in `units.json`, test `tools/transport_test.sh`. All transports come out together in 0.7.0 (0.6.0 has none).
-On `main` every built hull carries, the stock Repulsor Executioner and Gunwagon too (`plugin/StockTransports.cs`, `[General] StockTransports`); open: Devilfish, Rhinos,
-the computer player. Rerun all hulls: `WHAT=hulls OTHERS="<repo> ..." tools/transport_test.sh <repo> <out>` (two Space Marine packs, one Ork, one Mechanicus per match). A release
+On `main` every hull carries, the stock Repulsor Executioner and Gunwagon too (`plugin/StockTransports.cs`, `[General] StockTransports`), since 2026-12-31 also the bought ones: Rhino
+(five Chaos packs, Sisters), Devilfish (Tau). Open: the computer player (needs an own list in `pack/ai.json` per hull, named by the pack's id such as `unit_csm_rhino`, useful only once it loads squads). Rerun all hulls: `WHAT=hulls OTHERS="<repo> ..." tools/transport_test.sh <repo> <out>` (two Space Marine packs, one Ork, one Mechanicus per match). A release
 built before 0.7.0 must leave the entries out (as dow4-guard `8e67fb9` did for 0.6.0). `transport_test.sh` runs with dow4-guard as it is. Saves with squads aboard load (Guard, Inquisition, 2026-12-31).
 
 - The stock game has no carrying unit. `Battle.ReserveSystem.AddUnit(..., isUsingSlot: false, deployTypeId: <own mark>)` takes a squad off
@@ -58,4 +58,14 @@ built before 0.7.0 must leave the entries out (as dow4-guard `8e67fb9` did for 0
 - Prove "nothing is left behind" with `STEPS=B`, `REC=` and `REP=` of `tools/determinism.sh` (switch off in both, put in and taken out once in the replay). In step H the orders wait for the last
   line of `GRANT`; `STOCK1=1` lets slot 1 play the stock faction.
 - The order verb `fell` kills with an explosion that takes a vehicle beside it along. A pack's README has a section "Transports" to keep in step with `units.json`.
+- A new hull to buy = `extra` (donor tank, big gun `silent`, `drop` `["*"]`) + `offers` + `transport`; whole test in one run: `tools/hull_test.sh` (`SAVE=1 FILM=0`: saved and loaded with squads aboard on the way), film: `tools/sale_film.py`. `like` in an offer copies
+  the build conditions too (Ironstrider = network level 5): take a unit without one when the hull has to come early.
+- The panel's weapon entry comes from the donor's upgrade; `"equipment": "upg_<pack>_<x>"` gives the hull its own. Any upgrade the plugin makes needs its entry in `Whitelists.One`, or its slot is empty.
+- `[Test] UnitFilm` films nothing unless `SpawnUnits` names something too: without it the test clock never starts, and no line says so.
+- UA's `chaos_rhino_codex` clips leave the tracks beside the hull in game: `--borrow chaos_vindicator=idle_1,death_1,death_2`. A portrait in the rest pose hides it, so render clips as well.
+- `pack_cards.sh` rewrites every card: put the other cards back from the main checkout and compare with `diff -rq`.
+- Models that wait for the owner's yes stay out of a main checkout's `out/`: `package_pack.py` ships every model there. Show them through a temporary `~/workspace/dow4-<name>/` with only
+  those models and `publish_viewer.sh <name>`.
+- Passengers lose less than 40 % beside a unit whose aura lowers damage (Celestian Squad: 36 %): the loss is ordinary damage. Keep such squads away when a test checks the number.
+- New art that waited on a branch: before it goes in, take over the main checkout's `out/` and make its `.paint` afresh when `pack_paint.py` changed meanwhile (Thousand Sons, Emperor's Children: `TC_ROOT=~/.cache/dow4-build/hulls_tc`).
 - Before a game run after a rebase look at `git status` of every pack worktree: a conflict in one file leaves half-merged tables, and the run starts all the same.
