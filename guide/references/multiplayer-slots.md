@@ -50,6 +50,23 @@ screenshot. Pictures dimmed by a dialog are readable after cropping the column a
 row to see the open view, since without a mouse the sandbox shows the collapsed one. An AutoPlay request with `"start": false` closes the game about
 10-15 s after the rows appear, so all picks must fit in that time.
 
+### Faction list
+
+`tools/lobby_lists.sh <out dir> [row:pack,...]` (`MAP=`, `PICTURE=`, `START=60` = the match follows) opens every row's list with the lobby scrolled up and down, says
+whether it is wholly on screen and whether a click reaches its last entry, and picks packs through the event system's own hit test (`plugin/ListTest.cs`). Run it after any
+change to `FactionList.Shown`; expect `0 faults`. The UI is 2160 units high at any 16:9 or 21:9 resolution, so row counts do not differ between 1080p and 3440x1440.
+The game's own turning over of a list that leaves the screen does nothing here: slot 8's list ran off the bottom. Unscrolled, rows 7 and 8 of an 8-player lobby cannot be clicked in their middle:
+only the scrolled lobby counts for the player.
+
+What the boxes show (measured with a grid as the card): the picture is drawn 100 px wide at 1080p and cut to its middle, 57 % of width and height in
+the closed box and the collapsed row, 43 % in the opened list. So a commander has a picture of his own, `out/cards/lobby/<model>.png`
+(`HEADS=1 tools/pack_cards.sh <repo>`; it leaves the cards alone). The tool finds the head by the skeleton's head bone; a hidden or far too small one gets
+angle, zoom and shift in `tools/lobby_heads.json`. Judge both cuts, not the whole picture. Run the tool for every new commander.
+`LobbyClicks` can hold a whole roster in one launch (88 clicks, 2 s each): AutoPlay `"holdLobby": <s>`, then the match starts by itself.
+`row:small` collapses the rows; a collapsed row has no lists, so the next click needs a second more.
+NO HEAD from the tool can be a real fault: the conversion took only some of the source's part looks (compare with `<model>_allparts.glb`, name the missing ones in
+`vis` of `pack/sources.json`).
+
 ## Network (read in the Patch 2 dump, nothing sent online by us)
 
 - Start: the lobby service hands every client `GameStartParameters` (ServerId, ServerPort, TransferToken, GameSeed); each client simulates, the
@@ -76,7 +93,8 @@ row to see the open view, since without a mouse the sandbox shows the collapsed 
 
 Prove this before any lobby work: a pack battle that does not replay the same alone cannot stay in sync between two PCs.
 
-`dow4-factions/tools/determinism.sh <absolute out dir>` (`STEPS=`, `DRY=1`; its header lists the steps)
+`dow4-factions/tools/determinism.sh <absolute out dir>` (`STEPS=`, `DRY=1`; its header lists the steps; an out dir used before keeps its OLD plugin,
+so a new build needs a new out dir: compare the checksum in the `start:` line with your build before reporting)
 records a match, replays it in a fresh launch and compares every system per tick (`tools/checksum_compare.py`). Run `tools/build.sh` first after
 a merge or pull: `build/` is not in git, and the script refuses a plugin build without the checksum recorder. Start it with
 `systemd-run --user` plus one background waiter; each launch takes 3-4 min and its own turn in the sandbox.
@@ -114,6 +132,33 @@ Not covered by it, say so when reporting: two different PCs, a person's mouse in
 - Never start a battle by code right after the title screen: the menu begins to load `AP_Highland_master` seconds later, and
   `UnloadScenesTask` kills the game when it meets a scene that is still loading (`UnloadSceneAsync` returns null). Wait until that scene is in
   `SceneManager`'s list AND loaded; "nothing is loading" alone is true too early. Sign: Player.log ends at `[MusicManager] ... 'Init' -> 'Loading'`.
+
+## Lobby gate, two PCs offline, the test evening
+
+The gate is built (`plugin/Gate.cs`, `GateRules.cs`, `FaultWatch.cs`); state and results: `dow4-factions/docs/multiplayer.md` "The gate as built".
+
+- Test it with made-up players: `MODE=block|warn|guest|start tools/online_lobby.sh`; the rules alone: `tools/gate_check.sh`.
+- Do two PCs compute the same? No account needed: run one zip here and, with `ONLY_AWAY=1`, on `9900x` through `tools/box_away.sh`
+  (`RELEASE_ZIP`, `RELEASE_REQ`, `PACKS=<any one pack repo>`, the same `ChecksumSeed`, `ChecksumAll=true`, `PretendOnline=private`), then `tools/online_compare.py`.
+  Start the run here with `tools/release_test.sh`, not `box_away.sh`: that sent both to `9900x` once, and "two PCs" was one. Check the `CPU:` line of both `Player.log`
+  before writing that two PCs agree. All four packs fit into one run: `LobbySlots=1:dke,2:tau,3:dgu,4:eld` without `"fast"`.
+- `MODE=rematch tools/online_lobby.sh` (`OLD=1` = the fault as it was) plays, goes back to the lobby and starts again; `PLAYERS="Alex=same>fail"` makes our own check fail.
+- `tools/online_evening_check.sh` cuts a shell script off in front of every command (DEBUG trap that kills it at the n-th) and inside its slow tools (stand-ins on `PATH`
+  that do half): reuse that for any script that moves the owner's files, and put a fault in on purpose to see that the check finds it.
+- `TriggerNotificationReceived` commands come at other ticks on every PC when they share no server: not a desync.
+- `Game.UnloadBattle` is overridden without a base call, so a hook on it never runs. `Lobby.WatchEnd` asks the application's state instead.
+  `Game.DisposeBattle` does run, but `Game.SetupBattle` calls it too, for the battle before.
+- The game's replay file holds the operators' names: recordings of online matches are not for publishing.
+- The evening with a second player: `docs/online-evening.md`, `tools/online_zip.py`, `tools/online_evening.sh`. Give him or anybody else the zip only after an
+  independent review of exactly that build.
+- A script that sets the owner's plugins aside and puts them back must survive being cut off at any line and run twice: delete a folder only when it holds our own
+  marker file, and stop on leftovers of an earlier try. An unconditional `rm -rf` of the target removes his own install on the second run. Test each cut on a made-up folder.
+- A lobby test that never starts a battle leaves no recording: its only evidence is `debug/factions.log`, which the next game start overwrites. Collect it on both
+  PCs before every restart and after a crash.
+- Lobby state outlives a battle: "return to lobby" opens a new lobby that is private from the start, so anything sent once per lobby has to be reset when a battle
+  ends, else the other side reads a missing plugin. Try a rematch, not only a first match.
+- A check that throws must count as "differs" when it is meant to block. Parse the other player's line with `[0-9]`, not `\d`: that also takes other digits, on which
+  `int.Parse` fails.
 
 ## Nexus mod 80 ("Dow4Scout"): slots 7 and 8 at runtime on 3v3 maps
 
