@@ -45,6 +45,47 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 | Warlock | `unit_spm_chaplainuniq*` |
 | Avatar of Khaine | `unit_spm_termcptuniq*` |
 
+**Not in 0.6.0:** Storm Guardians are on sale, in the Aspect Portal beside the Guardian Defenders: 260 requisition, no power, 15 seconds. They burn whole squads from close by and have nothing to buy; commanders can join them. Up to 0.6.0 no building made
+them. Computer players do not buy them yet. It needs a shared plugin newer than 0.6.0.
+
+## Abilities
+
+*New in 0.6.0; it needs the shared plugin 0.6.0, so update both together. Tested in matches on 2026-12-30.* Eldar live by speed, foresight and not being hit.
+The new abilities are built from abilities of the stock game (all factions) with own numbers, names and texts; their effects and sounds are stock.
+**New** ones are in bold.
+
+| Who | Ability |
+|---|---|
+| Rangers | Shadow Cloak (unseen from a distance); equipment: Guiding Runes (more Psychic Might) or Healing Stones (lost members come back) |
+| Guardian Defenders | Plasma Grenades; **Fleet of Foot**: 40 % faster for 8 s |
+| Storm Guardians (not in 0.6.0) | Plasma Grenades; **Fleet of Foot** |
+| Howling Banshees | **Banshee Howl**: enemies within 25 m are slower and deal less damage for 8 s |
+| Swooping Hawks | Skyleap |
+| Striking Scorpions | **Shadow Cloak** (always on): unseen from a distance until they attack |
+| Dark Reapers | **Missile Salvo**: 35 % faster fire for 8 s. They are no longer invisible from a distance |
+| Fire Dragons | **Fleet of Foot** |
+| Wraithguard | **Hollow Armour**: 35 % less damage taken for 8 s |
+| Jetbike Squadron | **Run Them Down** (always on): +50 % damage to retreating enemies |
+| Wraithlord | Missile Launcher, D-Cannon Overcharge; **Crushing Stride**: a charge of up to 35 m that knocks enemies down |
+| War Walker | Missile Launcher; **Hit and Run**: 40 % faster and 25 % less damage taken for 6 s |
+| Falcon, Fire Prism | **Holo-fields**: 35 % less damage taken for 8 s |
+| Wave Serpent | **Serpent Shield**: 35 % less damage taken for 8 s; Starcannon Overcharge |
+| Phoenix Lord | War Shout, Phoenix Charge; **Living Legend** (always on): Eldar near her deal 10 % more damage and move 10 % faster |
+| Farseer | Mind War or Eldritch Lightning; equipment: **Guide** (Eldar near him attack 25 % faster for 10 s), Psychic Storm, Fortune |
+| Autarch | Fusion Shot, Shadow Cloak; equipment: **Skyleap** (a jump of up to 45 m that hits where he lands), Plasma Charge |
+| Warlock | Runes of Battle (always on); equipment: **Destructor** (psychic fire on an area), Embolden, Protect |
+| Avatar of Khaine | Wailing Doom; equipment: **Khaine's Onslaught** (a charge), **Burning Aura** (enemies near him burn and lose armour), Dread of Khaine |
+
+The Phoenix Lord is not in the lobby: she is bought at the Webway Assembly for 1200 requisition and 150 power, once you own an upgraded Vaul Portal
+(her button is grey until then). She takes 20 population and 90 requisition a minute while she lives. If she falls, she can be bought again for the
+same price. Computer players buy her too, from Medium up.
+
+Upgrades, research, stratagems and abilities have pictures of the pack's own; none of the Space Marines' is left.
+
+![Wargear of the Avatar, Autarch, Farseer, Warlock, Guardian Defenders and Wraithguard; the Phoenix Lord; research of the Aspect Portal](docs/panels.jpg)
+
+The Exarchs of the Banshees, Swooping Hawks and Dark Reapers have figures of their own, and the Autarch and the Dark Reaper Exarch carry the weapon you buy for them.
+
 ## Buildings
 
 | Eldar | Space Marines building it is a twin of |
@@ -60,7 +101,7 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 | Plasma Generator | `bdg_spm_powergenerator*` |
 | Power Node | `bdg_spm_powernode*` |
 | Shuriken Platform | `bdg_spm_turretsmall*` |
-| Brightlance Platform | `bdg_spm_turretlarge*` |
+| Heavy Brightlance Platform | `bdg_spm_turretlarge*` |
 
 ## Screenshots
 
@@ -102,7 +143,6 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 Open:
 
 - Nobody has played this faction by hand yet: everything here is from AI matches and showcase runs.
-- Black parts on: `autarch`.
 - Some objective texts still name the donor ("Build a Thunderhawk Relay").
 - The AI upgrades its production buildings only in some matches, which thins its unit variety.
 - Not judged yet: animations in motion, voices by ear, unit pictures in the HUD, stratagem and ability names on screen.

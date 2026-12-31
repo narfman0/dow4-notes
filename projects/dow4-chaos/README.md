@@ -25,11 +25,14 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 Warmaster of Chaos, with the Talon of Horus and Drach'nyen (Primarch rules, `unit_spm_primarch_lion`).
 
 He is not on the lobby's commander list. Pick one of the commanders above; in the match your headquarters, the Desecrated Stronghold,
-sells Abaddon too, so you can have both on the field, one of each. He costs 700 requisition and 60 power and takes 45 seconds. If he
-falls, you can buy him again for the same price (is the headquarters still selected, select something else first, or his button does
-not show). Computer players do not get him yet.
+sells Abaddon too, so you can have both on the field, one of each. His button is there from the start but stays grey until you own an
+**upgraded Daemon Pit**; its text says so. He costs 1200 requisition and 150 power, takes 45 seconds, and while he lives he takes 20
+population and 90 requisition a minute. If he falls, you can buy him again for the same price (is the headquarters still selected, select
+something else first, or his button may stay grey). Computer players save for him and buy him too, from Medium up; Easy and Very Easy
+do not get him.
 
-This comes with the first release after plugin 0.4.7. In the downloads up to then Abaddon is the first commander on the lobby's list.
+This is so since 0.6.0. In 0.5.0 he cost 700 requisition and 60 power, could be bought from the start, and computer players did not
+get him.
 
 ## Units
 
@@ -57,9 +60,12 @@ This comes with the first release after plugin 0.4.7. In the downloads up to the
 | Icon Bearer | `unit_spm_chaplainuniq*` |
 | Aspiring Champion | `unit_spm_phoboscptuniq*` |
 
+**Not in 0.6.0:** Plague Marines are on sale, in the Chaos Temple beside the Chaos Space Marines: 320 requisition, no power, 15 seconds. They burn whole squads from close by and have nothing to buy; commanders can join them. Up to 0.6.0 no building made
+them. Computer players do not buy them yet. It needs a shared plugin newer than 0.6.0.
+
 ## Abilities
 
-*On `main`, not in a release yet; it needs a shared plugin newer than 0.4.7.* Every unit has abilities that fit the Traitor Legions, and Chaos buys
+*New in 0.6.0; it needs the shared plugin 0.6.0, so update both together. Tested in matches on 2026-12-30.* Every unit has abilities that fit the Traitor Legions, and Chaos buys
 power at a price: some of them make the unit easier to hurt. They are built from abilities of the stock game (all factions) with own numbers, names
 and texts; their effects and sounds are stock. **New** ones are in bold.
 
@@ -67,6 +73,7 @@ and texts; their effects and sounds are stock. **New** ones are in bold.
 |---|---|
 | Cultists | Shroud of Shadow (unseen from a distance); equipment: Praise the Dark Gods (more Dark Glory) or Fresh Converts (lost members come back) |
 | Chaos Space Marines | Frag Grenades; **Dark Bargain**: +30 % damage and more armour penetration for 8 s, but 15 % more damage taken |
+| Plague Marines (not in 0.6.0) | Frag Grenades; **Unfeeling March**: 30 % less damage taken for 10 s, but 30 % slower |
 | Khorne Berzerkers | **Blood Rage**: +25 % damage and 25 % faster for 8 s |
 | Raptors | Jump Pack Assault |
 | Possessed Marines | **Warp-Knit Flesh** (always on): badly hurt, the squad heals |
@@ -144,7 +151,7 @@ and autocannon.
 ## State on 2026-12-25
 
 - **Models:** 40; all 24 unit models photographed on 2026-12-28, the 15 buildings and the rest on 2026-12-26.
-- **Abaddon** (since 2026-12-28): one AI match won with him. From the first release after plugin 0.4.7 only players get him.
+- **Abaddon** (since 2026-12-28): one AI match won with him. Since 0.6.0 computer players from Medium up buy him too.
   He is a 3D-print sculpt by **Alexander Domenech Muñoz**. Changed by this project: reduced for the game, coloured, given a skeleton and
   animations. The sculpt stays Alexander Domenech Muñoz's and is not under this repository's licence: ask the maker before using it for anything else.
   In the Army Painter he keeps his own colours in every scheme.

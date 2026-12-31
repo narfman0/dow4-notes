@@ -79,6 +79,7 @@ about 7.5 command points):
 | sob | 5.3 |
 | csm | 5.3 |
 | tau, tyr | not rerun: unchanged values, 7.9 and 44 of 70 before |
+| `tools/pack_paint.py` gives a model the same colour shares with and without a generated `pack/art.tsv`, and refuses a model whose shares do not give its own picture back (limit 8 %; right ones reach 5.8 %, the two known wrong ones have 10 and 38 %) | `recipe`, `matches`, `--compare`, `tools/selftest.py` (`paint:`), README "Colour schemes" | 2026-12-31, without the game: the fault made again with the old tool (Tyranid Warrior, Carnifex), then the shipped files of all packs compared with a fresh run. No shipped file was made with the fault. 512 models the same, among them all 31 Tyranid ones that come from a converter. 16 differ for another reason, the god-coloured daemons of the Chaos legions: Emperor's Children `daemonette`, `fiend`, `seducer`, `herald`; Death Guard `plaguebearer`, `drone`, `plague_hulk`, `plague_hulk_flamer`, `herald`; Thousand Sons `screamer`, `deceiver`, `deceiver_autocannon`, `changer`; World Eaters `juggernaut`, `slaughterer`, `prince`. Fresh files are no better there (both 15 to 46 of 255 off in the other schemes), so the old ones stay. Open: the plugin has to count from the colours a model was converted in, not from the pack's first scheme. Not measurable with this tool, because made by tools of their own: Votann, 32 Custodes models and 4 Custodes buildings, 4 Tyranid models, Daemons `bld_cover`; Abaddon and three primarchs have no shares |
 
 The four command point packs are a little under the aim by a similar margin. One match each is a range check;
 change nothing before there are three or more matches per pack.
@@ -148,6 +149,8 @@ person at the keyboard: build order, the resource meter filling, stratagem and a
 - In 0.6.0: the faction passes with their abilities, icons and new models, the repairs of 2026-12-30, and the primarchs' new price, condition and
   purchase by computer players; also saved games that keep their factions (done, `saved-games.md`), the larger Guard tanks, visible smoke,
   the lobby's faction list on slots 7 and 8, and Votann's bought weapons.
+- **The flamer squad on sale in ten packs:** 0.7.0. On `main` since 2026-12-31, tested in a match per pack ([flamer-squads.md](passes/flamer-squads.md)).
+  Computer players do not buy it yet.
 - **Custodes after player feedback on 0.5.0** (task #65: sizes, walk, Sentinel hands, Contemptor swings, Sagittarum, infantry gunfire, Teleportarium): 0.7.0. All on
   `main` since 2026-12-31, tested ([custodes-feedback.md](custodes-feedback.md)).
 - So the Guard's Chimera carries nobody in 0.6.0. On `main` it carries a squad again since 2026-12-31 (Transports 2), for 0.7.0.

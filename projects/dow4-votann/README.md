@@ -41,6 +41,41 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 | Sagitaur (Beamer) | `unit_spm_gladiator_valiant*` |
 | Hekaton Land Fortress | `unit_spm_repulsorexec*` |
 
+**Not in 0.6.0:** Hearthkyn Warriors (Blasters) are on sale, in the Hearthkyn Muster Hall beside the Hearthkyn Warriors: 340 requisition, no power, 15 seconds. They burn whole squads from close by and have nothing to buy; commanders can join them. Up to 0.6.0 no building made
+them. Computer players do not buy them yet. It needs a shared plugin newer than 0.6.0.
+
+## Abilities
+
+*New in 0.6.0; it needs the shared plugin 0.6.0, so update both together. Tested in matches on 2026-12-30.* The Kin come for the ground and stay on it: they judge an
+enemy, then shoot him down together, and what breaks gets repaired. The new abilities are built from abilities of the stock game (all factions) with own
+numbers, names and texts; their effects and sounds are stock. **New** ones are in bold.
+
+| Who | Ability |
+|---|---|
+| Hearthkyn Salvagers | Weavefield Shroud (unseen from a distance); equipment: Salvage Rights (more Yield) or Medipack (lost members come back) |
+| Hearthkyn Warriors | Gravitic Grenades; **Judged Wanting**: enemies within 50 m take 15 % more damage for 10 s |
+| Hearthkyn Warriors (Blasters) (not in 0.6.0) | Gravitic Grenades; **Judged Wanting** |
+| Cthonian Beserks (Axes) | **Stimm Surge**: +20 % damage and 25 % less damage taken for 8 s; can be traded for Salvagers with jump packs |
+| Hearthkyn Salvagers (Jump Packs) | Jump Packs |
+| Cthonian Beserks (Gauntlets) | **Shattering Blows** (always on): enemies within 15 m take a little damage and lose armour |
+| Hearthkyn Rail Rifles | Weavefield Shroud; **Steady Aim**: +30 % damage and more armour penetration for 8 s |
+| Brôkhyr Thunderkyn | **Braced Fire**: 35 % faster attacks and more armour penetration for 10 s, but 60 % slower |
+| Einhyr Hearthguard | **Teleport Strike**: gone, and there again within 45 m |
+| Hernkyn Pioneers | **Pan-spectral Scanner** (always on): uncovers hidden enemies within 45 m. They now keep their distance and shoot |
+| Ironkin Steeljack (Guns) | Grenade Launchers or Volkanite Overcharge; **Redline**: 50 % faster attacks for 8 s, but 20 % more damage taken |
+| Ironkin Steeljack (Gauntlets) | Grenade Launchers; **Breaching Charge**: up to 35 m, knocks enemies down |
+| Sagitaur (both) | **Hit and Run**: 40 % faster and 25 % less damage taken for 6 s |
+| Hekaton Land Fortress | Grenade Launchers, Ion Overcharge; **Rolling Bastion** (always on): Kin within 20 m take 10 % less damage |
+| High Kâhl | Kindred's Command, Lead from the Front; **High Kâhl's Example** (always on): Kin within 25 m deal 10 % more and take 10 % less damage |
+| Einhyr Champion | Exemplar of the Einhyr; equipment: Weight of Grudges, Emergency Teleport Crest, Fire Overwatch |
+| Grimnyr | Ancestral Wrath; equipment: Ancestral Wrath: Lightning, Storm of the Fane, Fortify, Interface Echo |
+| Brôkhyr Iron-master | Graviton Shot; **Field Repair**: mends a vehicle or building beside him, but not while he has joined a squad; equipment: **Forge-tuned Guns** (Kin near him attack 25 % faster for 10 s), Mining Charge. He is no longer hidden |
+| Hernkyn Trailmaster | Trail Kinship (always on); equipment: Coil Surge, Outrun and Outgun, Hold the Trail. His bonus for the Pioneers with him counts for guns too |
+
+Upgrades, research, stratagems and abilities have pictures of the pack's own; none of the Space Marines' is left.
+
+![Wargear of Einhyr Champion, Grimnyr, Iron-master, Trailmaster, Hearthkyn Warriors, Steeljack and Hekaton; research](docs/panels.jpg)
+
 ## Buildings
 
 | Leagues of Votann | Space Marines building it is a twin of |
@@ -66,6 +101,12 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 | Theyn | leads Hearthkyn Warriors and Salvagers |
 | Hesyr | leads Einhyr Hearthguard, crest on the back |
 | Hearthguard with heavy weapon | upgrade weapon of the Hearthguard |
+| Rapid-fire Bolters, Ion Blasters, Missile Launcher | upgrades of the Hearthkyn Warriors, the launcher on one of them |
+| Theyn with Concussion Gauntlet | upgrade of the Theyn, on foot and with jump pack |
+| Beserk leader with Concussion Maul | upgrade of the axe Beserks' leader |
+| Heavy Graviton Blast Cannons | upgrade of the Thunderkyn |
+| Einhyr Champion with Mass Hammer and Shield, or with the hammer and gun gauntlet | his weapon upgrades; he starts with the axe |
+| Steeljack with Heavy Volkanite Disintegrator, Hekaton with Heavy Magna-rail Cannon | their weapon upgrades |
 
 ## Install
 
@@ -100,13 +141,15 @@ is by KING Art Games.
 
 | | | |
 |---|---|---|
-| ![High Kâhl](docs/units/high_kahl.jpg)<br>High Kâhl | ![Einhyr Champion](docs/units/einhyr_champion.jpg)<br>Einhyr Champion | ![Grimnyr](docs/units/grimnyr.jpg)<br>Grimnyr |
+| ![High Kâhl](docs/units/high_kahl.jpg)<br>High Kâhl | ![Einhyr Champion](docs/units/einhyr_champion_axe.jpg)<br>Einhyr Champion | ![Grimnyr](docs/units/grimnyr.jpg)<br>Grimnyr |
 | ![Brôkhyr Iron-master](docs/units/iron_master.jpg)<br>Brôkhyr Iron-master | ![Hernkyn Trailmaster](docs/units/trailmaster.jpg)<br>Hernkyn Trailmaster | ![Hearthkyn Warriors](docs/units/hearthkyn.jpg)<br>Hearthkyn Warriors |
 | ![Theyn](docs/units/theyn.jpg)<br>Theyn | ![Hearthkyn Warriors (Blasters)](docs/units/hearthkyn_blaster.jpg)<br>Hearthkyn Warriors (Blasters) | ![Hearthkyn Salvagers](docs/units/salvager.jpg)<br>Hearthkyn Salvagers |
 | ![Hearthkyn Rail Rifles](docs/units/hearthkyn_rail.jpg)<br>Hearthkyn Rail Rifles | ![Hearthkyn Salvagers (Jump Packs)](docs/units/salvager_jump.jpg)<br>Hearthkyn Salvagers (Jump Packs) | ![Cthonian Beserks (Axes)](docs/units/beserk.jpg)<br>Cthonian Beserks (Axes) |
 | ![Cthonian Beserks (Gauntlets)](docs/units/beserk_gauntlet.jpg)<br>Cthonian Beserks (Gauntlets) | ![Brôkhyr Thunderkyn](docs/units/thunderkyn.jpg)<br>Brôkhyr Thunderkyn | ![Einhyr Hearthguard](docs/units/hearthguard.jpg)<br>Einhyr Hearthguard |
 | ![Hernkyn Pioneers](docs/units/pioneer.jpg)<br>Hernkyn Pioneers | ![Ironkin Steeljack (Guns)](docs/units/steeljack.jpg)<br>Ironkin Steeljack (Guns) | ![Ironkin Steeljack (Gauntlets)](docs/units/steeljack_gauntlet.jpg)<br>Ironkin Steeljack (Gauntlets) |
 | ![Sagitaur (Autocannon)](docs/units/sagitaur.jpg)<br>Sagitaur (Autocannon) | ![Sagitaur (Beamer)](docs/units/sagitaur_beamer.jpg)<br>Sagitaur (Beamer) | ![Hekaton Land Fortress](docs/units/hekaton.jpg)<br>Hekaton Land Fortress |
+| ![Einhyr Champion: Mass Hammer and Shield](docs/units/einhyr_champion_hammer.jpg)<br>Einhyr Champion: Mass Hammer and Shield | ![Hearthkyn Warriors: Ion Blasters](docs/units/hearthkyn_ion.jpg)<br>Hearthkyn Warriors: Ion Blasters | ![Beserk Leader: Concussion Maul](docs/units/beserk_maul.jpg)<br>Beserk Leader: Concussion Maul |
+| ![Thunderkyn: Heavy Graviton Blast Cannons](docs/units/thunderkyn_heavy.jpg)<br>Thunderkyn: Heavy Graviton Blast Cannons | ![Steeljack: Heavy Volkanite Disintegrator](docs/units/steeljack_disintegrator.jpg)<br>Steeljack: Heavy Volkanite Disintegrator | ![Hekaton: Heavy Magna-rail Cannon](docs/units/hekaton_rail.jpg)<br>Hekaton: Heavy Magna-rail Cannon |
 
 ### Building pictures
 
@@ -127,12 +170,13 @@ is by KING Art Games.
   stopped after 15 minutes. The Space Marine AI this one is built on trains few squads
   (12 in that match, the others 31 to 134): do not expect a hard opponent.
 - **Numbers:** slower, tougher and dearer than the Space Marines. In 192 squad fights in the game against the four stock factions, at equal
-  money, 1 % stronger early and 5 % stronger late (± 5).
+  money, 1 % stronger early and 5 % stronger late (± 5). That was before the new abilities; the simulator puts the
+  pack at +1 % with them (stock Space Marines +4 %). The axe Beserks cost 8 % more since.
 - **Resource:** **Yield**, mostly from taking and holding points.
 - **Voices:** 572 generated lines in 15 sets; the log of a test match shows them playing, no person has judged them yet.
 - **Colours:** eight schemes; the game's Army Painter lists the faction, recolours it and saves an own scheme.
 - **Interface:** copper, seen on a stock map with the pack picked in the lobby.
-- **Known:** muzzle flashes sit where the Space Marine unit's gun would be, so on the Steeljacks they appear about a metre beside the barrel. Some
-  weapons dip into the ground in a swing. There is no advisor voice.
+- **Known:** muzzle flashes of the infantry sit where the Space Marine unit's gun would be; Steeljacks and vehicles fire from their own barrels
+  since 0.6.0. Some weapons dip into the ground in a swing. There is no advisor voice.
 
-Not tested: playing it by hand, voices by ear, stratagem and ability names on screen, saving and loading.
+Not tested: playing it by hand, voices by ear. Loading a save works: one made in 0.5.0 loaded in 0.6.0 on 2026-12-31.

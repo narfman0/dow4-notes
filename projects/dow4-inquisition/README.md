@@ -45,6 +45,47 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 | Grey Knight Librarian | `unit_spm_chflibruniq*` |
 | Brother-Captain | `unit_spm_chaplainuniq*` |
 
+**Not in 0.6.0:** the Incinerator Squad is on sale, in the Grey Knight Barracks beside the Grey Knight Squad: 350 requisition, no power, 15 seconds. It burns whole squads from close by and has nothing to buy; commanders can join it. Up to 0.6.0 no building made
+it. Computer players do not buy it yet. It needs a shared plugin newer than 0.6.0.
+
+## Abilities
+
+*New in 0.6.0; it needs the shared plugin 0.6.0, so update both together. Tested in matches on 2026-12-30.* Two armies in one: the Inquisitor's people work
+unseen, the Grey Knights teleport in and burn what is unclean. The new abilities are built from abilities of the stock game (all factions) with own
+numbers, names and texts; their effects and sounds are stock. **New** ones are in bold.
+
+| Who | Ability |
+|---|---|
+| Inquisitorial Storm Troopers | Covert Operatives (invisible from a distance); **Hot-shot Volley**: +20 % damage and more armour penetration for 8 s; equipment: Reports to the Ordo (more Sanction) or Field Medicae (lost members come back) |
+| Grey Knight Squad | Psyk-out Grenades; **Psybolt Volley**: +20 % damage and more armour penetration for 8 s |
+| Incinerator Squad (not in 0.6.0) | Psyk-out Grenades; **Purging Heat**: +25 % damage and more armour penetration for 8 s |
+| Death Cult Assassins | **Covert Operatives**: invisible from a distance until they strike, their pistols are silent; **Perfect Stroke**: +25 % damage and more armour penetration for 8 s |
+| Interceptor Squad | **Personal Teleporter**: gone, and there again within 50 m |
+| Purifier Squad | **Purifying Fire** (always on): enemies nearby keep losing health and armour |
+| Acolyte Marksmen | Covert Operatives; **Steady Aim**: +30 % damage and more armour penetration for 8 s |
+| Purgation Squad | **Braced Fire**: 35 % faster fire and more armour penetration for 10 s, but much slower on their feet |
+| Grey Knight Terminators | **Teleport Strike**: gone, and there again within 45 m; a commander who has joined them stays behind |
+| Land Speeder Tempests | keep their distance and shoot; they no longer fly into the enemy |
+| Grey Knight Dreadnought | Frag Launchers or Plasma Overcharge; **Psychic Shockwave**: damage all around, vehicles stand still for 4 s |
+| Dreadknight | **Crushing Stride**: a charge of up to 35 m that knocks enemies down |
+| Razorback, Predator | **Smoke Launchers**: 35 % less damage taken for 8 s |
+| Land Raider | Frag Launchers, Plasma Overcharge |
+| Supreme Grand Master | Prognostication, Titan's Charge; **Aegis of Titan** (always on): the faction's units near him deal 10 % more and take 10 % less damage |
+| Grand Master | Brotherhood Banner; equipment: Emergency Teleport Reserve, Terror of the Unclean |
+| Inquisitor Lord | Executioner Shot, Covert Operatives; equipment: Psyk-out Charge |
+| Grey Knight Librarian | Purging Flame; equipment: Purging Flame: Warp Lightning, Holocaust, Psychic Ward, Quicksilver |
+| Brother-Captain | Brotherhood Unbroken (always on); equipment: Righteous Charge, Rites of Battle, Unyielding Resolve |
+
+The **Supreme Grand Master** is bought at the headquarters beside your commander, for 1200 requisition and 150 power, once you own an
+upgraded Hall of Champions (his button is grey until then). He takes 20 population and 90 requisition a minute while he lives, and coming back costs the same.
+Computer players buy him too, from Medium up.
+
+Upgrades, research, stratagems and abilities have pictures of the pack's own; none of the Space Marines' is left.
+
+![Wargear of the Grand Master, Librarian, Brother-Captain and Inquisitor Lord; Grey Knight Squad, Assassins, the headquarters with the Supreme Grand Master, research](docs/panels.jpg)
+
+The Grand Master, the Inquisitor Lord, the Justicars, the Grey Knights, the Dreadnought and the small turret carry the weapon you buy for them.
+
 ## Buildings
 
 | Inquisition | Space Marines building it is a twin of |
@@ -77,7 +118,7 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 | ![Grey Knight Squad](docs/units/grey_knight.jpg)<br>Grey Knight Squad | ![Incinerator Squad](docs/units/incinerator.jpg)<br>Incinerator Squad | ![Interceptor Squad](docs/units/interceptor.jpg)<br>Interceptor Squad |
 | ![Purifier Squad](docs/units/purifier.jpg)<br>Purifier Squad | ![Purgation Squad](docs/units/purgation.jpg)<br>Purgation Squad | ![Grey Knight Terminators](docs/units/terminator_psycannon.jpg)<br>Grey Knight Terminators |
 | ![Death Cult Assassins](docs/units/death_cultist.jpg)<br>Death Cult Assassins | ![Acolyte Marksmen](docs/units/marksman.jpg)<br>Acolyte Marksmen | ![Land Speeder Tempests](docs/units/land_speeder.jpg)<br>Land Speeder Tempests |
-| ![Grey Knight Dreadnought](docs/units/dreadnought.jpg)<br>Grey Knight Dreadnought | ![Dreadknight](docs/units/dreadknight.jpg)<br>Dreadknight | ![Predator](docs/units/predator.jpg)<br>Predator |
+| ![Grey Knight Dreadnought](docs/units/dreadnought.jpg)<br>Grey Knight Dreadnought | ![Dreadknight](docs/units/dreadknight_incinerator.jpg)<br>Dreadknight | ![Predator](docs/units/predator.jpg)<br>Predator |
 | ![Razorback](docs/units/razorback.jpg)<br>Razorback | ![Land Raider](docs/units/land_raider.jpg)<br>Land Raider |  |
 
 ### Building pictures
@@ -100,7 +141,7 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 Open:
 
 - Nobody has played this faction by hand yet: everything here is from AI matches and showcase runs.
-- Black parts on: `supreme_grand_master`.
+- The Supreme Grand Master's storm shield is very dark: painted that way, not a fault of the conversion.
 - The AI upgrades its production buildings only in some matches, which thins its unit variety.
 - Not judged yet: animations in motion, voices by ear, unit pictures in the HUD, stratagem and ability names on screen.
 

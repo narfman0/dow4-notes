@@ -25,11 +25,14 @@ skirmish lobby, playing on the Space Marines rules. Skirmish; online play is exp
 The Phoenician, Daemon Primarch of Slaanesh (Primarch rules, `unit_spm_primarch_lion`).
 
 He is not on the lobby's commander list. Pick one of the commanders above; in the match your headquarters, the Desecrated Stronghold,
-sells Fulgrim too, so you can have both on the field, one of each. He costs 700 requisition and 60 power and takes 45 seconds. If he
-falls, you can buy him again for the same price (is the headquarters still selected, select something else first, or his button does
-not show). Computer players do not get him yet.
+sells Fulgrim too, so you can have both on the field, one of each. His button is there from the start but stays grey until you own an
+**upgraded Daemon Pit**; its text says so. He costs 1200 requisition and 150 power, takes 45 seconds, and while he lives he takes 20
+population and 90 requisition a minute. If he falls, you can buy him again for the same price (is the headquarters still selected, select
+something else first, or his button may stay grey). Computer players save for him and buy him too, from Medium up; Easy and Very Easy
+do not get him.
 
-This comes with the first release after plugin 0.4.7. In the downloads up to then Fulgrim is the first commander on the lobby's list.
+This is so since 0.6.0. In 0.5.0 he cost 700 requisition and 60 power, could be bought from the start, and computer players did not
+get him.
 
 ## Units
 
@@ -55,6 +58,43 @@ This comes with the first release after plugin 0.4.7. In the downloads up to the
 | Sorcerer of Slaanesh | `unit_spm_chflibruniq*` |
 | Herald of Slaanesh | `unit_spm_chaplainuniq*` |
 | Lord Kakophonist | `unit_spm_phoboscptuniq*` |
+
+**Not in 0.6.0:** Tormentors are on sale, in the Chaos Temple beside the Emperor's Children Legionaries: 320 requisition, no power, 15 seconds. They burn whole squads from close by and have nothing to buy; commanders can join them. Up to 0.6.0 no building made
+them. Computer players do not buy them yet. It needs a shared plugin newer than 0.6.0.
+
+## Abilities
+
+*New in 0.6.0; it needs the shared plugin 0.6.0, so update both together. Tested in matches on 2026-12-30.* Two things make this legion: perfect blades and
+unbearable noise. Each ability was seen working, and computer players use them. The new abilities are built from abilities of the stock game (all factions) with own numbers, names and texts; their effects and
+sounds are stock. **New** ones are in bold.
+
+| Who | Ability |
+|---|---|
+| Cultists | Shroud of Shadow (unseen from a distance); equipment: Praise the Dark Prince (more Excess) or Combat Elixirs (lost members come back) |
+| Emperor's Children Legionaries | Frag Grenades; **Rapture**: +30 % damage and more armour penetration for 8 s, but 15 % more damage taken |
+| Tormentors (not in 0.6.0) | Frag Grenades; **Rapture** |
+| Flawless Blades | **Perfect Stroke**: +25 % damage and far more armour penetration for 8 s |
+| Raptors | Jump Pack Assault |
+| Daemonettes | **Quicksilver** (always on): 20 % less melee damage taken |
+| Noise Marines | **Wall of Noise**: enemies within 45 m are 25 % slower and deal 20 % less damage for 8 s. They are no longer hidden from a distance |
+| Blastmasters | **Shattering Chord**: enemies within 45 m lose armour and take 15 % more damage for 8 s |
+| Chaos Terminators | **Warp Step**: gone, and there again within 45 m |
+| Fiends of Slaanesh | **Stupefying Musk** (always on): enemies within 15 m are 20 % slower and deal 15 % less damage |
+| Sonic Dreadnought | Frag Launcher or Blastmaster: Overcharge; **Fire Frenzy**: 50 % faster attacks for 8 s, but 20 % more damage taken |
+| Seducer | **Fatal Embrace**: kills one member of a squad and heals itself |
+| Chaos Predator, Chaos Vindicator | **Smoke Launchers**: 35 % less damage taken for 8 s |
+| Chaos Land Raider | Frag Launcher, Plasma Destroyer Overcharge |
+| Fulgrim | Daemonic Roar: everybody within 30 m deals 75 % more damage and takes 80 % less for 15 s; Daemonic Charge; **Phoenician's Perfection** (always on): Emperor's Children near him deal 10 % more damage and are 15 % faster |
+| Lord Exultant | Call to Slaughter; equipment: **Perfect Duel** (one mighty blow that throws back whoever stands around), Maddening Allure, Fire Overwatch |
+| Sorcerer of Slaanesh | Doombolt; equipment: Warp Lightning, Chains of Torment, Warp Shield, Warptime |
+| Herald of Slaanesh | Dance of Excess (always on); equipment: Headlong Dance, Quickening Rhythm, Dazzling Steps |
+| Lord Kakophonist | Killing Note; equipment: **Rising Cacophony** (the army near him attacks 25 % faster for 10 s), Resonance Mine. He is no longer hidden |
+
+Upgrades, research, stratagems and abilities have pictures of the pack's own; none of the Space Marines' is left.
+
+![Wargear of Kakophonist, Herald and Dreadnought; research; Lord Exultant, Legionaries, Noise Marines](docs/panels.jpg)
+
+The Sonic Dreadnought has a sonic blaster and, bought, a blastmaster. The Noise Marines, the Terminators, the Lord Exultant and the Lord Kakophonist carry the weapon you buy for them, too.
 
 ## Buildings
 
@@ -146,4 +186,4 @@ is by KING Art Games.
   In the Army Painter he keeps his own colours in every scheme.
 - **Buildings** are the Chaos Space Marines' in this legion's colours.
 
-Not tested: playing it by hand, the HUD colour, voices by ear, animations judged in motion, stratagem and ability names on screen, other maps, matches between two Chaos factions.
+Not tested: playing it by hand, voices by ear, animations judged in motion, other maps, matches between two Chaos factions.

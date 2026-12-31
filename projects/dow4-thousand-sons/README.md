@@ -25,11 +25,14 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 The Crimson King, Daemon Primarch of Tzeentch (Primarch rules, `unit_spm_primarch_lion`).
 
 He is not on the lobby's commander list. Pick one of the commanders above; in the match your headquarters, the Desecrated Stronghold,
-sells Magnus too, so you can have both on the field, one of each. He costs 700 requisition and 60 power and takes 45 seconds. If he
-falls, you can buy him again for the same price (is the headquarters still selected, select something else first, or his button does
-not show). Computer players do not get him yet.
+sells Magnus too, so you can have both on the field, one of each. His button is there from the start but stays grey until you own an
+**upgraded Daemon Pit**; its text says so. He costs 1200 requisition and 150 power, takes 45 seconds, and while he lives he takes 20
+population and 90 requisition a minute. If he falls, you can buy him again for the same price (is the headquarters still selected, select
+something else first, or his button may stay grey). Computer players save for him and buy him too, from Medium up; Easy and Very Easy
+do not get him.
 
-This comes with the first release after plugin 0.4.7. In the downloads up to then Magnus is the first commander on the lobby's list.
+This is so since 0.6.0. In 0.5.0 he cost 700 requisition and 60 power, could be bought from the start, and computer players did not
+get him.
 
 ## Units
 
@@ -55,6 +58,39 @@ This comes with the first release after plugin 0.4.7. In the downloads up to the
 | Exalted Sorcerer | `unit_spm_chflibruniq*` |
 | Lord of Change | `unit_spm_chaplainuniq*` |
 | Tzeentch Sorcerer | `unit_spm_phoboscptuniq*` |
+
+**Not in 0.6.0:** Pink Horrors are on sale, in the Chaos Temple beside the Rubric Marines: 260 requisition, no power, 15 seconds. They burn whole squads from close by and have nothing to buy; commanders can join them. Up to 0.6.0 no building made
+them. Computer players do not buy them yet. It needs a shared plugin newer than 0.6.0.
+
+## Abilities
+
+*New in 0.6.0; it needs the shared plugin 0.6.0, so update both together. Tested in matches on 2026-12-30.* Sorcerers lead, empty suits of armour obey: what
+charged or threw grenades like a Space Marine casts a spell instead. The new abilities are built from abilities of the stock game (all factions) with
+own numbers, names and texts; their effects and sounds are stock. **New** ones are in bold.
+
+| Who | Ability |
+|---|---|
+| Cultists | Shroud of Shadow (invisible from a distance); equipment: Praise the Changer (more Cabal Power) or Fleshchange (lost members come back) |
+| Rubric Marines | Frag Grenades; **Warpfire Bolts**: +20 % damage and more armour penetration for 8 s |
+| Pink Horrors (not in 0.6.0) | Brimstone Bomb; **Splitting Flesh** (always on): lost members come back one by one, free |
+| Khopesh Rubricae | **Hollow Armour**: 35 % less damage taken for 8 s |
+| Screamers of Tzeentch | Swoop |
+| Possessed | **Warp-Knit Flesh** (always on): badly hurt, the squad heals |
+| Cabal Sorcerers | Shroud of Shadow; **Cabal Doombolt**: one strong hit on a target within 50 m |
+| Havocs | **Braced Fire**: 35 % faster fire and more armour penetration for 10 s, but much slower on their feet |
+| Scarab Occult Terminators | **Warp Step**: gone, and there again within 45 m |
+| Heralds of Tzeentch | **Veil of Fate** (always on): Thousand Sons within 20 m take 10 % less damage |
+| Sorcerous Dreadnought | Frag Launcher or Plasma Cannon: Overcharge; **Warp Discharge**: damage all around it, vehicles stop for 4 s |
+| Deceiver | **False Visions**: enemies within 25 m are slower and deal less damage for 8 s |
+| Chaos Predator, Chaos Vindicator | **Smoke Launchers**: 35 % less damage taken for 8 s |
+| Chaos Land Raider | Frag Launcher, Plasma Destroyer Overcharge |
+| Magnus the Red | Crimson King's Command: everybody within 30 m deals 75 % more damage and takes 80 % less for 15 s (at least 10 % of every blow always gets through); **Crimson Storm**: warp lightning at up to 50 m; **Crimson King's Design** (always on): Thousand Sons near him deal 10 % more damage and take 10 % less |
+| Scarab Occult Lord | Call to Slaughter; equipment: Crushing Doom, Warp Withdrawal, Fire Overwatch |
+| Exalted Sorcerer | Doombolt; equipment: Doombolt: Warp Lightning, Chains of Torment, Warp Shield |
+| Lord of Change | Threads of Fate (always on); equipment: **Bolt of Change** (lightning at up to 50 m), Whispered Secrets, Fate Denied |
+| Tzeentch Sorcerer | Killing Shot, Shroud of Shadow; equipment: Burning Sigil |
+
+Upgrades, research, stratagems and abilities have pictures of the pack's own; none of the Space Marines' is left.
 
 ## Buildings
 
@@ -148,4 +184,4 @@ is by KING Art Games.
   are under the same licence: share them with credit, not for money, under the same terms. SebTheis does not endorse this mod.
 - **Buildings** are the Chaos Space Marines' in this legion's colours.
 
-Not tested: playing it by hand, the HUD colour, voices by ear, animations judged in motion, stratagem and ability names on screen, other maps, matches between two Chaos factions.
+Not tested: playing it by hand, the HUD colour, voices by ear, animations judged in motion, other maps, matches between two Chaos factions.

@@ -20,6 +20,10 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 | Living Saint | `unit_spm_chflibruniq_default` | Miracle of the battlefield. |
 | Palatine | `unit_spm_termcptuniq_default` | Veteran field commander. |
 
+The **Archangel** is no choice in the lobby: a player buys him in the match, at the headquarters, for 1200 requisition and 150 power,
+once there is an upgraded Holy Reliquary (his button is grey until then). He takes 20 population and 90 requisition a minute while he lives, and coming back costs
+the same. Computer players buy him too, from Medium up. All this since 0.6.0.
+
 ## Units
 
 | Sisters of Battle | Space Marines unit it is a twin of |
@@ -44,6 +48,44 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 | Confessor | `unit_spm_chaplainuniq*` |
 | Living Saint | `unit_spm_chflibruniq*` |
 | Palatine | `unit_spm_termcptuniq*` |
+
+**Not in 0.6.0:** Flamer Sisters are on sale, in the Sororitas Convent beside the Battle Sister Squad: 290 requisition, no power, 15 seconds. They burn whole squads from close by and have nothing to buy; commanders can join them. Up to 0.6.0 no building made
+them. Computer players do not buy them yet. It needs a shared plugin newer than 0.6.0.
+
+## Abilities
+
+*New in 0.6.0; it needs the shared plugin 0.6.0, so update both together. Tested in matches on 2026-12-30.* Faith makes them stand, penance makes them burn. The
+new abilities are built from abilities of the stock game (all factions) with own numbers, names and texts; their effects and sounds are stock. **New**
+ones are in bold.
+
+| Who | Ability |
+|---|---|
+| Dominion Squad | Stealth; equipment: Simulacrum Imperialis (more Faith) or Hospitaller (lost members come back) |
+| Battle Sister Squad | Frag Grenades; Searing Shot with one of the Superior's weapons; **Steadfast Faith**: 30 % less damage taken for 8 s |
+| Flamer Sisters (not in 0.6.0) | Frag Grenades; **Purging Heat** |
+| Sisters Repentia | **Final Penance**: +30 % damage and +25 % speed for 8 s, but 20 % more damage taken |
+| Seraphim Squad | Jump Pack |
+| Celestian Squad | **Sacred Guardians** (always on): Sisters within 20 m take 10 % less damage |
+| Heavy Bolter Retributors | **Suppressing Fire**: enemies within 45 m are 30 % slower and deal 15 % less damage for 8 s. They are no longer hidden |
+| Melta Retributors | **Purging Heat**: +25 % damage and more armour penetration for 8 s |
+| Legatines | They now **fight with their swords** and no longer shoot; **Angel's Fury**: +40 % speed and +15 % damage for 8 s |
+| Arco-flagellants | **Hunt the Heretic** (always on): +50 % damage to retreating enemies |
+| Penitent Engine | **Penitent Rush**: a charge of up to 35 m; **Whirling Saws** (area damage, knocks down) or Melta Blast, by weapon |
+| Vanguard Penitent Engine | **Agony Unleashed**: 50 % faster attacks for 8 s, but 20 % more damage taken |
+| Immolator | **Smoke Launchers**: 35 % less damage taken for 8 s |
+| Exorcist | **Missile Salvo**: 35 % faster attacks for 8 s |
+| Incarcerator | **Captive's Scream**: enemies within 50 m deal 20 % less damage for 8 s; Plasma Overcharge |
+| Archangel | Hymn of Battle, Crusader's Charge; **Angelic Presence** (always on): Sisters within 25 m deal 10 % more and take 10 % less damage |
+| Canoness | Condemning Shot; equipment: **Storm of Retribution** (Sisters within 30 m attack 25 % faster for 10 s), Melta Charge. She is no longer hidden |
+| Confessor | Fire of Faith (always on); equipment: Zealous Charge, Fiery Sermon, Litany of Protection |
+| Living Saint | Wrath of the Saint; equipment: **Miraculous Intervention** (when she would fall, she cannot be hurt and heals until she is whole, at most every 3 minutes), Ardent Blade, Shield of Faith |
+| Palatine | Rallying Cry; equipment: Holy Dread, Emergency Withdrawal, Fire Overwatch |
+
+Upgrades, research, stratagems and abilities have pictures of the pack's own; none of the Space Marines' is left.
+
+![Wargear of Canoness, Confessor and Penitent Engine; research; Living Saint, Canoness, Battle Sisters, Legatines](docs/panels.jpg)
+
+The Superiors, the Palatine and the Canoness carry the weapon you buy for them. Hand flamers are the exception: the source models have none, so a Superior with one keeps her old weapon.
 
 ## Buildings
 

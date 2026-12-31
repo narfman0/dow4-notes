@@ -5,16 +5,16 @@
 A BepInEx plugin for Dawn of War IV skirmish that loads **faction packs**: each pack is an
 extra entry in the lobby's faction list that plays on a stock faction's rules.
 
-Status: early, and nobody has played a faction by hand yet: everything below comes from matches between AI players
-and test runs on game Patch 2. Thirteen factions, on Space Marine, Ork and Adeptus Mechanicus rules, load from the lobby;
+Status: early, and hardly played by hand yet: nearly everything below comes from matches between AI players
+and test runs on game Patch 2. Fifteen factions, on Space Marine, Ork and Adeptus Mechanicus rules, load from the lobby;
 their AI builds a base and an army, and each has won its test matches. What a pack changes: its lobby entry,
 commanders, the names of units and buildings, unit numbers (squad size, health, speed, damage, cost), a resource of
 its own (name and how it is earned; it fills the stock faction's meter and pays for the same things) and the colour of
 the in-game HUD. The release zips also bring each faction's own models, unit pictures and voices, as in the pictures below;
 without them (a pack built from this repository alone) it looks and sounds like its donor.
 
-Not confirmed: stratagem and ability names on screen, HUD colour on Adeptus Mechanicus rules, saving and loading a
-match. Not tried: Necron donor. Known faults and what is next: [docs/status.md](docs/status.md). Downloads:
+Skirmish battles can be saved and loaded with factions in them since 0.6.0. Not tested: Windows, a match online. Not tried:
+Necron donor. Known faults and what is next: [docs/status.md](docs/status.md). Downloads:
 one zip per faction under the Releases of its own repository (links below), with this plugin inside; they go over each other, so
 take as many as you like. This repository's Releases hold the plugin alone, to update it without the art.
 Faction downloads from Nexus Mods hold the faction only and need this plugin beside them; when it is older than a faction asks for, the lobby says so.
@@ -40,7 +40,7 @@ From 0.4.6 on (older versions play no packs online), packs can be picked in **pr
 For the comparison the plugin sends one line to the lobby, only in private lobbies and only once somebody has picked a pack: the plugin's version, the
 packs picked or played earlier, and check codes. No names, no folders, nothing about the PC. `Check = block` under `[Multiplayer]` makes a match with
 differences impossible to start instead of only warning. If a part of the plugin fails during an online match, the match ends with a message that names it.
-(All of this comes after version 0.5.0.)
+(The comparison and the check codes since 0.6.0.)
 
 To keep packs out of online lobbies altogether: `Packs = false` under `[Multiplayer]` in `BepInEx/config/narfman0.dow4.factions.cfg`.
 What was tested and what was not: [docs/multiplayer.md](docs/multiplayer.md).
@@ -70,7 +70,9 @@ for 3D printing, rigged and animated by this project; who made them: [its CREDIT
 **New in 0.4.0:** World Eaters, Death Guard, Thousand Sons and Emperor's Children, on Space Marine rules, each with its primarch as
 a commander, and Abaddon for the Chaos Space Marines. All five have won a test match with their leader on the field.
 **Since 0.5.0** these five are no longer on the lobby's commander list: you pick another commander and can buy the
-primarch (or Abaddon) at the headquarters in every match, beside him. Computer players do not get him yet.
+primarch (or Abaddon) at the headquarters in every match, beside him.
+**Since 0.6.0** he costs 1200 requisition and 150 power, only once you own the upgraded third production building, and computer players
+buy him too, from Medium up. The same goes for the Eldar's Phoenix Lord, the Sisters' Archangel and the Inquisition's Supreme Grand Master.
 Magnus, Mortarion, Fulgrim and Abaddon are 3D-print sculpts ([CREDITS.md](CREDITS.md)). Where each model and
 animation comes from: [docs/chaos-legions-plan.md](docs/chaos-legions-plan.md).
 
@@ -88,9 +90,9 @@ real game to check it. Unit numbers of 29 December 2026.
 | Sisters of Battle | **+9** | +8 | +9 | +8 (±7) |
 | Tyranids | **+8** | +9 | +7 | +16 (±9) |
 | Death Guard | **+8** | +11 | +4 | +6 (±9) |
-| World Eaters | **+6** | +9 | +3 | +14 (±8) |
 | Chaos Space Marines (30 December) | **+4** | +5 | +4 | +10 (±8), before the abilities |
-| Emperor's Children | **+5** | +7 | +4 | +4 (±8) |
+| Emperor's Children (30 December) | **+3** | +3 | +2 | +4 (±8), before the abilities |
+| Inquisition (30 December) | **+3** | +5 | +1 | -7 (±6), before the abilities |
 | Eldar | **+5** | +5 | +5 | +9 (±8) |
 | Adeptus Custodes | **+4** | +5 | +4 | +5 (±6) |
 | Thousand Sons | **+4** | +4 | +4 | +4 (±10) |
@@ -99,8 +101,8 @@ real game to check it. Unit numbers of 29 December 2026.
 | Leagues of Votann | **+2** | +4 | -1 | +3 (±4) |
 | Tau Empire | **+2** | +4 | +1 | -3 (±8) |
 | *Orks (stock)* | *+2* | *+2* | *+2* |  |
+| World Eaters (30 December) | **+0** | +1 | -0 | +14 (±8), before the abilities |
 | *Adeptus Mechanicus (stock)* | *-0* | *-1* | *+0* |  |
-| Inquisition | **-1** | +1 | -2 | -7 (±6) |
 | Dark Eldar | **-1** | -0 | -2 | -6 (±6) |
 | Imperial Guard | **-2** | -2 | -2 | |
 | *Necrons (stock)* | *-5* | *-4* | *-6* |  |
@@ -123,8 +125,8 @@ A pack is a folder `BepInEx/plugins/DoW4Factions/packs/<id>/`:
 | `pack.json` | `id` (2-8 letters, used in identifiers), `name`, `value` (optional: the lobby faction value the pack would like, 10-30; it gets that one when no other pack or mod has it, else the highest free one, see "Lobby faction values"), `donor` (`SpaceMarine`, `Ork`, `Necron`, `AdeptusMechanicus`), `heroes` (own id, donor commander, name, blurb, card; the first is the lobby's default; `"primarch": true` takes one off the lobby's list, a person's slot can then buy him in the match beside its commander, computer players do not get him), optional `subfaction`, optional `hud` (donor HUD sprite name parts, the hue band to replace and the hue it becomes; `minSat` and `wash` for donor HUDs that are grey, see below), optional `hideEffects` / `keepEffects` (donor status effects, see below), optional `resource` (the pack's own name and income rule for the donor's faction resource, see "A resource of its own" below) |
 | `units.json` | own units: `id`, `donor` unit, multipliers `squad`, `hp`, `speed`, `damage`, `cost`, `time`, `spacing` and combat keys `armor`, `invuln`, `ap`, `melee`, `tag`, `concealed`, `aoc`, `population`, `upkeep`, `limit`, `transport`, `boards` (see "Unit numbers" below); `stats`: the same keys for every donor unit whose id starts with a prefix (longest prefix wins, a `units` entry wins over both); `buildings` multipliers |
 | `names.json` | `names`: text key -> text; `prefixes`: id prefix -> name for every `_name` key starting with it; `words`: replacements applied to donor texts the pack has no text for (whole words; a plural s is carried over; the `resource` name of `pack.json` stands in for the donor's resource by itself); `weapons`: donor weapon -> name, read by `tools/pack_words.py` only; `keep`: names of the donor that suit the pack as they are, read by `tools/text_check.py` only. See "Texts" below |
-| `mapping.json` | which model (`models/*.tyrm`, own skeleton and clips) is drawn over which donor unit or building, and which clip plays when; a key whose model is not built gives way to the next longest key that fits, and only when none is built does the unit keep its donor look. Wrecks (`..._wreck`) are only dressed by a key that names them whole. A key may give `"none"` instead of a model: that puppet is hidden and nothing is drawn in its place (made-up example: `"xyz_leader_escort*": "none"` hides the models that walk beside a commander `unit_xyz_leader` cloned from a vehicle-with-escort unit; their puppets are called `md_<unit id without unit_>_escort`; no pack does this now). Keys are tried against a clone's own puppet name first, then against the donor model it was cloned from. Per model: clip lists `idle`, `move`, `melee`, `fire`, `die`; `yaw`, `lift`, `moveSpeed`; `aim`: the guns that follow the target (see "Attacks and guns" below); size: by default the model is drawn as tall as the donor unit or building it stands on (measured in the game), `fit` multiplies that (default 1.0), and `height` (metres) sets the size outright instead |
-| `voices.json` | which voice set (a folder of `audio/speech/`) answers for which units |
+| `mapping.json` | which model (`models/*.tyrm`, own skeleton and clips) is drawn over which donor unit or building, and which clip plays when; a key whose model is not built gives way to the next longest key that fits, and only when none is built does the unit keep its donor look. Wrecks (`..._wreck`) are only dressed by a key that names them whole. A key may give `"none"` instead of a model: that puppet is hidden and nothing is drawn in its place (made-up example: `"xyz_leader_escort*": "none"` hides the models that walk beside a commander `unit_xyz_leader` cloned from a vehicle-with-escort unit; their puppets are called `md_<unit id without unit_>_escort`; no pack does this now). Keys are tried against a clone's own puppet name first, then against the donor model it was cloned from. Per model: clip lists `idle`, `move`, `melee`, `fire`, `die`; `yaw`, `lift`, `moveSpeed`; `ring` (vehicles): the selection ring times this, for a hull so much larger than the donor's footprint that it hides the ring; `aim`: the guns that follow the target (see "Attacks and guns" below); size: by default the model is drawn as tall as the donor unit or building it stands on (measured in the game), `fit` multiplies that (default 1.0), and `height` (metres) sets the size outright instead |
+| `voices.json` | which voice set (a folder of `audio/speech/`) answers for which units; `"advisorExact": true` for an advisor that speaks words: its events are the game's notification ids (`notify_base_attacked`), and one without a line stays silent. A folder `packs/<id>/audio/override/` in the game with its own `index.json` (and `voices.json`) replaces all of the pack's voices; Ogg Vorbis or 16 bit WAV |
 | `icons.json`, `icons/` | the pack's own pictures for upgrades, research and stratagems (see "Icons" below) |
 | `sources.json` | for the art tools only: which of your source files each model is built from |
 | `models/`, `cards/`, `audio/` | in the release zips, or built locally by the tools; never part of this repository |
@@ -337,17 +339,18 @@ their models, weapons, animations and voices, and no file of its own (`plugin/Na
 
 | Key | What it does |
 |---|---|
-| `use` | donor model or vehicle id -> `{ "model": <stock id>, ...stats }`. A scaled copy of that stock model takes the donor's place in every unit and in every upgrade that swaps a model |
+| `use` | donor model or vehicle id -> `{ "model": <stock id>, ...stats }`. A scaled copy of that stock model takes the donor's place in every unit and in every upgrade that swaps a model. `silent` works here too, also on a model of the donor itself: a second Legatine who only strikes harder |
 | `useUpgrades` | donor upgrade id -> stock upgrade id that stands in for it (keeps the donor's slot and price rule) |
 | `icons` | donor upgrade id -> stock upgrade whose icons it shows, or a picture of the game by its key (`UpgradeIconsAtlas$$Icon_upg_imp_sentinel_multilaser`) |
 | `looks` | donor unit id prefix -> stock unit whose card, icon, voice name and `Attach_*` tags it takes |
 | `drop` | donor unit id prefix, or an extra unit's id -> upgrade ids it does not offer; `"*"` = all |
 | `extra` | new unit id -> `{ "donor": <any stock unit>, "card": ..., "cardFrom": ..., ...stats }`: a unit beyond the donor's roster. Its picture: `card` = a pack model's, `cardFrom` = a stock unit's (the game's own Cadian commander has none and shows a white box) |
-| `offers` | `{ "at": <donor building prefix>, "like": <donor unit it makes>, "unit": <extra or donor unit>, "price": [requisition, power], "time": s }` |
+| `offers` | `{ "at": <donor building prefix>, "like": <donor unit it makes>, "unit": <extra or donor unit>, "price": [requisition, power], "time": s }`. Also for a hero no building of the donor makes (`"primarch"` in `pack.json`): `at` the headquarters, `like` one of the commanders; he then has this price in place of a multiple of theirs. `"needs"`: the donor id of a building the slot must own, finished and at exactly that stage (`bdg_spm_production3_s2` = the third production building, upgraded). Until then the button is grey and its text says `Requires an upgraded <building>`. `"marks": true`: whoever may join the `like` unit may join this one too, and it can bleed like that one (the game's flamer squad lacks the marks for both). `"rating"`: how much a unit is worth to an enemy computer player, for one the game gave 0 (the Space Marines' main squad has 8; the number stands as written, `stats` do not scale it). The price stands as written only when the unit has no `cost` in `stats`, which would multiply it: give its running cost as `upkeep` |
 
 Ids are the game's identifiers, without `md_` or `vehicle_` for models (`imp_guardsman_lasgun`). In `voices.json` the voice `"game"` lets a unit
 speak its own stock lines. A puppet drawn over with a pack model is named `<pack>_x_<donor model id>` in `mapping.json` when an upgrade
-swapped it in. The skirmish AI plans in the donor's roster and never buys an `offers` unit.
+swapped it in. The skirmish AI plans in the donor's roster and never buys an `offers` unit, but for a `"primarch"`: computer
+players from Medium up save for him and buy him (`plugin/Primarch.cs`), Easy and Very Easy do not get him.
 
 ### Squad leaders, research and another faction's upgrades (`units.json`)
 
@@ -378,8 +381,9 @@ copies of three packs that `tools/trial_packs.py` makes.
 A pack may change the numbers of its copies of the donor's abilities, put a stock ability of any faction in the place of
 one, and give units abilities they do not have. Without the table nothing changes. Keys, an example, the stock abilities to
 choose from and what has been seen working: [docs/abilities-plan.md](docs/abilities-plan.md). Every rule gets an
-`abilities <pack>: ...` line in `factions.log`. `[Test] AbilityLog = true` logs which unit used which ability;
-`tools/ability_match.sh` plays one match for it. The Tyranid pack on `main` uses the table; no released pack does yet.
+`abilities <pack>: ...` line in `factions.log`. `[Test] AbilityLog = true` logs which unit used which ability, and
+every unit whose share of incoming damage changes (`damage taken: ... x1.15`);
+`tools/ability_match.sh` plays one match for it. All fifteen packs use the table.
 
 ### Price of an upgrade (`units.json` `upgrades`)
 
@@ -538,6 +542,16 @@ handles single units, `tools/dow3_files.py` reads that game's files. The same ru
 [licence](https://store.steampowered.com/eula/285190_eula_1) (6(e)) does not allow copying, modifying or derivative works,
 so using it is your decision, and the results are for your machine only.
 
+Dawn of War II: Retribution holds 17 Tyranid units and 14 Tyranid buildings and props that fit the Tyranid pack
+(`tools/dow2.json`), so with it the pack needs no model of an older mod except the Gargoyle, which that game does not have.
+`better_models.py --first dow2` prefers it where several games can make a model. `tools/pack_dow2.py` only converts,
+`tools/dow2_glb.py list|show|convert` handles single models, `tools/dow2_files.py` reads that game's archives, models and
+Havok 4.5.1 clips, with no other program. It brings voices as well (`tools/pack_dow2_voices.py`, table `tools/dow2_voices.json`):
+the creatures' calls, sorted by that game's own sound lists, and its Tyranid announcer as the advisor, each spoken line
+matched to one of Dawn of War IV's notifications (`--no-voices` leaves them out). Nothing of that game is here. Its
+[licence](https://store.steampowered.com/eula/15620_eula_0) (Modding Terms 2 and 3(c)) allows mods for that game only, so
+using it is your decision, and the results are for your machine only.
+
 ## Build
 
 ```bash
@@ -572,6 +586,10 @@ again only the models it lists, then their runtime models, the sheets and their 
 (`out/sheet-units-01.png`, ...). A model entry of `sources.json` may name its own `"teamcolour"` file in place of
 the pack's.
 
+`tools/head_check.py <out dir> [pack repo[:model,model]] ...` draws the head of every finished unit model close up, 25 to a
+page, and measures whether it comes off in a clip. Look at the pages: result of the last check in
+[docs/heads-check.md](docs/heads-check.md).
+
 The model step is incremental: a model converts again only when its source file is newer than the result, its
 job (source, team colour, options, name lists) changed, or the converter itself changed (`CONVERTER_VERSION` in
 `tools/ua_convert.py`; `TYRM_VERSION` in `tools/glb2tyrm.py` does the same for the runtime files). `FORCE=1`
@@ -593,6 +611,9 @@ modelled backwards. The zero pose is the start of the first `fire` clip, else of
 pose. A model without a `fire` clip gets a short recoil with every attack. `tools/aim_check.py <pack repo>` poses the
 built models and says which guns do not look ahead there; with `Census=true` the log has one `aim check` line per model
 with the angle between gun and target.
+
+`"muzzle"` in a model's mapping says where its barrels end: `{"<bone of the game's vehicle>": ["<joint>", x, y, z]}`. Muzzle flash, shell and beam of that gun
+start there instead of at the hidden vehicle's gun. `tools/muzzles.py --write` fills it in from `tools/muzzles.json` ([docs/muzzles.md](docs/muzzles.md)).
 
 ### Colour schemes
 
@@ -628,6 +649,19 @@ the model is first drawn, 10 to 80 ms each, and leaves the default untouched. `t
 runs that code without the game against the Python version. What the source never gave a team colour (most daemon
 flesh, a few buildings) looks the same in every scheme.
 
+The two extra conversions have to go the way the model itself went. A model with an `out/glb/<model>.job` beside it came
+through `pack/art.tsv` (`pack_convert.sh`); one without came from the Tyranid repository's older converter
+(`tools/convert_all.sh`), also when a generated `art.tsv` names it. The tool then checks that the shares give the model's
+own picture back and reports the model as `FAILED`, with the reason, when more than 8 % of its painted surface does not fit.
+`pack_paint.py <pack repo> --compare <folder>` makes every `.paint` afresh into that folder, leaves the pack alone and says
+which of the pack's files differ and by how much. Models built outside `pack_convert.sh` (print kits, sculpts) are listed
+as `FAILED` there: this tool cannot measure them.
+
+A known limit: the daemons of the four Chaos legion packs were converted in their god's colours (`sources.json`), but the plugin counts
+every scheme from the pack's FIRST scheme. In the other schemes they are therefore off by the difference of the two, 15 to 45 of 255 on their
+painted parts; better shares do not cure that, the plugin has to know the colours a model was converted in. Their shipped files were
+made by the older tool, which measured the light against the pack's colours, so `--compare` lists 16 of them as `DIFFERS`.
+
 ### Surface maps
 
 A converted model has a colour picture and nothing else. `tools/pack_surface.py <pack repo> [model ...]` (the last
@@ -649,7 +683,10 @@ picture's colour), A smoothness. The game's own units sit at a brightness of 55 
 `"surface"` in `sources.json`, for the pack or in a model's entry, sets the options of `tools/surface_glb.py`:
 `{"organic": true}` for flesh (grey is not metal), `"lift"`, `"relief"`, `"edges"`, `"glow"` (strengths, 1 = normal), `"solid"`
 (no holes), `"trim"` (0.5 = leave out triangles that are more than half see-through: a skirt round a small part, as on the
-Broodlord's horn, is drawn black otherwise), `"size"`, or `false` to leave the model as converted.
+Broodlord's horn, is drawn black otherwise), `"lighten"` (`"head:1.9:18"` = every point held by a joint with "head" in its name times
+1.9 plus 18 of 255, in every colour scheme: for a part the game camera does not make out, as the Tyranid Warrior's head under its
+hood; `tools/turn_shots.sh` photographs a unit from there), `"size"`, or `false` to leave the model as converted. A row of
+`tools/battlesector.json` or `tools/dow2.json` takes `"lighten"` too (`tools/lighten_glb.py`).
 A build line ending in `LOOK:` names what is worth a look.
 Needs numpy, Pillow (11.2 or newer for the packed pictures, else they stay PNG) and Blender, no graphics card;
 a pack takes three to five minutes on 24 threads. Delete `out/surface/` and run `tools/pack_models.py` to go back.
@@ -658,6 +695,10 @@ a pack takes three to five minutes on 24 threads. Delete `out/surface/` and run 
 Linux machine in `~/.config/dow4/blender-host` and jobs run there while no game runs on it, with the files staying on this
 one; a game started there sends its jobs back here. Without that file everything runs here, as before. What the other
 machine needs stands at the top of the script; `tools/blender_away.py --away-status` says where a job would go now.
+
+A server without a graphics card can help too: `tools/blender_worker/` is a docker container (`docker compose up -d --build`
+there) for the jobs that need the processor only, conversion and baking. List the machines in `~/.config/dow4/blender-hosts`,
+best first, one a line, the container as `server:blender-worker`. Finished models come out byte for byte the same as here.
 
 `UPSCALE=1 tools/pack_surface.py` first upscales the old pictures with Real-ESRGAN (`tools/upscale.py`; needs
 `upscale.py --setup` once and a graphics card with Vulkan). It is off because it made no visible difference in the game,

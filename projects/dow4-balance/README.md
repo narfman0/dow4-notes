@@ -15,18 +15,18 @@ against each other, measured, and the tools that measure it.
 | Sisters of Battle | **+9** | +8 | +9 | +8 (±7) | +10 | 44 |
 | Tyranids | **+8** | +9 | +7 | +16 (±9) | +17 | 40 |
 | Death Guard | **+8** | +11 | +4 | +6 (±9) | +6 | 39 |
-| World Eaters | **+6** | +9 | +3 | +14 (±8) | +15 | 40 |
 | Chaos Space Marines (30 December) | **+4** | +5 | +4 | +10 (±8), old numbers | +12 | 41 |
-| Emperor's Children | **+5** | +7 | +4 | +4 (±8) | +2 | 44 |
-| Eldar | **+5** | +5 | +5 | +9 (±8) | +7 | 45 |
+| Emperor's Children (30 December) | **+3** | +3 | +2 | +4 (±8), old numbers | +2 | 44 |
+| Inquisition (30 December) | **+3** | +5 | +1 | -7 (±6), old numbers | -10 | 96 |
 | Adeptus Custodes | **+4** | +5 | +4 | +5 (±6) | +5 | 96 |
 | Thousand Sons | **+4** | +4 | +4 | +4 (±10) | +3 | 34 |
 | *Space Marines (stock)* | *+3* | *+3* | *+3* | *0, the yardstick* | | |
+| Eldar (30 December) | **+3** | +2 | +4 | +9 (±8), old numbers | +7 | 45 |
 | Chaos Daemons | **+3** | +4 | +1 | +3 (±10) | +4 | 38 |
 | Tau Empire | **+2** | +4 | +1 | -3 (±8) | -4 | 46 |
 | *Orks (stock)* | *+2* | *+2* | *+2* | *0, the yardstick* | | |
+| World Eaters (30 December) | **+0** | +1 | -0 | +14 (±8), old numbers | +15 | 40 |
 | *Adeptus Mechanicus (stock)* | *-0* | *-1* | *+0* | *0, the yardstick* | | |
-| Inquisition | **-1** | +1 | -2 | -7 (±6) | -10 | 96 |
 | Dark Eldar | **-1** | -0 | -2 | -6 (±6) | -5 | 96 |
 | Imperial Guard | **-2** | -2 | -2 | | | |
 | *Necrons (stock)* | *-5* | *-4* | *-6* | *0, the yardstick* | | |
@@ -37,9 +37,14 @@ How to read it:
   5 points: fighting the *same* armies, the simulator lands within 2 points of the real result (all 13 inside the real fights' range).
 - Compare with the stock rows, not with zero: the simulator puts the Space Marines at +3 and the Necrons, which it underrates, at -5.
   Differences under about 5 points mean nothing.
-- So nothing is far off. Sisters, Tyranids and Death Guard are the ones to look at for being too strong, Dark Eldar and Inquisition for
-  being too weak; in the real fights also World Eaters (too strong).
+- So nothing is far off. Sisters, Tyranids and Death Guard are the ones to look at for being too strong, Dark Eldar for
+  being too weak; in the real fights also World Eaters (too strong, with the old numbers:
+  their prices went up on 30 December).
 - "Same money" takes the stock four as level with each other (`data/rates.json`), because their economies differ.
+- **31 December: ten packs sell one squad more** (their flamer squad), which the table above does not count. `battle.py pack <id> --n 1000`,
+  before and after, ±1: Chaos +3 / +4, World Eaters 0 / +1, Death Guard +4 / +4, Thousand Sons +4 / +5, Emperor's Children +2 / +4,
+  Eldar +4 / +6, Sisters +5 / +6, Inquisition +3 / +4, Custodes +3 / +3, Votann +1 / +3.
+  How the prices were found: [flamer-squads.md](https://github.com/narfman0/dow4-factions/blob/main/docs/passes/flamer-squads.md).
 - Pack against pack is not measured yet. Early = headquarters and first production building, late = everything.
 
 ## How far to trust the simulator

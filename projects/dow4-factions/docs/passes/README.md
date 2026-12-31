@@ -3,26 +3,25 @@
 # Faction passes: overview
 
 **Approved by the owner on 2026-12-30, every recommendation.** The shared plugin additions below are built, and so are the Dark Eldar, the Chaos Daemons,
-the Tau, the Imperial Guard, the Chaos Space Marines, the Emperor's Children, the World Eaters, the Thousand Sons, the Death Guard and the Eldar, all tested. The other four are built and not tested yet (branch `pass/<pack>` of their repositories; what they
-share is on `main` here): Sisters of Battle, Inquisition, Adeptus Custodes, Leagues of Votann. New or
-changed models are shown to him before they go in. Votann's nine weapon models (vot 3) are a task of their own, after its pass.
+the Tau, the Imperial Guard, the Chaos Space Marines, the Emperor's Children, the World Eaters, the Thousand Sons, the Death Guard, the Eldar, the Inquisition, the Sisters of Battle, the Leagues of Votann and the Adeptus Custodes: all 14, all tested. New or
+changed models are shown to him before they go in: [picture sheet](models.md), 56 numbers in nine packs. He said yes to all of them on 2026-12-30, and they are in. Votann's weapon models (vot 3), a task of their own, are approved and in the pack.
 
 | Pack | Decisions | They are about |
 |---|---|---|
 | [Dark Eldar](dke.md) | 6 | Wracks, Beastmaster, a research without effect, Kabalite model, shared ability signs, prices |
-| [Chaos Daemons](dae.md) | 5 | Bloodthirster, squad leaders, Juggernaut, cover wall, prices. Built and tested; three models wait for the owner |
+| [Chaos Daemons](dae.md) | 5 | Bloodthirster, squad leaders, Juggernaut, cover wall, prices. Built and tested, its new models are in |
 | [Tau Empire](tau.md) | 4 | bodyguards as drones, Ethereal, Hammerhead guns, prices. Built and tested |
 | [Imperial Guard](gua.md) | 6 | Castellan and Commissar, Commissar shooting his men (no), Psyker, Rough Riders, the game's own Guard icons, prices. Built and tested |
 | [Chaos Space Marines](csm.md) | 5 | Noise Marines, Icon Bearer, bought weapons shown, the flamer squad nobody can build, prices. Built and tested |
-| [World Eaters](wea.md) | 6 | Daemon Prince, Stealth, Lord, Red Butchers, bought weapons shown, prices. Built and tested; four models wait for the owner |
-| [Death Guard](dgu.md) | 5 | Poxwalkers in melee, Herald, Stealth stays, weapons shown, balance. Built and tested; the shown weapons wait for the owner |
-| [Thousand Sons](tso.md) | 4 | Magnus and Lord of Change, Screamers' leader, bought weapons shown, prices. Built and tested; decisions 2 and 3 wait for the owner |
-| [Emperor's Children](emc.md) | 4 | Stealth, Lord Exultant, sonic weapons, prices. Built and tested; the sonic weapons' models wait for the owner |
-| [Eldar](eld.md) | 6 | Stealth from Reapers to Scorpions, Avatar, Autarch, bought weapons shown, Hawks as shooters (no), prices. Built and tested; nine models wait for the owner |
-| [Sisters of Battle](sob.md) | 5 | Legatines in melee, Stealth, Living Saint, bought weapons shown, prices. Built, not tested; models wait for the owner |
-| [Inquisition](inq.md) | 6 | Land Speeders, Assassins, Interceptors, missing greatest heroes (also Eldar, Sisters), weapons shown, prices. Built, not tested; models wait for the owner |
-| [Adeptus Custodes](cus.md) | 6 | Knight-Centura, Stealth, grenades, Trajann, weapons shown, price of the Venatari. Built, not tested; models wait for the owner |
-| [Leagues of Votann](vot.md) | 4 | Pioneers, Iron-master, bought weapons shown, prices. Built, not tested; its weapon models are a task of their own |
+| [World Eaters](wea.md) | 6 | Daemon Prince, Stealth, Lord, Red Butchers, bought weapons shown, prices. Built and tested, its new models are in |
+| [Death Guard](dgu.md) | 5 | Poxwalkers in melee, Herald, Stealth stays, weapons shown, balance. Built and tested, its new models are in |
+| [Thousand Sons](tso.md) | 4 | Magnus and Lord of Change, Screamers' leader, bought weapons shown, prices. Built and tested, its new models are in |
+| [Emperor's Children](emc.md) | 4 | Stealth, Lord Exultant, sonic weapons, prices. Built and tested, its new models are in |
+| [Eldar](eld.md) | 6 | Stealth from Reapers to Scorpions, Avatar, Autarch, bought weapons shown, Hawks as shooters (no), prices. Built and tested, its new models are in |
+| [Sisters of Battle](sob.md) | 5 | Legatines in melee, Stealth, Living Saint, bought weapons shown, prices. Built and tested, its new models are in |
+| [Inquisition](inq.md) | 6 | Land Speeders, Assassins, Interceptors, missing greatest heroes (also Eldar, Sisters), weapons shown, prices. Built and tested, its new models are in |
+| [Adeptus Custodes](cus.md) | 6 | Knight-Centura, Stealth, grenades, Trajann, weapons shown, price of the Venatari. Built and tested, its new models are in |
+| [Leagues of Votann](vot.md) | 4 | Pioneers, Iron-master, bought weapons shown, prices. Built and tested in matches, its eleven weapon models too |
 
 72 decisions in all. [Tyranids](tyr.md): the abilities are built; the icon style is approved for all packs (decision 5 of the Dark Eldar).
 
@@ -94,4 +93,4 @@ Seen and not seen:
 - An ability that calls a squad sets it down 10 m in front of the caster and is free; the computer player uses it as soon as the
   120 s are over, a free squad every two minutes for as long as the caster lives, so each pass has to weigh that in its prices. The simulator does not count called squads or leaders.
 
-The flamer squad that no building makes (csm 4) is a task of its own for all ten packs on Space Marine rules.
+The flamer squad that no building made (csm 4) is on sale in all ten packs on Space Marine rules since 2026-12-31: [flamer-squads.md](flamer-squads.md).

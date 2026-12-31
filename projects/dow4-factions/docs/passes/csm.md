@@ -54,7 +54,7 @@ pack. Left what was seen before, whatever was bought, beside it the new ones.
   Smoke Launchers (damage taken x0.65, then x1.00 again; too late for the log's last `ability uses` summary); Run Them Down was on. No close picture of the
   Dreadnought's plasma cannon here: `f3` to `f6_dreadplasma.png` show the ordinary Dreadnought, the plasma one is in `guns1`. `icon_check.py --census`: 0 open.
 
-**Weak spots:** the buffs on oneself (Dark Bargain, Blood Rage, Braced Fire, Fire Frenzy, Smoke Launchers) show no effect on the unit. Wall of Noise is a red
+**Weak spots:** the buffs on oneself (Dark Bargain, Blood Rage, Braced Fire, Fire Frenzy) show no effect on the unit. Wall of Noise is a red
 burst: a stock effect, its colour cannot be changed. The better Terminator and Dreadnought a player converts from Space Marine 2 have no models for the
 bought guns: there the pack's own figure stands beside them. That Run Them Down adds its 50 % against retreating enemies is read from the game's tables, not
 measured. Dread Presence and Wall of Noise were not tried on the same enemies.
@@ -76,7 +76,8 @@ Taken from this pass's runs and tables; do it right at once.
 - Every pack needs `!pack/icons/*.png` in its `.gitignore`, else its icons never reach the repository.
 - A vehicle that buys another weapon gets another id (`unit_csm_dreadnoughtrdm_onsgatling_default` becomes `unit_csm_dreadnoughtrdm_plasmainci`): orders and
   pictures after the purchase have to name the new one. Terminators and Chaos Lord keep theirs.
-- `tools/pack_paint.py` writes `pack/schemes.json` anew and drops schemes its colour folder has no file for (here Thousand Sons): do not commit that part.
+- `tools/pack_paint.py` writes `pack/schemes.json` anew. It used to drop schemes its colour folder has no file for (here Thousand Sons); since 2026-12-30 it
+  keeps them and says so.
 - A weapon model that sticks out of the body makes the unit shrink: correct `height` until the scale in the log is that of the ordinary model.
 
 **Computer player**
@@ -115,7 +116,7 @@ Taken from this pass's runs and tables; do it right at once.
 | 1 | Noise Marines are invisible from a distance, like the donor's snipers. Take that away and give them a blast of sound that slows and weakens enemies? | **Yes.** They are the loudest troops there are. They lose protection by it. Needs a small plugin addition; without it they keep Stealth and get the sound all the same. |
 | 2 | Shall the Icon Bearer call a free squad of Cultists every 120 s, in place of *Dark Zeal*, a charge? | **Yes.** Gathering followers is his work, and the computer player never uses the charge. Same plugin addition as the Dark Eldar's decision 2; without it he keeps the charge. |
 | 3 | Terminators, Dreadnought and Chaos Lord look the same whatever gun they buy. Show the bought weapon? | **Yes:** Terminators' autocannon and heavy flamer, the Dreadnought's plasma cannon, the Lord's maul and autocannon. The source models have all five, the guns with firing clips: a conversion, no new art. You get pictures first. |
-| 4 | Plague Marines have model, numbers and name, but no building makes them: the Space Marines do not sell that flamer squad in a skirmish either. The same squad is missing in all ten packs on their rules. Put it on sale? | **Yes, as a task of its own for all ten.** The plugin can do it since the Guard. It needs prices and a film per pack, and the computer player would not buy them. Not part of this pass. |
+| 4 | Plague Marines have model, numbers and name, but no building makes them: the Space Marines do not sell that flamer squad in a skirmish either. The same squad is missing in all ten packs on their rules. Put it on sale? | **Yes, as a task of its own for all ten.** The plugin can do it since the Guard. It needs prices and a film per pack, and the computer player would not buy them. Not part of this pass. Done on 2026-12-31: [flamer-squads.md](flamer-squads.md). |
 | 5 | Raise prices for the new abilities? | **Possessed 10 % up, by judgement**, for healing that works unasked. Nothing else before the simulator has run: it has the pack at +6 % (stock Space Marines +3 %), real fights at +10 % (±8). If it ends up above +6 %, prices go up until it is back. |
 
 The Dark Eldar proposal's decision for one set of flat ability signs covers this pack too.
@@ -147,7 +148,7 @@ of some faction with its own numbers, name and text; none needs an animation the
 | | nothing else | - | **New: Claw Rush.** Charge up to 35 m, knocks enemies down, cd 35. |
 | Chaos Predator, Chaos Vindicator | nothing | - | **New: Smoke Launchers.** 8 s of -35 % damage taken, cd 45. As the Guard's tanks. |
 | Chaos Land Raider | "Frag Launcher", "Plasma Destroyer Overcharge" | yes | Keep. |
-| Plague Marines | cannot be built | - | Leave (decision 4). |
+| Plague Marines | cannot be built | - | Left as it was in this pass. **On sale since 2026-12-31**, with Unfeeling March: [flamer-squads.md](flamer-squads.md). |
 
 The two passive ones have no button: Possessed and Bikers have no upgrade slots. The unit's description will name them.
 
@@ -200,7 +201,7 @@ Reinforce, healing out of combat, retreat and joining a squad stay as they are o
   be the pack's own model beside them, until the same is done there.
 - **The Icon Bearer** moves like a bike and only Bikers can join him, because his donor rides one; our model walks. Not changed here.
 - **Champions of the squads** keep sword and pistol, whatever weapon was bought. The same conversion could cover their plasma pistol later.
-- **Looks:** the buffs on oneself show no effect of their own, and there is no smoke to see from the Smoke Launchers. Cultists called by the Icon
+- **Looks:** the buffs on oneself show no effect of their own, except the Smoke Launchers: [abilities-plan.md](../abilities-plan.md#smoke-30-december). Cultists called by the Icon
   Bearer simply appear.
 - **Considered, left out:** calling daemons (the pack has no daemon squad), Stealth for the Raptors, a second ability for the Land Raider.
 
