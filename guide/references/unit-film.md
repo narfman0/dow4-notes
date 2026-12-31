@@ -49,7 +49,7 @@ Weapon in the wrong hand, slow-motion blows, resizing a unit, a melee film: `mel
 - A flash or effect nobody can place: `[Test] EffectWatch=22` names every particle effect that starts within that many metres of the filmed
   unit, with time and scene path. Find the owner before calling it a left-over of the donor: bright green-white bursts at the usual film spot
   (104;-300) are the Kustom Mega-Kannon of the Ork base beside it.
-- One take is a sample: the same unit struck all through one fight and hardly at all in the next. Read the log's actions before judging.
+- One take is a sample: the same unit struck all through one fight and hardly at all in the next. Read the log's actions before judging. In multi-unit films, match `unit film NN` and entity number to `STRIKE`: a different copy may fight off-camera while the subject stays idle. Refilm that unit alone. Check the full `ai <pack>: phase` lines (not a truncated search result) for inherited donor upgrades and `composition` ids even if the removed unit never spawns.
 - The simulation has its own thread. Reading or ordering through `KingArt.BattleLib.Battle.*` from the display thread can stop the match
   with "An unexpected error has occurred" (`Collection was modified` in `CombatSystem.GetMaxHealth`). Queue the work and run it in a prefix
   of `Battle.ComputeTick`. `BuyUpgrade` itself still reads health from the display thread every 5 s: test use only.
@@ -57,6 +57,11 @@ Weapon in the wrong hand, slow-motion blows, resizing a unit, a melee film: `mel
 - Encode off the display thread: copy the pixels, compress in plain .NET threads.
 - Before a plugin push: one full AI match of the changed pack and one of another pack. The AI may never build the unit you changed, so
   film that one as well, from the unpacked zip.
+
+## Films inside a script (`PlayerOrders`)
+
+`film name seconds x,y|unit [distance height heading aim]` (`plugin/StageFilm.cs`), cut with `tools/stage_film.py <run> <out.mp4> "name=caption*speed@from-to" ...`. The game needs about a
+second to come down from speed 5, so wait 60-110 ticks after `film` before the order that is to be seen. `wait` over 800 ticks is given up: split it.
 
 ## An ability film for the owner
 

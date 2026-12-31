@@ -20,3 +20,15 @@ character publishable, so do not sculpt named Games Workshop characters, and do 
   Copy monster-forge's `kit.py` under `~/.cache/dow4-build/`: the worker on `srv` does not see that repository. Look at every draft from the game's angle
   too: a hood or roof hides what the close picture shows.
 - Nothing goes into a pack before the owner has seen it.
+
+## Finished avatar and building: what worked (`last_toll`, `rotting_belfry` = the examples to copy)
+
+- Path: draft shapes (`art/avatars/parts.py`) -> own rig folder in `art/leaders/` -> `build.sh <x> sculpt|fast|final` -> `tools/avatar_art.py <pack worktree> <avatar> <building>`
+  (packs, cards, sounds; gives a worktree its own `out/` with links, so nothing unapproved lands in the main checkout's) -> `tools/avatar_film.sh` -> `tools/stage_film.py`.
+- Tune clips on the unbaked fast sculpt with one Blender per clip (seconds), bake last. A chain is a bone per link, worked out as a rope the hand leads; the pose table only says where the weapon must be at the blow.
+- A building that does things (goes up in pieces, water rises, bells ring, falls) is made with bones here, not in `tools/remake/`; `mapping.json` `"stages"`, `"cast"`, `"quiet"`: `plugin/Stages.cs`.
+- Collapse with Blender's rigid bodies: pieces overlap from the start and blow apart, so give each its own collision layer (they meet only floor and rim).
+- Water: roughness about 0.5. Smooth water mirrors the grey sky and turns milky in the game, though Blender shows it dark green.
+- Building front: default rotation shows its -Y side away from the player's camera, `"yaw": 180` turns it round. Check with a screenshot of the game's camera, not the film camera.
+- Donor leftovers under a building: `Light`, `LensFlareComponentSRP`; in its collapse the fires its timeline starts, which `FindObjectsOfType` does NOT return (search under the object itself).
+- Sounds computed with numpy: check the share below 200 Hz (small loudspeakers have none); say that nobody has listened.
