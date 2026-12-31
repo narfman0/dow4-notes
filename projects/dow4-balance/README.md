@@ -79,13 +79,15 @@ holds its points):
 
 - On "hard", on a map without income cut: the worth of all squads made is within 35 % of the logs from minute 6 on for Space Marines, Orks and Mechanicus; Necrons
   make only half of what they should after minute 15. That is one to three computer players per faction, so the logs' own spread is as large.
+- Guard and Tau with their own build orders on "hard", one match without gifts (31 December, two slots each): the worth of the army standing at minute 10 is 81 and 80 in the
+  log, 110 and 101 here; at minute 20 131 and 178 against 181 and 172. A builder on the way, or a dead one, is not in the simulator.
 - On "insane" the logs come from maps that cut income: Space Marines and Orks up to 30 % too poor, Mechanicus 70 % too rich until minute 10 and right after,
   Necrons 40 % too poor from minute 15.
 - On "medium" there are logs for Orks, Mechanicus and Necrons, none for Space Marines.
 - Fitted to those logs, not derived: how fast squads die (4 to 12 % a minute, 15 to 33 % on insane), when points are taken, what refilling squads costs, the Necron income.
 
 **What it cannot judge:** the map, points gained or lost because a build order is braver, retreats, turrets, commanders, abilities used on order, upgrades of single
-squads, attacks from two sides. The Necrons beat everybody in it (80 to 90 %), stock factions too, because their computer player has nearly
+squads, research, stratagems, attacks from two sides. The Necrons beat everybody in it (80 to 90 %), stock factions too, because their computer player has nearly
 twice the army of the others by the game's own rating (seen in a match as well); so a pack's share "against all four" is about 10 points lower than against the other three.
 
 `private/economy.json` comes from your own copy of the game (`tools/extract_economy.py`).

@@ -33,6 +33,11 @@ Format, results and what is proven: `dow4-factions/docs/ai/README.md`. New unit,
 - Two seeds differ by about 3 points, more than the printed error: compare variants with `--n 100` and the same seed.
 - A computer player that is money-limited does not feel the wanted army size (`army`); insane does. Thresholds of `strength` set too high hold it in early phases: cheap squads,
   no upgraded buildings, no hero.
+- After changing the lists run `dow4-factions/tools/ai_late.py <pack repo>`: it writes `wargear`, `research`, `stratagems` per late army. The simulator knows none of the three.
+- `pack ... left out: its units.json uses ...` on stderr means the pack is MISSING from the table: count the rows (15 packs). New keys go into `sim/packs.py` (`NOFIGHT` only when they change no fight and no roster).
+- The simulator gives Guard and Tau about a third more army at minute 10 than a match does (builders who walk, wait or die are not in it).
+- A pack slot has only its donor's common stratagems (Space Marine rules 2, Ork and Mechanicus 3): the others hang on a commander of the game's own factions.
+- A hook on a small game method (`EntityResearch.AddOption`) can install and never fire because the game inlined it: count its calls in the first run.
 - On Mechanicus and Ork rules builders count as squads: "4 squads" on Mechanicus rules are two that fight.
 - Does it buy everything? Matches without gifts end too early. Use `PlayerOrders="1440 gift 1 900 130|..."` for every slot every 480 ticks, `NOART=1` (then several packs in one match may
   run on `9900x`), `AiLate=0|1|2` for the late army, and read it with `tools/ai_log.py`. `tools/ai_pages.py` makes the pages.
