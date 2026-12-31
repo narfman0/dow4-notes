@@ -2,8 +2,10 @@
 
 # Transports (units that carry units)
 
-State, faction table, to-do list: `dow4-factions/docs/transports-plan.md`. Read it before proposing one. Code `plugin/Transports.cs`, tables
-`"transport": {"squads": N}` and `"boards": false` in `units.json`, test `tools/transport_test.sh`. Works on the Guard Chimera (seen in the game).
+State, faction table, to-do list: `dow4-factions/docs/transports-plan.md`. Read it before proposing one; its section "Rules, decided by the owner" settles room, unloading, damage, prices and the Rhino, so do not ask those again. Code `plugin/Transports.cs`, tables
+`"transport": {"squads": N}` and `"boards": false` in `units.json`, test `tools/transport_test.sh`. All transports come out together in 0.7.0 (0.6.0 has none).
+On `main` the Guard Chimera carries a squad and the plugin keeps passengers off the reserve bar; entries for the other hulls may go to `main` too. A release
+built before 0.7.0 must leave the entries out (as dow4-guard `8e67fb9` did for 0.6.0). `transport_test.sh` runs with dow4-guard as it is. Saves with squads aboard load (Guard, Inquisition, 2026-12-31).
 
 - The stock game has no carrying unit. `Battle.ReserveSystem.AddUnit(..., isUsingSlot: false, deployTypeId: <own mark>)` takes a squad off
   the field with its entity kept, `SpawnReservist` puts it back anywhere. It is off the field only at the END of the tick (`FinalizeTick`), and
@@ -23,9 +25,21 @@ State, faction table, to-do list: `dow4-factions/docs/transports-plan.md`. Read 
   sprite names of the atlas first (UnityPy, `SpriteAtlas.m_PackedSpriteNamesToIndex`).
 - A slot without a reserve counts as "reserve full", so each boarding would bring that voice line: `ShoutTriggerListener.UnitPlacedInReserved`.
 - Computer players must not board: nothing gets their squads out again. `Lobby.People` = slots a person plays, the same on every client.
-- Slots with a real reserve (SpaceMarine, Necron, and packs on them) list every reservist in the reserve bar and in the AI's `DeployPlanner`:
-  filter marked passengers out of `ReserveActor.GetDeployableReservists` and `ReserveSystem.FillDeployableReservists` (not built yet).
+- Slots with a real reserve: the reserve bar reads the view's own list; keep passengers off it in `ReserveSystemActor.HandleReservistDeployableMessage`
+  (once on it they never leave). The AI's list (`FillDeployableReservists`) takes only records with `IsUsingSlot`, so passengers need no filter there.
+- Unit bar: `InGameHudViewModel.RemoveFromUnitBarAndResize` takes a reservist's card away; skip it for passengers and set `IsUnavailable` on the card (grey).
+  A loaded game makes no card for them: `AddToUnitUnGroups` + `SetGridCellSize`. An attached commander has no card of his own.
+- A squad that boards stays selected and its rings stay on the ground: `SelectionManager.Deselect` and `UpdateVisualization(e, Disabled)`, for the commander too.
+- Entrance of a passenger is -2, not -1: records with the same entrance share one preparation clock in `AddUnit`.
+- `DeployPlanner.Plan` is inlined in `SkirmishAIPlanner.Plan`: a hook on it installs and never fires; `ChooseDeployAction` does.
+- `WasDirty` of the reserve actor holds for one tick: at 5x speed the reserve bar can miss a change. That is the game, not the plugin.
+- `WHAT=reserve|ai tools/transport_test.sh ../dow4-inquisition <out>` makes the carriers in a copy of that pack (no entry needed); `WHAT=save|tick4` and the
+  plain run take dow4-guard. Compare a rerun with an older one by its events without ticks and entity numbers: both differ between runs.
 - Do not set `EntranceStructureEntityId` to a building for passengers: `HandleStructureRemovedMessage` kills every reservist whose entrance is gone.
+- A building that sets squads down by teleport: `units.json` `"teleporters"` (`plugin/Teleporter.cs`), test `tools/teleporter_test.sh`. Without
+  `DoesNotUseSlot` a full reserve keeps a squad out silently. Commanders lack `EntererData`: they cannot enter the stock relay either, an attached one stays outside.
+- Positions belong to ONE map: slot 1's base is at (-185,181) on Labyrinth, (153,-350) on OrkTest. The other map's numbers put a building into an enemy base,
+  where it dies and every later order is given up. Turrets of the own base give the sight a deployment needs.
 - Prove new orders with the replay: `STEPS=H tools/determinism.sh` with own `ORDERS`, `NEED`, `DONE`. A Mechanicus pack on slot 1 needs
   `MAP=HiveCity_Manufactorum_Custom_AdmTest_6P DONORS="AdeptusMechanicus Ork SpaceMarine"`. It skips git worktrees: give a folder with a copy of the
   pack as `PACKS_FROM`. Staging verbs that write to the simulation (`fell`, `hurt`, `attach`) are not in a recording; spawn enemies (`foes`) instead.

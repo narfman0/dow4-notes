@@ -46,6 +46,39 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 | Knight-Centura | `unit_spm_chflibruniq*` |
 | Shield-Captain on Dawneagle Jetbike | `unit_spm_chaplainuniq*` |
 
+## Abilities
+
+*New in 0.6.0; it needs the shared plugin 0.6.0, so update both together. Tested in matches on 2026-12-30.* The Custodes hold their ground in plain sight, the
+Silent Sisters smother the enemy. The new abilities are built from abilities of the stock game (all factions) with own numbers, names and texts; their
+effects and sounds are stock. **New** ones are in bold.
+
+| Who | Ability |
+|---|---|
+| Prosecutors | Shrouding (unseen from a distance); **Null Grenades**; equipment: Thoughtmark Signals (more Vigilance) or Vigil Medicae (lost members come back) |
+| Custodian Guard | **Golden Vigil**: Custodes within 20 m deal 15 % more damage for 8 s; Searing Shot with one of the leader's weapons |
+| Vigilators | They fight with their greatblades and no longer shoot; **Silent Advance**: +40 % speed and +15 % damage for 8 s |
+| Venatari Custodians | Venatari Harness (jump) |
+| Custodian Guard (Sentinel Blades) | **Praesidium Shields** (always on): Custodes within 20 m take 10 % less damage |
+| Sagittarum Guard | **Adrastus Salvo**: 35 % faster attacks for 8 s. They are no longer hidden |
+| Custodian Wardens | **Warden's Oath**: 35 % less damage taken for 8 s |
+| Allarus Custodians | **Teleport Strike**: gone, and there again within 45 m |
+| Vertus Praetors | **Run Them Down** (always on): +50 % damage to retreating enemies |
+| Contemptor-Achillus | **Dreadspear Charge** (up to 35 m, knocks down) or Las-Pulser: Overcharge, by weapon |
+| Telemon | Spiculus Launcher |
+| Pallas | **Hit and Run**: +40 % speed and 25 % less damage taken for 6 s |
+| Caladius, Coronus | **Flare Shield**: 35 % less damage taken for 8 s; the Coronus also Plasma Overcharge |
+| Trajann Valoris | Captain-General's Command, Golden Onslaught (charge); **Moment Shackle**: enemies within 20 m nearly stand still for 5 s |
+| Shield-Captain | Executioner Shot; equipment: **Kaptaris Stance** (units within 30 m take 25 % less damage for 10 s), Null Charge, Pyrithite Blast. He is no longer hidden and has double health |
+| Allarus Shield-Captain | Wrath of the Ten Thousand; equipment: Emperor's Judgement, Emergency Teleport Reserve, Fire Overwatch |
+| Shield-Captain on Dawneagle | Golden Example (always on); equipment: Interceptor Charge, Dacatarai Stance, Unwavering Sentinel |
+| Knight-Centura | **Culling Stroke** (kills one member of a squad) or, bought, **Culling Stroke: Sweep** (area damage, knocks down); equipment: **Null Aegis** (enemies within 30 m deal 35 % less damage for 10 s), **Creeping Dread** (they take 20 % more). No psychic attacks any more |
+
+![Wargear of Knight-Centura, Allarus Shield-Captain and Shield-Captain; Hall of Guardians; Trajann, Shield-Captain on Dawneagle, Sentinel Blades, Wardens](docs/panels.jpg)
+
+The Custodian Guard's leader, the Allarus Custodians and the Allarus Shield-Captain carry the weapon you buy for them; with it the Guard's leader puts the Vexilla away.
+
+Upgrades, research, stratagems and abilities have pictures of the pack's own, buildings their own cards; none of the Space Marines' is left.
+
 ## Buildings
 
 | Adeptus Custodes | Space Marines building it is a twin of |
@@ -109,7 +142,7 @@ is by KING Art Games.
 
 | | | |
 |---|---|---|
-| ![Trajann Valoris](docs/units/trajann.jpg)<br>Trajann Valoris | ![Shield-Captain](docs/units/shield_captain.jpg)<br>Shield-Captain | ![Allarus Shield-Captain](docs/units/allarus_captain.jpg)<br>Allarus Shield-Captain |
+| ![Trajann Valoris](docs/units/trajann.jpg)<br>Trajann Valoris | ![Shield-Captain](docs/units/shield_captain.jpg)<br>Shield-Captain | ![Allarus Shield-Captain](docs/units/allarus_captain_spear.jpg)<br>Allarus Shield-Captain |
 | ![Shield-Captain on Dawneagle Jetbike](docs/units/dawneagle_captain.jpg)<br>Shield-Captain on Dawneagle Jetbike | ![Knight-Centura](docs/units/knight_centura.jpg)<br>Knight-Centura | ![Custodian Guard](docs/units/custodian_guard.jpg)<br>Custodian Guard |
 | ![Custodian Guard leader with the Vexilla](docs/units/guard_vexilla.jpg)<br>Custodian Guard leader with the Vexilla | ![Custodian Guard (Pyrithite Spears)](docs/units/guard_pyrithite.jpg)<br>Custodian Guard (Pyrithite Spears) | ![Custodian Guard (Sentinel Blades)](docs/units/custodian_sentinel.jpg)<br>Custodian Guard (Sentinel Blades) |
 | ![Leader of the Sentinel Blades](docs/units/sentinel_leader.jpg)<br>Leader of the Sentinel Blades | ![Custodian Wardens](docs/units/custodian_warden.jpg)<br>Custodian Wardens | ![Leader of the Custodian Wardens](docs/units/warden_leader.jpg)<br>Leader of the Custodian Wardens |
@@ -140,6 +173,12 @@ is by KING Art Games.
 - **Resource:** **Vigilance**: the Ten Thousand are strongest where they stand watch: ground held is ground sworn to the Emperor.
 - **Colours:** seven schemes, and the game's Army Painter works on every model.
 - **Knight-Centura** shares the Vigilators' sculpt in other colours; the Coronus was photographed, not filmed.
+- **Since 0.6.0:** the leaders of the Vigilators and the Prosecutors and the Sagittarum Guard have a neck; their helmets
+  floated above the collar.
+- **For 0.7.0, on `main`, in no release yet** (after a player's report on 0.5.0): Custodes stand taller than Space Marines, the Telemon taller than a
+  Redemptor and with a real stride; swords and greatblades are in the right hand; the Contemptor's blows keep one speed and its flashes go with a blow of its spear;
+  the Sagittarum Guard is rebuilt; infantry fires from its own barrels; the Teleportarium sets squads down by teleport, not by gunship. It needs the shared
+  plugin 0.7.0. What was checked: [custodes-feedback.md](https://github.com/narfman0/dow4-factions/blob/main/docs/custodes-feedback.md).
 - **Interface:** gold and red, seen on a stock map with the pack picked in the lobby.
 
-Not tested: playing it by hand, voices by ear, stratagem and ability names on screen, saving and loading.
+Not tested: playing it by hand, voices by ear. Loading a save works: one made in 0.5.0 loaded in 0.6.0 on 2026-12-31.
