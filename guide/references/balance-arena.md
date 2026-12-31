@@ -25,6 +25,20 @@ put them in the simulator columns of both READMEs, and mark that row's real-figh
 Reading it: compare with the donor row, not with zero; under ~5 points means nothing; `vs nec` reads high. The run informs, the owner decides:
 never change a pack's numbers on the result without his word.
 
+## A pack's computer player: its build order (`pack/ai.json`)
+
+Format, results and what is proven: `dow4-factions/docs/ai/README.md`. New unit, price or ability in a pack: put the unit into a list of `ai.json`, then in `dow4-balance`
+`python3 tools/plan_fights.py --level hard --packs <id>` (also `medium`, `insane`; goal 40 to 60 %, not below the `donor` row), `$DOW4_PACKS` = folder of links to `pack/` folders.
+
+- Two seeds differ by about 3 points, more than the printed error: compare variants with `--n 100` and the same seed.
+- A computer player that is money-limited does not feel the wanted army size (`army`); insane does. Thresholds of `strength` set too high hold it in early phases: cheap squads,
+  no upgraded buildings, no hero.
+- On Mechanicus and Ork rules builders count as squads: "4 squads" on Mechanicus rules are two that fight.
+- Does it buy everything? Matches without gifts end too early. Use `PlayerOrders="1440 gift 1 900 130|..."` for every slot every 480 ticks, `NOART=1` (then several packs in one match may
+  run on `9900x`), `AiLate=0|1|2` for the late army, and read it with `tools/ai_log.py`. `tools/ai_pages.py` makes the pages.
+- Labyrinth of Steel cuts income by half (`buff_6p_collection`), few squads there prove nothing. Scarred Land (`DesertWasteland_BarrenFrontline_BarrenFrontline_Skirmish_6p`) does not.
+- `determinism.sh` skips git worktrees: give it `PACKS_FROM` with real copies of the `pack/` folders beside links to `out`.
+
 ## Background
 
 Code: `plugin/Arena.cs`, `plugin/UnitCards.cs`, `tools/arena*.{sh,py}` on dow4-factions `main` (merged 2026-12-29, off unless `[Test] Arena=true`). Results: main checkout `out/arena/`.

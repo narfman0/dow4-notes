@@ -44,7 +44,7 @@ says why and what has to be done first.
 
 Start every match with `tools/box_away.sh <pack id> <out dir> [key=value...]` (same arguments and env as `boxmatch.sh`; `--status` = who is free,
 what runs, who waits). It waits in line for both machines and takes the first free one: `ai`, or `9900x`, where runs are allowed ONLY without a
-window (owner, 2026-12-29). Several packs, `SPIKE` and `DOW4_BOX` stay on `ai`.
+window (owner, 2026-12-29). Several packs stay on `ai` unless `NOART=1` (tables only, donor looks: right for matches between computer players); `SPIKE` and `DOW4_BOX` stay on `ai`.
 TWO matches fit side by side on `9900x` (places 1 and 2: sandboxes `box1`/`box2`, folders `away`/`away2`, services `dow4-away`/`dow4-away2`, one shared Steam that the
 last one closes), measured 2026-12-30: both keep 5.0x, 177 s against 172 s alone; graphics memory 13.0 of 16.3 GB at 720p, 16.2 with two at 1080p medium, so only one
 run with a `medium` `PICTURE` at a time. `ai` (8 GB, 7.3 in use by one game) takes one.
@@ -155,6 +155,10 @@ called by us). It would save the launch for every fight after the first, not the
   foreground waits, and never stop the other session's batch.
   Never start `boxmatch.sh` in a foreground call at all: the wait for the sandbox can outlast the call's time limit, and the
   timeout kills the run before it has started.
+  `--status` says `here: busy` with NO `boxrun.sh` line under it while waiters pile up = a leftover test game: Steam can start the game a second time after a run has ended, and it then sits in
+  the menu for good. `box_wait.sh` on main closes one after three minutes; a checkout from before that does not. By hand: make sure that no `boxrun.sh`, no `holds the sandbox` process and no
+  `autoplay/request.json` is there and that autoplay.log ends in `closing the game`, then `dow4-mods/tools/sandbox.sh stop ~/dow4-test/box1 2>/dev/null` (without the redirect it prints
+  hundreds of harmless `Permission denied` lines). The waiting runs keep their places; tell the running cards to restart nothing.
   Waiters but no game running: look for `holds the sandbox` (another session's download or batch, read its log) and for a
   `boxrun.sh (installing)` process whose script is gone. From an old checkout that mark is a `sleep 900`; the new one ends with its script.
 - "Wait with tests until <time>": look whether the own run is waiting or already in the game, stop only a waiting one

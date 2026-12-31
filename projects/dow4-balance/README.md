@@ -58,6 +58,35 @@ fights in the real game (`sim/battle.py check`):
 - Missing rules were found by looking at where it differed from these same fights, so they are not a fully independent test.
 - Known to be off: Necrons too weak, Deffkoptas too strong, Skitarii Vanguard too weak.
 
+## Computer players' build orders
+
+`sim/economy.py` plays one computer player's economy second by second: income and its tax, upkeep, prices, build times, what each building sells and when, and the
+build order itself, a stock faction's or a pack's (`pack/ai.json`, [dow4-factions docs/ai](https://github.com/narfman0/dow4-factions/blob/main/docs/ai/README.md)).
+That gives the army a build order has at minute 3, 6, 10, 15 and 20. `tools/plan_fights.py` lets those armies fight against the ones the stock factions have
+at the same level and minute.
+
+    python3 tools/plan_fights.py --level hard --packs csm,tau     # own build order beside the old one (the donor's)
+    python3 tools/plan_fights.py --levels                         # are the easier levels easier?
+    python3 tools/economy_check.py runs.json                      # squads made by minute, logs beside simulator
+
+Results of 31 December, all fifteen packs, 100 armies a side: `results/plans-{medium,hard,insane}.txt`, `results/plans-levels.txt`.
+
+**How good is it?** `results/economy-check.txt` compares it with what stock computer players made in 233 matches (`data/ai_matches.json` keeps when a slot
+holds its points):
+
+- On "hard", on a map without income cut: the worth of all squads made is within 35 % of the logs from minute 6 on for Space Marines, Orks and Mechanicus; Necrons
+  make only half of what they should after minute 15. That is one to three computer players per faction, so the logs' own spread is as large.
+- On "insane" the logs come from maps that cut income: Space Marines and Orks up to 30 % too poor, Mechanicus 70 % too rich until minute 10 and right after,
+  Necrons 40 % too poor from minute 15.
+- On "medium" there are logs for Orks, Mechanicus and Necrons, none for Space Marines.
+- Fitted to those logs, not derived: how fast squads die (4 to 12 % a minute, 15 to 33 % on insane), when points are taken, what refilling squads costs, the Necron income.
+
+**What it cannot judge:** the map, points gained or lost because a build order is braver, retreats, turrets, commanders, abilities used on order, upgrades of single
+squads, attacks from two sides. The Necrons beat everybody in it (80 to 90 %), stock factions too, because their computer player has nearly
+twice the army of the others by the game's own rating (seen in a match as well); so a pack's share "against all four" is about 10 points lower than against the other three.
+
+`private/economy.json` comes from your own copy of the game (`tools/extract_economy.py`).
+
 ## What is here
 
 - `data/fights/`: 1,275 squad fights fought in the real game (no AI, open ground, armies for a set budget). `stock1`/`stock2`: the
@@ -120,4 +149,4 @@ The game's files, code and unit tables. Nothing here is made or endorsed by the 
 A pack's own abilities (`units.json` `"abilities"`) count as far as they work unasked: members that come back, and areas that
 strengthen their own side (damage dealt and damage taken only). Abilities somebody has to use are left out, like the stock ones.
 
-Not measured: commanders, abilities used by hand, upgrades, economy, map control, retreating and reinforcing.
+Not measured: commanders, abilities used by hand, upgrades, map control, retreating and reinforcing. The economy only as far as the section on build orders says.
