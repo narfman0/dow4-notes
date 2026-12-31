@@ -6,7 +6,8 @@ A building of the pack's own that takes squads for good, the avatar's tower: `re
 
 State, faction table, to-do list: `dow4-factions/docs/transports-plan.md`. Read it before proposing one; its section "Rules, decided by the owner" settles room, unloading, damage, prices and the Rhino, so do not ask those again. Code `plugin/Transports.cs`, tables
 `"transport": {"squads": N}` and `"boards": false` in `units.json`, test `tools/transport_test.sh`. All transports come out together in 0.7.0 (0.6.0 has none).
-On `main` the Guard Chimera carries a squad and the plugin keeps passengers off the reserve bar; entries for the other hulls may go to `main` too. A release
+On `main` every built hull carries, the stock Repulsor Executioner and Gunwagon too (`plugin/StockTransports.cs`, `[General] StockTransports`); open: Devilfish, Rhinos,
+the computer player. Rerun all hulls: `WHAT=hulls OTHERS="<repo> ..." tools/transport_test.sh <repo> <out>` (two Space Marine packs, one Ork, one Mechanicus per match). A release
 built before 0.7.0 must leave the entries out (as dow4-guard `8e67fb9` did for 0.6.0). `transport_test.sh` runs with dow4-guard as it is. Saves with squads aboard load (Guard, Inquisition, 2026-12-31).
 
 - The stock game has no carrying unit. `Battle.ReserveSystem.AddUnit(..., isUsingSlot: false, deployTypeId: <own mark>)` takes a squad off
@@ -48,3 +49,13 @@ built before 0.7.0 must leave the entries out (as dow4-guard `8e67fb9` did for 0
 - Order scripts: `spawn` takes a bare unit id, never `id#2`; the start squads count too, so `id` alone means the one at the base.
 - Reading the code: `dow4-decomp/read.py` has battle code only. For UI types read the ISIL and name call targets from
   `~/.cache/dow4-dump/addrmap/addr.tsv` (VA, type, method); `dow4-factions/tools/isil.py` expects an older `il2dump/out/dump.cs` that is not there.
+- The game tags nearly every unit that is no tank or walker as infantry (Daemon Prince, juggernaut and squig riders, Screamers), primarchs as `Hero`: each cavalry, beast or giant
+  needs its own `"boards": false`. The log says it per unit id: `transport, tick n: <id> is <tag>: boards | never carried | room for N`.
+- An upgrade can make another unit of a hull (Falcon -> Fire Prism): the entity stays, its unit id does not. Look the id up again, let everybody out when the new one has no room.
+- Changing a STOCK unit for one battle: write into `UpgradeSlotsData.SimulationData.UpgradeSlots` (a new array) and undo it before the next `SetupBattle`. The slot then exists but stays
+  `Free` until its upgrade is on the slot's `UpgradesWhitelist` of the scenario too (that object outlives the battle: take the entry out again).
+- `BattleSlotConfigs` has an indexer of its own that wants a slot's number: declare it as `Il2CppSystem.Collections.Generic.List<BattleSlotConfig>`, `var` throws out of range.
+- Prove "nothing is left behind" with `STEPS=B`, `REC=` and `REP=` of `tools/determinism.sh` (switch off in both, put in and taken out once in the replay). In step H the orders wait for the last
+  line of `GRANT`; `STOCK1=1` lets slot 1 play the stock faction.
+- The order verb `fell` kills with an explosion that takes a vehicle beside it along. A pack's README has a section "Transports" to keep in step with `units.json`.
+- Before a game run after a rebase look at `git status` of every pack worktree: a conflict in one file leaves half-merged tables, and the run starts all the same.
