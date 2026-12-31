@@ -130,6 +130,14 @@ shared sandbox free in between, so quote sandbox time and queue time apart. Plug
   `hands 1` in the list, else nobody casts anything and a hero reads far too weak; check the `ability uses` lines of the first minutes before trusting a batch.
   Give each pack a run of its own: several packs in one arena run can only wait for `ai`, single ones also go to `9900x`.
 
+## Avatars
+
+- The simulator knows them: `dow4-balance/tools/avatar_calc.py even <pack> "hp=4 sweep.damage=800" ...` (~20 s a try) and `check` against real fights. Search numbers there. The owner allows real batches
+  by count (one and one repeat per question): count the ones already fought before planning the next, broken ones included.
+- 24 to 32 fights leave "even at" open by a third either way. Two batches of nearly equal numbers gave 1.23 and 1.03: judge by the simulator's trend, not by one batch.
+- One giant with one health bar beats infantry far too easily through area damage and heavy troops not at all or the other way round: the share his blows do to heavy targets is the lever that
+  separates "beats a mixed army" from "loses to anti-armour", health and damage move both together.
+
 ## The game dies without a message
 
 1. Launches that end early with the same fights still open = a repeatable crash: put just those fights in a small list and replay it.

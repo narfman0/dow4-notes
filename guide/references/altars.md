@@ -30,3 +30,17 @@ Code `plugin/Altars.cs`, key `"altars"` in `units.json` (README table), test `to
   the test order `fell` writes health directly, which a replay lacks: it always diverges there, so keep it out of determinism runs (`raze` is a command);
   `determinism.sh` with a Space Marine pack as the player: `MAP=HiveCity_Manufactorum_HiveCity_01_Skirmish_6P_01
   DONORS="SpaceMarine AdeptusMechanicus SpaceMarine"`, slot 1's building place at -132.8 184.2.
+
+## Computer players and the avatar's own rules (steps 5 and 6)
+
+Code `plugin/AltarAi.cs`, `plugin/Giants.cs`; test `tools/avatar_rules.sh rules|ai`. Result: `docs/avatars-plan.md` "Result of steps 5 and 6".
+
+- A building the donor lacks is never bought by the skirmish AI even when it is an option, wanted and worth the most: `ProductionBuildingAgent.NarrowDownOptions` keeps only what
+  the phase lists. Its postfix has to let the option through. `_bestOptionPosition` then still holds the LAST purchase: a log of it reads like a refused building place. Look at
+  the result of `ExecuteBestPurchase` and the option's id (-1 = none) first.
+- Saving for something dear: lift the agent's `UtilityValue` in a `Plan` postfix, one saver at a time (primarch before altar), and let the least army shrink while saving, or each new phase breaks it off.
+- To see it in a match: `LEVELS="4 2 3" tools/avatar_rules.sh ai` (400/60 every 30 s) fields both giants without staging; more money ends the match before the pit is upgraded; `PIT=1` sets it down.
+- A walker's blows are led by the Combat Director, its melee weapon stays `Idle`: "does he strike" = the weapon is not `Disabled` and `HasTargets()`, asked in a `CombatSystem.FinalizeTick`
+  postfix. In the next tick's actions the targets are cleared.
+- An order with a button of its own (retreat) hangs in the command grid (`UIEntityData.GridElementsNew`), not in the ability list.
+- `CombatAreaOfEffect` with `AffiliationType.All` hurts friends too. Duration 0 damages once.

@@ -98,6 +98,8 @@ twice the army of the others by the game's own rating (seen in a match as well);
   The Custodes were re-priced on 29 December; the results hold the new prices, `packs1.plan.jsonl` still the old ones.
 - `data/fights/packs/`: the packs' `pack.json` and `units.json` as they were in those fights; `check` always uses these.
 - `data/rates.json`: how much budget each stock faction needs to be level with the Space Marines (their economies differ).
+- `tools/avatar_calc.py`: an avatar (an `altars` unit of a pack) alone against armies of his price, mixed ones and ones that kill armour. `check` compares with
+  real fights (56 against mixed, 56 against anti-armour armies on 2026-12-31: same winner in 79 to 88 %), `even` tries other numbers. Not counted: his button, the ground he leaves behind.
 - `tools/arena_plan.py`: draws armies and makes a list of fights. `tools/arena_report.py`: exchange rates, matchup matrix, units.
   `tools/arena_selftest.py`: checks the statistics on made-up fights. `tools/balance_calc.py`: pack units against their donors on paper.
 - `sim/battle.c`, `sim/battle.py`: the simulator; all 1,275 fights eight times over take 4 to 10 seconds.
