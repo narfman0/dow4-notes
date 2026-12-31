@@ -10,8 +10,9 @@ and test runs on game Patch 2. Fifteen factions, on Space Marine, Ork and Adeptu
 their AI builds a base and an army, and each has won its test matches. What a pack changes: its lobby entry,
 commanders, the names of units and buildings, unit numbers (squad size, health, speed, damage, cost), a resource of
 its own (name and how it is earned; it fills the stock faction's meter and pays for the same things) and the colour of
-the in-game HUD. The release zips also bring each faction's own models, unit pictures and voices, as in the pictures below;
-without them (a pack built from this repository alone) it looks and sounds like its donor.
+the in-game HUD. Most faction downloads include their models, unit pictures and voices.
+
+**Tyranids (0.7.0 development version):** the old art downloads are retired. [Convert the models, pictures and audio locally](https://github.com/narfman0/dow4-tyranids#install-or-upgrade) from Dawn of War II: Retribution. Use matching plugin and pack versions. Without the conversion, this pack stays out of the lobby.
 
 Skirmish battles can be saved and loaded with factions in them since 0.6.0. Not tested: Windows, a match online. Not tried:
 Necron donor. Known faults and what is next: [docs/status.md](docs/status.md). Downloads:
@@ -78,7 +79,7 @@ A game saved before there were transports loads as before; in it nobody boards.
 
 | | |
 |---|---|
-| [![Tyranids](https://raw.githubusercontent.com/narfman0/dow4-tyranids/main/docs/hud.jpg)](https://github.com/narfman0/dow4-tyranids)<br>[Tyranids](https://github.com/narfman0/dow4-tyranids) | [![Eldar](https://raw.githubusercontent.com/narfman0/dow4-eldar/main/docs/base.jpg)](https://github.com/narfman0/dow4-eldar)<br>[Eldar](https://github.com/narfman0/dow4-eldar) |
+| [![Tyranids in battle](https://raw.githubusercontent.com/narfman0/dow4-tyranids/main/docs/swarm.jpg)](https://github.com/narfman0/dow4-tyranids#in-game-gallery)<br>[Tyranids](https://github.com/narfman0/dow4-tyranids) · Requires Retribution | [![Eldar](https://raw.githubusercontent.com/narfman0/dow4-eldar/main/docs/base.jpg)](https://github.com/narfman0/dow4-eldar)<br>[Eldar](https://github.com/narfman0/dow4-eldar) |
 | [![Dark Eldar](https://raw.githubusercontent.com/narfman0/dow4-dark-eldar/main/docs/base.jpg)](https://github.com/narfman0/dow4-dark-eldar)<br>[Dark Eldar](https://github.com/narfman0/dow4-dark-eldar) | [![Tau Empire](https://raw.githubusercontent.com/narfman0/dow4-tau/main/docs/base.jpg)](https://github.com/narfman0/dow4-tau)<br>[Tau Empire](https://github.com/narfman0/dow4-tau) |
 | [![Sisters of Battle](https://raw.githubusercontent.com/narfman0/dow4-sisters/main/docs/base.jpg)](https://github.com/narfman0/dow4-sisters)<br>[Sisters of Battle](https://github.com/narfman0/dow4-sisters) | [![Inquisition](https://raw.githubusercontent.com/narfman0/dow4-inquisition/main/docs/base.jpg)](https://github.com/narfman0/dow4-inquisition)<br>[Inquisition](https://github.com/narfman0/dow4-inquisition) |
 | [![Chaos Daemons](https://raw.githubusercontent.com/narfman0/dow4-daemons/main/docs/base.jpg)](https://github.com/narfman0/dow4-daemons)<br>[Chaos Daemons](https://github.com/narfman0/dow4-daemons) | [![Chaos Space Marines](https://raw.githubusercontent.com/narfman0/dow4-chaos/main/docs/base.jpg)](https://github.com/narfman0/dow4-chaos)<br>[Chaos Space Marines](https://github.com/narfman0/dow4-chaos) |
@@ -117,7 +118,7 @@ real game to check it. Unit numbers of 29 December 2026.
 | faction | simulator | early | late | real fights |
 |---|---|---|---|---|
 | Sisters of Battle | **+9** | +8 | +9 | +8 (±7) |
-| Tyranids | **+8** | +9 | +7 | +16 (±9) |
+| Tyranids (pre-0.7.0 roster) | **+8** | +9 | +7 | +16 (±9) |
 | Death Guard | **+8** | +11 | +4 | +6 (±9) |
 | Chaos Space Marines (30 December) | **+4** | +5 | +4 | +10 (±8), before the abilities |
 | Emperor's Children (30 December) | **+3** | +3 | +2 | +4 (±8), before the abilities |
@@ -155,7 +156,7 @@ A pack is a folder `BepInEx/plugins/DoW4Factions/packs/<id>/`:
 | `pack.json` | `id` (2-8 letters, used in identifiers), `name`, `value` (optional: the lobby faction value the pack would like, 10-30; it gets that one when no other pack or mod has it, else the highest free one, see "Lobby faction values"), `donor` (`SpaceMarine`, `Ork`, `Necron`, `AdeptusMechanicus`), `heroes` (own id, donor commander, name, blurb, card; the first is the lobby's default; `"primarch": true` takes one off the lobby's list, a person's slot can then buy him in the match beside its commander, computer players do not get him), optional `subfaction`, optional `hud` (donor HUD sprite name parts, the hue band to replace and the hue it becomes; `minSat` and `wash` for donor HUDs that are grey, see below), optional `hideEffects` / `keepEffects` (donor status effects, see below), optional `resource` (the pack's own name and income rule for the donor's faction resource, see "A resource of its own" below) |
 | `units.json` | own units: `id`, `donor` unit, multipliers `squad`, `hp`, `speed`, `damage`, `cost`, `time`, `spacing` and combat keys `armor`, `invuln`, `ap`, `melee`, `tag`, `concealed`, `aoc`, `population`, `upkeep`, `limit`, `transport`, `boards` (see "Unit numbers" below); `stats`: the same keys for every donor unit whose id starts with a prefix (longest prefix wins, a `units` entry wins over both); `buildings` multipliers |
 | `names.json` | `names`: text key -> text; `prefixes`: id prefix -> name for every `_name` key starting with it; `words`: replacements applied to donor texts the pack has no text for (whole words; a plural s is carried over; the `resource` name of `pack.json` stands in for the donor's resource by itself); `weapons`: donor weapon -> name, read by `tools/pack_words.py` only; `keep`: names of the donor that suit the pack as they are, read by `tools/text_check.py` only. See "Texts" below |
-| `mapping.json` | which model (`models/*.tyrm`, own skeleton and clips) is drawn over which donor unit or building, and which clip plays when; a key whose model is not built gives way to the next longest key that fits, and only when none is built does the unit keep its donor look. Wrecks (`..._wreck`) are only dressed by a key that names them whole. A key may give `"none"` instead of a model: that puppet is hidden and nothing is drawn in its place (made-up example: `"xyz_leader_escort*": "none"` hides the models that walk beside a commander `unit_xyz_leader` cloned from a vehicle-with-escort unit; their puppets are called `md_<unit id without unit_>_escort`; no pack does this now). Keys are tried against a clone's own puppet name first, then against the donor model it was cloned from. Per model: clip lists `idle`, `move`, `melee`, `fire`, `die`; `yaw`, `lift`, `moveSpeed`; `leftHanded` (true: the figure holds its blade in the left hand and a pistol, a gun, a shield or nothing in the right; the paired melee moves of a donor that strikes with the right are then shown mirrored, `tools/hand_check.py` names the models that may need it); `ring` (vehicles): the selection ring times this, for a hull so much larger than the donor's footprint that it hides the ring; `aim`: the guns that follow the target (see "Attacks and guns" below); `paintedIn`: the nine colour numbers a model was converted in when they are not those of the pack's first scheme (see "Colour schemes"); size: by default the model is drawn as tall as the donor unit or building it stands on (measured in the game), `fit` multiplies that (default 1.0), and `height` (metres) sets the size outright instead |
+| `mapping.json` | which model (`models/*.tyrm`, own skeleton and clips) is drawn over which donor unit or building, and which clip plays when; a key whose model is not built gives way to the next longest key that fits, and only when none is built does the unit keep its donor look. Wrecks (`..._wreck`) are only dressed by a key that names them whole. A key may give `"none"` instead of a model: that puppet is hidden and nothing is drawn in its place (made-up example: `"xyz_leader_escort*": "none"` hides the models that walk beside a commander `unit_xyz_leader` cloned from a vehicle-with-escort unit; their puppets are called `md_<unit id without unit_>_escort`; no pack does this now). Keys are tried against a clone's own puppet name first, then against the donor model it was cloned from. Per model: clip lists `idle`, `move`, `melee`, `fire`, `die`; `yaw`, `lift`, `moveSpeed`; `leftHanded` (true: the figure holds its blade in the left hand and a pistol, a gun, a shield or nothing in the right; the paired melee moves of a donor that strikes with the right are then shown mirrored, `tools/hand_check.py` names the models that may need it); `rightHanded` (true: the same for a blade in the right hand on a donor that strikes with the left: assault intercessors, terminators, the Intercessor sergeant, the captain with the assault cannon; `tools/blade_check.py` names them); `ring` (vehicles): the selection ring times this, for a hull so much larger than the donor's footprint that it hides the ring; `aim`: the guns that follow the target (see "Attacks and guns" below); `paintedIn`: the nine colour numbers a model was converted in when they are not those of the pack's first scheme (see "Colour schemes"); size: by default the model is drawn as tall as the donor unit or building it stands on (measured in the game), `fit` multiplies that (default 1.0), and `height` (metres) sets the size outright instead |
 | `voices.json` | which voice set (a folder of `audio/speech/`) answers for which units; `"advisorExact": true` for an advisor that speaks words: its events are the game's notification ids (`notify_base_attacked`), and one without a line stays silent. A folder `packs/<id>/audio/override/` in the game with its own `index.json` (and `voices.json`) replaces all of the pack's voices; Ogg Vorbis or 16 bit WAV |
 | `icons.json`, `icons/` | the pack's own pictures for upgrades, research and stratagems (see "Icons" below) |
 | `ai.json` | the computer player's own build order: army lists, phases, three late armies, turrets, upgrades. Without it the pack plays its donor's. Keys and an example: [docs/ai/README.md](docs/ai/README.md) |
@@ -482,7 +483,7 @@ sprite names, and first tables for the packs: [docs/resources.md](docs/resources
 
 `packs/<id>/models/override/<model>.tyrm` stands in for the pack's model of that name: a better model you converted
 yourself from a game you own. An optional `<model>.json` beside it holds the `mapping.json` fields that differ
-(`fit`, `height`, `yaw`, `lift`, `moveSpeed`, `leftHanded`, clip lists; `leftHanded` and `muzzle` are never taken over from the pack's model); `packs/<id>/cards/override/<model>.png` replaces its
+(`fit`, `height`, `yaw`, `lift`, `moveSpeed`, `leftHanded`, `rightHanded`, clip lists; the two hands and `muzzle` are never taken over from the pack's model); `packs/<id>/cards/override/<model>.png` replaces its
 picture. If the file is broken or has none of the idle or move clips it names, the pack's own model is used.
 `tools/pack_override.py <pack repo> <model> <your.glb>` makes the files. They are never part of a release.
 A GLB material's normal, metallic-roughness and occlusion pictures are used too (`--maxmap 0` leaves them out).
@@ -533,11 +534,11 @@ What is done and what is open: [docs/icons-plan.md](docs/icons-plan.md).
 The game's Combat Director decides who strikes when, and pairs fighters for kills, knockdowns and clashes. `[General] SyncMoves`
 (on) shows these paired moves on every pack model with a humanoid skeleton. For the others `[Models] MeleeStrikes` (on) plays one
 of the model's `melee` clips for each strike, stretched to the time the game gives it. After adding a model run
-`tools/sync_check.py`, and `tools/hand_check.py`: a figure with its blade in the left hand needs `"leftHanded": true`, or it may cut with its pistol; how it all works is in [docs/sync-kills.md](docs/sync-kills.md).
+`tools/sync_check.py`, and `tools/hand_check.py`: a figure with its blade in the left hand needs `"leftHanded": true`, or it may cut with its pistol; `tools/blade_check.py <pack>` says whether one with the blade in the right hand needs `"rightHanded": true`; how it all works is in [docs/sync-kills.md](docs/sync-kills.md).
 
-If you own Warhammer 40,000: Battlesector, the Tyranid, Tau, Sisters, Daemon and Chaos repositories each have a
-`better_models.py` that does this for every model with a match in that game (11, 16, 17, 6 and 1; the list is
-`tools/battlesector.json`). If you own Warhammer 40,000: Space Marine 2, 13 Tyranid, 8 Chaos and 1 Daemon models come from
+If you own Warhammer 40,000: Battlesector, the Tau, Sisters, Daemon and Chaos repositories each have a
+`better_models.py` that does this for every model with a match in that game (16, 17, 6 and 1; the list is
+`tools/battlesector.json`). If you own Warhammer 40,000: Space Marine 2, 8 Chaos and 1 Daemon models come from
 that instead (`tools/sm2.json`; it also needs that game's free Mod Tools from Steam and the .NET 8 SDK):
 
 ```bash
@@ -574,13 +575,13 @@ handles single units, `tools/dow3_files.py` reads that game's files. The same ru
 [licence](https://store.steampowered.com/eula/285190_eula_1) (6(e)) does not allow copying, modifying or derivative works,
 so using it is your decision, and the results are for your machine only.
 
-Dawn of War II: Retribution holds 17 Tyranid units and 14 Tyranid buildings and props that fit the Tyranid pack
-(`tools/dow2.json`), so with it the pack needs no model of an older mod except the Gargoyle, which that game does not have.
-`better_models.py --first dow2` prefers it where several games can make a model. `tools/pack_dow2.py` only converts,
+**Tyranids are the exception:** run `python ../dow4-tyranids/better_models.py` to make all 17 creature and 14 structure models,
+colour masks, cards and voices from Retribution. Older installs need `--force` to archive previous art. See the pack README.
+No Tyranid game art goes into a release. `tools/pack_dow2.py` converts the models and masks,
 `tools/dow2_glb.py list|show|convert` handles single models, `tools/dow2_files.py` reads that game's archives, models and
 Havok 4.5.1 clips, with no other program. It brings voices as well (`tools/pack_dow2_voices.py`, table `tools/dow2_voices.json`):
 the creatures' calls, sorted by that game's own sound lists, and its Tyranid announcer as the advisor, each spoken line
-matched to one of Dawn of War IV's notifications (`--no-voices` leaves them out). Nothing of that game is here. Its
+matched to one of Dawn of War IV's notifications (required for this pack). Nothing of that game is here. Its
 [licence](https://store.steampowered.com/eula/15620_eula_0) (Modding Terms 2 and 3(c)) allows mods for that game only, so
 using it is your decision, and the results are for your machine only.
 
@@ -681,9 +682,9 @@ the model is first drawn, 10 to 80 ms each, and leaves the default untouched. `t
 runs that code without the game against the Python version. What the source never gave a team colour (most daemon
 flesh, a few buildings) looks the same in every scheme.
 
-The two extra conversions have to go the way the model itself went. A model with an `out/glb/<model>.job` beside it came
-through `pack/art.tsv` (`pack_convert.sh`); one without came from the Tyranid repository's older converter
-(`tools/convert_all.sh`), also when a generated `art.tsv` names it. The tool then checks that the shares give the model's
+For other packs, the two extra conversions have to follow the original model conversion. A model with an `out/glb/<model>.job` beside it came
+through `pack/art.tsv` (`pack_convert.sh`). Models from the retired converter lack that file even if a generated `art.tsv` names them.
+The tool then checks that the shares give the model's
 own picture back and reports the model as `FAILED`, with the reason, when more than 8 % of its painted surface does not fit.
 The shares then take the light and shade the finished model has. `tools/surface_glb.py --keep` writes the factor it put on the colour
 of every point (`times.npy`), and that factor is used, not the change in brightness: the step also lays a little grey over dark places,
