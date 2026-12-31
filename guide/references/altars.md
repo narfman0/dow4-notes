@@ -43,4 +43,8 @@ Code `plugin/AltarAi.cs`, `plugin/Giants.cs`; test `tools/avatar_rules.sh rules|
 - A walker's blows are led by the Combat Director, its melee weapon stays `Idle`: "does he strike" = the weapon is not `Disabled` and `HasTargets()`, asked in a `CombatSystem.FinalizeTick`
   postfix. In the next tick's actions the targets are cleared.
 - An order with a button of its own (retreat) hangs in the command grid (`UIEntityData.GridElementsNew`), not in the ability list.
+- Damage to buildings: measure with `tools/avatar_rules.sh buildings` (health once a second from `track`, which takes buildings too), him alone and far from the base, and troops of his price on a
+  second headquarters as the yardstick. Space Marine headquarters 15,000 health and about armour 10, production building 1500 and armour 5. One reading beside other fighting units proves nothing.
+- An approved rule ("more on buildings") is checked against the numbers again after every balance change: tuning `sweep` for troops had turned it round unnoticed.
+- The weapon in the WARGEAR row is a slot of its own that `"drop": ["*"]` keeps; `"loadout"` in the list takes it off.
 - `CombatAreaOfEffect` with `AffiliationType.All` hurts friends too. Duration 0 damages once.
