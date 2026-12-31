@@ -58,7 +58,7 @@ For the Ultimate Apocalypse races DoW4 lacks, after Tyranids. Read with
   READMEs are hand-edited since generation: do NOT rerun `tools/pack_readme.py` over them (it drops the
   "Better models" and state sections).
 - Test runs, pictures included, go through `tools/box_away.sh` (`references/test-speed.md`): `PICTURE="1920x1080 medium"` before it, `boxmatch.sh` or
-  `release_test.sh` gives shots good enough for the READMEs. Do not plan a step around `9900x` or report "waiting for 9900x" as progress.
+  `release_test.sh` gives shots good enough for the READMEs. Do not plan a step around `mars` or report "waiting for mars" as progress.
   If a run there was ever cut off, `dow4-factions/tools/host_restore.sh` comes before anyone starts the game on it (a pending AutoPlay
   request would drive the game).
 - HUD tint shift (`Hud.GameArt`): only images whose sprite texture starts `sactx-` (the game's atlases), is
@@ -185,7 +185,7 @@ units the game ships without a skirmish faction, with their own models, weapons,
 ## Test runs
 
 FASTEST FIRST: for anything read from logs use `tools/box_away.sh <pack id> <out dir>` (sandbox, no
-window, speed 5, ~6 min a match, runs beside a 9900x queue); 9900x only when pictures matter. Rules, limits and
+window, speed 5, ~6 min a match, runs beside a mars queue); mars only when pictures matter. Rules, limits and
 the Steam trap: `references/test-speed.md`. A launch that "never started" (no autoplay.log, exit 1 after 5 min)
 is a Steam matter, not the mod: a Steam with a network open on `ai`, or Steam restarting.
 
@@ -213,7 +213,7 @@ runs AutoPlay, fetches `debug/` into `<out>/factions/`, removes only its own plu
 - Queue runs from a script file, never an inline guard: an inline `ps | grep "[s]howcase.sh"`
   matches the launching shell's own command line and always says busy (use `pgrep -f` in a file).
   The queue loop: wait until no `autorun.sh`/`testrun.sh` on `ai` and no `DawnOfWar4.exe` on
-  9900x, sleep 25-45 s more, look again, launch with a short `WAIT`, retry on exit 3. That way
+  mars, sleep 25-45 s more, look again, launch with a short `WAIT`, retry on exit 3. That way
   the other session always goes first. Tell the user the host is contested and how much host
   time is needed instead of waiting silently. That loop is `scripts/showcase_queue.sh <prefix>
   <pack id>...` and `scripts/match_queue.sh <prefix> <pack id>...` in this skill (start with
@@ -228,12 +228,12 @@ runs AutoPlay, fetches `debug/` into `<out>/factions/`, removes only its own plu
   `matchrun.sh` now exits 4 and writes "the game never started" in that case; retry once.
 - A launch Steam swallows: `console_log.txt` shows `ExecuteSteamURL: steam://rungameid/...` with
   no `GameAction ... LaunchApp` after it. Cause when it happened: another session had a normal
-  Steam open on `ai`, so 9900x answered each launch with a "stream it from ai" prompt, and that
-  session then restarted Steam on 9900x to clear it (the restart also installed a pending client
+  Steam open on `ai`, so mars answered each launch with a "stream it from ai" prompt, and that
+  session then restarted Steam on mars to clear it (the restart also installed a pending client
   update, which is all the Steam logs show). It is not a plugin fault; run again once no Steam
   with a network runs on `ai` (`ss -lnup | grep 27036` empty there).
 - Before telling the user WHY a run failed, look at what else was using the machines: `ps` on
-  `ai` and 9900x, and the user's other sessions (`session_search`; they also write into this
+  `ai` and mars, and the user's other sessions (`session_search`; they also write into this
   skill's references). A cause read from one log is a guess and is reported as one: "Steam
   updated itself" was said with confidence and was wrong.
 - Say a batch is "done" only after its output files are newer than its start: a job that waited on itself left
@@ -518,10 +518,10 @@ says `3s after the spawn 0 of N structures have an entity` and `NOTHING of slot 
 
 ## Coordinating workers
 
-The user wants subagents per faction and one engine worker, with the coordinator owning `9900x`.
+The user wants subagents per faction and one engine worker, with the coordinator owning `mars`.
 
 1. Give every worker the plan file, this skill's path, its repo, its stage and a hard rule list:
-   work only in its own repo (engine worker: only the worktree), no game, no ssh to `9900x`, no
+   work only in its own repo (engine worker: only the worktree), no game, no ssh to `mars`, no
    conversion/render/audio decode of source art, commit locally with explicit paths, never push,
    no releases. Workers inherit the coordinator's model unless `delegation.model` is set.
 2. Faction workers run in parallel (tables need no game) and BEFORE that race's first art build: a
@@ -576,7 +576,7 @@ that live under another race's speech folder.
    `export SPEECH_ROOTS=$HOME/soulstorm-speech; tools/vgmstream_setup.sh; tools/pack_all.sh <repo>` (steps `models`,
    `sheet`, `audio`, `cards`; logs in `<repo>/out/build-<step>.log`). Without `SPEECH_ROOTS` most voice sets can be "not found" and the step
    still says ok: read `dry-audio.log` first. The decoder lies in scratch, which is pruned, so the setup step belongs in every command.
-   36 models took under 20 minutes in all with `9900x` helping. The tools take `/usr/bin/python3` first (numpy, Pillow). A second pass over a built race only converts stale models.
+   36 models took under 20 minutes in all with `mars` helping. The tools take `/usr/bin/python3` first (numpy, Pillow). A second pass over a built race only converts stale models.
 2. Read `build-models.log` (`ok <model> <bones> <tris> <clips>`, then `built N, missing GLB,
    failed`), each `out/glb/<model>.log`, and look at `out/cards/*.png` and the sheets: success
    lines say nothing about missing parts, doubled wargear or black materials. Checks that caught
@@ -638,7 +638,7 @@ When the user asks which faction needs art work, or wants new sculpts, go in thi
    channels (1 specular, 3 self-illumination; the colour-only bake drops them), traced occlusion, holes. Whole pack
    3-5 min on `ai`; the agent may run it (the user said "you run it all" for this work). Raise `SURFACE_VERSION` when
    its result changes, and judge a change with an old/new showcase pair in the SAME sandbox settings (photos from
-   9900x are lit differently). Facts it rests on:
+   mars are lit differently). Facts it rests on:
    - `DoW/Models` mask map: R metal, G occlusion, B GLOW (tinted by the base colour), A smoothness. `_ALPHATEST_ON`
      cuts holes from the base colour's alpha (variant is in the build). Buildings can use a unit material taken from
      memory (`Mat.AnyUnitMaterial`).
@@ -677,7 +677,7 @@ When the user asks which faction needs art work, or wants new sculpts, go in thi
 
 Tool: when he says "blender mcp", scripted headless Blender on `ai` (the monster-forge build kits) is the
 default, and say so; the MCP server needs an open Blender window, so it pays only when he wants to watch and
-adjust live on `9900x`.
+adjust live on `mars`.
 
 ## Facts about the source data
 
@@ -786,7 +786,7 @@ and from a player's log:
   changed or the entity is dead (`Overlay.IsParked`); else the donor shows until the 3 s scan. An object can also be handed out
   while switched off (finished out of view): keep it waiting, do not drop it. Infantry is pooled. `[Test] DonorWatch=true` logs
   every time a donor is drawn, `KeepParked=false` is the old way (owner confirmed the fix by playing; the watch was never run).
-- Before copying a plugin DLL to 9900x compare the installed DLL's hash with every `dow4-factions*/build` DLL: other sessions install there too,
+- Before copying a plugin DLL to mars compare the installed DLL's hash with every `dow4-factions*/build` DLL: other sessions install there too,
   and a build without their uncommitted change silently undoes it. No match: copy it here, decompile it and the nearest build with `ilspycmd`
   and diff (the informational version names its base commit). Build on that commit plus that session's `git diff`, and diff again: only your
   lines may differ. The install command itself must stop when the hash is no longer the one you compared (another session can install within
@@ -880,7 +880,7 @@ on a copy of the pack: no `.whm`, no team colours needed for the conversion (`pa
   on `SingleSelectDropdown.Show`) makes it up to 10.5. `[Test] FactionLists=true` opens every row's list and saves `debug/list_N.png`; run it in
   the sandbox with AutoPlay `"start": false` and without `fast` (fast makes no rows). Object names can hold a slash (`Faction/HeroSelection` is
   ONE object), so recognise UI by its content, not by a path read from a dump.
-- Compare the DLL's sha256 before saying which build he plays on `9900x` (installing there: "Effects, escorts, key lookup"). When he says he
+- Compare the DLL's sha256 before saying which build he plays on `mars` (installing there: "Effects, escorts, key lookup"). When he says he
   tests it himself, install only, launch nothing there. Before taking a session of his as the test, read in that `factions.log` which packs
   were played (`slot N plays ...`): he may have run the new build with factions the fix does not touch. Then name the faction and the click.
 
@@ -1046,4 +1046,4 @@ Patch release (only the plugin, or the plugin and some packs, changed): release 
 3. `release_test.sh` with the test zip and six packs in the lobby; choose packs whose HUD or cards have not been looked at yet.
 4. Publish with a copy of `release041.py` (plugin alone; `release042.py` extends it to a pack). Notes say to unpack the plugin zip LAST, since every
    faction zip brings its own older plugin; put a "Newer:" line on top of the notes of the release it replaces.
-5. Copy the DLL to `9900x` when no game runs there; otherwise tell him it is still the old one.
+5. Copy the DLL to `mars` when no game runs there; otherwise tell him it is still the old one.

@@ -127,7 +127,7 @@ unsupported STLs. Best set to copy for a kit sculpted in a lunge with weapons, w
   `out/override/cards/cut/<model>.png` (source of the tall card and the unit panel). `~/.cache/dow4-build/legions/yawcards2.py` + `leadcrop.py`:
   for winged leaders the cut picture is a close crop of the upper body with faded edges, else the wings push the body out of the tall card.
 - Decimated parts are cached in `low/`: a new paint job is one 5 min bake.
-- The owner keeps a kit model as an override beside the pack's model (`out/override/models`, and on 9900x), and asked for Angron as a separate public zip:
+- The owner keeps a kit model as an override beside the pack's model (`out/override/models`, and on mars), and asked for Angron as a separate public zip:
   `DoW4WorldEaters-Angron-optional.zip` on the world-eaters v0.4.0 release holds only `models/override/angron.*` and a README with credit and removal offer.
   Other kits go public only as far as their terms allow (table above). A new release of that pack needs the optional zip uploaded again.
 - From local override to the pack's own model: `~/.cache/dow4-build/magnus_public.py` is the pattern. `"source": "stl_<model>"` with the override's
@@ -147,7 +147,7 @@ unsupported STLs. Best set to copy for a kit sculpted in a lunge with weapons, w
 ## Vehicles from print kits (hovering tanks, jetbike)
 
 Worked example: `~/workspace/dow4-custodes/art/vehicles/` (`vehicle.py` builder, `vkits.py` one table per kit: placement, paint zones, bones, clips).
-`build.sh <model>` on `9900x`, about 1 min a model. Seen in the game; the Coronus only in photos, not in a fight.
+`build.sh <model>` on `mars`, about 1 min a model. Seen in the game; the Coronus only in photos, not in a fight.
 
 - Look first for whole `Body`/`Pod` files in the kit: they beat the cut print halves. Halves stand on their joint: turn front halves +90 and rear
   halves -90 about x.

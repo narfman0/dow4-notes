@@ -4,9 +4,9 @@
 
 **A scripted run needs no timing by hand** (2026-12-30, `plugin/Pace.cs`): with `UnitFilm=`, or `HumanPlayer=true` and `PlayerOrders=`, `boxmatch.sh` plays at speed 5, drops to normal
 speed only while something is filmed or a tooltip is read, and closes the game 20 s of game time after the last order. So no `SLOW`, no `SPEED=1`, no reckoned `SECS`; idle orders such as
-`wait 1500` at the end only cost time. `Pace=false` for a run that has to play on. Measured on the Dark Eldar panels: launch to closed game 3 min 13 s instead of 6 min on `9900x`,
+`wait 1500` at the end only cost time. `Pace=false` for a run that has to play on. Measured on the Dark Eldar panels: launch to closed game 3 min 13 s instead of 6 min on `mars`,
 all 93 pictures and 62 tooltips the same. A film of 18 abilities ends after 6 min of battle, not after the 640 s that were asked for. Needs a checkout from e57dd7a on.
-- **Panels, menus and tooltips: `PICTURE="1920x1080 low"`.** Text and icons are as sharp as with `medium`, and two such runs fit side by side on `9900x` (14.8 of 15.9 GB of graphics
+- **Panels, menus and tooltips: `PICTURE="1920x1080 low"`.** Text and icons are as sharp as with `medium`, and two such runs fit side by side on `mars` (14.8 of 15.9 GB of graphics
   memory). `medium` only for looks: of those only one runs there at a time, and until 2026-12-30 that left the second place empty while seven runs waited.
 - At speed 5 several orders fall into one frame. `PlayerOrders` therefore waits for the screen after `select`, `look` and `shot`; without that four pictures were missing and
   one tooltip was of the wrong unit. After speeding anything up compare the NUMBER of pictures and the tooltip texts with a slow run, not only the time.
@@ -14,13 +14,13 @@ all 93 pictures and 62 tooltips the same. A film of 18 abilities ends after 6 mi
   `ALLIES=4 ENEMIES=0`: slot 1 obeys `PlayerOrders`, slot 3 is played by the computer, and `foes <unit> x y 3` hands it squads (`... 4` = Orks to fight). Needed for abilities the
   computer player missed in a short match, because `HumanPlayer` holds for the whole match. On the two-player map slot 2 is Ork, a Space Marine pack cannot sit there.
 - Orders after a `UnitFilm`: give their first tick later than the film's end (16 scenes: about 6700), else the film's clean-up removes the squads of the same kind (`W=`) you just spawned.
-- **Memory:** `boxrun.sh` closes a game above 17 GB (`ai`) or 20 GB (`9900x`), log line `MEMORY: ...`. That is a finding: a stratagem whose data is missing filled 60 GB
-  in half a minute and `9900x` had to be restarted. Never go round the guard, `ai` has half the memory and runs Hermes itself.
-- A place that is `free` while runs end in "could not start" there: a leftover process keeps the service's name (`systemctl --user kill dow4-away.service` on 9900x). `box_away.sh` does that itself now.
+- **Memory:** `boxrun.sh` closes a game above 17 GB (`ai`) or 20 GB (`mars`), log line `MEMORY: ...`. That is a finding: a stratagem whose data is missing filled 60 GB
+  in half a minute and `mars` had to be restarted. Never go round the guard, `ai` has half the memory and runs Hermes itself.
+- A place that is `free` while runs end in "could not start" there: a leftover process keeps the service's name (`systemctl --user kill dow4-away.service` on mars). `box_away.sh` does that itself now.
 
 ## A play version for the owner, before any release
 
-`tools/playtest.sh [pack worktree ...]` (env `PLUGIN=<checkout>` for another build) puts the newest plugin and all packs beside his game on `9900x`, seconds, no change to the game.
+`tools/playtest.sh [pack worktree ...]` (env `PLUGIN=<checkout>` for another build) puts the newest plugin and all packs beside his game on `mars`, seconds, no change to the game.
 `INSTALL=1`, or `install.sh` in `~/.local/share/dow4-playtest` there, puts it in; `undo.sh` goes back. Only with his word, and never while he plays. Tell him what is in it, what no
 match has shown yet, and what to look at. He wants to try things himself as early as possible (2026-12-30): offer it as soon as a build is merged and has survived ONE match,
 not only when the pack is through its review. What he finds goes on the task as a comment.
@@ -38,29 +38,29 @@ Installing it, in this order:
 His installed game has no memory guard and stays at the build he got: name the orders or stratagems he should avoid because of a known fault, and when something is taken out
 or repaired on `main` later, tell him in what way his play version still differs.
 
-`9900x` takes no runs while the owner's `~/.config/dow4/no-games` exists there (`box_away.sh --status` says "switched off there"): do not remove it
+`mars` takes no runs while the owner's `~/.config/dow4/no-games` exists there (`box_away.sh --status` says "switched off there"): do not remove it
 without his word, do not go round it with `testrun.sh`, `matchrun.sh` or `showcase.sh`. Read the file: a session can have set it too, and then it
 says why and what has to be done first.
 
 Start every match with `tools/box_away.sh <pack id> <out dir> [key=value...]` (same arguments and env as `boxmatch.sh`; `--status` = who is free,
-what runs, who waits). It waits in line for both machines and takes the first free one: `ai`, or `9900x`, where runs are allowed ONLY without a
+what runs, who waits). It waits in line for both machines and takes the first free one: `ai`, or `mars`, where runs are allowed ONLY without a
 window (owner, 2026-12-29). Several packs stay on `ai` unless `NOART=1` (tables only, donor looks: right for matches between computer players); `SPIKE` and `DOW4_BOX` stay on `ai`.
-TWO matches fit side by side on `9900x` (places 1 and 2: sandboxes `box1`/`box2`, folders `away`/`away2`, services `dow4-away`/`dow4-away2`, one shared Steam that the
+TWO matches fit side by side on `mars` (places 1 and 2: sandboxes `box1`/`box2`, folders `away`/`away2`, services `dow4-away`/`dow4-away2`, one shared Steam that the
 last one closes), measured 2026-12-30: both keep 5.0x, 177 s against 172 s alone; graphics memory 13.0 of 16.3 GB at 720p, 16.2 with two at 1080p medium, so only one
 run with a `medium` `PICTURE` at a time. `ai` (8 GB, 7.3 in use by one game) takes one.
 What one more place needs, on any machine: x86 with Proton, about 7.3 GB of graphics memory of its own at low settings (cards do not pool: a second card means a second place, not a
 bigger one), about 10 GB of RAM with peaks to 18, about 4.5 CPU cores, a sandbox on disk. `srv` has no GPU, so it can take builds and offline checks, not matches. Steam starts a game only once: a later copy is started by the running `steam-wrap.sh`, which
 reads `~/.config/dow4-test/next` again. After a game update run `sandbox.sh setup` for BOTH boxes there, else place 2 stays shut ("another game build"). A run from a
-checkout older than b5a997d has 9900x to itself. Testing these scripts: a queue of your own (`XDG_RUNTIME_DIR=<dir>`, `ONLY_AWAY=1`), or a pretended game stops workers' runs. There it uses the sandbox `~/dow4-test/box1` and a Steam without a
+checkout older than b5a997d has mars to itself. Testing these scripts: a queue of your own (`XDG_RUNTIME_DIR=<dir>`, `ONLY_AWAY=1`), or a pretended game stops workers' runs. There it uses the sandbox `~/dow4-test/box1` and a Steam without a
 network that it closes after the run. Free = no Steam, no game, 20 GB of memory; `~/.config/dow4/no-games` there switches it off, a run in progress
 too. When he opens Steam or a game the run stops and starts again on `ai`, at its old place in the line. A lost connection does not end the run.
 The run there is the user service `dow4-away`; `build.txt` in the results names the machine and the plugin's checksum. The GPUs differ: keep runs you
 compare picture by picture, or for determinism, on one machine. A checkout whose `tools/box_wait.sh` has no `box_join` is older and jumps the line: rebase it.
-`9900x` is the owner's own screen: runs WITH a window or in his installed game (`testrun.sh`, `matchrun.sh`, `showcase.sh`) only when he asks for
-one; what is written about 9900x runs below applies to those. A sandbox that was never used lacks `plugins/DoW4AutoPlay/` and the DLL and
+`mars` is the owner's own screen: runs WITH a window or in his installed game (`testrun.sh`, `matchrun.sh`, `showcase.sh`) only when he asks for
+one; what is written about mars runs below applies to those. A sandbox that was never used lacks `plugins/DoW4AutoPlay/` and the DLL and
 recipes of `DoW4CustomMaps` (sign: `scenario ... not found`); the script brings them. Film frames are GBs and come back over Wi-Fi.
 It also takes a release test: `RELEASE_ZIP=<zip> RELEASE_REQ='<AutoPlay json>' PACKS=<pack copy> tools/box_away.sh <id> <out> LobbySlots=1:<id>`.
-When he says he is done with `9900x`, his idle Steam is usually what still keeps runs away. Check over ssh that no game, download or cloud sync
+When he says he is done with `mars`, his idle Steam is usually what still keeps runs away. Check over ssh that no game, download or cloud sync
 runs and that no other session tests there, close it with `steam -shutdown` (session variables set: `DISPLAY`, `XDG_RUNTIME_DIR`), confirm with
 `--status`, and tell him that you closed it and how to keep runs off. Without his word leave it open.
 Never close a Steam under somebody else's game: other sessions start the installed game through whatever Steam is open. First-time dialogs
@@ -113,7 +113,7 @@ not have game speed 5: those runs were at speed 1 for the pictures.
 | BepInEx does not preload the interop assemblies | `PreloadIL2CPPInteropAssemblies = false`; set in the sandbox, `FAST=1` in `autorun.sh` | 43 s |
 | Game speed 5 | `"speed": 5`, `SPEED=5` | shortens the fight only: really about 3.8x early, 2x late |
 
-The costs were measured on `9900x` at a normal start (~190 s to the battle), the table above on `ai`: do not subtract one from the other. A
+The costs were measured on `mars` at a normal start (~190 s to the battle), the table above on `ai`: do not subtract one from the other. A
 same-machine run with and without the tweaks has not been made.
 
 What the time does not buy: the fight in there (`QuickFight.cs`) is a stand-in. No map, cover, movement, ranges or real weapon numbers, and
@@ -130,7 +130,7 @@ called by us). It would save the launch for every fight after the first, not the
   sandbox on `ai`, `dow4-factions/tools/boxmatch.sh <pack id> <out dir> [key=value...]`. Same arguments, same
   `match.md` as `matchrun.sh`. Measured: 6 min 20 s launch to closed game for a whole pack match (Tau, Chaos),
   ~140 s to the battle on a first run, game speed 5 really 2.0-1.7x late in a match. It needs nothing from
-  9900x, so it runs BESIDE a 9900x queue: two machines halve a batch, and a fix can be tried the minute it
+  mars, so it runs BESIDE a mars queue: two machines halve a batch, and a fix can be tried the minute it
   compiles instead of waiting for the host.
 - Anything judged by EYE (showcase photos, screenshots for a README, model looks): the sandbox too, with
   `PICTURE="1920x1080 medium"` in front of `boxmatch.sh` / `release_test.sh` (default is 720p, low). For
@@ -144,7 +144,7 @@ called by us). It would save the launch for every fight after the first, not the
   merge to main first. Give an ABSOLUTE out dir under the main checkout's `out/runs/`: a worktree has no `out/`,
   (a relative path fails at once), and results written inside a worktree are deleted with it (one Tyranid match's
   logs were lost that way).
-- One sandbox = one run at a time (`ai` has one, `9900x` two); `boxmatch.sh` waits for a running one. Queue several with this skill's
+- One sandbox = one run at a time (`ai` has one, `mars` two); `boxmatch.sh` waits for a running one. Queue several with this skill's
   `scripts/box_queue.sh <checkout> <prefix> <pack id>...` (`background=true` + notify; one digest per pack).
   `boxmatch.sh` and `release_test.sh` take their turn through `tools/box_wait.sh` (look and claim in one step under
   `flock`), so several callers, other sessions included, can wait at once; a script that launches the sandbox any
@@ -177,7 +177,7 @@ called by us). It would save the launch for every fight after the first, not the
 - AutoPlay is installed from `dow4-mods/build/AutoPlay` at the start of EVERY run on either machine (`autorun.sh`
   and `boxrun.sh` copy it; `boxmatch.sh` takes its tools from `../dow4-mods` when that has `boxrun.sh`). Rebuilding
   AutoPlay therefore changes what a running queue's next match gets: say so when reporting, or wait.
-- 9900x fast: `FAST=1 SPEED=5 tools/matchrun.sh ...` (env passes through `testrun.sh` to `autorun.sh`; BepInEx's
+- mars fast: `FAST=1 SPEED=5 tools/matchrun.sh ...` (env passes through `testrun.sh` to `autorun.sh`; BepInEx's
   preload setting is switched off for the run and put back).
 - A digest over several runs (one block per run: result, pack row, AI line, resource line, fault counts) goes in
   a script file, as `scripts/box_queue.sh` does at the end of each match. A long inline loop with nested quotes
@@ -200,26 +200,26 @@ called by us). It would save the launch for every fight after the first, not the
     tools/steam-isolated.sh stop           # back to a normal, online Steam
 
 Measured, Eldar pack match on OrkTest: 110 s launch to battle, 5 min 36 s launch to closed game (about 13 min for a
-pack match on 9900x at normal speed). Sandbox: `~/dow4-test/box1`, own BepInEx, prefix, settings (720p, low).
+pack match on mars at normal speed). Sandbox: `~/dow4-test/box1`, own BepInEx, prefix, settings (720p, low).
 Battle maps: only what is in `~/dow4-test/game/biomes`.
 
-- `steam-isolated.sh stop` closes EVERY Steam of the user, `stop own` only the one without a network: on `9900x` always `stop own`.
-- NEVER have a normal Steam running on ai while tests run on 9900x. Steam there sees that ai has the game and answers
+- `steam-isolated.sh stop` closes EVERY Steam of the user, `stop own` only the one without a network: on `mars` always `stop own`.
+- NEVER have a normal Steam running on ai while tests run on mars. Steam there sees that ai has the game and answers
   each launch with a "Steam Remote Play: stream it from ai" prompt: nothing starts, the run ends `exit 1` after 5 min
   with no autoplay.log. Cost another session two matches. Remote Play off on ai does not stop the announcements;
   the network namespace does. A plain `steam -applaunch` misses the isolated Steam and starts a second, visible one:
   use `steam-isolated.sh launch`. Check: `ss -lnup | grep 27036` on ai must be empty.
-- A stuck Steam prompt on 9900x clears with a Steam restart; look with a spectacle screenshot over ssh.
-- After a FAST start the lobby makes its player rows only when the match starts, on BOTH machines (online 9900x
+- A stuck Steam prompt on mars clears with a Steam restart; look with a spectacle screenshot over ssh.
+- After a FAST start the lobby makes its player rows only when the match starts, on BOTH machines (online mars
   too, so it is not Steam's offline mode): `lobby screen rows: 0` in autoplay.log right before `asked the lobby to
   start`, and the factions plugin's `lobby: slot N switched to faction ...` line comes ~3 s AFTER the start. The
   pack's faction pick happens when its row is made, so a slot of another faction keeps the old faction's clan and
   the game dies ~40 s into loading (run over after ~2 min, `match decided: NO`, Player.log just stops). Waiting
-  does not help: AutoPlay was made to wait 30 s for the rows on 9900x and they never came (f02-csm; reverted).
+  does not help: AutoPlay was made to wait 30 s for the rows on mars and they never came (f02-csm; reverted).
   The way round: the pack on the slot whose recipe faction is its donor (OrkTest: Ork 1, AdeptusMechanicus 2,
   SpaceMarine 3). `boxmatch.sh` always does that and `matchrun.sh` does with `FAST=1` (`SLOT=<n>` overrides).
   Cost: with a fast start the pack is not the local player (no pack HUD in the shots) and a slot 2/3 pack has no
-  stock slot of its own faction beside it. For HUD pictures use `SPEED=5` WITHOUT `FAST=1` on 9900x (normal start,
+  stock slot of its own faction beside it. For HUD pictures use `SPEED=5` WITHOUT `FAST=1` on mars (normal start,
   pack on slot 1). Real fixes, neither done: the plugin picks the faction on the lobby setup instead of on row
   creation (`Lobby.cs`), or the fast start waits for the real main menu before it opens the lobby (the normal
   start, which waits for `main menu: ok`, gets its rows at once).
@@ -230,13 +230,13 @@ Battle maps: only what is in `~/dow4-test/game/biomes`.
   (16, 12, 5 fps), the run ends at the real-time limit with `match decided: NO`, Player.log grows to 100,000+
   lines of one engine error (`[SpatialGrid] Rejected spatial-grid bounds outlier` 22,000 times, or `failed to mark
   Member ... already marked for death`). Seen in 2 of 12 fast matches on ai (Eldar and Sisters, back to back) and
-  probably once on 9900x; the same packs, build and speed ran clean on the rerun, and a speed-1 sandbox match had
+  probably once on mars; the same packs, build and speed ran clean on the rerun, and a speed-1 sandbox match had
   149 of the spatial-grid errors without stalling. Cause unknown (not tied to a pack, to resources or to the AI
   upgrade fix). Rule: a fast match without a result is rerun once before anything is read into it; count stalls
   (`scripts/box_queue.sh` prints a `STALLED` line). A run with `SPEED=1 MAXREAL=1500` is the normal-speed check.
 - Eldar matches sometimes end without a result screen, at normal speed too (m03-eld); AutoPlay takes 25 s of ending
   sequence as finished.
-- Speed 5 is about 4.3x early and 2.6x late in a match on `ai` (2.7x and 1.7x before 2026-12-29), 5x to 3.4x on `9900x`: a whole match takes 5.5 min
+- Speed 5 is about 4.3x early and 2.6x late in a match on `ai` (2.7x and 1.7x before 2026-12-29), 5x to 3.4x on `mars`: a whole match takes 5.5 min
   and 3.5 to 4 min from launch to closed game, 2 min and 80 s of it the start. The `speed:`
   lines in autoplay.log give the real figure. The game cuts every frame down to one tick (`LocalCommandHandler.Update`); AutoPlay's `ticksPerFrame`
   (8 with `speed`) hands the rest back through `Game.Update` and poses the units once a frame (posing after every tick logs thousands of `Failed to update beam-target`). What is left is the simulation itself, 7 ms a tick early and 14 ms late.
@@ -278,14 +278,14 @@ a match, or new hooks in the simulation, check that the launcher has a working m
 checkout it uses) or cap the run's scope with `MemoryMax`. Test the limit with a dummy process: a quoting fault in it fails silently.
 
 1. Stop new runs on that machine first (`~/.config/dow4/no-games` with who, when and why in it): the waiting ones start again right after the reboot.
-2. The result never comes back (`no result from 9900x`), and the next run in that box overwrites the logs. Copy from `~/dow4-test/box<N>/` at once:
+2. The result never comes back (`no result from mars`), and the next run in that box overwrites the logs. Copy from `~/dow4-test/box<N>/` at once:
    `game/DawnOfWar4/BepInEx/LogOutput.log` (the head is enough when it is huge), `Player.log` in the prefix, and `run.log`.
 3. Count repeated lines: `cut -c1-110 LogOutput.log | sed 's/[0-9]\+/N/g' | sort | uniq -c | sort -rn | head`. An exception thrown inside
    `Battle.ComputeTick` comes back on every tick, so thousands of copies are ONE fault; read the first one's stack. `KeyNotFoundException: The key '<id>'`
    there means that a twin or a donor id (force, projectile, ability) was never registered.
 4. `LogOutput.log` has no times: it shows that a fault occurred, not that it used up the memory. Say so, and give the finding to the task that owns the run.
 
-General steps for a frozen `9900x`: skill `homelab-docker-services`, `references/fleet-overview.md`.
+General steps for a frozen `mars`: skill `homelab-docker-services`, `references/fleet-overview.md`.
 
 ## Many approved models into their packs at once
 
@@ -316,18 +316,18 @@ The age limit does not protect a day with several film runs side by side (2 to 1
 3. Clearing other runs' frames: only where the finished film exists, is newer than its frames and decodes to the end (`ffmpeg -v error -i film.mp4 -f null -` prints nothing),
    and no process or running card uses the folder. Remove the `.rgbz` files only. Frames without a finished film stay: name them and their size to the owner.
 
-## On 9900x
+## On mars
 
 Steam's launch option there is `WINEDLLOVERRIDES="winhttp=n,b" $(ls ~/.local/share/dow4-test/steam-wrap.sh 2>/dev/null)
 %command%`: normal game unless `~/.config/dow4-test/next` names a sandbox. Sandbox `~/dow4-test/box1` is set up.
 `FAST=1 SPEED=5` through `matchrun.sh` starts there and reaches the match start about 45 s after the plugins
 load. A whole fast match there is still UNSEEN after three tries: two died on the lobby-row fault above, the
 third (pack on its donor's slot) was in the battle far longer than a fast match takes when the host dropped off
-the network, so nothing was fetched. Do not quote a 9900x fast-match time until one has finished. The sandbox
+the network, so nothing was fetched. Do not quote a mars fast-match time until one has finished. The sandbox
 has NOT been run there yet. At the player's settings the game fills
 all 16 GB of VRAM, so two copies need low settings for both. `testrun.sh` resends ~415 MB of packs per run over Wi-Fi.
 
-## Where a launch spends its time (9900x, ~190 s to the battle, not disk-bound)
+## Where a launch spends its time (mars, ~190 s to the battle, not disk-bound)
 
 - 43 s: BepInEx `PreloadIL2CPPInteropAssemblies = true`, slow under Proton. False in `BepInEx.cfg` is safe.
 - 13 s: logos; `SplashScreenViewModel.Skip = true`.

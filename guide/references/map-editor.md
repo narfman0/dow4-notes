@@ -34,7 +34,7 @@ assets all shipped. Alive in the retail build: `UIManager.Init` creates it on ob
 Own mod and repo: `~/workspace/dow4-map-editor`, public `narfman0/dow4-map-editor` (main, push direct; `ref`
 is a symlink to `../dow4-mods/ref`; `tools/build.sh`, `tools/editorcheck` tests the logic outside the game,
 `DLL=<tested dll> tools/package.sh`). v0.1.0 is a GitHub pre-release (DLL sha256 `c8ba4239...`, the one tested
-on 9900x). The custom-maps repo keeps `tools/editor_import.py` and AutoPlay's editor test; `autorun.sh
+on mars). The custom-maps repo keeps `tools/editor_import.py` and AutoPlay's editor test; `autorun.sh
 WITH_EDITOR=1` takes the DLL from the sibling checkout (`DOW4_MAPEDITOR_DLL` overrides). Nexus upload forms sit
 behind Cloudflare's bot check: hand the user the zip and page text instead.
 
@@ -46,8 +46,8 @@ behind Cloudflare's bot check: hand the user the zip and page text instead.
   any hook is missing. Writes are kept in `BepInEx/mapeditor/sessions/<stamp>/{opened,saved}/config/...`
   (opened = automatic writes at open, saved = later saves; plus a battlefield snapshot) and served back on
   reads for that run. Own log `BepInEx/mapeditor/mapeditor.log`.
-- `tools/editor_import.py <id> --name X [--host 9900x]` makes `packs/<new id>/` from a session.
-- Test: `WITH_EDITOR=1 DOW4_HOST=9900x EXTRA='{"editor": 30, "editorSave": true, "editorClose": true}'
+- `tools/editor_import.py <id> --name X [--host mars]` makes `packs/<new id>/` from a session.
+- Test: `WITH_EDITOR=1 DOW4_HOST=mars EXTRA='{"editor": 30, "editorSave": true, "editorClose": true}'
   tools/autorun.sh <id> 150 diag/runNN 0` (or a `tools/batchrun.sh` `editor:` step).
 - Verified in the game (vanilla Frost Complex): all hooks install; open writes plan + scenario; `SaveAll`
   writes plan, scenario, battlefield and `BattlePlans/<id>/<id>_preferences.json` (identical to opened/ when

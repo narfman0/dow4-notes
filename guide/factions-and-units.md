@@ -63,7 +63,7 @@
   `ResourceSystem.CreateFactionBroker` gives IG/unknown `DefaultResourceBroker`.
 - Cpp2IL dump: look in `~/.cache/dow4-dump/cpp2il/` (`out-diffable-cs`, `out-isil`) first; scratch copies get pruned. To remake it, run
   `tools/cpp2il_setup.sh` (dow4-tyranids) with `DOW4_SCRATCH=~/.cache/dow4-dump`, after creating `cpp2il/game/` there with
-  `GameAssembly.dll` and `global-metadata.dat` from `~/dow4-test/game` and taking out the script's `rsync` from `9900x` (1-4 min).
+  `GameAssembly.dll` and `global-metadata.dat` from `~/dow4-test/game` and taking out the script's `rsync` from `mars` (1-4 min).
 - Patch 2 (build 27447005) unit visuals, verified in game: `VehicleSystem` has
   NO puppets (`_puppets`, `_puppetsByEntityId` empty, `CreateVisualPuppet` and
   `VehicleVisualPuppet.UpdateFrame` never called), so the Killa Kans/Trazyn

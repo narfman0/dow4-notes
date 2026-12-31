@@ -55,7 +55,7 @@ Read it when starting DoW4 modding work and when the user asks what is next.
 - Running a task through a background worker: skill `hermes-host-admin`, `references/task-pipeline.md`. If you ARE that worker, leave this board
   alone, the card says who updates it.
 - "Investigate and file a task" = find the cause with evidence, then file it in Needs you with the exact lines to change, the test and what counts
-  as proof; change no code. When he then asks for the fix ("push fixes to 9900x" covers every fix found in the session), do it, comment what is
+  as proof; change no code. When he then asks for the fix ("push fixes to mars" covers every fix found in the session), do it, comment what is
   installed, uncommitted and unseen, and move the task to Doing.
 - "Add a task to investigate how we might add X" (unit, regiment, faction) = file it, do not do the investigation: a few minutes of leads (existing tasks, the pack's README, print
   kits on the file server, Ultimate Apocalypse file names, Nexus list), each marked as opened or only seen by name. Write the SMALLEST version (one unit in an existing building)
@@ -63,7 +63,7 @@ Read it when starting DoW4 modding work and when the user asks what is next.
   current rules and which are only Legends (`grimtable/data/wh40k-11e/*.json`), since that is what he judges the size by.
 - A new unit for an existing pack: count first what the building already sells and how many entries its panel shows (`offers` in `units.json` come on top of the donor's),
   and wait for that pack's faction pass, which changes the same tables.
-- An install on `9900x` while it is off: get his yes first, then leave a waiting user service on `ai` (`systemd-run --user --unit=<name> --collect`) that tries every
+- An install on `mars` while it is off: get his yes first, then leave a waiting user service on `ai` (`systemd-run --user --unit=<name> --collect`) that tries every
   2 minutes for a few days. The script checks `no-games`, a running game, the plugin folder and the checksum of the tested DLL, keeps the old DLL OUTSIDE the
   game folder (a second DLL below `plugins/` would load too), then reports to the room and closes the task. Try it on a local folder first; pattern:
   `~/.cache/dow4-build/heads/install_all.sh`. It ends when `ai` restarts: say so. All he has to do is switch the PC on.

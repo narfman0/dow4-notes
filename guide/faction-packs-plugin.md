@@ -70,11 +70,11 @@ pack, no lobby), `LobbySlots=1:eld`, `HiveSkip=<kinds>`, `HiveTrace`, `Census`, 
   during long runs: answer with what finished, what is running and how long it has left, and what is
   waiting on him.
   A 28-model race converts in ~12 min. Soulstorm (Steam app 9450, owned)
-  installs on 9900x without a dialog via `steam +app_install 9450` sent to the running client (session
+  installs on mars without a dialog via `steam +app_install 9450` sent to the running client (session
   env from the steam process); Steam suspends the download while a game runs. UA's speech folders for Eldar,
   Dark Eldar, Tau, Sisters and most of Guard lack the lines: they are in base Soulstorm's speech archives, unpacked on `ai`
   (`SPEECH_ROOTS=~/soulstorm-speech`; to redo: `tools/sga_tool.py <blender_dow sga.py> extract <archive> <dir> sound/speech/races` on
-  `W40kData-Sound-Speech.sga` and `DXP2Data-Sound-Speech.sga` from 9900x). Inquisition, Daemons
+  `W40kData-Sound-Speech.sga` and `DXP2Data-Sound-Speech.sga` from mars). Inquisition, Daemons
   and Chaos speech is in UA itself.
 - units.json combat keys (engine batch 3; math in `docs/game-mechanics.md`; one `stats` line per twin,
   Census `combat` lines read back from the live damage model). Proven in game (showcase b3): the
@@ -134,7 +134,7 @@ pack, no lobby), `LobbySlots=1:eld`, `HiveSkip=<kinds>`, `HiveTrace`, `Census`, 
 - Plan with the factions he names, not invented replacements: he rejects a plan that swaps them. Use shipped models, colours and own
   numbers, characters and texts; no rulebook text, no sculpted copies of official miniatures. Say that limit up front in one line.
 - Plan the smallest thing he can play first: one faction against itself in other colours, one map, a few linked fights.
-- He reports something that looks wrong in his game: read HIS log first, read-only over ssh, also while he plays (`9900x`, game folder,
+- He reports something that looks wrong in his game: read HIS log first, read-only over ssh, also while he plays (`mars`, game folder,
   `BepInEx/plugins/DoW4Factions/debug/factions.log`): it names the plugin version, pack and counters of that very match.
   Install nothing and start nothing there meanwhile. Then find the cause in the game's code, and prove the fix on `ai` with one run of the
   old behaviour and one of the new (a `[Test]` switch) and a counter for the fault itself; screenshots miss a fault that lasts a second.
@@ -142,7 +142,7 @@ pack, no lobby), `LobbySlots=1:eld`, `HiveSkip=<kinds>`, `HiveTrace`, `Census`, 
   refresh, which refreshes the row again and hides faults that a pick from the list shows. A good `lobby.png` from such a run does not prove the click.
   A log line that the right thing is selected does not prove it is drawn: look at the picture (crop and brighten a dimmed one) before
   calling a visual fault fixed.
-- He often tests a fix himself before the sandbox run is through. Stage the DLL and an install script in his home on `9900x`, outside the game
+- He often tests a fix himself before the sandbox run is through. Stage the DLL and an install script in his home on `mars`, outside the game
   folder (refuses while the game runs, keeps the old DLL, compares the copy); install at his word. Say what has not been run yet, what to click and what
   he should see. Asked for fixes "now", send the newest build that compiles. Push once his check or the sandbox picture confirms it; after his own "works" cancel your queued run of the same thing.
 - He may call the skirmish setup screen "the multiplayer screen": settle which one he means first (`Player.log` has
@@ -189,7 +189,7 @@ pack, no lobby), `LobbySlots=1:eld`, `HiveSkip=<kinds>`, `HiveTrace`, `Census`, 
   walks spawned units off within seconds (puppets were still drawn 180 m from the base, so "only what the
   camera sees" is not strict). A code path that returns early when no overlay exists must not also be the one
   that drives the camera on.
-- Before any game launch check BOTH `ps` on `ai` for `testrun.sh|showcase.sh|autorun.sh` and 9900x for
+- Before any game launch check BOTH `ps` on `ai` for `testrun.sh|showcase.sh|autorun.sh` and mars for
   `[D]awnOfWar4.exe`: another session may have a run going, and a second launch would wreck both.
 - Art review by workers (stage 3): the image tool loads one file at most 3 times, so a tall contact sheet
   cannot be reviewed row by row; point reviewers at `out/portraits/<model>.png` (512 px, same render as the

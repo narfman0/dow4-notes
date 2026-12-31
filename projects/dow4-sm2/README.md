@@ -21,7 +21,7 @@ in this repository, and what the tools make must not be passed on.
 
 The converter moved to `dow4-factions` (branch `sm2`, worktree `~/workspace/dow4-factions-sm2`): `tools/sm2.py`, `tools/sm2anim/`,
 `tools/pack_sm2.py`, `tools/sm2.json`. It goes public once a Tyranid Warrior squad works in DoW4 (user's decision, 2026-12-27).
-This folder keeps `fetch.sh`, which stays private: single files of the game from Steam while `9900x` is down.
+This folder keeps `fetch.sh`, which stays private: single files of the game from Steam while `mars` is down.
 
 ```bash
 ./fetch.sh list                # QR code, once; the login is then remembered (fetch.sh logout forgets it)

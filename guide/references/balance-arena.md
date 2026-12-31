@@ -40,7 +40,7 @@ Format, results and what is proven: `dow4-factions/docs/ai/README.md`. New unit,
 - A hook on a small game method (`EntityResearch.AddOption`) can install and never fire because the game inlined it: count its calls in the first run.
 - On Mechanicus and Ork rules builders count as squads: "4 squads" on Mechanicus rules are two that fight.
 - Does it buy everything? Matches without gifts end too early. Use `PlayerOrders="1440 gift 1 900 130|..."` for every slot every 480 ticks, `NOART=1` (then several packs in one match may
-  run on `9900x`), `AiLate=0|1|2` for the late army, and read it with `tools/ai_log.py`. `tools/ai_pages.py` makes the pages.
+  run on `mars`), `AiLate=0|1|2` for the late army, and read it with `tools/ai_log.py`. `tools/ai_pages.py` makes the pages.
 - Labyrinth of Steel cuts income by half (`buff_6p_collection`), few squads there prove nothing. Scarred Land (`DesertWasteland_BarrenFrontline_BarrenFrontline_Skirmish_6p`) does not.
 - `determinism.sh` skips git worktrees: give it `PACKS_FROM` with real copies of the `pack/` folders beside links to `out`.
 
@@ -133,7 +133,7 @@ shared sandbox free in between, so quote sandbox time and queue time apart. Plug
   unless its agent's `UtilityValue` is lifted.
 - Test fights of one leader against an army of his price: `tools/primarch_fights.py plan|report` (real game; the simulator leaves heroes out). Set `abilities 1` and
   `hands 1` in the list, else nobody casts anything and a hero reads far too weak; check the `ability uses` lines of the first minutes before trusting a batch.
-  Give each pack a run of its own: several packs in one arena run can only wait for `ai`, single ones also go to `9900x`.
+  Give each pack a run of its own: several packs in one arena run can only wait for `ai`, single ones also go to `mars`.
 
 ## Avatars
 

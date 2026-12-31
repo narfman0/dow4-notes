@@ -75,10 +75,10 @@ Test packs (local only, game data) made by `tools/factiontest_pack.py` into `dow
 
 ```
 cd ~/workspace/dow4-mods
-SYNC_PACKS=1 DOW4_HOST=9900x EXTRA='{"mode": "lobby"}' tools/autorun.sh HiveCity_Manufactorum_Custom_FactionTestIG_6P 150 ~/workspace/dow4-tyranids/out/runs/igA 30
-SYNC_PACKS=1 DOW4_HOST=9900x tools/autorun.sh HiveCity_Manufactorum_Custom_FactionTest7_6P 150 ~/workspace/dow4-tyranids/out/runs/f7A 30
+SYNC_PACKS=1 DOW4_HOST=mars EXTRA='{"mode": "lobby"}' tools/autorun.sh HiveCity_Manufactorum_Custom_FactionTestIG_6P 150 ~/workspace/dow4-tyranids/out/runs/igA 30
+SYNC_PACKS=1 DOW4_HOST=mars tools/autorun.sh HiveCity_Manufactorum_Custom_FactionTest7_6P 150 ~/workspace/dow4-tyranids/out/runs/f7A 30
 ```
 
-First attempt (2026-12-22 17:26) did not start: Steam on 9900x sat at
+First attempt (2026-12-22 17:26) did not start: Steam on mars sat at
 `LaunchApp waiting for user response to ProcessingShaderCache` (Vulkan shader processing
 dialog needs a click), so the script gave up after 5 minutes.

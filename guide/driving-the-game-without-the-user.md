@@ -2,7 +2,7 @@
 
 # Driving the game without the user (works)
 
-Self-driven runs go on `ai` (see "When to Use"); always let the game quit. The `9900x` launch recipes below apply only when he asks for a run there.
+Self-driven runs go on `ai` (see "When to Use"); always let the game quit. The `mars` launch recipes below apply only when he asks for a run there.
 
 - `AutoPlay` plugin: inert unless `BepInEx/autoplay/request.json` exists at
   launch (`{"scenario": id, "seconds": 75, "maxSeconds": 900,
@@ -21,7 +21,7 @@ Self-driven runs go on `ai` (see "When to Use"); always let the game quit. The `
   every slot, slot 1 included, so a run needs no orders (untested: whether
   a full match reaches an outcome). Screenshots are 7 MB PNGs; downscale
   before viewing.
-- One-command loop on `ai`: `DOW4_HOST=9900x tools/autorun.sh <scenario id>
+- One-command loop on `ai`: `DOW4_HOST=mars tools/autorun.sh <scenario id>
   <seconds> <out dir> [shot interval]` copies `build/{CustomMaps,AutoPlay}`
   DLLs (run `tools/build.sh CustomMaps AutoPlay` first), syncs `recipes/` + `recipes-dev/` (and empties
   the remote `maps/`; `SYNC_PACKS=1` installs `packs/` instead), launches,

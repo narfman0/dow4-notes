@@ -2,9 +2,9 @@
 
 # Art from other games
 
-- Where the games are: Space Marine 2 and Battlesector on `9900x` ONLY; Dawn of War III installed NOWHERE (removed at the owner's word, he owns it:
+- Where the games are: Space Marine 2 and Battlesector on `mars` ONLY; Dawn of War III installed NOWHERE (removed at the owner's word, he owns it:
   install it again, 31 GB, before converting or redoing an Eldar model); the SM2 Mod Tools on `ai` only. "Installed on `ai`" further down is out of
-  date for all three games: read the first two from `9900x` (copy the few files needed, or run the converter there). Converted models in each pack's `out/override` are unaffected.
+  date for all three games: read the first two from `mars` (copy the few files needed, or run the converter there). Converted models in each pack's `out/override` are unaffected.
 - Never delete `steamapps/common/DawnOfWar4` on `ai`: it is a link to the test sandbox's game (`~/dow4-test/game`). Proton Experimental and
   SteamLinuxRuntime_4 there run the sandbox too.
 
@@ -15,7 +15,7 @@
 - 3D-print STLs (own collection): `references/stl-models.md`. For units neither Battlesector nor SM2 has.
 
 - Space Marine 2: first candidate for a local-override converter (art policy: SKILL.md, "Factions and units"), never a
-  shipped art source. Installed on 9900x (94 GB, app 2183900; skip the 133 GB 4K DLC). Its EULA forbids extracting
+  shipped art source. Installed on mars (94 GB, app 2183900; skip the 133 GB 4K DLC). Its EULA forbids extracting
   assets: extracted files are for private use and never published. NOTES about it are public (user's decision): only
   Saber's own material (models, textures, clips, sample files, renders of them) stays out of every repo. Converter
   code is public in dow4-factions (approved). Nexus game id 6771.

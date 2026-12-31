@@ -5,11 +5,11 @@
 Uploads go out under the owner's login (`narfman00`) and only at his word for that version. By default prepare everything so that he pastes and drops files, and nothing
 has to be worked out on the page. GitHub zips keep the plugin inside; the Nexus set does not.
 
-**When he orders the upload through his Firefox on `9900x`:** do it from the chat session, never as a pipeline task.
+**When he orders the upload through his Firefox on `mars`:** do it from the chat session, never as a pipeline task.
 
 1. Read the state of every page through GraphQL first. The plugin's page has to be up and gets its new version BEFORE the factions: they need the plugin of the same version, and a player
    would otherwise be told to update to something the site does not have. Plugin page down: hold the factions and ask him.
-2. `scripts/nexus_login_check.py` (`ssh 9900x 'python3 -' < ...`) opens one page in his own profile through `--marionette`, prints whether his name is in the header, closes Firefox and puts his
+2. `scripts/nexus_login_check.py` (`ssh mars 'python3 -' < ...`) opens one page in his own profile through `--marionette`, prints whether his name is in the header, closes Firefox and puts his
    session file back. It refuses while his Firefox is open: ask him to close it, never kill it. Reading a page this way works, without a Cloudflare wall; filling the upload form is untried.
 3. GitHub first, then Nexus with the set made from the same tested zips. Afterwards compare version and file size of every page with the set.
 
@@ -37,7 +37,7 @@ has to be worked out on the page. GitHub zips keep the plugin inside; the Nexus 
    `[Test]` block, or the camera stays on empty ground and the pictures prove no model.
 5. `tools/nexus_pages.py <zips> <out> --notes notes.json` writes a folder per page (zip, description in BBCode, summary, settings, pictures) and
    `START-HERE.html` with copy buttons. Reminders for the uploader go in `notes.json`, never in the page text.
-6. `ship.sh` copies the folder to `~/Desktop` on `9900x` and compares checksums. Say plainly at the top of the page and in the report whether the
+6. `ship.sh` copies the folder to `~/Desktop` on `mars` and compares checksums. Say plainly at the top of the page and in the report whether the
    set may be uploaded yet: he starts uploading as soon as the folder is there.
 
 - After the test, text changes only, with the SAME DLL: pack again without building and compare with the tested zips by CRC.

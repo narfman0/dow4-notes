@@ -62,7 +62,7 @@
   with `background=true` and sleep-poll its log. If the call is cut off
   anyway the game still finishes and quits by itself: check
   `autoplay/status.json` on the host, then rsync `autoplay/` by hand. If a launch ever sits in
-  the menu (bad request), kill `DawnOfWar4.exe` on 9900x; never leave it up.
+  the menu (bad request), kill `DawnOfWar4.exe` on mars; never leave it up.
 - No xdotool/ydotool and the user is not in the `input` group, so skip
   mouse/keyboard injection. Launch, 5x speed, simulations without the game: `references/test-speed.md`. Sync kills, paired melee moves, deaths and
   donor remains, turning donor animations onto other skeletons: `references/sync-kills.md`.

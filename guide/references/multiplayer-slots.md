@@ -141,9 +141,9 @@ Not covered by it, say so when reporting: two different PCs, a person's mouse in
 The gate is built (`plugin/Gate.cs`, `GateRules.cs`, `FaultWatch.cs`); state and results: `dow4-factions/docs/multiplayer.md` "The gate as built".
 
 - Test it with made-up players: `MODE=block|warn|guest|start tools/online_lobby.sh`; the rules alone: `tools/gate_check.sh`.
-- Do two PCs compute the same? No account needed: run one zip here and, with `ONLY_AWAY=1`, on `9900x` through `tools/box_away.sh`
+- Do two PCs compute the same? No account needed: run one zip here and, with `ONLY_AWAY=1`, on `mars` through `tools/box_away.sh`
   (`RELEASE_ZIP`, `RELEASE_REQ`, `PACKS=<any one pack repo>`, the same `ChecksumSeed`, `ChecksumAll=true`, `PretendOnline=private`), then `tools/online_compare.py`.
-  Start the run here with `tools/release_test.sh`, not `box_away.sh`: that sent both to `9900x` once, and "two PCs" was one. Check the `CPU:` line of both `Player.log`
+  Start the run here with `tools/release_test.sh`, not `box_away.sh`: that sent both to `mars` once, and "two PCs" was one. Check the `CPU:` line of both `Player.log`
   before writing that two PCs agree. All four packs fit into one run: `LobbySlots=1:dke,2:tau,3:dgu,4:eld` without `"fast"`.
 - `MODE=rematch tools/online_lobby.sh` (`OLD=1` = the fault as it was) plays, goes back to the lobby and starts again; `PLAYERS="Alex=same>fail"` makes our own check fail.
 - `tools/online_evening_check.sh` cuts a shell script off in front of every command (DEBUG trap that kills it at the n-th) and inside its slow tools (stand-ins on `PATH`
@@ -165,7 +165,7 @@ The gate is built (`plugin/Gate.cs`, `GateRules.cs`, `FaultWatch.cs`); state and
 
 ## Nexus mod 80 ("Dow4Scout"): slots 7 and 8 at runtime on 3v3 maps
 
-Zip in 9900x `~/Downloads`, read with ilspycmd 9.1; it bundles its own BepInEx, so never unpack it over ours. It works in the lobby, not
+Zip in mars `~/Downloads`, read with ilspycmd 9.1; it bundles its own BepInEx, so never unpack it over ours. It works in the lobby, not
 the map:
 
 - F5 calls `ScenarioConfig.AddBattleSlotConfig` for 7/8 on the live scenario, sets `GameSetupConfig.MaxPlayers/VisibleSlots = 8`,

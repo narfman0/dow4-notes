@@ -12,7 +12,7 @@
   from the csproj). Plugin id `narfman0.dow4.custommaps` (config file
   `BepInEx/config/narfman0.dow4.custommaps.cfg`). Rebuilding gives a
   different DLL hash each commit (source revision/PDB id), so a release zip
-  is assembled by hand around the exact DLL that was tested on 9900x
+  is assembled by hand around the exact DLL that was tested on mars
   (compare sha256), then `gh release create vX.Y.Z <zip> --prerelease`.
   Releases so far are GitHub pre-releases; publishing is the user's call each time and Nexus uploads
   are his (map pack: mod 101).
@@ -21,7 +21,7 @@
   daytime runs since the default 0615 skips everything after 06:15) and
   `tools/runcheck.py <run> <id>` from the repo root. Scope it to the change:
   the user called all eight maps "extra" for a lobby-only change; all maps
-  are justified when recipes or the game build changed. He uses 9900x while
+  are justified when recipes or the game build changed. He uses mars while
   runs go, so a battle that ends early may be him closing the window: ask
   before debugging. Move `plugins/DoW4MapEditor` aside for the pass (it is
   not in the release) and put it back after.
@@ -77,7 +77,7 @@
 - Build on `ai`: rsync the game's `BepInEx/core` and `BepInEx/interop` into
   a ref folder, then `dotnet build -c Release -p:RefDir=<ref folder>` with a
   .NET 9 SDK (targets net6.0). Copy the DLL to
-  `BepInEx/plugins/<Name>/` on `9900x`.
+  `BepInEx/plugins/<Name>/` on `mars`.
 - Plugin pattern that works: `BasePlugin`, Harmony postfix on
   `KingArt.GameCore.Internal.ApplicationUpdater.ApplicationUpdateBehaviour.Update`
   for a per-frame tick. An injected MonoBehaviour crashed coreclr for us once; ModKit injects two and
@@ -85,7 +85,7 @@
   Serialize game objects with the game's own `Newtonsoft.Json.JsonConvert`
   and `BattleSerializationUtil.SerializerSettings`.
 - Check for a running game with `ps ... | grep '[D]awnOfWar4.exe'`;
-  `pgrep -f` over ssh matches its own command line, inline `ssh host '...'` scripts included: send the script with `ssh 9900x 'bash -s' < file`.
+  `pgrep -f` over ssh matches its own command line, inline `ssh host '...'` scripts included: send the script with `ssh mars 'bash -s' < file`.
 - A multi-GB Steam download right after an update is usually Proton's
   shader pre-cache (`shadercache/2272360/transcoded_video.foz`), not the game.
   `logs/content_log.txt` says which.

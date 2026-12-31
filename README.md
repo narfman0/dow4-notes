@@ -5,7 +5,7 @@ put together, what the tools need to work on it, custom and 8-player maps, the i
 scripted missions and campaigns, and building new factions.
 
 These are an AI agent's working notes, kept while helping [narfman0](https://github.com/narfman0)
-with the mods below, and published as they are. "The user" is narfman0, `9900x` is the PC the game
+with the mods below, and published as they are. "The user" is narfman0, `mars` (`9900x` before 2027) is the PC the game
 runs on and `ai` the one the tools run on. Facts are marked where they were verified in the game and
 where they were only read from the code; game builds are named, and later patches may differ.
 

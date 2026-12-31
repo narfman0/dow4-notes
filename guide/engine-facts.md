@@ -65,5 +65,5 @@
   `BepInEx/DoW4MapLoader/maps/*.dow4map`, in-memory) claim terrain sculpt/
   paint, placed objects with collision/cover, lighting, all game modes incl.
   Last Stand, and `slot_add` up to 12 players (credits our repo). Zips sit in
-  9900x `~/Downloads` (0.88.0-source, loader 0.56.0); not installed or
+  mars `~/Downloads` (0.88.0-source, loader 0.56.0); not installed or
   tested alongside CustomMaps.

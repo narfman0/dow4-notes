@@ -52,6 +52,6 @@ Bones: Hormagaunt 57, Titus 193, marine 238; DoW4 Intercessor 115.
   triangles, gib material).
 - Titus's head (59,536 at LOD0) comes from the templates; tutorial 05's `cc_titus.gltf` has a swapped 3,102-triangle head.
 - **Not measured:** Termagant, Warrior, Lictor, Ravener, Zoanthrope, Carnifex, Hive Tyrant and all Chaos units. They
-  are only in the full game, which is on `9900x` (unreachable on this date).
+  are only in the full game, which is on `mars` (unreachable on this date).
 - DoW4: LOD0 of the exported GLBs in `~/workspace/dow4-assets/out/glb`, weapons included. DoW1-era and Battlesector:
   `out/glb` and `out/battlesector` of the pack repos.

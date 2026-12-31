@@ -189,7 +189,7 @@ one pass by diffing the skin joint lists and the `.sani` channel lists of the Te
   narrow them). Use [DepotDownloader](https://github.com/SteamRE/DepotDownloader) with `-filelist` regexes, as
   ordo-errata does ([depot-filelist.txt](https://github.com/unfo/ordo-errata/blob/main/tools/depot-filelist.txt),
   [maintenance.md](https://github.com/unfo/ordo-errata/blob/main/docs/maintenance.md)). It needs the user's own
-  Steam login, typed by him. Run `-manifest-only` first to see the pak sizes. On 9900x a plain full install
+  Steam login, typed by him. Run `-manifest-only` first to see the pak sizes. On mars a plain full install
   (~100 GB) may simply be easier.
 
 ## Licence / IP
@@ -221,7 +221,7 @@ one pass by diffing the skin joint lists and the `.sani` channel lists of the Te
      (try `dotnet ModelConverter.dll` on Linux, else a Windows VM).
    - Import the glTF into Blender. Check `ROOT` (bones), `skinned_geometry`, weights, LODs and the bone count.
    - Write down which other Tyranid samples ship.
-2. **Get the data.** Either install SM2 on 9900x (~100 GB, base only, no 4K pack, never launch it, so EAC
+2. **Get the data.** Either install SM2 on mars (~100 GB, base only, no 4K pack, never launch it, so EAC
    and mods do not matter), or use DepotDownloader `-manifest-only`, then `-filelist` for `resources.pak`,
    `default_other.pak`, `default_tpl*.pak`, `default_animation.pak` and later the needed `default_pct_*.pak`.
    Treat the install as read-only.
