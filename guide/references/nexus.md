@@ -2,8 +2,16 @@
 
 # Nexus Mods pages and announcements
 
-Uploads are the owner's, under his login (`narfman00`). Prepare everything so that he pastes and drops files, and nothing has to be worked out
-on the page. GitHub zips keep the plugin inside; the Nexus set does not.
+Uploads go out under the owner's login (`narfman00`) and only at his word for that version. By default prepare everything so that he pastes and drops files, and nothing
+has to be worked out on the page. GitHub zips keep the plugin inside; the Nexus set does not.
+
+**When he orders the upload through his Firefox on `9900x`:** do it from the chat session, never as a pipeline task.
+
+1. Read the state of every page through GraphQL first. The plugin's page has to be up and gets its new version BEFORE the factions: they need the plugin of the same version, and a player
+   would otherwise be told to update to something the site does not have. Plugin page down: hold the factions and ask him.
+2. `scripts/nexus_login_check.py` (`ssh 9900x 'python3 -' < ...`) opens one page in his own profile through `--marionette`, prints whether his name is in the header, closes Firefox and puts his
+   session file back. It refuses while his Firefox is open: ask him to close it, never kill it. Reading a page this way works, without a Cloudflare wall; filling the upload form is untried.
+3. GitHub first, then Nexus with the set made from the same tested zips. Afterwards compare version and file size of every page with the set.
 
 ## Layout
 
@@ -43,6 +51,8 @@ on the page. GitHub zips keep the plugin inside; the Nexus set does not.
 
 ## Page text
 
+Keep the shared plugin README, Nexus description and ZIP loader-only: short install steps and links to the pack pages, not rosters, screenshots, conversion instructions or pack credits. Put authoring details in the developer docs. The pack ZIPs carry their own credits, with `docs/pack-credits.md` as fallback. Inspect the actual plugin ZIP and its bundled README before reporting what a release ships.
+
 - Summary at most 350 characters. Install steps, known limits, what was tested and where, credits, AI disclosure, fan-project line.
 - Claims must match the logs: online play is experimental and unplayed, saving is untested, Windows is untested.
 - Credits: Ultimate Apocalypse "with their permission" (the owner has it). The Tyranid pack also names the Tyranid Mod team
@@ -72,7 +82,8 @@ back into the generator. `modRequirements` shows only the old page-level list, s
   the Tyranid Mod team's OK. Treat that as settled and do not reopen it. Nothing was taken from Unification itself, and a maker who also worked on
   Unification does not make a model Unification's: never present such a link as a claim it has on our packs.
 
-- Tyranids (owner, 2026-12-30): released on GitHub like every pack, NOT updated on Nexus, their page there stays hidden. For 0.7.0 ONLY the Tyranids pack drops the Tyranid Mod's models and voices (Vikunja #68); art from Ultimate Apocalypse and the old games stays in all packs. Do not widen this again: Daemons, Death Guard and Emperor's Children (Fulgrim and Mortarion included) are settled too, so do not raise their art or permissions in reports.
+- Tyranids (owner, 2026-12-30): released on GitHub like every pack, NOT updated on Nexus, their page there stays hidden. ONLY the Tyranids pack drops the Tyranid Mod's models, buildings and voices, in the release that `dow4-factions/docs/status.md` names (Vikunja #68); art from Ultimate Apocalypse and the old games stays in all packs. Do not widen this again: Daemons, Death Guard and Emperor's Children (Fulgrim and Mortarion included) are settled too, so do not raise their art or permissions in reports.
+- He waits for Nexus to answer his appeal (2026-12-31): do not bring Nexus up in reports, questions or reminders until he does.
 - Appeals go by email to support@nexusmods.com (Community Management), not by DM to the moderator: help.nexusmods.com article 27, sections
   "Complaints Regarding Moderation" and "File Moderation". The owner has to supply evidence; Nexus may delete without notice.
 - Never dispute it in public (comments, forum, Discord): that alone can bring a warning or ban. A misleading appeal counts as a severe infraction, so claim
