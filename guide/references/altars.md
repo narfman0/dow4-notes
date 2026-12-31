@@ -2,20 +2,27 @@
 
 # A building of the pack's own that takes squads (avatars step 4)
 
-Code `plugin/Altars.cs`, key `"altars"` in `units.json` (README table), test `tools/altar_test.sh` with `WHAT=all|bell|save|load|enemy`, test pack
+Code `plugin/Altars.cs`, key `"altars"` in `units.json` (README table), test `tools/altar_test.sh` with `WHAT=all|near|bell|save|load|enemy`, test pack
 `tools/avatar_pack.py --belfry`. Result and what is unproven: `docs/avatars-plan.md` "Result of step 4".
 
 - A pack CAN have a building its donor lacks: copy a donor `StructureData` and its `ConstructionOptionData` a second time under a new id, run the normal
   rewrite, then turn the first twin's id into the new one inside the copies. The build menu, plots and delivery then work by themselves. Unknown
   construction options default to Visible for every slot: hide them in the whitelist.
 - Build menu conditions (`HasStructureConditionData`, `HasUnitAmountConditionData`) only grey the entry. `StartConstruction` is carried out all the same:
-  check again when the site appears, remove it, give the price back.
+  check again when the site appears and remove it. `RemoveStructureAction` itself pays back `ConstructionSiteRemovedRefundPercentage` (0.5) of a site and all of an
+  earlier phase: add only the rest, with `StructureSystem.RefundConstructionCost(id, 1 - share)`. Compare the balance before and after in the log, not only the message.
 - Read a construction option's conditions with `GetGlobalConditionsModel`; `GetConditionsModel` takes the same id and silently returns another one's.
 - Time to build sits in `StructurePhases._list[i]` (`ConstructionSitePhaseData._simulationData.MaxConstructionPoints`), which `Register` copies.
   `SimulationData.StructureSimPhases` is still empty before `Register`: a change there does nothing and logs nothing.
 - A meter without own save data: hold a production's `_ProductionProgress` at whole points every tick. The game then saves it, draws the bar over the
   building, spawns the unit and drops it with the building. Its cards show a countdown: `InProductionUnitsViewModel` and `QueueUnitCardViewModel`
   `Update` postfix sets `Timer`. Block `CancelProductionCommandExecutor`, else a click throws the meter away.
+- Squads walking to a building: the game ends the order where the path ends (4.3 to 4.5 m from the outline here), and `UnitBehaviour.Plan` then sets the order of the squad's stance.
+  So idle = `Stationary`, `Defensive` or `Aggressive`; only testing for `Stationary` drops squads that have arrived. A squad already standing at the path's end finishes the order in
+  the tick it gets it: no look at the state afterwards shows it, hook `MoveCommandExecutor.Execute`. `Transports.Follow` still has the old rule (tests only `Stationary`, every 4 ticks).
+- `TryGetMaxMemberCount` counts an attached commander, `GetAliveMemberEntityIds` does not: use `GetMaxMemberCount(id, MainOnly)`.
+- `determinism.sh` with the same `SEED` and orders as an old recording plays the same battle up to the first difference: the way to show a fix on the very case that failed.
+- A run that ends with an exit code other than 0 has something to say even when its verdict is SAME: read which scripted orders were not carried out.
 - Prices of one unit differ per building (upgraded barracks sell the starter squad for less): say which one counts.
 - Seen by all: `BeaconSystem.SpawnBeacon` per other slot, `ShowOnMiniMapAction` with duration 0 (stays until `HideOnMiniMapAction`); both are saved.
   `DowScreenMessageManager.ShowScreenMessage` for the line in the middle.
