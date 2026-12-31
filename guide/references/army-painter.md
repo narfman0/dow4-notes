@@ -33,9 +33,11 @@ scheme, Daemons by the player's config.
   own picture back (limit 8 %).
 - After a change to the tool: `pack_paint.py <repo> --compare <dir> [model ...]` makes the shares afresh beside the shipped ones. About
   50 s a model, 1.6 GB, all packs over an hour: run it as a `systemd-run --user` unit (a child of the code kernel dies with it).
-- Models converted in a colour file of their own (`sources.json`; the legions' daemons) are off in every other scheme, because the
-  plugin counts from the pack's first scheme. New shares do not cure that: compare with the scheme's true colour and look at a
-  render before replacing files that merely "differ".
+- A model converted in a colour file of its own (`sources.json` "teamcolour"; the legions' daemons) needs `"paintedIn": [nine numbers]` in its
+  `mapping.json` entry AND in the `mapping` block of `sources.json` (a redraft keeps only that): the plugin counts its schemes from those, not from
+  the pack's first scheme. `pack_paint.py` checks the entry. Entry and shares measured with the same colours belong together; one alone stays off.
+- See schemes in ONE match: `PlayerOrders` `colours <scheme id>`, then `spawn`; what stands already keeps its colours, so one row per scheme, and
+  `members <unit>#<n> <name>` takes the close picture. Models whose clip lifts them (Screamers) fall out of that picture: crop them from `shot`.
 
 ## Testing: mostly WITHOUT the game
 
