@@ -12,7 +12,7 @@ pack's tables and the game's data (Patch 2), no match was run for it.
 **As approved, except where it says so here.** The Kabalite with the splinter cannon (decision 4) is in the pack too, since the owner's yes to
 the picture (2026-12-30). "Today" is the look before that. His walk clip is the rifleman's, `moveSpeed` 9, measured with `tools/leg_speed.py`.
 
-![Kabalite with the heavy weapon, before and after](dke-cannon.jpg)
+[Kabalite with the heavy weapon, before and after](https://github.com/narfman0/dow4-factions/blob/main/docs/passes/dke-cannon.jpg)
 
 | | |
 |---|---|

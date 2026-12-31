@@ -2,11 +2,7 @@
 
 # Notes archive
 
-`~/workspace/dow4-notes` (public, GitHub `narfman0/dow4-notes`) collects this skill and every
-`dow4-*` project's README/notes with `tools/sync.py`: run it after adding findings, then commit and push.
-It also copies other sessions' unfinished and uncommitted docs: read `git status` after it, `git add` only the pages of your own work, and
-tell the user what you left. It reads the MAIN checkouts: when your work was pushed from a worktree, put that version of the page in place of
-the synced one, else the archive gets the old text plus someone's unpublished work.
+`dow4-notes/tools/sync.py` rewrites both archives and reads unfinished source edits. For a targeted update, fetch, `git worktree add --detach <path> origin/main`, use pushed sources, preserve headers, stage reviewed paths, and push `HEAD:main`. Keep mirrored links local; link omitted files only to public upstream targets, without embedding screenshots.
 User's rule: ALL written info goes public, also about unreleased projects and other games; only copyrighted
 material (a game's files, models, textures, sounds, pictures of them) stays out. Do not hold a note back
 because of its subject. A specific campaign's own detail (story, missions, test runs) stays private until he says to

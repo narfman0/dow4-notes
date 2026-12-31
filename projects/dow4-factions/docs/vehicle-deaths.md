@@ -83,7 +83,7 @@ model about as high as it stood: right for a tank, a slump for the Chaos dreadno
 
 ## Evidence
 
-![Five deaths: the Chaos dreadnought before the change, then dreadnought, wraithlord, soul grinder and Riptide after it](img/vehicle-deaths.jpg)
+[Five deaths: the Chaos dreadnought before the change, then dreadnought, wraithlord, soul grinder and Riptide after it](https://github.com/narfman0/dow4-factions/blob/main/docs/img/vehicle-deaths.jpg)
 
 Run `vd-7` (`out/runs/` on `ai`, DLL sha256 `f6393a43`, the code of the commit that added this page; films in its `deaths/` folder):
 

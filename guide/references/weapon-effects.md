@@ -1,4 +1,4 @@
-# Shots, colours and effects of a pack's own
+<!-- Copy of ~/.hermes/skills/software-development/dow4-modding/references/weapon-effects.md. Edit the source, then run tools/sync.py. -->
 
 # Shots, colours and effects of a pack's own
 

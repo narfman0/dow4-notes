@@ -33,7 +33,7 @@ Worked out from the unit data and each pack's `units.json` for all packs **[data
 What a player saw **[game]**: seven of nine models at the wall, the other two up to 100 m away from their squad and more (180 m in
 `av1b-dgu-ai`), and later a wall that looks empty and takes nobody.
 
-![Before: seven models at the wall, and the second squad stands in the open although the wall is empty. Now: nine models each time](img/garrisons-wall.jpg)
+[Before: seven models at the wall, and the second squad stands in the open although the wall is empty. Now: nine models each time](https://github.com/narfman0/dow4-factions/blob/main/docs/img/garrisons-wall.jpg)
 
 ## What the plugin does now (`plugin/Cover.cs`)
 

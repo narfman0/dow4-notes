@@ -8,7 +8,7 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 **Status:** experimental. It loads, shows its own models, and its AI won its check match; nobody has played it by hand yet.
 
 <!-- base -->
-![World Eaters: units and buildings in the game](docs/base.jpg)
+[World Eaters: units and buildings in the game](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/base.jpg)
 <!-- /base -->
 
 ## Commanders
@@ -136,7 +136,7 @@ carries and Dawn of War: Soulstorm, and are not ours: see
 
 ## Optional: another Angron
 
-![The optional Angron in the game](docs/angron-optional.jpg)
+[The optional Angron in the game](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/angron-optional.jpg)
 
 `DoW4WorldEaters-Angron-optional.zip` on the Releases page gives Angron a second model, with axe, sword and animations of its own. Only his
 look changes, not his rules; his unit card still shows the other model.
@@ -172,7 +172,7 @@ is by KING Art Games.
 ## Screenshots
 
 <!-- shots -->
-![World Eaters fighting Orks in a test run](docs/match.jpg)
+[World Eaters fighting Orks in a test run](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/match.jpg)
 
 *All pictures are from test runs that place the faction's units and buildings on the map at once; in the one above Orks were put next to them.*
 
@@ -180,24 +180,24 @@ is by KING Art Games.
 
 | | | |
 |---|---|---|
-| ![Angron](docs/units/angron.jpg)<br>Angron | ![Lord of Khorne](docs/units/lord.jpg)<br>Lord of Khorne | ![Daemon Prince of Khorne](docs/units/prince.jpg)<br>Daemon Prince of Khorne |
-| ![Blood Apostle](docs/units/apostle.jpg)<br>Blood Apostle | ![Skull Hunter](docs/units/executioner.jpg)<br>Skull Hunter | ![Jakhals](docs/units/jakhal.jpg)<br>Jakhals |
-| ![World Eaters Legionaries](docs/units/legionary.jpg)<br>World Eaters Legionaries | ![Burners](docs/units/burner.jpg)<br>Burners | ![Khorne Berzerkers](docs/units/berzerker.jpg)<br>Khorne Berzerkers |
-| ![Berzerker champion](docs/units/berzerker_champion.jpg)<br>Berzerker champion | ![Raptors](docs/units/raptor.jpg)<br>Raptors | ![Raptor champion](docs/units/raptor_champion.jpg)<br>Raptor champion |
-| ![Possessed](docs/units/possessed.jpg)<br>Possessed | ![Havocs](docs/units/havoc.jpg)<br>Havocs | ![Autocannon Havocs](docs/units/autocannon.jpg)<br>Autocannon Havocs |
-| ![Bloodcrushers](docs/units/juggernaut.jpg)<br>Bloodcrushers | ![Blood Slaughterer](docs/units/slaughterer.jpg)<br>Blood Slaughterer | ![Red Butchers](docs/units/terminator.jpg)<br>Red Butchers |
-| ![Khorne Dreadnought](docs/units/dreadnought.jpg)<br>Khorne Dreadnought | ![Chaos Predator](docs/units/predator.jpg)<br>Chaos Predator | ![Chaos Vindicator](docs/units/vindicator.jpg)<br>Chaos Vindicator |
-| ![Chaos Land Raider](docs/units/land_raider.jpg)<br>Chaos Land Raider |  |  |
+| [Angron](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/angron.jpg)<br>Angron | [Lord of Khorne](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/lord.jpg)<br>Lord of Khorne | [Daemon Prince of Khorne](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/prince.jpg)<br>Daemon Prince of Khorne |
+| [Blood Apostle](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/apostle.jpg)<br>Blood Apostle | [Skull Hunter](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/executioner.jpg)<br>Skull Hunter | [Jakhals](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/jakhal.jpg)<br>Jakhals |
+| [World Eaters Legionaries](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/legionary.jpg)<br>World Eaters Legionaries | [Burners](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/burner.jpg)<br>Burners | [Khorne Berzerkers](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/berzerker.jpg)<br>Khorne Berzerkers |
+| [Berzerker champion](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/berzerker_champion.jpg)<br>Berzerker champion | [Raptors](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/raptor.jpg)<br>Raptors | [Raptor champion](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/raptor_champion.jpg)<br>Raptor champion |
+| [Possessed](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/possessed.jpg)<br>Possessed | [Havocs](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/havoc.jpg)<br>Havocs | [Autocannon Havocs](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/autocannon.jpg)<br>Autocannon Havocs |
+| [Bloodcrushers](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/juggernaut.jpg)<br>Bloodcrushers | [Blood Slaughterer](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/slaughterer.jpg)<br>Blood Slaughterer | [Red Butchers](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/terminator.jpg)<br>Red Butchers |
+| [Khorne Dreadnought](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/dreadnought.jpg)<br>Khorne Dreadnought | [Chaos Predator](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/predator.jpg)<br>Chaos Predator | [Chaos Vindicator](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/vindicator.jpg)<br>Chaos Vindicator |
+| [Chaos Land Raider](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/land_raider.jpg)<br>Chaos Land Raider |  |  |
 
 ### Building pictures
 
 | | | |
 |---|---|---|
-| ![Desecrated Stronghold](docs/buildings/bld_hq.jpg)<br>Desecrated Stronghold | ![Chaos Temple](docs/buildings/bld_temple.jpg)<br>Chaos Temple | ![Machine Pit](docs/buildings/bld_machine_pit.jpg)<br>Machine Pit |
-| ![Daemon Pit](docs/buildings/bld_daemon_pit.jpg)<br>Daemon Pit | ![Sacrificial Circle](docs/buildings/bld_circle.jpg)<br>Sacrificial Circle | ![Warp Gate](docs/buildings/bld_warpgate.jpg)<br>Warp Gate |
-| ![Listening Post](docs/buildings/bld_listening_post.jpg)<br>Listening Post | ![Listening Post (upgraded)](docs/buildings/bld_listening_post_2.jpg)<br>Listening Post (upgraded) | ![Listening Post (fully upgraded)](docs/buildings/bld_listening_post_3.jpg)<br>Listening Post (fully upgraded) |
-| ![Plasma Generator](docs/buildings/bld_generator.jpg)<br>Plasma Generator | ![Power Node](docs/buildings/bld_power_node.jpg)<br>Power Node | ![Heavy Bolter Turret](docs/buildings/bld_turret.jpg)<br>Heavy Bolter Turret |
-| ![Missile Turret](docs/buildings/bld_turret_missile.jpg)<br>Missile Turret | ![Hellfire Tower](docs/buildings/bld_tower.jpg)<br>Hellfire Tower | ![Dreadclaw](docs/buildings/bld_dreadclaw.jpg)<br>Dreadclaw |
+| [Desecrated Stronghold](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/buildings/bld_hq.jpg)<br>Desecrated Stronghold | [Chaos Temple](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/buildings/bld_temple.jpg)<br>Chaos Temple | [Machine Pit](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/buildings/bld_machine_pit.jpg)<br>Machine Pit |
+| [Daemon Pit](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/buildings/bld_daemon_pit.jpg)<br>Daemon Pit | [Sacrificial Circle](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/buildings/bld_circle.jpg)<br>Sacrificial Circle | [Warp Gate](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/buildings/bld_warpgate.jpg)<br>Warp Gate |
+| [Listening Post](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/buildings/bld_listening_post.jpg)<br>Listening Post | [Listening Post (upgraded)](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/buildings/bld_listening_post_2.jpg)<br>Listening Post (upgraded) | [Listening Post (fully upgraded)](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/buildings/bld_listening_post_3.jpg)<br>Listening Post (fully upgraded) |
+| [Plasma Generator](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/buildings/bld_generator.jpg)<br>Plasma Generator | [Power Node](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/buildings/bld_power_node.jpg)<br>Power Node | [Heavy Bolter Turret](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/buildings/bld_turret.jpg)<br>Heavy Bolter Turret |
+| [Missile Turret](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/buildings/bld_turret_missile.jpg)<br>Missile Turret | [Hellfire Tower](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/buildings/bld_tower.jpg)<br>Hellfire Tower | [Dreadclaw](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/buildings/bld_dreadclaw.jpg)<br>Dreadclaw |
 <!-- /shots -->
 
 ## State on 2026-12-28

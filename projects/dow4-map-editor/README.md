@@ -88,5 +88,5 @@ the hooks themselves or the editor; those need the game.
 
 ## License and credits
 
-MIT, see [LICENSE](LICENSE). Built on [BepInEx](https://github.com/BepInEx/BepInEx). Unofficial fan-made mod, not
+MIT, see [LICENSE](https://github.com/narfman0/dow4-map-editor/blob/main/LICENSE). Built on [BepInEx](https://github.com/BepInEx/BepInEx). Unofficial fan-made mod, not
 affiliated with the game's developer or publisher.

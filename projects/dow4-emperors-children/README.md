@@ -8,7 +8,7 @@ skirmish lobby, playing on the Space Marines rules. Skirmish; online play is exp
 **Status:** experimental. It loads, shows its own models, and its AI won its check match; nobody has played it by hand yet.
 
 <!-- base -->
-![Emperor's Children: units and buildings in the game](docs/base.jpg)
+[Emperor's Children: units and buildings in the game](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/base.jpg)
 <!-- /base -->
 
 ## Commanders
@@ -103,7 +103,7 @@ sounds are stock. **New** ones are in bold.
 
 Upgrades, research, stratagems and abilities have pictures of the pack's own; none of the Space Marines' is left.
 
-![Wargear of Kakophonist, Herald and Dreadnought; research; Lord Exultant, Legionaries, Noise Marines](docs/panels.jpg)
+[Wargear of Kakophonist, Herald and Dreadnought; research; Lord Exultant, Legionaries, Noise Marines](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/panels.jpg)
 
 The Sonic Dreadnought has a sonic blaster and, bought, a blastmaster. The Noise Marines, the Terminators, the Lord Exultant and the Lord Kakophonist carry the weapon you buy for them, too.
 
@@ -159,7 +159,7 @@ is by KING Art Games.
 ## Screenshots
 
 <!-- shots -->
-![Emperor's Children fighting Orks in a test run](docs/match.jpg)
+[Emperor's Children fighting Orks in a test run](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/match.jpg)
 
 *All pictures are from test runs that place the faction's units and buildings on the map at once; in the one above Orks were put next to them.*
 
@@ -167,24 +167,24 @@ is by KING Art Games.
 
 | | | |
 |---|---|---|
-| ![Fulgrim](docs/units/fulgrim.jpg)<br>Fulgrim | ![Lord Exultant](docs/units/lord.jpg)<br>Lord Exultant | ![Sorcerer of Slaanesh](docs/units/sorcerer.jpg)<br>Sorcerer of Slaanesh |
-| ![Herald of Slaanesh](docs/units/herald.jpg)<br>Herald of Slaanesh | ![Lord Kakophonist](docs/units/kakophonist.jpg)<br>Lord Kakophonist | ![Cultists](docs/units/cultist.jpg)<br>Cultists |
-| ![Emperor's Children Legionaries](docs/units/legionary.jpg)<br>Emperor's Children Legionaries | ![Tormentors](docs/units/flamer.jpg)<br>Tormentors | ![Flawless Blades](docs/units/flawless_blade.jpg)<br>Flawless Blades |
-| ![Chaos Terminators](docs/units/terminator.jpg)<br>Chaos Terminators | ![Noise Marines](docs/units/noise_marine.jpg)<br>Noise Marines | ![Blastmasters](docs/units/blastmaster.jpg)<br>Blastmasters |
-| ![Squad champion](docs/units/noise_champion.jpg)<br>Squad champion | ![Raptors](docs/units/raptor.jpg)<br>Raptors | ![Raptor champion](docs/units/raptor_champion.jpg)<br>Raptor champion |
-| ![Daemonettes](docs/units/daemonette.jpg)<br>Daemonettes | ![Fiends of Slaanesh](docs/units/fiend.jpg)<br>Fiends of Slaanesh | ![Seducer](docs/units/seducer.jpg)<br>Seducer |
-| ![Sonic Dreadnought](docs/units/dreadnought.jpg)<br>Sonic Dreadnought | ![Chaos Predator](docs/units/predator.jpg)<br>Chaos Predator | ![Chaos Vindicator](docs/units/vindicator.jpg)<br>Chaos Vindicator |
-| ![Chaos Land Raider](docs/units/land_raider.jpg)<br>Chaos Land Raider |  |  |
+| [Fulgrim](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/fulgrim.jpg)<br>Fulgrim | [Lord Exultant](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/lord.jpg)<br>Lord Exultant | [Sorcerer of Slaanesh](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/sorcerer.jpg)<br>Sorcerer of Slaanesh |
+| [Herald of Slaanesh](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/herald.jpg)<br>Herald of Slaanesh | [Lord Kakophonist](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/kakophonist.jpg)<br>Lord Kakophonist | [Cultists](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/cultist.jpg)<br>Cultists |
+| [Emperor's Children Legionaries](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/legionary.jpg)<br>Emperor's Children Legionaries | [Tormentors](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/flamer.jpg)<br>Tormentors | [Flawless Blades](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/flawless_blade.jpg)<br>Flawless Blades |
+| [Chaos Terminators](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/terminator.jpg)<br>Chaos Terminators | [Noise Marines](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/noise_marine.jpg)<br>Noise Marines | [Blastmasters](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/blastmaster.jpg)<br>Blastmasters |
+| [Squad champion](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/noise_champion.jpg)<br>Squad champion | [Raptors](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/raptor.jpg)<br>Raptors | [Raptor champion](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/raptor_champion.jpg)<br>Raptor champion |
+| [Daemonettes](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/daemonette.jpg)<br>Daemonettes | [Fiends of Slaanesh](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/fiend.jpg)<br>Fiends of Slaanesh | [Seducer](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/seducer.jpg)<br>Seducer |
+| [Sonic Dreadnought](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/dreadnought.jpg)<br>Sonic Dreadnought | [Chaos Predator](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/predator.jpg)<br>Chaos Predator | [Chaos Vindicator](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/vindicator.jpg)<br>Chaos Vindicator |
+| [Chaos Land Raider](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/land_raider.jpg)<br>Chaos Land Raider |  |  |
 
 ### Building pictures
 
 | | | |
 |---|---|---|
-| ![Desecrated Stronghold](docs/buildings/bld_hq.jpg)<br>Desecrated Stronghold | ![Chaos Temple](docs/buildings/bld_temple.jpg)<br>Chaos Temple | ![Machine Pit](docs/buildings/bld_machine_pit.jpg)<br>Machine Pit |
-| ![Daemon Pit](docs/buildings/bld_daemon_pit.jpg)<br>Daemon Pit | ![Sacrificial Circle](docs/buildings/bld_circle.jpg)<br>Sacrificial Circle | ![Warp Gate](docs/buildings/bld_warpgate.jpg)<br>Warp Gate |
-| ![Listening Post](docs/buildings/bld_listening_post.jpg)<br>Listening Post | ![Listening Post (upgraded)](docs/buildings/bld_listening_post_2.jpg)<br>Listening Post (upgraded) | ![Listening Post (fully upgraded)](docs/buildings/bld_listening_post_3.jpg)<br>Listening Post (fully upgraded) |
-| ![Plasma Generator](docs/buildings/bld_generator.jpg)<br>Plasma Generator | ![Power Node](docs/buildings/bld_power_node.jpg)<br>Power Node | ![Heavy Bolter Turret](docs/buildings/bld_turret.jpg)<br>Heavy Bolter Turret |
-| ![Missile Turret](docs/buildings/bld_turret_missile.jpg)<br>Missile Turret | ![Hellfire Tower](docs/buildings/bld_tower.jpg)<br>Hellfire Tower | ![Dreadclaw](docs/buildings/bld_dreadclaw.jpg)<br>Dreadclaw |
+| [Desecrated Stronghold](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/buildings/bld_hq.jpg)<br>Desecrated Stronghold | [Chaos Temple](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/buildings/bld_temple.jpg)<br>Chaos Temple | [Machine Pit](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/buildings/bld_machine_pit.jpg)<br>Machine Pit |
+| [Daemon Pit](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/buildings/bld_daemon_pit.jpg)<br>Daemon Pit | [Sacrificial Circle](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/buildings/bld_circle.jpg)<br>Sacrificial Circle | [Warp Gate](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/buildings/bld_warpgate.jpg)<br>Warp Gate |
+| [Listening Post](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/buildings/bld_listening_post.jpg)<br>Listening Post | [Listening Post (upgraded)](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/buildings/bld_listening_post_2.jpg)<br>Listening Post (upgraded) | [Listening Post (fully upgraded)](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/buildings/bld_listening_post_3.jpg)<br>Listening Post (fully upgraded) |
+| [Plasma Generator](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/buildings/bld_generator.jpg)<br>Plasma Generator | [Power Node](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/buildings/bld_power_node.jpg)<br>Power Node | [Heavy Bolter Turret](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/buildings/bld_turret.jpg)<br>Heavy Bolter Turret |
+| [Missile Turret](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/buildings/bld_turret_missile.jpg)<br>Missile Turret | [Hellfire Tower](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/buildings/bld_tower.jpg)<br>Hellfire Tower | [Dreadclaw](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/buildings/bld_dreadclaw.jpg)<br>Dreadclaw |
 <!-- /shots -->
 
 ## State on 2026-12-28

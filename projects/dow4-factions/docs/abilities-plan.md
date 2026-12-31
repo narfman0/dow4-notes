@@ -218,7 +218,7 @@ Also tested: Adeptus Custodes (10 new, 8 swapped, 2 changed,
 
 ### Smoke (30 December)
 
-![Smoke Barrage and Smoke Launchers](img/smoke.jpg)
+[Smoke Barrage and Smoke Launchers](https://github.com/narfman0/dow4-factions/blob/main/docs/img/smoke.jpg)
 
 *Smoke Barrage* (Guard) and *Smoke Launchers* (tanks of the Guard, the five Chaos Marine packs, Inquisition and Sisters) stand in smoke as long as they protect.
 

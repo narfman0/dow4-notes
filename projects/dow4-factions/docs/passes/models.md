@@ -29,15 +29,15 @@ Dreadknight, Allarus Shield-Captain. The Daemonettes' picture is gone, they no l
 
 | Pack | Numbers | In a match |
 |---|---|---|
-| [Adeptus Custodes](#adeptus-custodes) | 1 to 5 | [picture](models/match-cus.jpg) |
-| [Chaos Daemons](#chaos-daemons) | 6 to 8 | [picture](models/match-dae.jpg) |
-| [Death Guard](#death-guard) | 9 to 15 | [picture](models/match-dgu.jpg) |
-| [Eldar](#eldar) | 16 to 24 | [picture](models/match-eld.jpg) |
-| [Emperor's Children](#emperors-children) | 25 to 31 | [picture](models/match-emc.jpg) |
-| [Inquisition](#inquisition) | 32 to 40 | [picture](models/match-inq.jpg) |
-| [Sisters of Battle](#sisters-of-battle) | 41 to 44 | [picture](models/match-sob.jpg) |
-| [Thousand Sons](#thousand-sons) | 45 to 52 | [picture](models/match-tso.jpg) |
-| [World Eaters](#world-eaters) | 53 to 56 | [picture](models/match-wea.jpg) |
+| [Adeptus Custodes](#adeptus-custodes) | 1 to 5 | [picture](https://github.com/narfman0/dow4-factions/blob/main/docs/passes/models/match-cus.jpg) |
+| [Chaos Daemons](#chaos-daemons) | 6 to 8 | [picture](https://github.com/narfman0/dow4-factions/blob/main/docs/passes/models/match-dae.jpg) |
+| [Death Guard](#death-guard) | 9 to 15 | [picture](https://github.com/narfman0/dow4-factions/blob/main/docs/passes/models/match-dgu.jpg) |
+| [Eldar](#eldar) | 16 to 24 | [picture](https://github.com/narfman0/dow4-factions/blob/main/docs/passes/models/match-eld.jpg) |
+| [Emperor's Children](#emperors-children) | 25 to 31 | [picture](https://github.com/narfman0/dow4-factions/blob/main/docs/passes/models/match-emc.jpg) |
+| [Inquisition](#inquisition) | 32 to 40 | [picture](https://github.com/narfman0/dow4-factions/blob/main/docs/passes/models/match-inq.jpg) |
+| [Sisters of Battle](#sisters-of-battle) | 41 to 44 | [picture](https://github.com/narfman0/dow4-factions/blob/main/docs/passes/models/match-sob.jpg) |
+| [Thousand Sons](#thousand-sons) | 45 to 52 | [picture](https://github.com/narfman0/dow4-factions/blob/main/docs/passes/models/match-tso.jpg) |
+| [World Eaters](#world-eaters) | 53 to 56 | [picture](https://github.com/narfman0/dow4-factions/blob/main/docs/passes/models/match-wea.jpg) |
 
 The match pictures come from trial copies in the passes, before the answer. The big ones below show the models alone, both at the same scale; 8 is from a match.
 
@@ -64,46 +64,46 @@ The match pictures come from trial copies in the passes, before the answer. The 
 
 ## Adeptus Custodes
 
-![1 to 5](models/01-cus.jpg)
+[1 to 5](https://github.com/narfman0/dow4-factions/blob/main/docs/passes/models/01-cus.jpg)
 
 ## Chaos Daemons
 
-![6 to 8](models/02-dae.jpg)
+[6 to 8](https://github.com/narfman0/dow4-factions/blob/main/docs/passes/models/02-dae.jpg)
 
 ## Death Guard
 
-![9 to 12](models/03-dgu.jpg)
+[9 to 12](https://github.com/narfman0/dow4-factions/blob/main/docs/passes/models/03-dgu.jpg)
 
-![13 to 15](models/04-dgu.jpg)
+[13 to 15](https://github.com/narfman0/dow4-factions/blob/main/docs/passes/models/04-dgu.jpg)
 
 ## Eldar
 
-![16 to 20](models/05-eld.jpg)
+[16 to 20](https://github.com/narfman0/dow4-factions/blob/main/docs/passes/models/05-eld.jpg)
 
-![21 to 24](models/06-eld.jpg)
+[21 to 24](https://github.com/narfman0/dow4-factions/blob/main/docs/passes/models/06-eld.jpg)
 
 ## Emperor's Children
 
-![25 to 28](models/07-emc.jpg)
+[25 to 28](https://github.com/narfman0/dow4-factions/blob/main/docs/passes/models/07-emc.jpg)
 
-![29 to 31](models/08-emc.jpg)
+[29 to 31](https://github.com/narfman0/dow4-factions/blob/main/docs/passes/models/08-emc.jpg)
 
 ## Inquisition
 
-![32 to 36](models/09-inq.jpg)
+[32 to 36](https://github.com/narfman0/dow4-factions/blob/main/docs/passes/models/09-inq.jpg)
 
-![37 to 40](models/10-inq.jpg)
+[37 to 40](https://github.com/narfman0/dow4-factions/blob/main/docs/passes/models/10-inq.jpg)
 
 ## Sisters of Battle
 
-![41 to 44](models/11-sob.jpg)
+[41 to 44](https://github.com/narfman0/dow4-factions/blob/main/docs/passes/models/11-sob.jpg)
 
 ## Thousand Sons
 
-![45 to 48](models/12-tso.jpg)
+[45 to 48](https://github.com/narfman0/dow4-factions/blob/main/docs/passes/models/12-tso.jpg)
 
-![49 to 52](models/13-tso.jpg)
+[49 to 52](https://github.com/narfman0/dow4-factions/blob/main/docs/passes/models/13-tso.jpg)
 
 ## World Eaters
 
-![53 to 56](models/14-wea.jpg)
+[53 to 56](https://github.com/narfman0/dow4-factions/blob/main/docs/passes/models/14-wea.jpg)

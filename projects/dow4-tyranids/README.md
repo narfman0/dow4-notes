@@ -4,7 +4,7 @@
 
 Experimental skirmish faction for [DoW4 Factions](https://github.com/narfman0/dow4-factions). The **0.7.0 development version** converts Tyranid models, pictures and voices from **Dawn of War II: Retribution** on your computer. The old art downloads have been retired. Do not use the 0.6.0 plugin with these tables.
 
-![Ravener Alpha leading the swarm in Dawn of War IV](docs/swarm.jpg)
+[Ravener Alpha leading the swarm in Dawn of War IV](https://github.com/narfman0/dow4-tyranids/blob/main/docs/swarm.jpg)
 
 [Installation](#install-or-upgrade) · [Roster](#roster) · [In-game gallery](#in-game-gallery)
 
@@ -53,27 +53,27 @@ Captured in Dawn of War IV with the local Retribution conversion. The close-ups 
 
 | | |
 |---|---|
-| ![Ravener Alpha](docs/units/ravener-alpha.jpg)<br>Ravener Alpha | ![Tyrant Guard](docs/units/tyrant-guard.jpg)<br>Tyrant Guard |
-| ![Barbed Strangler Carnifex](docs/units/barbed-strangler.jpg)<br>Barbed Strangler Carnifex | ![Old One Eye](docs/units/old-one-eye.jpg)<br>Old One Eye |
-| ![Swarmlord](docs/units/swarmlord.jpg)<br>Swarmlord | ![Venom Cannon Carnifex](docs/units/venom-cannon.jpg)<br>Venom Cannon Carnifex |
-| ![Termagants](docs/units/termagants.jpg)<br>Termagants | ![Hormagaunts](docs/units/hormagaunts.jpg)<br>Hormagaunts |
-| ![Genestealers](docs/units/genestealers.jpg)<br>Genestealers | ![Zoanthrope](docs/units/zoanthrope.jpg)<br>Zoanthrope |
-| ![Warrior Brood](docs/units/warriors.jpg)<br>Warrior Brood | ![Lictor](docs/units/lictor.jpg)<br>Lictor |
+| [Ravener Alpha](https://github.com/narfman0/dow4-tyranids/blob/main/docs/units/ravener-alpha.jpg)<br>Ravener Alpha | [Tyrant Guard](https://github.com/narfman0/dow4-tyranids/blob/main/docs/units/tyrant-guard.jpg)<br>Tyrant Guard |
+| [Barbed Strangler Carnifex](https://github.com/narfman0/dow4-tyranids/blob/main/docs/units/barbed-strangler.jpg)<br>Barbed Strangler Carnifex | [Old One Eye](https://github.com/narfman0/dow4-tyranids/blob/main/docs/units/old-one-eye.jpg)<br>Old One Eye |
+| [Swarmlord](https://github.com/narfman0/dow4-tyranids/blob/main/docs/units/swarmlord.jpg)<br>Swarmlord | [Venom Cannon Carnifex](https://github.com/narfman0/dow4-tyranids/blob/main/docs/units/venom-cannon.jpg)<br>Venom Cannon Carnifex |
+| [Termagants](https://github.com/narfman0/dow4-tyranids/blob/main/docs/units/termagants.jpg)<br>Termagants | [Hormagaunts](https://github.com/narfman0/dow4-tyranids/blob/main/docs/units/hormagaunts.jpg)<br>Hormagaunts |
+| [Genestealers](https://github.com/narfman0/dow4-tyranids/blob/main/docs/units/genestealers.jpg)<br>Genestealers | [Zoanthrope](https://github.com/narfman0/dow4-tyranids/blob/main/docs/units/zoanthrope.jpg)<br>Zoanthrope |
+| [Warrior Brood](https://github.com/narfman0/dow4-tyranids/blob/main/docs/units/warriors.jpg)<br>Warrior Brood | [Lictor](https://github.com/narfman0/dow4-tyranids/blob/main/docs/units/lictor.jpg)<br>Lictor |
 
 ### Structures
 
 | | |
 |---|---|
-| ![Hive Node](docs/buildings/hive-node.jpg)<br>Hive Node | ![Spawning Pool](docs/buildings/spawning-pool.jpg)<br>Spawning Pool |
-| ![Bio-Artillery Node](docs/buildings/bio-artillery.jpg)<br>Bio-Artillery Node | ![Chitin Barricade](docs/buildings/chitin-barricade.jpg)<br>Chitin Barricade |
-| ![Evolution Chamber](docs/buildings/evolution-chamber.jpg)<br>Evolution Chamber | ![Power Node](docs/buildings/power-node.jpg)<br>Power Node |
+| [Hive Node](https://github.com/narfman0/dow4-tyranids/blob/main/docs/buildings/hive-node.jpg)<br>Hive Node | [Spawning Pool](https://github.com/narfman0/dow4-tyranids/blob/main/docs/buildings/spawning-pool.jpg)<br>Spawning Pool |
+| [Bio-Artillery Node](https://github.com/narfman0/dow4-tyranids/blob/main/docs/buildings/bio-artillery.jpg)<br>Bio-Artillery Node | [Chitin Barricade](https://github.com/narfman0/dow4-tyranids/blob/main/docs/buildings/chitin-barricade.jpg)<br>Chitin Barricade |
+| [Evolution Chamber](https://github.com/narfman0/dow4-tyranids/blob/main/docs/buildings/evolution-chamber.jpg)<br>Evolution Chamber | [Power Node](https://github.com/narfman0/dow4-tyranids/blob/main/docs/buildings/power-node.jpg)<br>Power Node |
 
 ### In battle
 
 Hormagaunts in the red and black of Hive Fleet Moloch, with the build menu and Leaping Assault on the unit panel:
 
-![Moloch Hormagaunts and the Tyranid interface](docs/hud.jpg)
+[Moloch Hormagaunts and the Tyranid interface](https://github.com/narfman0/dow4-tyranids/blob/main/docs/hud.jpg)
 
-![Tyranids fighting over a capture point](docs/battle.jpg)
+[Tyranids fighting over a capture point](https://github.com/narfman0/dow4-tyranids/blob/main/docs/battle.jpg)
 
-See [Credits](CREDITS.md).
+See [Credits](https://github.com/narfman0/dow4-tyranids/blob/main/CREDITS.md).

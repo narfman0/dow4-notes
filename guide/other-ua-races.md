@@ -6,10 +6,10 @@ More races go into the shared pack plugin `~/workspace/dow4-factions` plus one p
 (`dow4-eldar` first), not into the Tyranid plugin. Read `references/faction-packs.md` first: the
 user's race order, pack format, test keys, what is and is not proven, and the ModKit review.
 
-Read `~/workspace/dow4-tyranids/notes/ua-races.md` first: the eight UA races DoW4 lacks (Chaos
-Marines, Daemons, Eldar, Dark Eldar, Tau, Sisters, Guard, Inquisition Daemonhunters), measured,
-with a donor proposal and the plugin work a second race needs (the plugin is written for the one
-Tyranid/Ork pair; no other donor faction has run a battle yet). Data in `out/ua-survey/`: `<race>.json`
+The original [UA survey](../projects/dow4-tyranids/notes/ua-races.md) measured eight races (Chaos Marines,
+Daemons, Eldar, Dark Eldar, Tau, Sisters, Guard, Inquisition). At that stage only the Tyranid/Ork
+prototype had run. The [shared loader](faction-packs-plugin.md) later ran Space Marine and AdMech
+packs on Patch 2. Historical data in `out/ua-survey/`: `<race>.json`
 roster (squads, where built, costs, hit points, armour, weapons, model file), `report.md`/
 `report.json`, `automap/<race>.json` draft clip tables, `xrefs.json`, sample sheets.
 

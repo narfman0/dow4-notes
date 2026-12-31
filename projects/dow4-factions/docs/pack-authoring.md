@@ -693,4 +693,4 @@ A game saved before there were transports loads as before; in it nobody boards.
   taken and why.
 
 Unofficial fan project. Warhammer 40,000 and Dawn of War are trademarks of Games Workshop; Dawn of War IV
-is by KING Art Games. See [plugin credits](../CREDITS.md).
+is by KING Art Games. See [plugin credits](https://github.com/narfman0/dow4-factions/blob/main/CREDITS.md).

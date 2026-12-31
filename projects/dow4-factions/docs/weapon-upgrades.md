@@ -72,7 +72,7 @@ followed up). The other packs were not run; they use the same code. `StockWargea
 After such an upgrade a dead copy lay beside the new one: the Tau Commander after every weapon, a second Dreadnought, three dead Noise
 Marines at the feet of the living ones.
 
-![Tau and Chaos units before and after the weapon swap fix](img/swap-bodies-tau-chaos.jpg)
+[Tau and Chaos units before and after the weapon swap fix](https://github.com/narfman0/dow4-factions/blob/main/docs/img/swap-bodies-tau-chaos.jpg)
 
 For the current Tyranid models, see the [Retribution gallery](https://github.com/narfman0/dow4-tyranids#in-game-gallery).
 

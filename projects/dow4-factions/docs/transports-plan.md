@@ -109,7 +109,7 @@ Code: `plugin/Transports.cs`. Tables: `"transport": {"squads": 1}` on the unit, 
 Rough Riders: the game tags them as infantry). Test: `tools/transport_test.sh`, slot 1 is a person's slot and gets scripted orders;
 `WHAT=tick4` is the short run for letting out on ticks that divide by 4 (below).
 
-![Boarding, driving, unloading](img/transports-steps.jpg)
+[Boarding, driving, unloading](https://github.com/narfman0/dow4-factions/blob/main/docs/img/transports-steps.jpg)
 
 | Step | Seen [game] |
 |---|---|
@@ -121,7 +121,7 @@ Rough Riders: the game tags them as infantry). Test: `tools/transport_test.sh`, 
 | Destroyed | the squad lies where the Chimera stood and gets up: 990 -> 594 health, 7 of 10 men left. It loses 40 % of the health it had, armour does not count |
 | Not carried | the Rough Riders, sent to the Chimera, stay outside. An Enginseer sent to repair it repairs it and does not climb in |
 
-![The button: nobody inside, squad inside](img/transports-button.jpg)
+[The button: nobody inside, squad inside](https://github.com/narfman0/dow4-factions/blob/main/docs/img/transports-button.jpg)
 
 **The three open points:**
 
@@ -167,7 +167,7 @@ seed of `tr1-replay2`: the button at tick 524, destroyed by Orks at tick 1324 as
 On the Inquisition (Space Marine rules: drop pods, and the Teleportarium as Thunderhawk relay). The pack itself has no transports yet; the test makes its
 Land Raider (2 squads) and Razorback (1) carriers in a copy. Test: `WHAT=reserve` and `WHAT=ai tools/transport_test.sh ../dow4-inquisition <out dir>`.
 
-![Reserve bar and unit bar, without the filter and with it](img/transports-reserve.jpg)
+[Reserve bar and unit bar, without the filter and with it](https://github.com/narfman0/dow4-factions/blob/main/docs/img/transports-reserve.jpg)
 
 | Question | Seen [game] |
 |---|---|
@@ -207,7 +207,7 @@ committed code; `tr2-ai3` computer player, `243232d2` (before the repair of the 
 Tables of eleven packs (the Guard had its entry), and `plugin/StockTransports.cs` for the game's own two factions.
 Test: `WHAT=hulls | stock | stockork | stockoff tools/transport_test.sh`, orders from `tools/transport_orders.py`.
 
-![Repulsor Executioner and Gunwagon: switch off, empty, full](img/transports-stock.jpg)
+[Repulsor Executioner and Gunwagon: switch off, empty, full](https://github.com/narfman0/dow4-factions/blob/main/docs/img/transports-stock.jpg)
 
 **Every hull was filled to its last place in a match, the next squad was turned away, and everybody got out unhurt [game]:**
 
@@ -271,7 +271,7 @@ In the `hulls` runs an empty hull dies with the unit beside it: the test kills w
 
 ## Result of step 4: Rhino and Devilfish
 
-![The seven new hulls in the game, and the Chaos Rhino's panel](img/transports-hulls.jpg)
+[The seven new hulls in the game, and the Chaos Rhino's panel](https://github.com/narfman0/dow4-factions/blob/main/docs/img/transports-hulls.jpg)
 
 | Pack | Hull | Sold by | Price, time | Health, armour, speed | Gun |
 |---|---|---|---|---|---|

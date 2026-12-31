@@ -8,7 +8,7 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 **Status:** experimental. It loads, shows its own models, and its AI plays whole matches; nobody has played it by hand yet. Its models have normal, metal, glow and occlusion maps since 0.2.0. See [State on 2026-12-25](#state-on-2026-12-25).
 
 <!-- base -->
-![Inquisition: units and buildings in the game](docs/base.jpg)
+[Inquisition: units and buildings in the game](https://github.com/narfman0/dow4-inquisition/blob/main/docs/base.jpg)
 <!-- /base -->
 
 ## Commanders
@@ -36,9 +36,9 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 | Land Speeder Tempests | `unit_spm_outrider*` |
 | Grey Knight Dreadnought | `unit_spm_dreadnoughtrdm*` |
 | Dreadknight | `unit_spm_invictor*` |
-| Razorback | `unit_spm_gladiator_reaper*` |
+| Razorback (carries one squad) | `unit_spm_gladiator_reaper*` |
 | Predator | `unit_spm_gladiator_valiant*` |
-| Land Raider | `unit_spm_repulsorexec*` |
+| Land Raider (carries two squads) | `unit_spm_repulsorexec*` |
 | Supreme Grand Master | `unit_spm_primarch*` |
 | Grand Master | `unit_spm_termcptuniq*` |
 | Inquisitor Lord | `unit_spm_phoboscptuniq*` |
@@ -47,6 +47,13 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 
 **Not in 0.6.0:** the Incinerator Squad is on sale, in the Grey Knight Barracks beside the Grey Knight Squad: 350 requisition, no power, 15 seconds. It burns whole squads from close by and has nothing to buy; commanders can join it. Up to 0.6.0 no building made
 it. Computer players do not buy it yet. It needs a shared plugin newer than 0.6.0.
+
+## Transports
+
+Not in 0.6.0. The Razorback carries one squad and the Land Raider two squads, commanders on foot included. Select infantry and right-click on the transport to board; its button
+"Unload" lets everybody out. A squad inside keeps its card in the unit bar, grey, and nobody shoots from inside. When the transport is destroyed,
+its passengers are thrown out with 40 % less health. A Razorback that is made a Predator loses its room: whoever is inside gets out. Vehicles, walkers, Land Speeder Tempests stay outside. The computer player
+does not load its transports.
 
 ## Abilities
 
@@ -82,7 +89,7 @@ Computer players buy him too, from Medium up.
 
 Upgrades, research, stratagems and abilities have pictures of the pack's own; none of the Space Marines' is left.
 
-![Wargear of the Grand Master, Librarian, Brother-Captain and Inquisitor Lord; Grey Knight Squad, Assassins, the headquarters with the Supreme Grand Master, research](docs/panels.jpg)
+[Wargear of the Grand Master, Librarian, Brother-Captain and Inquisitor Lord; Grey Knight Squad, Assassins, the headquarters with the Supreme Grand Master, research](https://github.com/narfman0/dow4-inquisition/blob/main/docs/panels.jpg)
 
 The Grand Master, the Inquisitor Lord, the Justicars, the Grey Knights, the Dreadnought and the small turret carry the weapon you buy for them.
 
@@ -105,7 +112,7 @@ The Grand Master, the Inquisitor Lord, the Justicars, the Grey Knights, the Drea
 ## Screenshots
 
 <!-- shots -->
-![Inquisition fighting Orks in a test run](docs/match.jpg)
+[Inquisition fighting Orks in a test run](https://github.com/narfman0/dow4-inquisition/blob/main/docs/match.jpg)
 
 *All pictures are from test runs that place the faction's units and buildings on the map at once; in the one above Orks were put next to them.*
 
@@ -113,22 +120,22 @@ The Grand Master, the Inquisitor Lord, the Justicars, the Grey Knights, the Drea
 
 | | | |
 |---|---|---|
-| ![Grand Master](docs/units/grandmaster.jpg)<br>Grand Master | ![Inquisitor Lord](docs/units/inquisitor.jpg)<br>Inquisitor Lord | ![Grey Knight Librarian](docs/units/librarian.jpg)<br>Grey Knight Librarian |
-| ![Brother-Captain](docs/units/chaplain.jpg)<br>Brother-Captain | ![Supreme Grand Master](docs/units/supreme_grand_master.jpg)<br>Supreme Grand Master | ![Inquisitorial Storm Troopers](docs/units/storm_trooper.jpg)<br>Inquisitorial Storm Troopers |
-| ![Grey Knight Squad](docs/units/grey_knight.jpg)<br>Grey Knight Squad | ![Incinerator Squad](docs/units/incinerator.jpg)<br>Incinerator Squad | ![Interceptor Squad](docs/units/interceptor.jpg)<br>Interceptor Squad |
-| ![Purifier Squad](docs/units/purifier.jpg)<br>Purifier Squad | ![Purgation Squad](docs/units/purgation.jpg)<br>Purgation Squad | ![Grey Knight Terminators](docs/units/terminator_psycannon.jpg)<br>Grey Knight Terminators |
-| ![Death Cult Assassins](docs/units/death_cultist.jpg)<br>Death Cult Assassins | ![Acolyte Marksmen](docs/units/marksman.jpg)<br>Acolyte Marksmen | ![Land Speeder Tempests](docs/units/land_speeder.jpg)<br>Land Speeder Tempests |
-| ![Grey Knight Dreadnought](docs/units/dreadnought.jpg)<br>Grey Knight Dreadnought | ![Dreadknight](docs/units/dreadknight_incinerator.jpg)<br>Dreadknight | ![Predator](docs/units/predator.jpg)<br>Predator |
-| ![Razorback](docs/units/razorback.jpg)<br>Razorback | ![Land Raider](docs/units/land_raider.jpg)<br>Land Raider |  |
+| [Grand Master](https://github.com/narfman0/dow4-inquisition/blob/main/docs/units/grandmaster.jpg)<br>Grand Master | [Inquisitor Lord](https://github.com/narfman0/dow4-inquisition/blob/main/docs/units/inquisitor.jpg)<br>Inquisitor Lord | [Grey Knight Librarian](https://github.com/narfman0/dow4-inquisition/blob/main/docs/units/librarian.jpg)<br>Grey Knight Librarian |
+| [Brother-Captain](https://github.com/narfman0/dow4-inquisition/blob/main/docs/units/chaplain.jpg)<br>Brother-Captain | [Supreme Grand Master](https://github.com/narfman0/dow4-inquisition/blob/main/docs/units/supreme_grand_master.jpg)<br>Supreme Grand Master | [Inquisitorial Storm Troopers](https://github.com/narfman0/dow4-inquisition/blob/main/docs/units/storm_trooper.jpg)<br>Inquisitorial Storm Troopers |
+| [Grey Knight Squad](https://github.com/narfman0/dow4-inquisition/blob/main/docs/units/grey_knight.jpg)<br>Grey Knight Squad | [Incinerator Squad](https://github.com/narfman0/dow4-inquisition/blob/main/docs/units/incinerator.jpg)<br>Incinerator Squad | [Interceptor Squad](https://github.com/narfman0/dow4-inquisition/blob/main/docs/units/interceptor.jpg)<br>Interceptor Squad |
+| [Purifier Squad](https://github.com/narfman0/dow4-inquisition/blob/main/docs/units/purifier.jpg)<br>Purifier Squad | [Purgation Squad](https://github.com/narfman0/dow4-inquisition/blob/main/docs/units/purgation.jpg)<br>Purgation Squad | [Grey Knight Terminators](https://github.com/narfman0/dow4-inquisition/blob/main/docs/units/terminator_psycannon.jpg)<br>Grey Knight Terminators |
+| [Death Cult Assassins](https://github.com/narfman0/dow4-inquisition/blob/main/docs/units/death_cultist.jpg)<br>Death Cult Assassins | [Acolyte Marksmen](https://github.com/narfman0/dow4-inquisition/blob/main/docs/units/marksman.jpg)<br>Acolyte Marksmen | [Land Speeder Tempests](https://github.com/narfman0/dow4-inquisition/blob/main/docs/units/land_speeder.jpg)<br>Land Speeder Tempests |
+| [Grey Knight Dreadnought](https://github.com/narfman0/dow4-inquisition/blob/main/docs/units/dreadnought.jpg)<br>Grey Knight Dreadnought | [Dreadknight](https://github.com/narfman0/dow4-inquisition/blob/main/docs/units/dreadknight_incinerator.jpg)<br>Dreadknight | [Predator](https://github.com/narfman0/dow4-inquisition/blob/main/docs/units/predator.jpg)<br>Predator |
+| [Razorback](https://github.com/narfman0/dow4-inquisition/blob/main/docs/units/razorback.jpg)<br>Razorback | [Land Raider](https://github.com/narfman0/dow4-inquisition/blob/main/docs/units/land_raider.jpg)<br>Land Raider |  |
 
 ### Building pictures
 
 | | | |
 |---|---|---|
-| ![Inquisitorial Stronghold](docs/buildings/bld_hq.jpg)<br>Inquisitorial Stronghold | ![Grey Knight Barracks](docs/buildings/bld_barracks.jpg)<br>Grey Knight Barracks | ![Machine Shrine](docs/buildings/bld_machine_shrine.jpg)<br>Machine Shrine |
-| ![Hall of Champions](docs/buildings/bld_hall.jpg)<br>Hall of Champions | ![Librarium](docs/buildings/bld_librarium.jpg)<br>Librarium | ![Teleportarium](docs/buildings/bld_teleporter.jpg)<br>Teleportarium |
-| ![Listening Post](docs/buildings/bld_listening_post.jpg)<br>Listening Post | ![Plasma Generator](docs/buildings/bld_generator.jpg)<br>Plasma Generator | ![Power Node](docs/buildings/bld_powernode.jpg)<br>Power Node |
-| ![Heavy Bolter Turret](docs/buildings/bld_turret.jpg)<br>Heavy Bolter Turret | ![Inquisitorial Bunker](docs/buildings/bld_bunker.jpg)<br>Inquisitorial Bunker |  |
+| [Inquisitorial Stronghold](https://github.com/narfman0/dow4-inquisition/blob/main/docs/buildings/bld_hq.jpg)<br>Inquisitorial Stronghold | [Grey Knight Barracks](https://github.com/narfman0/dow4-inquisition/blob/main/docs/buildings/bld_barracks.jpg)<br>Grey Knight Barracks | [Machine Shrine](https://github.com/narfman0/dow4-inquisition/blob/main/docs/buildings/bld_machine_shrine.jpg)<br>Machine Shrine |
+| [Hall of Champions](https://github.com/narfman0/dow4-inquisition/blob/main/docs/buildings/bld_hall.jpg)<br>Hall of Champions | [Librarium](https://github.com/narfman0/dow4-inquisition/blob/main/docs/buildings/bld_librarium.jpg)<br>Librarium | [Teleportarium](https://github.com/narfman0/dow4-inquisition/blob/main/docs/buildings/bld_teleporter.jpg)<br>Teleportarium |
+| [Listening Post](https://github.com/narfman0/dow4-inquisition/blob/main/docs/buildings/bld_listening_post.jpg)<br>Listening Post | [Plasma Generator](https://github.com/narfman0/dow4-inquisition/blob/main/docs/buildings/bld_generator.jpg)<br>Plasma Generator | [Power Node](https://github.com/narfman0/dow4-inquisition/blob/main/docs/buildings/bld_powernode.jpg)<br>Power Node |
+| [Heavy Bolter Turret](https://github.com/narfman0/dow4-inquisition/blob/main/docs/buildings/bld_turret.jpg)<br>Heavy Bolter Turret | [Inquisitorial Bunker](https://github.com/narfman0/dow4-inquisition/blob/main/docs/buildings/bld_bunker.jpg)<br>Inquisitorial Bunker |  |
 <!-- /shots -->
 
 ## State on 2026-12-25

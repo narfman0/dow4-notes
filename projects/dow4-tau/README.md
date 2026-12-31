@@ -8,7 +8,7 @@ skirmish lobby, playing on the Adeptus Mechanicus rules. Single-player skirmish 
 **Status:** experimental. It loads, shows its own models, and its AI plays whole matches; nobody has played it by hand yet. Its models have normal, metal, glow and occlusion maps since 0.2.0. See [State on 2026-12-25](#state-on-2026-12-25).
 
 <!-- base -->
-![Tau Empire: units and buildings in the game](docs/base.jpg)
+[Tau Empire: units and buildings in the game](https://github.com/narfman0/dow4-tau/blob/main/docs/base.jpg)
 <!-- /base -->
 
 ## Commanders
@@ -73,7 +73,7 @@ player uses them. They are built from abilities of the stock game (all factions)
 Bold = new or changed. The Hammerhead starts with the ion cannon against infantry; the railgun is its upgrade against vehicles. Upgrades, research,
 stratagems and abilities have pictures of the pack's own; none of the Mechanicus' is left.
 
-![Wargear of the Commander, the Ethereal and the Crisis Battlesuits; research; turret upgrades](docs/panels.jpg)
+[Wargear of the Commander, the Ethereal and the Crisis Battlesuits; research; turret upgrades](https://github.com/narfman0/dow4-tau/blob/main/docs/panels.jpg)
 
 ## Buildings
 
@@ -99,7 +99,7 @@ stratagems and abilities have pictures of the pack's own; none of the Mechanicus
 ## Screenshots
 
 <!-- shots -->
-![Tau Empire fighting Orks in a test run](docs/match.jpg)
+[Tau Empire fighting Orks in a test run](https://github.com/narfman0/dow4-tau/blob/main/docs/match.jpg)
 
 *All pictures are from test runs that place the faction's units and buildings on the map at once; in the one above Orks were put next to them.*
 
@@ -107,22 +107,22 @@ stratagems and abilities have pictures of the pack's own; none of the Mechanicus
 
 | | | |
 |---|---|---|
-| ![Tau Commander](docs/units/commander.jpg)<br>Tau Commander | ![Ethereal](docs/units/ethereal.jpg)<br>Ethereal | ![Fire Warrior Strike Team](docs/units/fire_warrior.jpg)<br>Fire Warrior Strike Team |
-| ![Pathfinders](docs/units/pathfinder.jpg)<br>Pathfinders | ![Pathfinders (rail rifles)](docs/units/pathfinder_rail.jpg)<br>Pathfinders (rail rifles) | ![Kroot Carnivores](docs/units/kroot.jpg)<br>Kroot Carnivores |
-| ![Krootox Riders](docs/units/krootox.jpg)<br>Krootox Riders | ![Vespid Stingwings](docs/units/vespid.jpg)<br>Vespid Stingwings | ![Builder Drone](docs/units/builder.jpg)<br>Builder Drone |
-| ![Marker Drone](docs/units/marker_drone.jpg)<br>Marker Drone | ![Crisis Battlesuits](docs/units/crisis_suit.jpg)<br>Crisis Battlesuits | ![Broadside Battlesuits](docs/units/broadside.jpg)<br>Broadside Battlesuits |
-| ![Riptide](docs/units/riptide.jpg)<br>Riptide | ![Piranha](docs/units/piranha.jpg)<br>Piranha | ![Hammerhead](docs/units/hammerhead.jpg)<br>Hammerhead |
-| ![Sky Ray](docs/units/sky_ray.jpg)<br>Sky Ray | ![Kroot Shaper](docs/units/kroot_shaper.jpg)<br>Kroot Shaper |  |
+| [Tau Commander](https://github.com/narfman0/dow4-tau/blob/main/docs/units/commander.jpg)<br>Tau Commander | [Ethereal](https://github.com/narfman0/dow4-tau/blob/main/docs/units/ethereal.jpg)<br>Ethereal | [Fire Warrior Strike Team](https://github.com/narfman0/dow4-tau/blob/main/docs/units/fire_warrior.jpg)<br>Fire Warrior Strike Team |
+| [Pathfinders](https://github.com/narfman0/dow4-tau/blob/main/docs/units/pathfinder.jpg)<br>Pathfinders | [Pathfinders (rail rifles)](https://github.com/narfman0/dow4-tau/blob/main/docs/units/pathfinder_rail.jpg)<br>Pathfinders (rail rifles) | [Kroot Carnivores](https://github.com/narfman0/dow4-tau/blob/main/docs/units/kroot.jpg)<br>Kroot Carnivores |
+| [Krootox Riders](https://github.com/narfman0/dow4-tau/blob/main/docs/units/krootox.jpg)<br>Krootox Riders | [Vespid Stingwings](https://github.com/narfman0/dow4-tau/blob/main/docs/units/vespid.jpg)<br>Vespid Stingwings | [Builder Drone](https://github.com/narfman0/dow4-tau/blob/main/docs/units/builder.jpg)<br>Builder Drone |
+| [Marker Drone](https://github.com/narfman0/dow4-tau/blob/main/docs/units/marker_drone.jpg)<br>Marker Drone | [Crisis Battlesuits](https://github.com/narfman0/dow4-tau/blob/main/docs/units/crisis_suit.jpg)<br>Crisis Battlesuits | [Broadside Battlesuits](https://github.com/narfman0/dow4-tau/blob/main/docs/units/broadside.jpg)<br>Broadside Battlesuits |
+| [Riptide](https://github.com/narfman0/dow4-tau/blob/main/docs/units/riptide.jpg)<br>Riptide | [Piranha](https://github.com/narfman0/dow4-tau/blob/main/docs/units/piranha.jpg)<br>Piranha | [Hammerhead](https://github.com/narfman0/dow4-tau/blob/main/docs/units/hammerhead.jpg)<br>Hammerhead |
+| [Sky Ray](https://github.com/narfman0/dow4-tau/blob/main/docs/units/sky_ray.jpg)<br>Sky Ray | [Kroot Shaper](https://github.com/narfman0/dow4-tau/blob/main/docs/units/kroot_shaper.jpg)<br>Kroot Shaper |  |
 
 ### Building pictures
 
 | | | |
 |---|---|---|
-| ![Cadre Headquarters](docs/buildings/bld_hq.jpg)<br>Cadre Headquarters | ![Fire Caste Barracks](docs/buildings/bld_barracks.jpg)<br>Fire Caste Barracks | ![Vehicle Beacon](docs/buildings/bld_vehicle.jpg)<br>Vehicle Beacon |
-| ![Mont'ka Shrine](docs/buildings/bld_battlesuit.jpg)<br>Mont'ka Shrine | ![Drone Beacon](docs/buildings/bld_beacon.jpg)<br>Drone Beacon | ![Shield Generator](docs/buildings/bld_shield.jpg)<br>Shield Generator |
-| ![Large Shield Generator](docs/buildings/bld_shield_large.jpg)<br>Large Shield Generator | ![Listening Post](docs/buildings/bld_listening_post.jpg)<br>Listening Post | ![Listening Post (upgraded)](docs/buildings/bld_listening_post_2.jpg)<br>Listening Post (upgraded) |
-| ![Plasma Generator](docs/buildings/bld_generator.jpg)<br>Plasma Generator | ![Power Node](docs/buildings/bld_power_node.jpg)<br>Power Node | ![Drone Turret](docs/buildings/bld_turret.jpg)<br>Drone Turret |
-| ![Plasma Drone Turret](docs/buildings/bld_turret_plasma.jpg)<br>Plasma Drone Turret | ![Kroot Shaping Centre](docs/buildings/bld_kroot_nest.jpg)<br>Kroot Shaping Centre |  |
+| [Cadre Headquarters](https://github.com/narfman0/dow4-tau/blob/main/docs/buildings/bld_hq.jpg)<br>Cadre Headquarters | [Fire Caste Barracks](https://github.com/narfman0/dow4-tau/blob/main/docs/buildings/bld_barracks.jpg)<br>Fire Caste Barracks | [Vehicle Beacon](https://github.com/narfman0/dow4-tau/blob/main/docs/buildings/bld_vehicle.jpg)<br>Vehicle Beacon |
+| [Mont'ka Shrine](https://github.com/narfman0/dow4-tau/blob/main/docs/buildings/bld_battlesuit.jpg)<br>Mont'ka Shrine | [Drone Beacon](https://github.com/narfman0/dow4-tau/blob/main/docs/buildings/bld_beacon.jpg)<br>Drone Beacon | [Shield Generator](https://github.com/narfman0/dow4-tau/blob/main/docs/buildings/bld_shield.jpg)<br>Shield Generator |
+| [Large Shield Generator](https://github.com/narfman0/dow4-tau/blob/main/docs/buildings/bld_shield_large.jpg)<br>Large Shield Generator | [Listening Post](https://github.com/narfman0/dow4-tau/blob/main/docs/buildings/bld_listening_post.jpg)<br>Listening Post | [Listening Post (upgraded)](https://github.com/narfman0/dow4-tau/blob/main/docs/buildings/bld_listening_post_2.jpg)<br>Listening Post (upgraded) |
+| [Plasma Generator](https://github.com/narfman0/dow4-tau/blob/main/docs/buildings/bld_generator.jpg)<br>Plasma Generator | [Power Node](https://github.com/narfman0/dow4-tau/blob/main/docs/buildings/bld_power_node.jpg)<br>Power Node | [Drone Turret](https://github.com/narfman0/dow4-tau/blob/main/docs/buildings/bld_turret.jpg)<br>Drone Turret |
+| [Plasma Drone Turret](https://github.com/narfman0/dow4-tau/blob/main/docs/buildings/bld_turret_plasma.jpg)<br>Plasma Drone Turret | [Kroot Shaping Centre](https://github.com/narfman0/dow4-tau/blob/main/docs/buildings/bld_kroot_nest.jpg)<br>Kroot Shaping Centre |  |
 
 No usable picture yet: Orca Transport.
 <!-- /shots -->

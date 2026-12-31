@@ -5,7 +5,7 @@
 Player feedback, 2026-12-30: "The Leman Russ is kind of small and the Baneblade is WAY too small." Both claims hold, measured below. The owner approved
 the new heights and the picture the same day; they are on `main` of both repos, in no release yet.
 
-![today and new](img/tank-sizes.jpg)
+[today and new](https://github.com/narfman0/dow4-factions/blob/main/docs/img/tank-sizes.jpg)
 
 One match, one camera, brightened. Made by `tools/size_test.sh pair`.
 

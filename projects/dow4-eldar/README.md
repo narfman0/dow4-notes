@@ -8,7 +8,7 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 **Status:** experimental. It loads, shows its own models, and its AI plays whole matches; nobody has played it by hand yet. Its models have normal, metal, glow and occlusion maps since 0.2.0. See [State on 2026-12-25](#state-on-2026-12-25).
 
 <!-- base -->
-![Eldar: units and buildings in the game](docs/base.jpg)
+[Eldar: units and buildings in the game](https://github.com/narfman0/dow4-eldar/blob/main/docs/base.jpg)
 <!-- /base -->
 
 ## Commanders
@@ -36,9 +36,9 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 | Jetbike Squadron | `unit_spm_outrider*` |
 | Wraithlord | `unit_spm_dreadnoughtrdm*` |
 | War Walker | `unit_spm_invictor*` |
-| Falcon | `unit_spm_gladiator_reaper*` |
+| Falcon (carries one squad) | `unit_spm_gladiator_reaper*` |
 | Fire Prism | `unit_spm_gladiator_valiant*` |
-| Wave Serpent | `unit_spm_repulsorexec*` |
+| Wave Serpent (carries two squads) | `unit_spm_repulsorexec*` |
 | Phoenix Lord | `unit_spm_primarch*` |
 | Farseer | `unit_spm_chflibruniq*` |
 | Autarch | `unit_spm_phoboscptuniq*` |
@@ -47,6 +47,13 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 
 **Not in 0.6.0:** Storm Guardians are on sale, in the Aspect Portal beside the Guardian Defenders: 260 requisition, no power, 15 seconds. They burn whole squads from close by and have nothing to buy; commanders can join them. Up to 0.6.0 no building made
 them. Computer players do not buy them yet. It needs a shared plugin newer than 0.6.0.
+
+## Transports
+
+Not in 0.6.0. The Falcon carries one squad and the Wave Serpent two squads, commanders on foot included. Select infantry and right-click on the transport to board; its button
+"Unload" lets everybody out. A squad inside keeps its card in the unit bar, grey, and nobody shoots from inside. When the transport is destroyed,
+its passengers are thrown out with 40 % less health. A Falcon that is made a Fire Prism loses its room: whoever is inside gets out. Vehicles, walkers, Jetbikes and the Avatar stay outside. The computer player
+does not load its transports.
 
 ## Abilities
 
@@ -82,7 +89,7 @@ same price. Computer players buy her too, from Medium up.
 
 Upgrades, research, stratagems and abilities have pictures of the pack's own; none of the Space Marines' is left.
 
-![Wargear of the Avatar, Autarch, Farseer, Warlock, Guardian Defenders and Wraithguard; the Phoenix Lord; research of the Aspect Portal](docs/panels.jpg)
+[Wargear of the Avatar, Autarch, Farseer, Warlock, Guardian Defenders and Wraithguard; the Phoenix Lord; research of the Aspect Portal](https://github.com/narfman0/dow4-eldar/blob/main/docs/panels.jpg)
 
 The Exarchs of the Banshees, Swooping Hawks and Dark Reapers have figures of their own, and the Autarch and the Dark Reaper Exarch carry the weapon you buy for them.
 
@@ -106,7 +113,7 @@ The Exarchs of the Banshees, Swooping Hawks and Dark Reapers have figures of the
 ## Screenshots
 
 <!-- shots -->
-![Eldar fighting Orks in a test run](docs/match.jpg)
+[Eldar fighting Orks in a test run](https://github.com/narfman0/dow4-eldar/blob/main/docs/match.jpg)
 
 *All pictures are from test runs that place the faction's units and buildings on the map at once; in the one above Orks were put next to them.*
 
@@ -114,23 +121,23 @@ The Exarchs of the Banshees, Swooping Hawks and Dark Reapers have figures of the
 
 | | | |
 |---|---|---|
-| ![Farseer](docs/units/farseer.jpg)<br>Farseer | ![Autarch](docs/units/autarch.jpg)<br>Autarch | ![Warlock](docs/units/warlock.jpg)<br>Warlock |
-| ![Avatar of Khaine](docs/units/avatar.jpg)<br>Avatar of Khaine | ![Phoenix Lord](docs/units/phoenix_lord.jpg)<br>Phoenix Lord | ![Rangers](docs/units/ranger.jpg)<br>Rangers |
-| ![Guardian Defenders](docs/units/guardian.jpg)<br>Guardian Defenders | ![Storm Guardians](docs/units/storm_guardian.jpg)<br>Storm Guardians | ![Howling Banshees](docs/units/banshee.jpg)<br>Howling Banshees |
-| ![Swooping Hawks](docs/units/swooping_hawk.jpg)<br>Swooping Hawks | ![Striking Scorpions](docs/units/scorpion.jpg)<br>Striking Scorpions | ![Dark Reapers](docs/units/dark_reaper.jpg)<br>Dark Reapers |
-| ![Fire Dragons](docs/units/fire_dragon.jpg)<br>Fire Dragons | ![Jetbike Squadron](docs/units/jetbike.jpg)<br>Jetbike Squadron | ![War Walker](docs/units/war_walker.jpg)<br>War Walker |
-| ![Wraithlord](docs/units/wraithlord.jpg)<br>Wraithlord | ![Wave Serpent](docs/units/wave_serpent.jpg)<br>Wave Serpent | ![Falcon](docs/units/falcon.jpg)<br>Falcon |
-| ![Fire Prism](docs/units/fire_prism.jpg)<br>Fire Prism | ![Wraithguard](docs/units/wraithguard.jpg)<br>Wraithguard |  |
+| [Farseer](https://github.com/narfman0/dow4-eldar/blob/main/docs/units/farseer.jpg)<br>Farseer | [Autarch](https://github.com/narfman0/dow4-eldar/blob/main/docs/units/autarch.jpg)<br>Autarch | [Warlock](https://github.com/narfman0/dow4-eldar/blob/main/docs/units/warlock.jpg)<br>Warlock |
+| [Avatar of Khaine](https://github.com/narfman0/dow4-eldar/blob/main/docs/units/avatar.jpg)<br>Avatar of Khaine | [Phoenix Lord](https://github.com/narfman0/dow4-eldar/blob/main/docs/units/phoenix_lord.jpg)<br>Phoenix Lord | [Rangers](https://github.com/narfman0/dow4-eldar/blob/main/docs/units/ranger.jpg)<br>Rangers |
+| [Guardian Defenders](https://github.com/narfman0/dow4-eldar/blob/main/docs/units/guardian.jpg)<br>Guardian Defenders | [Storm Guardians](https://github.com/narfman0/dow4-eldar/blob/main/docs/units/storm_guardian.jpg)<br>Storm Guardians | [Howling Banshees](https://github.com/narfman0/dow4-eldar/blob/main/docs/units/banshee.jpg)<br>Howling Banshees |
+| [Swooping Hawks](https://github.com/narfman0/dow4-eldar/blob/main/docs/units/swooping_hawk.jpg)<br>Swooping Hawks | [Striking Scorpions](https://github.com/narfman0/dow4-eldar/blob/main/docs/units/scorpion.jpg)<br>Striking Scorpions | [Dark Reapers](https://github.com/narfman0/dow4-eldar/blob/main/docs/units/dark_reaper.jpg)<br>Dark Reapers |
+| [Fire Dragons](https://github.com/narfman0/dow4-eldar/blob/main/docs/units/fire_dragon.jpg)<br>Fire Dragons | [Jetbike Squadron](https://github.com/narfman0/dow4-eldar/blob/main/docs/units/jetbike.jpg)<br>Jetbike Squadron | [War Walker](https://github.com/narfman0/dow4-eldar/blob/main/docs/units/war_walker.jpg)<br>War Walker |
+| [Wraithlord](https://github.com/narfman0/dow4-eldar/blob/main/docs/units/wraithlord.jpg)<br>Wraithlord | [Wave Serpent](https://github.com/narfman0/dow4-eldar/blob/main/docs/units/wave_serpent.jpg)<br>Wave Serpent | [Falcon](https://github.com/narfman0/dow4-eldar/blob/main/docs/units/falcon.jpg)<br>Falcon |
+| [Fire Prism](https://github.com/narfman0/dow4-eldar/blob/main/docs/units/fire_prism.jpg)<br>Fire Prism | [Wraithguard](https://github.com/narfman0/dow4-eldar/blob/main/docs/units/wraithguard.jpg)<br>Wraithguard |  |
 
 ### Building pictures
 
 | | | |
 |---|---|---|
-| ![Webway Assembly](docs/buildings/bld_hq.jpg)<br>Webway Assembly | ![Aspect Portal](docs/buildings/bld_aspect_portal.jpg)<br>Aspect Portal | ![Support Portal](docs/buildings/bld_support_portal_2.jpg)<br>Support Portal |
-| ![Vaul Portal](docs/buildings/bld_vaul_portal.jpg)<br>Vaul Portal | ![Soul Shrine](docs/buildings/bld_soul_shrine.jpg)<br>Soul Shrine | ![Webway Gate](docs/buildings/bld_webway_gate.jpg)<br>Webway Gate |
-| ![Webway Portal](docs/buildings/bld_webway_portal.jpg)<br>Webway Portal | ![Listening Shrine](docs/buildings/bld_listening_post.jpg)<br>Listening Shrine | ![Listening Shrine (fully upgraded)](docs/buildings/bld_listening_post_3.jpg)<br>Listening Shrine (fully upgraded) |
-| ![Plasma Generator](docs/buildings/bld_generator.jpg)<br>Plasma Generator | ![Power Node](docs/buildings/bld_power_node.jpg)<br>Power Node | ![Shuriken Platform](docs/buildings/bld_platform.jpg)<br>Shuriken Platform |
-| ![Brightlance Platform](docs/buildings/bld_platform_heavy.jpg)<br>Brightlance Platform |  |  |
+| [Webway Assembly](https://github.com/narfman0/dow4-eldar/blob/main/docs/buildings/bld_hq.jpg)<br>Webway Assembly | [Aspect Portal](https://github.com/narfman0/dow4-eldar/blob/main/docs/buildings/bld_aspect_portal.jpg)<br>Aspect Portal | [Support Portal](https://github.com/narfman0/dow4-eldar/blob/main/docs/buildings/bld_support_portal_2.jpg)<br>Support Portal |
+| [Vaul Portal](https://github.com/narfman0/dow4-eldar/blob/main/docs/buildings/bld_vaul_portal.jpg)<br>Vaul Portal | [Soul Shrine](https://github.com/narfman0/dow4-eldar/blob/main/docs/buildings/bld_soul_shrine.jpg)<br>Soul Shrine | [Webway Gate](https://github.com/narfman0/dow4-eldar/blob/main/docs/buildings/bld_webway_gate.jpg)<br>Webway Gate |
+| [Webway Portal](https://github.com/narfman0/dow4-eldar/blob/main/docs/buildings/bld_webway_portal.jpg)<br>Webway Portal | [Listening Shrine](https://github.com/narfman0/dow4-eldar/blob/main/docs/buildings/bld_listening_post.jpg)<br>Listening Shrine | [Listening Shrine (fully upgraded)](https://github.com/narfman0/dow4-eldar/blob/main/docs/buildings/bld_listening_post_3.jpg)<br>Listening Shrine (fully upgraded) |
+| [Plasma Generator](https://github.com/narfman0/dow4-eldar/blob/main/docs/buildings/bld_generator.jpg)<br>Plasma Generator | [Power Node](https://github.com/narfman0/dow4-eldar/blob/main/docs/buildings/bld_power_node.jpg)<br>Power Node | [Shuriken Platform](https://github.com/narfman0/dow4-eldar/blob/main/docs/buildings/bld_platform.jpg)<br>Shuriken Platform |
+| [Brightlance Platform](https://github.com/narfman0/dow4-eldar/blob/main/docs/buildings/bld_platform_heavy.jpg)<br>Brightlance Platform |  |  |
 <!-- /shots -->
 
 ## State on 2026-12-25
@@ -171,7 +178,7 @@ missing), asks before it does anything, and puts the models into this pack's `mo
 `--check` only looks, `--remove` brings the pack's own models back. It needs Python 3 and
 [dow4-factions](https://github.com/narfman0/dow4-factions) cloned next to this repository.
 
-![Twelve units in the game, each with the pack's model and the one made from Dawn of War III](docs/better_models.jpg)
+[Twelve units in the game, each with the pack's model and the one made from Dawn of War III](https://github.com/narfman0/dow4-eldar/blob/main/docs/better_models.jpg)
 
 Screenshots of two test runs of Dawn of War IV, same places and same light: left the pack's model, right the one the
 script makes. Not pictured: the Wraithguard, hidden by scenery in both runs. The replacements keep Dawn of War III's own

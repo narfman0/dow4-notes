@@ -22,8 +22,208 @@ committed; a project file with a match goes to the private repo and is named in 
 Everything under guide/ and projects/ (both repos) is rewritten on each run; edit the source, then
 rerun.  Usage: tools/sync.py   (then commit and push both repos)
 """
-import re, shutil, subprocess, sys, datetime
+import datetime
+import posixpath
+import re
+import shutil
+import subprocess
+import sys
 from pathlib import Path
+from urllib.parse import quote, unquote, urlsplit, urlunsplit
+
+GITHUB = re.compile(r"(?:https://github\.com/|git@github\.com:)([\w.-]+/[\w.-]+?)(?:\.git)?/?$")
+# Match simple inline links and an image used as the entire link label.
+LABEL = r'[^\[\]\n]*'
+DESTINATION = r'(?:<[^<>\n]*>|[^<>\s()]+)'
+TITLE = r"\s+(?:\"[^\"\n]*\"|'[^'\n]*')"
+QUOTE_MARK = r' {0,3}>[ \t]?'
+INDENT_MARK = r'(?: {4}| {0,3}\t)'
+# Tokenize indentation separately so deep quote prefixes never backtrack into spaces.
+MARKDOWN = re.compile(
+    rf"(?P<literal><!--.*?-->)|(?P<line_prefix>^(?=[> \t])(?:{QUOTE_MARK})*(?P<indent>[ \t]*))"
+    r"|(?P<ticks>`+)"
+    rf"|(?P<image>!)?\[(?P<label>(?P<preview>!\[{LABEL}\]\({DESTINATION}(?:{TITLE})?\))|{LABEL})\]"
+    rf"(?P<target>\((?P<url>{DESTINATION})(?P<title>{TITLE})?\))",
+    re.M | re.S,
+)
+TICK_RUNS = re.compile(r'`+|\n[ \t\r]*\n')
+QUOTE_PREFIX = re.compile(QUOTE_MARK)
+FENCE = re.compile(r' {0,3}(`{3,}|~{3,})([^\n]*)')
+INDENT = re.compile(INDENT_MARK)
+LIST_MARK = re.compile(r'(?:[-+*]|[0-9]{1,9}[.)])(?:[ \t]+|(?=[\r\n]|$))')
+THEMATIC_BREAK = re.compile(r'(?:(?:-[ \t]*){3,}|(?:\*[ \t]*){3,})[\r\n]*$')
+
+
+def markdown_blocks(text):
+    """Yield (literal, text, list prose offsets) chunks."""
+    fence = ''
+    depth = fence_indent = 0
+    comment = False
+    list_level = 0
+    list_indents = []
+    prose = []
+    list_prose = set()
+    prose_size = 0
+    for line in text.splitlines(keepends=True):
+        level = 0
+        body = line
+        # Once inside a fence, '> ' in the code is not an extra quote container.
+        while not fence or level < depth:
+            prefix = QUOTE_PREFIX.match(body)
+            if not prefix:
+                break
+            level += 1
+            body = body[prefix.end():]
+        blank = not body.strip()
+        content = body.lstrip(' \t')
+        indent = len(body[:len(body) - len(content)].expandtabs(4))
+        # A fence cannot outlive its containing quote or list item.
+        if fence and (level < depth or (not blank and indent < fence_indent)):
+            fence = ''
+        if level != list_level:
+            list_indents.clear()
+            list_level = level
+        if not blank:
+            while list_indents and indent < list_indents[-1]:
+                list_indents.pop()
+        # Indented code is four columns beyond the current item's content column.
+        list_indent = list_indents[-1] if list_indents else 0
+        relative = ' ' * (indent - list_indent) + content if list_indent else body
+        if fence:
+            closing = relative.strip(' \t\r\n')
+            if (level == depth and not INDENT.match(relative)
+                    and len(closing) >= len(fence) and not closing.strip(fence[0])):
+                fence = ''
+        elif comment or relative.lstrip(' ').startswith('<!--'):
+            comment = '-->' not in relative
+        else:
+            continued = list_indent and indent - list_indent < 4
+            item_code = False
+            if not INDENT.match(relative) and not THEMATIC_BREAK.fullmatch(content):
+                marker = LIST_MARK.match(content)
+                if marker:
+                    marker_end = len(marker[0].rstrip(' \t'))
+                    padding = len((' ' * indent + marker[0]).expandtabs(4)) - indent - marker_end
+                    list_indent = indent + marker_end + (padding if 1 <= padding <= 4 else 1)
+                    list_indents.append(list_indent)
+                    item_code = padding > 4
+                    relative = content[marker.end():]
+            if not item_code:
+                opener = FENCE.match(relative)
+                if opener and (opener[1][0] == '~' or '`' not in opener[2]):
+                    fence, depth, fence_indent = opener[1], level, list_indent
+                else:
+                    if continued:
+                        list_prose.add(prose_size)
+                    prose.append(line)
+                    prose_size += len(line)
+                    continue
+        if prose:
+            yield False, ''.join(prose), list_prose
+            prose.clear()
+            list_prose = set()
+            prose_size = 0
+        yield True, line, ()
+    if prose:
+        yield False, ''.join(prose), list_prose
+
+
+def rewrite_inline(text, replace, list_prose):
+    # Index equal-length runs once; repeated forward searches can go quadratic.
+    closing = {}
+    previous = {}
+    for token in TICK_RUNS.finditer(text):
+        if token[0].startswith('`'):
+            start = previous.get(len(token[0]))
+            if start is not None:
+                closing[start] = token.end()
+            previous[len(token[0])] = token.start()
+        else:
+            previous.clear()
+
+    parts = []
+    pos = 0
+    while match := MARKDOWN.search(text, pos):
+        parts.append(text[pos:match.start()])
+        pos = match.end()
+        if match['line_prefix']:
+            if match.start() not in list_prose and INDENT.match(match['indent']):
+                end = text.find('\n', pos)
+                pos = len(text) if end == -1 else end
+            parts.append(text[match.start():pos])
+        elif match['ticks']:
+            pos = closing.get(match.start(), pos)
+            parts.append(text[match.start():pos])
+        elif match['literal']:
+            parts.append(match[0])
+        else:
+            parts.append(replace(match))
+    parts.append(text[pos:])
+    return ''.join(parts)
+
+
+def rewrite_links(text, source, destination, mirrored, held, upstream, ref, published):
+    """Keep archive links local; link intentionally omitted public files upstream."""
+    def replace(match):
+        original_label = match['label']
+        image = match['image'] or ''
+        preview = match['preview']
+        fallback = None
+        if preview:
+            embedded = replace(MARKDOWN.fullmatch(preview))
+            if embedded.startswith('!['):
+                label = embedded
+            else:
+                # Prefer the enclosing link's target; if it is omitted, use the image's fallback.
+                label = preview[2:preview.index(']')] or 'Image'
+                fallback = embedded
+        else:
+            label = original_label
+
+        url_text = match['url']
+        angle = url_text.startswith('<')
+
+        def original_link():
+            if label == original_label:
+                return match[0]
+            return f'{image}[{label}]{match["target"]}'
+
+        def link(label, target, image=''):
+            if angle:
+                target = f'<{target}>'
+            return f'{image}[{label}]({target}{match["title"] or ""})'
+
+        try:
+            url = urlsplit(url_text[1:-1] if angle else url_text)
+        except ValueError:
+            return original_link()
+        if url.scheme or url.netloc or not url.path or url.path.startswith('/'):
+            return original_link()
+        relative = unquote(url.path)
+        path = posixpath.normpath(posixpath.join(posixpath.dirname(source), relative))
+        label = label or posixpath.basename(path)
+        if path in held:
+            return fallback if fallback is not None else label
+        if path in mirrored:
+            directory = posixpath.dirname(destination)
+            target = mirrored[path]
+            if posixpath.normpath(posixpath.join(directory, relative)) == target:
+                return original_link()
+            rebased = quote(posixpath.relpath(target, directory or '.'))
+            if relative.endswith('/'):
+                rebased += '/'
+            url_text = urlunsplit(('', '', rebased, url.query, url.fragment))
+            return link(label, url_text, image)
+        if not upstream or path not in published:
+            return fallback if fallback is not None else label
+        kind = 'tree' if any(p.startswith(path + '/') for p in published) else 'blob'
+        target = urlunsplit(('https', 'github.com',
+                             f'/{upstream}/{kind}/{quote(ref, safe="")}/{quote(path)}',
+                             url.query, url.fragment))
+        return link(label, target)
+
+    return ''.join(chunk if literal else rewrite_inline(chunk, replace, list_prose)
+                   for literal, chunk, list_prose in markdown_blocks(text))
 
 HOME = Path.home()
 ROOT = Path(__file__).resolve().parent.parent
@@ -105,7 +305,16 @@ def main():
         if (repo / ".git").is_file():      # a git worktree of another checkout: the same files twice
             continue
         remote = git(repo, "remote", "get-url", "origin")
-        tracked = set(git(repo, "ls-files").splitlines()) if is_public(remote) else set()
+        public = is_public(remote)
+        tracked = set(git(repo, "ls-files").splitlines()) if public else set()
+        remote_name = GITHUB.fullmatch(remote) if public else None
+        origin = 'refs/remotes/origin/'
+        default = git(repo, 'symbolic-ref', '-q', origin + 'HEAD') if remote_name else ''
+        candidates = ([default] if default.startswith(origin) else []) + [origin + name for name in ('main', 'master')]
+        remote_ref = next((name for name in dict.fromkeys(candidates)
+                           if git(repo, 'show-ref', '--verify', name)), '') if remote_name else ''
+        ref = remote_ref.removeprefix(origin)
+        published = set(git(repo, 'ls-tree', '-r', '-t', '--name-only', remote_ref).splitlines()) if remote_ref else set()
         files = [repo / "README.md"]
         for sub, pat in (("notes", "**/*"), ("private", "*.md"), ("docs", "**/*.md")):
             if (repo / sub).is_dir():
@@ -113,6 +322,7 @@ def main():
         for pat in EXTRA:
             files += sorted(repo.glob(pat))
         got = {ROOT: 0, PRIV: 0}
+        pending = []
         for f in files:
             if not f.is_file() or f.suffix not in TEXT:
                 continue
@@ -122,10 +332,24 @@ def main():
             if f"projects/{repo.name}/" in hold:
                 hit = "hold.txt"
             base = PRIV if hit else ROOT
+            original = rel.as_posix()
             if hit:
                 kept.append(f"{repo.name}/{rel} (/{hit}/)")
             elif rel.parts[0] == "private":
                 rel = Path("research", *rel.parts[1:])
+            pending.append((base, rel, f, original, raw))
+        mirrored = {}
+        for base, rel, _, original, _ in pending:
+            if base == ROOT:
+                # Source and archive paths have the same depth, including relocated private/ pages.
+                source = Path(original)
+                mirrored.update((src.as_posix(), dest.as_posix())
+                                for src, dest in zip((source, *source.parents), (rel, *rel.parents)))
+        held = {original for base, _, _, original, _ in pending if base == PRIV}
+        for base, rel, f, original, raw in pending:
+            if f.suffix == '.md' and base == ROOT:
+                raw = rewrite_links(raw, original, rel.as_posix(), mirrored, held,
+                                    remote_name[1] if remote_name else '', ref, published)
             write(base, Path("projects") / repo.name / rel, (header(f) + raw) if f.suffix == ".md" else raw, f)
             got[base] += 1
         head = git(repo, "log", "-1", "--format=%h %s")

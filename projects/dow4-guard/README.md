@@ -12,7 +12,7 @@ Guard faction to play. This pack puts them into one. What the game does not have
 easy matches with allies and lost two even ones, in which stock Mechanicus lost as well. Nobody has played it by hand yet.
 
 <!-- base -->
-![Imperial Guard: units and buildings in the game](docs/base.jpg)
+[Imperial Guard: units and buildings in the game](https://github.com/narfman0/dow4-guard/blob/main/docs/base.jpg)
 <!-- /base -->
 
 ## Commanders
@@ -100,7 +100,7 @@ By the squad fights of [dow4-balance](https://github.com/narfman0/dow4-balance),
 money (stock Mechanicus: 1 % weaker). The Castellan and the Commissar are not in that number.
 
 <!-- shots -->
-![Imperial Guard in a match between AI players](docs/match.jpg)
+[Imperial Guard in a match between AI players](https://github.com/narfman0/dow4-guard/blob/main/docs/match.jpg)
 
 *A match between AI players. The picture at the top is a test run that places the faction's units and buildings on the map at once; the ones below are from the same kind of run.*
 
@@ -108,18 +108,18 @@ money (stock Mechanicus: 1 % weaker). The Castellan and the Commissar are not in
 
 | | | |
 |---|---|---|
-| ![Leman Russ](docs/units/leman_russ.jpg)<br>Leman Russ | ![Hydra](docs/units/hydra.jpg)<br>Hydra | ![Basilisk](docs/units/basilisk.jpg)<br>Basilisk |
-| ![Kasrkin](docs/units/kasrkin.jpg)<br>Kasrkin | ![Kasrkin (plasma gun)](docs/units/kasrkin_plasma.jpg)<br>Kasrkin (plasma gun) | ![Ogryns](docs/units/ogryn.jpg)<br>Ogryns |
-| ![Heavy Weapons Team (heavy bolter)](docs/units/heavy_bolter_team.jpg)<br>Heavy Weapons Team (heavy bolter) | ![Heavy Weapons Team (lascannon)](docs/units/lascannon_team.jpg)<br>Heavy Weapons Team (lascannon) | ![Rough Riders](docs/units/rough_rider_sergeant.jpg)<br>Rough Riders |
-| ![Techpriest Enginseer](docs/units/enginseer.jpg)<br>Techpriest Enginseer |  |  |
+| [Leman Russ](https://github.com/narfman0/dow4-guard/blob/main/docs/units/leman_russ.jpg)<br>Leman Russ | [Hydra](https://github.com/narfman0/dow4-guard/blob/main/docs/units/hydra.jpg)<br>Hydra | [Basilisk](https://github.com/narfman0/dow4-guard/blob/main/docs/units/basilisk.jpg)<br>Basilisk |
+| [Kasrkin](https://github.com/narfman0/dow4-guard/blob/main/docs/units/kasrkin.jpg)<br>Kasrkin | [Kasrkin (plasma gun)](https://github.com/narfman0/dow4-guard/blob/main/docs/units/kasrkin_plasma.jpg)<br>Kasrkin (plasma gun) | [Ogryns](https://github.com/narfman0/dow4-guard/blob/main/docs/units/ogryn.jpg)<br>Ogryns |
+| [Heavy Weapons Team (heavy bolter)](https://github.com/narfman0/dow4-guard/blob/main/docs/units/heavy_bolter_team.jpg)<br>Heavy Weapons Team (heavy bolter) | [Heavy Weapons Team (lascannon)](https://github.com/narfman0/dow4-guard/blob/main/docs/units/lascannon_team.jpg)<br>Heavy Weapons Team (lascannon) | [Rough Riders](https://github.com/narfman0/dow4-guard/blob/main/docs/units/rough_rider_sergeant.jpg)<br>Rough Riders |
+| [Techpriest Enginseer](https://github.com/narfman0/dow4-guard/blob/main/docs/units/enginseer.jpg)<br>Techpriest Enginseer |  |  |
 
 ### Building pictures
 
 | | | |
 |---|---|---|
-| ![Regimental Command](docs/buildings/bld_hq.jpg)<br>Regimental Command | ![Infantry Barracks](docs/buildings/bld_barracks.jpg)<br>Infantry Barracks | ![Motor Pool](docs/buildings/bld_motor_pool.jpg)<br>Motor Pool |
-| ![Mars Pattern Command](docs/buildings/bld_mars_pattern.jpg)<br>Mars Pattern Command | ![Listening Post](docs/buildings/bld_listening_post.jpg)<br>Listening Post | ![Listening Post, armed](docs/buildings/bld_listening_post_2.jpg)<br>Listening Post, armed |
-| ![Plasma Generator](docs/buildings/bld_generator.jpg)<br>Plasma Generator | ![Lascannon Emplacement](docs/buildings/bld_turret_lascannon.jpg)<br>Lascannon Emplacement | ![Tactica Control](docs/buildings/bld_tactica.jpg)<br>Tactica Control |
+| [Regimental Command](https://github.com/narfman0/dow4-guard/blob/main/docs/buildings/bld_hq.jpg)<br>Regimental Command | [Infantry Barracks](https://github.com/narfman0/dow4-guard/blob/main/docs/buildings/bld_barracks.jpg)<br>Infantry Barracks | [Motor Pool](https://github.com/narfman0/dow4-guard/blob/main/docs/buildings/bld_motor_pool.jpg)<br>Motor Pool |
+| [Mars Pattern Command](https://github.com/narfman0/dow4-guard/blob/main/docs/buildings/bld_mars_pattern.jpg)<br>Mars Pattern Command | [Listening Post](https://github.com/narfman0/dow4-guard/blob/main/docs/buildings/bld_listening_post.jpg)<br>Listening Post | [Listening Post, armed](https://github.com/narfman0/dow4-guard/blob/main/docs/buildings/bld_listening_post_2.jpg)<br>Listening Post, armed |
+| [Plasma Generator](https://github.com/narfman0/dow4-guard/blob/main/docs/buildings/bld_generator.jpg)<br>Plasma Generator | [Lascannon Emplacement](https://github.com/narfman0/dow4-guard/blob/main/docs/buildings/bld_turret_lascannon.jpg)<br>Lascannon Emplacement | [Tactica Control](https://github.com/narfman0/dow4-guard/blob/main/docs/buildings/bld_tactica.jpg)<br>Tactica Control |
 
 No usable picture yet: Primaris Psyker, Lord General, Leman Russ Vanquisher, Void Shield Generators, Plasma Emplacement, Valkyrie Transport.
 <!-- /shots -->
@@ -142,7 +142,7 @@ No usable picture yet: Primaris Psyker, Lord General, Leman Russ Vanquisher, Voi
 ## What is in this repository
 
 Data tables (`pack/*.json`) and our own icons (`pack/icons/`), both MIT licence, and pictures of test runs. The models, unit pictures and voices are in the release zip only; they
-are not ours and not under the MIT licence, see [CREDITS.md](CREDITS.md).
+are not ours and not under the MIT licence, see [CREDITS.md](https://github.com/narfman0/dow4-guard/blob/main/CREDITS.md).
 
 Unofficial fan project. Warhammer 40,000 and Dawn of War are trademarks of Games Workshop; Dawn of War IV
 is by KING Art Games.

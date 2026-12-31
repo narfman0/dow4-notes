@@ -96,9 +96,9 @@ Order after the Death Guard: World Eaters, Thousand Sons, Emperor's Children, Bl
 
 ### Drafts for the choice, 2026-12-31
 
-![Three drafts each for avatar and tower, close and from the game's camera height beside Mortarion and the Daemon Pit](img/avatars-drafts.jpg)
+[Three drafts each for avatar and tower, close and from the game's camera height beside Mortarion and the Daemon Pit](https://github.com/narfman0/dow4-factions/blob/main/docs/img/avatars-drafts.jpg)
 
-**The owner chose C, The Drowned Bell, and 1, The Crooked Finger (2026-12-31).** Scripts: [`art/avatars/`](../art/avatars/README.md).
+**The owner chose C, The Drowned Bell, and 1, The Crooked Finger (2026-12-31).** Scripts: [`art/avatars/`](https://github.com/narfman0/dow4-factions/blob/main/art/avatars/README.md).
 
 - Rough shapes only: too many triangles for the game (200,000 to 240,000), no skeleton, no movements, in no pack, never in a match. The pictures are Blender's, not the game's;
   the lower rows look down at 45 degrees, close to the game's camera but not measured from it.
@@ -149,7 +149,7 @@ Order after the Death Guard: World Eaters, Thousand Sons, Emperor's Children, Bl
 Death Guard, 2026-12-29, sandbox on `ai`: the Lord of Contagion (where the lobby's choice stands on the hero list) and Mortarion, both
 bought from the headquarters, fight Orks side by side.
 
-![Mortarion and the Lord of Contagion striking at Orks in one match](img/avatars-two-heroes.jpg)
+[Mortarion and the Lord of Contagion striking at Orks in one match](https://github.com/narfman0/dow4-factions/blob/main/docs/img/avatars-two-heroes.jpg)
 
 | Run | Build | What for |
 |---|---|---|
@@ -192,7 +192,7 @@ Not proven, or open:
 **[owner]** Primarchs are off the lobby's commander list. You pick another commander and can buy the primarch in every match.
 On `main` since 2026-12-29, in no release yet (the last one is 0.4.7).
 
-![The lobby's list without Mortarion; the headquarters selling both; both on the field; Mortarion down and on sale again](img/avatars-primarch-bought.jpg)
+[The lobby's list without Mortarion; the headquarters selling both; both on the field; Mortarion down and on sale again](https://github.com/narfman0/dow4-factions/blob/main/docs/img/avatars-primarch-bought.jpg)
 
 **How it works**
 
@@ -249,7 +249,7 @@ Not proven, or open:
 2026-12-30, in no release yet (the last one is 0.5.0). For Mortarion, Angron, Magnus, Fulgrim and Abaddon, and for the Eldar's Phoenix Lord, the
 Sisters' Archangel and the Inquisition's Supreme Grand Master.
 
-![Mortarion's button grey with an empty base; still grey with a Daemon Pit that is not upgraded; lit after the upgrade; on sale again after his fall](img/primarch-condition.jpg)
+[Mortarion's button grey with an empty base; still grey with a Daemon Pit that is not upgraded; lit after the upgrade; on sale again after his fall](https://github.com/narfman0/dow4-factions/blob/main/docs/img/primarch-condition.jpg)
 
 **The rule**
 
@@ -330,7 +330,7 @@ Not proven, or open:
 test copy of the pack that sells a placeholder at the headquarters: the Plague Hulk's model at 9 m instead of 5 m, on the rules of the
 Redemptor Dreadnought. His numbers (1500 requisition, 300 power, 60 s, population 40, upkeep 150 and 6 a minute) only serve the test.
 
-![Headquarters before the purchase, while he is built, his panel, headquarters while he lives; he walks, fights, and stands idle after his death (two pictures)](img/avatars-placeholder.jpg)
+[Headquarters before the purchase, while he is built, his panel, headquarters while he lives; he walks, fights, and stands idle after his death (two pictures)](https://github.com/narfman0/dow4-factions/blob/main/docs/img/avatars-placeholder.jpg)
 
 **Three new keys in `units.json`**, for any unit of any pack (README, "Unit numbers"): `population`, `upkeep` and `limit`. The plugin and
 `tools/pack_check.py` refuse bad values.
@@ -391,7 +391,7 @@ Not proven, or open:
 it.** *(State of step 4, with placeholder looks; the pack has it since step 7.)* `tools/avatar_pack.py --belfry` makes the test copy of the Death Guard pack: the
 Rotting Belfry with the look of the pack's fortress tower at 20 m, the avatar with the Plague Hulk's.
 
-![Build menu, message, panel, meter, card, the enemy's view, the avatar, a tower falling, after loading](img/avatars-belfry.jpg)
+[Build menu, message, panel, meter, card, the enemy's view, the avatar, a tower falling, after loading](https://github.com/narfman0/dow4-factions/blob/main/docs/img/avatars-belfry.jpg)
 
 **Question 2: yes, a pack can offer a building its donor does not have.** The Daemon Pit's donor is copied a second time, with its
 construction option, under an id of its own (`bdg_dgu_belfry_s1`, `con_dgu_belfry_s1`). It is an entry of its own in the build menu, goes on
@@ -478,7 +478,7 @@ Not proven, or open:
 
 **Approved by the owner on 2026-12-31, looks and sounds ("Yes to all"). Both are in the Death Guard pack on `main`, for 0.7.0.**
 
-![Draft beside finished model beside the match, for avatar and tower, and the tower's states](img/avatar-last-toll.jpg)
+[Draft beside finished model beside the match, for avatar and tower, and the tower's states](https://github.com/narfman0/dow4-factions/blob/main/docs/img/avatar-last-toll.jpg)
 
 | | The Last Toll | Rotting Belfry |
 |---|---|---|
@@ -487,7 +487,7 @@ Not proven, or open:
 | Bones | 34, one for each link of his chain | 28, every storey, bell and prop has one |
 | Shows | stand (2), walk, two blows, Death Knell, death | goes up piece by piece, water rises with the meter, bells ring, breaks over the pit |
 
-Recipes, clips and sounds: [`art/leaders/`](../art/leaders/README.md). Card, cut-out and the picture in the unit panel come from the finished models.
+Recipes, clips and sounds: [`art/leaders/`](https://github.com/narfman0/dow4-factions/blob/main/art/leaders/README.md). Card, cut-out and the picture in the unit panel come from the finished models.
 
 New in the plugin, off for every model that does not ask for it in `mapping.json` (`plugin/Stages.cs`):
 
@@ -517,7 +517,7 @@ Films: `tools/avatar_film.sh`, then `tools/stage_film.py`.
 
 ### In the pack
 
-![The player's belfry and avatar, he in a passage 16 m wide; a belfry destroyed half built](img/avatar-in-pack.jpg)
+[The player's belfry and avatar, he in a passage 16 m wide; a belfry destroyed half built](https://github.com/narfman0/dow4-factions/blob/main/docs/img/avatar-in-pack.jpg)
 
 The tables that `tools/avatar_pack.py` used to put into a test copy are in the pack now (`units.json`, `names.json`, `icons.json`), with the numbers of steps 5 and 6 unchanged; the tool only copies
 the pack, for the test scripts. Death Knell has a picture of the pack's own in place of the Space Marines', and the texts are short enough for the unit panel.
@@ -535,6 +535,7 @@ One match with the pack as it is (`av7-both2`, `WHAT=both tools/altar_test.sh`),
 Found on the way and repaired (`Stages.cs`): the half-built tower stood in the donor's fire balls for five seconds before it sank (`av7-both1`).
 Staged: money for both, the upgraded Daemon Pit of both set down by the test, squads set down beside the belfry, orders by script, the site's fall by a destroy command; the 15 m passage was walked by a second avatar set down there.
 No plugin fault, no simulation fault.
+In that match the Death Guard's Chaos Temple was drawn turned by 180 degrees: a `yaw` meant for the belfry only had landed on it too. Found in review and taken out in dow4-death-guard `418967c`; no match since, the entry is again what it was before.
 
 **Art that is not in git and has to be in the 0.7.0 zip** (`dow4-death-guard/out/`, made by `tools/avatar_art.py ../dow4-death-guard last_toll rotting_belfry`; the zip takes the whole folders):
 `models/avatar.tyrm`, `models/belfry.tyrm`, `cards/avatar.png`, `cards/belfry.png`, `cards/cut/avatar.png`, `cards/cut/belfry.png`, `audio/speech/last_toll/` (32 files) with their entries in `audio/index.json`. There are no `.paint` files: he and the belfry keep their own colours in every scheme.
@@ -544,7 +545,7 @@ No plugin fault, no simulation fault.
 **A computer player builds the tower, gives it squads and fights with the avatar; and primarch, avatar and both have fought armies of their price.** The code is on
 `main`, and since step 7 the Death Guard pack uses it. The runs below had a test copy with the placeholder's look.
 
-![Death Knell and Creeping Rot in the panel, the Knell on an enemy squad, a fight, his fall and the blight; the computer player's avatar at the enemy's last headquarters](img/avatars-rules.jpg)
+[Death Knell and Creeping Rot in the panel, the Knell on an enemy squad, a fight, his fall and the blight; the computer player's avatar at the enemy's last headquarters](https://github.com/narfman0/dow4-factions/blob/main/docs/img/avatars-rules.jpg)
 
 ### What he does
 

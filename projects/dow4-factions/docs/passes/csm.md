@@ -13,7 +13,7 @@ pack's tables, its models and the game's data (Patch 2). Shared things have the 
 **As approved, except where it says so here.** The five models with bought weapons (decision 3) were approved as pictures on the same day and are in the
 pack. Left what was seen before, whatever was bought, beside it the new ones.
 
-![Chaos Terminators, Dreadnought and Lord: before and with the bought weapon](csm-guns.jpg)
+[Chaos Terminators, Dreadnought and Lord: before and with the bought weapon](https://github.com/narfman0/dow4-factions/blob/main/docs/passes/csm-guns.jpg)
 
 | | |
 |---|---|

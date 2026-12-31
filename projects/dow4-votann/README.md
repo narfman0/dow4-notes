@@ -8,7 +8,7 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 **Status:** experimental. Its AI won its check matches; nobody has played it by hand yet.
 
 <!-- base -->
-![Leagues of Votann: units and buildings in the game](docs/base.jpg)
+[Leagues of Votann: units and buildings in the game](https://github.com/narfman0/dow4-votann/blob/main/docs/base.jpg)
 <!-- /base -->
 
 ## Commanders
@@ -37,9 +37,16 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 | Hernkyn Pioneers | `unit_spm_outrider*` |
 | Ironkin Steeljack (Guns) | `unit_spm_dreadnoughtrdm*` |
 | Ironkin Steeljack (Gauntlets) | `unit_spm_invictor*` |
-| Sagitaur (Autocannon) | `unit_spm_gladiator_reaper*` |
-| Sagitaur (Beamer) | `unit_spm_gladiator_valiant*` |
-| Hekaton Land Fortress | `unit_spm_repulsorexec*` |
+| Sagitaur (Autocannon) (carries one squad) | `unit_spm_gladiator_reaper*` |
+| Sagitaur (Beamer) (carries one squad) | `unit_spm_gladiator_valiant*` |
+| Hekaton Land Fortress (carries two squads) | `unit_spm_repulsorexec*` |
+
+## Transports
+
+Not in 0.6.0. The Sagitaur carries one squad and the Hekaton Land Fortress two squads, commanders on foot included. Select infantry and right-click on the transport to board; its button
+"Unload" lets everybody out. A squad inside keeps its card in the unit bar, grey, and nobody shoots from inside. When the transport is destroyed,
+its passengers are thrown out with 40 % less health. Vehicles, walkers, Hernkyn Pioneers and the Trailmaster stay outside. The computer player
+does not load its transports.
 
 **Not in 0.6.0:** Hearthkyn Warriors (Blasters) are on sale, in the Hearthkyn Muster Hall beside the Hearthkyn Warriors: 340 requisition, no power, 15 seconds. They burn whole squads from close by and have nothing to buy; commanders can join them. Up to 0.6.0 no building made
 them. Computer players do not buy them yet. It needs a shared plugin newer than 0.6.0.
@@ -74,7 +81,7 @@ numbers, names and texts; their effects and sounds are stock. **New** ones are i
 
 Upgrades, research, stratagems and abilities have pictures of the pack's own; none of the Space Marines' is left.
 
-![Wargear of Einhyr Champion, Grimnyr, Iron-master, Trailmaster, Hearthkyn Warriors, Steeljack and Hekaton; research](docs/panels.jpg)
+[Wargear of Einhyr Champion, Grimnyr, Iron-master, Trailmaster, Hearthkyn Warriors, Steeljack and Hekaton; research](https://github.com/narfman0/dow4-votann/blob/main/docs/panels.jpg)
 
 ## Buildings
 
@@ -120,7 +127,7 @@ Upgrades, research, stratagems and abilities have pictures of the pack's own; no
 
 The units are fan sculpts made for 3D printing, thinned, coloured, rigged and animated by this project; the Steeljacks and all buildings are its
 own designs. Skeletons and most infantry animations are converted from Ultimate Apocalypse. The voices are generated. Makers and pages are in
-[CREDITS.md](CREDITS.md). The converted sculpts are for non-commercial use only.
+[CREDITS.md](https://github.com/narfman0/dow4-votann/blob/main/CREDITS.md). The converted sculpts are for non-commercial use only.
 
 ## What is in this repository
 
@@ -133,7 +140,7 @@ is by KING Art Games.
 ## Screenshots
 
 <!-- shots -->
-![Leagues of Votann fighting Orks in a test run](docs/match.jpg)
+[Leagues of Votann fighting Orks in a test run](https://github.com/narfman0/dow4-votann/blob/main/docs/match.jpg)
 
 *All pictures are from test runs that place the faction's units and buildings on the map at once; in the one above Orks were put next to them.*
 
@@ -141,24 +148,24 @@ is by KING Art Games.
 
 | | | |
 |---|---|---|
-| ![High Kâhl](docs/units/high_kahl.jpg)<br>High Kâhl | ![Einhyr Champion](docs/units/einhyr_champion_axe.jpg)<br>Einhyr Champion | ![Grimnyr](docs/units/grimnyr.jpg)<br>Grimnyr |
-| ![Brôkhyr Iron-master](docs/units/iron_master.jpg)<br>Brôkhyr Iron-master | ![Hernkyn Trailmaster](docs/units/trailmaster.jpg)<br>Hernkyn Trailmaster | ![Hearthkyn Warriors](docs/units/hearthkyn.jpg)<br>Hearthkyn Warriors |
-| ![Theyn](docs/units/theyn.jpg)<br>Theyn | ![Hearthkyn Warriors (Blasters)](docs/units/hearthkyn_blaster.jpg)<br>Hearthkyn Warriors (Blasters) | ![Hearthkyn Salvagers](docs/units/salvager.jpg)<br>Hearthkyn Salvagers |
-| ![Hearthkyn Rail Rifles](docs/units/hearthkyn_rail.jpg)<br>Hearthkyn Rail Rifles | ![Hearthkyn Salvagers (Jump Packs)](docs/units/salvager_jump.jpg)<br>Hearthkyn Salvagers (Jump Packs) | ![Cthonian Beserks (Axes)](docs/units/beserk.jpg)<br>Cthonian Beserks (Axes) |
-| ![Cthonian Beserks (Gauntlets)](docs/units/beserk_gauntlet.jpg)<br>Cthonian Beserks (Gauntlets) | ![Brôkhyr Thunderkyn](docs/units/thunderkyn.jpg)<br>Brôkhyr Thunderkyn | ![Einhyr Hearthguard](docs/units/hearthguard.jpg)<br>Einhyr Hearthguard |
-| ![Hernkyn Pioneers](docs/units/pioneer.jpg)<br>Hernkyn Pioneers | ![Ironkin Steeljack (Guns)](docs/units/steeljack.jpg)<br>Ironkin Steeljack (Guns) | ![Ironkin Steeljack (Gauntlets)](docs/units/steeljack_gauntlet.jpg)<br>Ironkin Steeljack (Gauntlets) |
-| ![Sagitaur (Autocannon)](docs/units/sagitaur.jpg)<br>Sagitaur (Autocannon) | ![Sagitaur (Beamer)](docs/units/sagitaur_beamer.jpg)<br>Sagitaur (Beamer) | ![Hekaton Land Fortress](docs/units/hekaton.jpg)<br>Hekaton Land Fortress |
-| ![Einhyr Champion: Mass Hammer and Shield](docs/units/einhyr_champion_hammer.jpg)<br>Einhyr Champion: Mass Hammer and Shield | ![Hearthkyn Warriors: Ion Blasters](docs/units/hearthkyn_ion.jpg)<br>Hearthkyn Warriors: Ion Blasters | ![Beserk Leader: Concussion Maul](docs/units/beserk_maul.jpg)<br>Beserk Leader: Concussion Maul |
-| ![Thunderkyn: Heavy Graviton Blast Cannons](docs/units/thunderkyn_heavy.jpg)<br>Thunderkyn: Heavy Graviton Blast Cannons | ![Steeljack: Heavy Volkanite Disintegrator](docs/units/steeljack_disintegrator.jpg)<br>Steeljack: Heavy Volkanite Disintegrator | ![Hekaton: Heavy Magna-rail Cannon](docs/units/hekaton_rail.jpg)<br>Hekaton: Heavy Magna-rail Cannon |
+| [High Kâhl](https://github.com/narfman0/dow4-votann/blob/main/docs/units/high_kahl.jpg)<br>High Kâhl | [Einhyr Champion](https://github.com/narfman0/dow4-votann/blob/main/docs/units/einhyr_champion_axe.jpg)<br>Einhyr Champion | [Grimnyr](https://github.com/narfman0/dow4-votann/blob/main/docs/units/grimnyr.jpg)<br>Grimnyr |
+| [Brôkhyr Iron-master](https://github.com/narfman0/dow4-votann/blob/main/docs/units/iron_master.jpg)<br>Brôkhyr Iron-master | [Hernkyn Trailmaster](https://github.com/narfman0/dow4-votann/blob/main/docs/units/trailmaster.jpg)<br>Hernkyn Trailmaster | [Hearthkyn Warriors](https://github.com/narfman0/dow4-votann/blob/main/docs/units/hearthkyn.jpg)<br>Hearthkyn Warriors |
+| [Theyn](https://github.com/narfman0/dow4-votann/blob/main/docs/units/theyn.jpg)<br>Theyn | [Hearthkyn Warriors (Blasters)](https://github.com/narfman0/dow4-votann/blob/main/docs/units/hearthkyn_blaster.jpg)<br>Hearthkyn Warriors (Blasters) | [Hearthkyn Salvagers](https://github.com/narfman0/dow4-votann/blob/main/docs/units/salvager.jpg)<br>Hearthkyn Salvagers |
+| [Hearthkyn Rail Rifles](https://github.com/narfman0/dow4-votann/blob/main/docs/units/hearthkyn_rail.jpg)<br>Hearthkyn Rail Rifles | [Hearthkyn Salvagers (Jump Packs)](https://github.com/narfman0/dow4-votann/blob/main/docs/units/salvager_jump.jpg)<br>Hearthkyn Salvagers (Jump Packs) | [Cthonian Beserks (Axes)](https://github.com/narfman0/dow4-votann/blob/main/docs/units/beserk.jpg)<br>Cthonian Beserks (Axes) |
+| [Cthonian Beserks (Gauntlets)](https://github.com/narfman0/dow4-votann/blob/main/docs/units/beserk_gauntlet.jpg)<br>Cthonian Beserks (Gauntlets) | [Brôkhyr Thunderkyn](https://github.com/narfman0/dow4-votann/blob/main/docs/units/thunderkyn.jpg)<br>Brôkhyr Thunderkyn | [Einhyr Hearthguard](https://github.com/narfman0/dow4-votann/blob/main/docs/units/hearthguard.jpg)<br>Einhyr Hearthguard |
+| [Hernkyn Pioneers](https://github.com/narfman0/dow4-votann/blob/main/docs/units/pioneer.jpg)<br>Hernkyn Pioneers | [Ironkin Steeljack (Guns)](https://github.com/narfman0/dow4-votann/blob/main/docs/units/steeljack.jpg)<br>Ironkin Steeljack (Guns) | [Ironkin Steeljack (Gauntlets)](https://github.com/narfman0/dow4-votann/blob/main/docs/units/steeljack_gauntlet.jpg)<br>Ironkin Steeljack (Gauntlets) |
+| [Sagitaur (Autocannon)](https://github.com/narfman0/dow4-votann/blob/main/docs/units/sagitaur.jpg)<br>Sagitaur (Autocannon) | [Sagitaur (Beamer)](https://github.com/narfman0/dow4-votann/blob/main/docs/units/sagitaur_beamer.jpg)<br>Sagitaur (Beamer) | [Hekaton Land Fortress](https://github.com/narfman0/dow4-votann/blob/main/docs/units/hekaton.jpg)<br>Hekaton Land Fortress |
+| [Einhyr Champion: Mass Hammer and Shield](https://github.com/narfman0/dow4-votann/blob/main/docs/units/einhyr_champion_hammer.jpg)<br>Einhyr Champion: Mass Hammer and Shield | [Hearthkyn Warriors: Ion Blasters](https://github.com/narfman0/dow4-votann/blob/main/docs/units/hearthkyn_ion.jpg)<br>Hearthkyn Warriors: Ion Blasters | [Beserk Leader: Concussion Maul](https://github.com/narfman0/dow4-votann/blob/main/docs/units/beserk_maul.jpg)<br>Beserk Leader: Concussion Maul |
+| [Thunderkyn: Heavy Graviton Blast Cannons](https://github.com/narfman0/dow4-votann/blob/main/docs/units/thunderkyn_heavy.jpg)<br>Thunderkyn: Heavy Graviton Blast Cannons | [Steeljack: Heavy Volkanite Disintegrator](https://github.com/narfman0/dow4-votann/blob/main/docs/units/steeljack_disintegrator.jpg)<br>Steeljack: Heavy Volkanite Disintegrator | [Hekaton: Heavy Magna-rail Cannon](https://github.com/narfman0/dow4-votann/blob/main/docs/units/hekaton_rail.jpg)<br>Hekaton: Heavy Magna-rail Cannon |
 
 ### Building pictures
 
 | | | |
 |---|---|---|
-| ![Hearthhold](docs/buildings/bld_hq.jpg)<br>Hearthhold | ![Hearthkyn Muster Hall](docs/buildings/bld_barracks.jpg)<br>Hearthkyn Muster Hall | ![Brôkhyr Forge](docs/buildings/bld_machine_shrine.jpg)<br>Brôkhyr Forge |
-| ![Einhyr Armoury](docs/buildings/bld_hall.jpg)<br>Einhyr Armoury | ![Fane of the Ancestors](docs/buildings/bld_librarium.jpg)<br>Fane of the Ancestors | ![Teleport Crest Array](docs/buildings/bld_teleporter.jpg)<br>Teleport Crest Array |
-| ![Prospect Marker](docs/buildings/bld_listening_post.jpg)<br>Prospect Marker | ![Core Generator](docs/buildings/bld_generator.jpg)<br>Core Generator | ![Seam Tap](docs/buildings/bld_powernode.jpg)<br>Seam Tap |
-| ![Sentry Gun](docs/buildings/bld_turret.jpg)<br>Sentry Gun | ![Bulwark Emplacement](docs/buildings/bld_bunker.jpg)<br>Bulwark Emplacement |  |
+| [Hearthhold](https://github.com/narfman0/dow4-votann/blob/main/docs/buildings/bld_hq.jpg)<br>Hearthhold | [Hearthkyn Muster Hall](https://github.com/narfman0/dow4-votann/blob/main/docs/buildings/bld_barracks.jpg)<br>Hearthkyn Muster Hall | [Brôkhyr Forge](https://github.com/narfman0/dow4-votann/blob/main/docs/buildings/bld_machine_shrine.jpg)<br>Brôkhyr Forge |
+| [Einhyr Armoury](https://github.com/narfman0/dow4-votann/blob/main/docs/buildings/bld_hall.jpg)<br>Einhyr Armoury | [Fane of the Ancestors](https://github.com/narfman0/dow4-votann/blob/main/docs/buildings/bld_librarium.jpg)<br>Fane of the Ancestors | [Teleport Crest Array](https://github.com/narfman0/dow4-votann/blob/main/docs/buildings/bld_teleporter.jpg)<br>Teleport Crest Array |
+| [Prospect Marker](https://github.com/narfman0/dow4-votann/blob/main/docs/buildings/bld_listening_post.jpg)<br>Prospect Marker | [Core Generator](https://github.com/narfman0/dow4-votann/blob/main/docs/buildings/bld_generator.jpg)<br>Core Generator | [Seam Tap](https://github.com/narfman0/dow4-votann/blob/main/docs/buildings/bld_powernode.jpg)<br>Seam Tap |
+| [Sentry Gun](https://github.com/narfman0/dow4-votann/blob/main/docs/buildings/bld_turret.jpg)<br>Sentry Gun | [Bulwark Emplacement](https://github.com/narfman0/dow4-votann/blob/main/docs/buildings/bld_bunker.jpg)<br>Bulwark Emplacement |  |
 <!-- /shots -->
 
 ## State on 2026-12-29

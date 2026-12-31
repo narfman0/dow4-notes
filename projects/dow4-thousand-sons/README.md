@@ -8,7 +8,7 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 **Status:** experimental. It loads, shows its own models, and its AI won its check match; nobody has played it by hand yet.
 
 <!-- base -->
-![Thousand Sons: units and buildings in the game](docs/base.jpg)
+[Thousand Sons: units and buildings in the game](https://github.com/narfman0/dow4-thousand-sons/blob/main/docs/base.jpg)
 <!-- /base -->
 
 ## Commanders
@@ -156,7 +156,7 @@ is by KING Art Games.
 ## Screenshots
 
 <!-- shots -->
-![Thousand Sons fighting Orks in a test run](docs/match.jpg)
+[Thousand Sons fighting Orks in a test run](https://github.com/narfman0/dow4-thousand-sons/blob/main/docs/match.jpg)
 
 *All pictures are from test runs that place the faction's units and buildings on the map at once; in the one above Orks were put next to them.*
 
@@ -164,23 +164,23 @@ is by KING Art Games.
 
 | | | |
 |---|---|---|
-| ![Magnus the Red](docs/units/magnus.jpg)<br>Magnus the Red | ![Scarab Occult Lord](docs/units/lord.jpg)<br>Scarab Occult Lord | ![Exalted Sorcerer](docs/units/sorcerer.jpg)<br>Exalted Sorcerer |
-| ![Lord of Change](docs/units/changer.jpg)<br>Lord of Change | ![Tzeentch Sorcerer](docs/units/exalted.jpg)<br>Tzeentch Sorcerer | ![Cultists](docs/units/cultist.jpg)<br>Cultists |
-| ![Rubric Marines](docs/units/rubric.jpg)<br>Rubric Marines | ![Khopesh Rubricae](docs/units/rubric_blade.jpg)<br>Khopesh Rubricae | ![Scarab Occult Terminators](docs/units/terminator.jpg)<br>Scarab Occult Terminators |
-| ![Pink Horrors](docs/units/horror.jpg)<br>Pink Horrors | ![Screamers of Tzeentch](docs/units/screamer.jpg)<br>Screamers of Tzeentch | ![Possessed](docs/units/possessed.jpg)<br>Possessed |
-| ![Cabal Sorcerers](docs/units/cabalist.jpg)<br>Cabal Sorcerers | ![Aspiring Sorcerer](docs/units/aspiring_sorcerer.jpg)<br>Aspiring Sorcerer | ![Havocs](docs/units/havoc.jpg)<br>Havocs |
-| ![Heralds of Tzeentch](docs/units/disc_herald.jpg)<br>Heralds of Tzeentch | ![Deceiver](docs/units/deceiver.jpg)<br>Deceiver | ![Sorcerous Dreadnought](docs/units/dreadnought.jpg)<br>Sorcerous Dreadnought |
-| ![Chaos Predator](docs/units/predator.jpg)<br>Chaos Predator | ![Chaos Vindicator](docs/units/vindicator.jpg)<br>Chaos Vindicator | ![Chaos Land Raider](docs/units/land_raider.jpg)<br>Chaos Land Raider |
+| [Magnus the Red](https://github.com/narfman0/dow4-thousand-sons/blob/main/docs/units/magnus.jpg)<br>Magnus the Red | [Scarab Occult Lord](https://github.com/narfman0/dow4-thousand-sons/blob/main/docs/units/lord.jpg)<br>Scarab Occult Lord | [Exalted Sorcerer](https://github.com/narfman0/dow4-thousand-sons/blob/main/docs/units/sorcerer.jpg)<br>Exalted Sorcerer |
+| [Lord of Change](https://github.com/narfman0/dow4-thousand-sons/blob/main/docs/units/changer.jpg)<br>Lord of Change | [Tzeentch Sorcerer](https://github.com/narfman0/dow4-thousand-sons/blob/main/docs/units/exalted.jpg)<br>Tzeentch Sorcerer | [Cultists](https://github.com/narfman0/dow4-thousand-sons/blob/main/docs/units/cultist.jpg)<br>Cultists |
+| [Rubric Marines](https://github.com/narfman0/dow4-thousand-sons/blob/main/docs/units/rubric.jpg)<br>Rubric Marines | [Khopesh Rubricae](https://github.com/narfman0/dow4-thousand-sons/blob/main/docs/units/rubric_blade.jpg)<br>Khopesh Rubricae | [Scarab Occult Terminators](https://github.com/narfman0/dow4-thousand-sons/blob/main/docs/units/terminator.jpg)<br>Scarab Occult Terminators |
+| [Pink Horrors](https://github.com/narfman0/dow4-thousand-sons/blob/main/docs/units/horror.jpg)<br>Pink Horrors | [Screamers of Tzeentch](https://github.com/narfman0/dow4-thousand-sons/blob/main/docs/units/screamer.jpg)<br>Screamers of Tzeentch | [Possessed](https://github.com/narfman0/dow4-thousand-sons/blob/main/docs/units/possessed.jpg)<br>Possessed |
+| [Cabal Sorcerers](https://github.com/narfman0/dow4-thousand-sons/blob/main/docs/units/cabalist.jpg)<br>Cabal Sorcerers | [Aspiring Sorcerer](https://github.com/narfman0/dow4-thousand-sons/blob/main/docs/units/aspiring_sorcerer.jpg)<br>Aspiring Sorcerer | [Havocs](https://github.com/narfman0/dow4-thousand-sons/blob/main/docs/units/havoc.jpg)<br>Havocs |
+| [Heralds of Tzeentch](https://github.com/narfman0/dow4-thousand-sons/blob/main/docs/units/disc_herald.jpg)<br>Heralds of Tzeentch | [Deceiver](https://github.com/narfman0/dow4-thousand-sons/blob/main/docs/units/deceiver.jpg)<br>Deceiver | [Sorcerous Dreadnought](https://github.com/narfman0/dow4-thousand-sons/blob/main/docs/units/dreadnought.jpg)<br>Sorcerous Dreadnought |
+| [Chaos Predator](https://github.com/narfman0/dow4-thousand-sons/blob/main/docs/units/predator.jpg)<br>Chaos Predator | [Chaos Vindicator](https://github.com/narfman0/dow4-thousand-sons/blob/main/docs/units/vindicator.jpg)<br>Chaos Vindicator | [Chaos Land Raider](https://github.com/narfman0/dow4-thousand-sons/blob/main/docs/units/land_raider.jpg)<br>Chaos Land Raider |
 
 ### Building pictures
 
 | | | |
 |---|---|---|
-| ![Desecrated Stronghold](docs/buildings/bld_hq.jpg)<br>Desecrated Stronghold | ![Chaos Temple](docs/buildings/bld_temple.jpg)<br>Chaos Temple | ![Machine Pit](docs/buildings/bld_machine_pit.jpg)<br>Machine Pit |
-| ![Daemon Pit](docs/buildings/bld_daemon_pit.jpg)<br>Daemon Pit | ![Sacrificial Circle](docs/buildings/bld_circle.jpg)<br>Sacrificial Circle | ![Warp Gate](docs/buildings/bld_warpgate.jpg)<br>Warp Gate |
-| ![Listening Post](docs/buildings/bld_listening_post.jpg)<br>Listening Post | ![Listening Post (upgraded)](docs/buildings/bld_listening_post_2.jpg)<br>Listening Post (upgraded) | ![Listening Post (fully upgraded)](docs/buildings/bld_listening_post_3.jpg)<br>Listening Post (fully upgraded) |
-| ![Plasma Generator](docs/buildings/bld_generator.jpg)<br>Plasma Generator | ![Power Node](docs/buildings/bld_power_node.jpg)<br>Power Node | ![Heavy Bolter Turret](docs/buildings/bld_turret.jpg)<br>Heavy Bolter Turret |
-| ![Missile Turret](docs/buildings/bld_turret_missile.jpg)<br>Missile Turret | ![Hellfire Tower](docs/buildings/bld_tower.jpg)<br>Hellfire Tower | ![Dreadclaw](docs/buildings/bld_dreadclaw.jpg)<br>Dreadclaw |
+| [Desecrated Stronghold](https://github.com/narfman0/dow4-thousand-sons/blob/main/docs/buildings/bld_hq.jpg)<br>Desecrated Stronghold | [Chaos Temple](https://github.com/narfman0/dow4-thousand-sons/blob/main/docs/buildings/bld_temple.jpg)<br>Chaos Temple | [Machine Pit](https://github.com/narfman0/dow4-thousand-sons/blob/main/docs/buildings/bld_machine_pit.jpg)<br>Machine Pit |
+| [Daemon Pit](https://github.com/narfman0/dow4-thousand-sons/blob/main/docs/buildings/bld_daemon_pit.jpg)<br>Daemon Pit | [Sacrificial Circle](https://github.com/narfman0/dow4-thousand-sons/blob/main/docs/buildings/bld_circle.jpg)<br>Sacrificial Circle | [Warp Gate](https://github.com/narfman0/dow4-thousand-sons/blob/main/docs/buildings/bld_warpgate.jpg)<br>Warp Gate |
+| [Listening Post](https://github.com/narfman0/dow4-thousand-sons/blob/main/docs/buildings/bld_listening_post.jpg)<br>Listening Post | [Listening Post (upgraded)](https://github.com/narfman0/dow4-thousand-sons/blob/main/docs/buildings/bld_listening_post_2.jpg)<br>Listening Post (upgraded) | [Listening Post (fully upgraded)](https://github.com/narfman0/dow4-thousand-sons/blob/main/docs/buildings/bld_listening_post_3.jpg)<br>Listening Post (fully upgraded) |
+| [Plasma Generator](https://github.com/narfman0/dow4-thousand-sons/blob/main/docs/buildings/bld_generator.jpg)<br>Plasma Generator | [Power Node](https://github.com/narfman0/dow4-thousand-sons/blob/main/docs/buildings/bld_power_node.jpg)<br>Power Node | [Heavy Bolter Turret](https://github.com/narfman0/dow4-thousand-sons/blob/main/docs/buildings/bld_turret.jpg)<br>Heavy Bolter Turret |
+| [Missile Turret](https://github.com/narfman0/dow4-thousand-sons/blob/main/docs/buildings/bld_turret_missile.jpg)<br>Missile Turret | [Hellfire Tower](https://github.com/narfman0/dow4-thousand-sons/blob/main/docs/buildings/bld_tower.jpg)<br>Hellfire Tower | [Dreadclaw](https://github.com/narfman0/dow4-thousand-sons/blob/main/docs/buildings/bld_dreadclaw.jpg)<br>Dreadclaw |
 <!-- /shots -->
 
 ## State on 2026-12-28

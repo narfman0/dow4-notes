@@ -8,7 +8,7 @@ skirmish lobby, playing on the Orks rules. Skirmish; online play is experimental
 **Status:** experimental. It loads, shows its own models, and its AI plays whole matches; nobody has played it by hand yet. Its models have normal, metal, glow and occlusion maps since 0.2.0. See [State on 2026-12-25](#state-on-2026-12-25).
 
 <!-- base -->
-![Chaos Daemons: units and buildings in the game](docs/base.jpg)
+[Chaos Daemons: units and buildings in the game](https://github.com/narfman0/dow4-daemons/blob/main/docs/base.jpg)
 <!-- /base -->
 
 ## Commanders
@@ -49,7 +49,7 @@ skirmish lobby, playing on the Orks rules. Skirmish; online play is experimental
 
 ## Abilities
 
-*Not in a release yet; it needs a shared plugin newer than 0.4.7.* Every unit has abilities that fit the Daemons. All of them were tested in
+*New in 0.6.0; it needs the shared plugin 0.6.0, so update both together. Tested in matches on 2026-12-30.* Every unit has abilities that fit the Daemons. All of them were tested in
 matches on 2026-12-30, and the computer player uses them. They are built from abilities of the stock game (all factions) with own numbers, names and texts; their effects and sounds are stock.
 
 | Who | Ability |
@@ -72,7 +72,7 @@ matches on 2026-12-30, and the computer player uses them. They are built from ab
 | Lord of Change | **Bolt of Change**: area damage at up to 50 m; **Veil of Fate** (always on): Daemons near him take 10 % less damage |
 | Herald on Juggernaut | **Rage of Khorne**: more damage around him; **Loose the Hounds**: calls a pack of Flesh Hounds; Brass Trample, Daunting Roar |
 
-![Build menu, equipment of the Bloodthirster and of the Herald, research](docs/panels.jpg)
+[Build menu, equipment of the Bloodthirster and of the Herald, research](https://github.com/narfman0/dow4-daemons/blob/main/docs/panels.jpg)
 
 Upgrades, research, stratagems and abilities have pictures of the pack's own, and so has the build menu; none of the Orks' is left. The research *Gathering Storm*, which did
 nothing for this faction, is off the menu.
@@ -102,7 +102,7 @@ The Bloodletters are led by a Bloodreaper and the Pink Horrors by an Iridescent 
 ## Screenshots
 
 <!-- shots -->
-![Chaos Daemons fighting Orks in a test run](docs/match.jpg)
+[Chaos Daemons fighting Orks in a test run](https://github.com/narfman0/dow4-daemons/blob/main/docs/match.jpg)
 
 *All pictures are from test runs that place the faction's units and buildings on the map at once; in the one above Orks were put next to them.*
 
@@ -110,22 +110,22 @@ The Bloodletters are led by a Bloodreaper and the Pink Horrors by an Iridescent 
 
 | | | |
 |---|---|---|
-| ![Bloodthirster](docs/units/bloodthirster.jpg)<br>Bloodthirster | ![Lord of Change](docs/units/changer.jpg)<br>Lord of Change | ![Herald](docs/units/herald.jpg)<br>Herald of Slaanesh |
-| ![Herald on Juggernaut](docs/units/juggernaut.jpg)<br>Herald on Juggernaut | ![Herald of Tzeentch](docs/units/tzeentch_herald.jpg)<br>Herald of Tzeentch | ![Nurglings](docs/units/nurgling.jpg)<br>Nurglings |
-| ![Pink Horrors](docs/units/horror.jpg)<br>Pink Horrors | ![Blue Horrors](docs/units/blue_horror.jpg)<br>Blue Horrors | ![Brimstone Horrors](docs/units/brimstone.jpg)<br>Brimstone Horrors |
-| ![Bloodletters](docs/units/bloodletter.jpg)<br>Bloodletters | ![Furies](docs/units/fury.jpg)<br>Furies | ![Flesh Hounds](docs/units/flesh_hound.jpg)<br>Flesh Hounds |
-| ![Alpha Flesh Hound](docs/units/alpha_hound.jpg)<br>Alpha Flesh Hound | ![Fiends](docs/units/fiend.jpg)<br>Fiends | ![Lost Soul](docs/units/lost_soul.jpg)<br>Lost Soul |
-| ![Blight Drone](docs/units/blight_drone.jpg)<br>Blight Drones | ![Blood Slaughterer](docs/units/slaughterer.jpg)<br>Blood Slaughterer | ![Brass Scorpion](docs/units/brass_scorpion.jpg)<br>Brass Scorpion |
-| ![Soul Grinder](docs/units/soul_grinder.jpg)<br>Soul Grinder | ![Plaguebearers](docs/units/plaguebearer.jpg)<br>Plaguebearers |  |
+| [Bloodthirster](https://github.com/narfman0/dow4-daemons/blob/main/docs/units/bloodthirster.jpg)<br>Bloodthirster | [Lord of Change](https://github.com/narfman0/dow4-daemons/blob/main/docs/units/changer.jpg)<br>Lord of Change | [Herald](https://github.com/narfman0/dow4-daemons/blob/main/docs/units/herald.jpg)<br>Herald of Slaanesh |
+| [Herald on Juggernaut](https://github.com/narfman0/dow4-daemons/blob/main/docs/units/juggernaut.jpg)<br>Herald on Juggernaut | [Herald of Tzeentch](https://github.com/narfman0/dow4-daemons/blob/main/docs/units/tzeentch_herald.jpg)<br>Herald of Tzeentch | [Nurglings](https://github.com/narfman0/dow4-daemons/blob/main/docs/units/nurgling.jpg)<br>Nurglings |
+| [Pink Horrors](https://github.com/narfman0/dow4-daemons/blob/main/docs/units/horror.jpg)<br>Pink Horrors | [Blue Horrors](https://github.com/narfman0/dow4-daemons/blob/main/docs/units/blue_horror.jpg)<br>Blue Horrors | [Brimstone Horrors](https://github.com/narfman0/dow4-daemons/blob/main/docs/units/brimstone.jpg)<br>Brimstone Horrors |
+| [Bloodletters](https://github.com/narfman0/dow4-daemons/blob/main/docs/units/bloodletter.jpg)<br>Bloodletters | [Furies](https://github.com/narfman0/dow4-daemons/blob/main/docs/units/fury.jpg)<br>Furies | [Flesh Hounds](https://github.com/narfman0/dow4-daemons/blob/main/docs/units/flesh_hound.jpg)<br>Flesh Hounds |
+| [Alpha Flesh Hound](https://github.com/narfman0/dow4-daemons/blob/main/docs/units/alpha_hound.jpg)<br>Alpha Flesh Hound | [Fiends](https://github.com/narfman0/dow4-daemons/blob/main/docs/units/fiend.jpg)<br>Fiends | [Lost Soul](https://github.com/narfman0/dow4-daemons/blob/main/docs/units/lost_soul.jpg)<br>Lost Soul |
+| [Blight Drone](https://github.com/narfman0/dow4-daemons/blob/main/docs/units/blight_drone.jpg)<br>Blight Drones | [Blood Slaughterer](https://github.com/narfman0/dow4-daemons/blob/main/docs/units/slaughterer.jpg)<br>Blood Slaughterer | [Brass Scorpion](https://github.com/narfman0/dow4-daemons/blob/main/docs/units/brass_scorpion.jpg)<br>Brass Scorpion |
+| [Soul Grinder](https://github.com/narfman0/dow4-daemons/blob/main/docs/units/soul_grinder.jpg)<br>Soul Grinder | [Plaguebearers](https://github.com/narfman0/dow4-daemons/blob/main/docs/units/plaguebearer.jpg)<br>Plaguebearers |  |
 
 ### Building pictures
 
 | | | |
 |---|---|---|
-| ![Warp Rift](docs/buildings/bld_hq.jpg)<br>Warp Rift | ![Daemon Gate](docs/buildings/bld_lesser_portal.jpg)<br>Daemon Gate | ![Blood Pit](docs/buildings/bld_doom_pit.jpg)<br>Blood Pit |
-| ![Warp Arch](docs/buildings/bld_warpgate.jpg)<br>Warp Arch | ![Eye of Terror](docs/buildings/bld_eye.jpg)<br>Eye of Terror | ![Ritual Circle](docs/buildings/bld_circle.jpg)<br>Ritual Circle |
-| ![Obelisk Rows](docs/buildings/bld_obelisks.jpg)<br>Obelisk Rows | ![Warp Beacon](docs/buildings/bld_listening_post.jpg)<br>Warp Beacon | ![Claw Obelisk](docs/buildings/bld_turret.jpg)<br>Claw Obelisk |
-| ![Warp Conduit](docs/buildings/bld_icon.jpg)<br>Warp Conduit |  |  |
+| [Warp Rift](https://github.com/narfman0/dow4-daemons/blob/main/docs/buildings/bld_hq.jpg)<br>Warp Rift | [Daemon Gate](https://github.com/narfman0/dow4-daemons/blob/main/docs/buildings/bld_lesser_portal.jpg)<br>Daemon Gate | [Blood Pit](https://github.com/narfman0/dow4-daemons/blob/main/docs/buildings/bld_doom_pit.jpg)<br>Blood Pit |
+| [Warp Arch](https://github.com/narfman0/dow4-daemons/blob/main/docs/buildings/bld_warpgate.jpg)<br>Warp Arch | [Eye of Terror](https://github.com/narfman0/dow4-daemons/blob/main/docs/buildings/bld_eye.jpg)<br>Eye of Terror | [Ritual Circle](https://github.com/narfman0/dow4-daemons/blob/main/docs/buildings/bld_circle.jpg)<br>Ritual Circle |
+| [Obelisk Rows](https://github.com/narfman0/dow4-daemons/blob/main/docs/buildings/bld_obelisks.jpg)<br>Obelisk Rows | [Warp Beacon](https://github.com/narfman0/dow4-daemons/blob/main/docs/buildings/bld_listening_post.jpg)<br>Warp Beacon | [Claw Obelisk](https://github.com/narfman0/dow4-daemons/blob/main/docs/buildings/bld_turret.jpg)<br>Claw Obelisk |
+| [Warp Conduit](https://github.com/narfman0/dow4-daemons/blob/main/docs/buildings/bld_icon.jpg)<br>Warp Conduit |  |  |
 <!-- /shots -->
 
 ## State on 2026-12-25

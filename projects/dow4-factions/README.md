@@ -32,4 +32,4 @@ See the individual pack pages for installation, art and credits. For authoring, 
 
 ## Project links
 
-[Developer guide](https://github.com/narfman0/dow4-factions/blob/main/docs/pack-authoring.md) · [Skirmish transports](https://github.com/narfman0/dow4-factions/blob/main/docs/pack-authoring.md#transports-in-skirmish) · [Status](https://github.com/narfman0/dow4-factions/blob/main/docs/status.md) · [Balance and simulator](https://github.com/narfman0/dow4-balance) · [Plugin credits](CREDITS.md) · [MIT licence](LICENSE)
+[Developer guide](https://github.com/narfman0/dow4-factions/blob/main/docs/pack-authoring.md) · [Skirmish transports](https://github.com/narfman0/dow4-factions/blob/main/docs/pack-authoring.md#transports-in-skirmish) · [Status](https://github.com/narfman0/dow4-factions/blob/main/docs/status.md) · [Balance and simulator](https://github.com/narfman0/dow4-balance) · [Plugin credits](https://github.com/narfman0/dow4-factions/blob/main/CREDITS.md) · [MIT licence](https://github.com/narfman0/dow4-factions/blob/main/LICENSE)

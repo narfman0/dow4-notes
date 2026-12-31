@@ -8,7 +8,7 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 **Status:** experimental. Its AI won its check match; nobody has played it by hand yet.
 
 <!-- base -->
-![Adeptus Custodes: units and buildings in the game](docs/base.jpg)
+[Adeptus Custodes: units and buildings in the game](https://github.com/narfman0/dow4-custodes/blob/main/docs/base.jpg)
 <!-- /base -->
 
 ## Commanders
@@ -39,7 +39,7 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 | Telemon Heavy Dreadnought | `unit_spm_invictor*` |
 | Pallas Grav-Attack | `unit_spm_gladiator_reaper*` |
 | Caladius Grav-Tank | `unit_spm_gladiator_valiant*` |
-| Coronus Grav-Carrier | `unit_spm_repulsorexec*` |
+| Coronus Grav-Carrier (carries two squads) | `unit_spm_repulsorexec*` |
 | Trajann Valoris | `unit_spm_primarch*` |
 | Allarus Shield-Captain | `unit_spm_termcptuniq*` |
 | Shield-Captain | `unit_spm_phoboscptuniq*` |
@@ -48,6 +48,13 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 
 **Not in 0.6.0:** the Custodian Guard (Pyrithite Spears) are on sale, in the Hall of Guardians beside the Custodian Guard: 320 requisition, no power, 15 seconds. They burn whole squads from close by and have nothing to buy; commanders can join them. Up to 0.6.0 no building made
 them. Computer players do not buy them yet. It needs a shared plugin newer than 0.6.0.
+
+## Transports
+
+Not in 0.6.0. The Coronus Grav-Carrier carries two squads, commanders on foot included. Select infantry and right-click on the transport to board; its button
+"Unload" lets everybody out. A squad inside keeps its card in the unit bar, grey, and nobody shoots from inside. When the transport is destroyed,
+its passengers are thrown out with 40 % less health. Vehicles, walkers, Vertus Praetors and the Shield-Captain on Dawneagle Jetbike stay outside. The computer player
+does not load its transports.
 
 ## Abilities
 
@@ -77,7 +84,7 @@ effects and sounds are stock. **New** ones are in bold.
 | Shield-Captain on Dawneagle | Golden Example (always on); equipment: Interceptor Charge, Dacatarai Stance, Unwavering Sentinel |
 | Knight-Centura | **Culling Stroke** (kills one member of a squad) or, bought, **Culling Stroke: Sweep** (area damage, knocks down); equipment: **Null Aegis** (enemies within 30 m deal 35 % less damage for 10 s), **Creeping Dread** (they take 20 % more). No psychic attacks any more |
 
-![Wargear of Knight-Centura, Allarus Shield-Captain and Shield-Captain; Hall of Guardians; Trajann, Shield-Captain on Dawneagle, Sentinel Blades, Wardens](docs/panels.jpg)
+[Wargear of Knight-Centura, Allarus Shield-Captain and Shield-Captain; Hall of Guardians; Trajann, Shield-Captain on Dawneagle, Sentinel Blades, Wardens](https://github.com/narfman0/dow4-custodes/blob/main/docs/panels.jpg)
 
 The Custodian Guard's leader, the Allarus Custodians and the Allarus Shield-Captain carry the weapon you buy for them; with it the Guard's leader puts the Vexilla away.
 
@@ -125,7 +132,7 @@ Leaders stand out from their squads by white plumes, bare heads or other weapons
 
 The units are fan sculpts made for 3D printing, thinned, coloured, rigged and animated by this project. Skeletons, most animations, the
 buildings and the voices are converted from Ultimate Apocalypse. None of it is ours: makers, pages and licences are in
-[CREDITS.md](CREDITS.md). The converted sculpts are for non-commercial use only.
+[CREDITS.md](https://github.com/narfman0/dow4-custodes/blob/main/CREDITS.md). The converted sculpts are for non-commercial use only.
 
 ## What is in this repository
 
@@ -138,7 +145,7 @@ is by KING Art Games.
 ## Screenshots
 
 <!-- shots -->
-![Adeptus Custodes fighting Orks in a test run](docs/match.jpg)
+[Adeptus Custodes fighting Orks in a test run](https://github.com/narfman0/dow4-custodes/blob/main/docs/match.jpg)
 
 *All pictures are from test runs that place the faction's units and buildings on the map at once; in the one above Orks were put next to them.*
 
@@ -146,25 +153,25 @@ is by KING Art Games.
 
 | | | |
 |---|---|---|
-| ![Trajann Valoris](docs/units/trajann.jpg)<br>Trajann Valoris | ![Shield-Captain](docs/units/shield_captain.jpg)<br>Shield-Captain | ![Allarus Shield-Captain](docs/units/allarus_captain_spear.jpg)<br>Allarus Shield-Captain |
-| ![Shield-Captain on Dawneagle Jetbike](docs/units/dawneagle_captain.jpg)<br>Shield-Captain on Dawneagle Jetbike | ![Knight-Centura](docs/units/knight_centura.jpg)<br>Knight-Centura | ![Custodian Guard](docs/units/custodian_guard.jpg)<br>Custodian Guard |
-| ![Custodian Guard leader with the Vexilla](docs/units/guard_vexilla.jpg)<br>Custodian Guard leader with the Vexilla | ![Custodian Guard (Pyrithite Spears)](docs/units/guard_pyrithite.jpg)<br>Custodian Guard (Pyrithite Spears) | ![Custodian Guard (Sentinel Blades)](docs/units/custodian_sentinel.jpg)<br>Custodian Guard (Sentinel Blades) |
-| ![Leader of the Sentinel Blades](docs/units/sentinel_leader.jpg)<br>Leader of the Sentinel Blades | ![Custodian Wardens](docs/units/custodian_warden.jpg)<br>Custodian Wardens | ![Leader of the Custodian Wardens](docs/units/warden_leader.jpg)<br>Leader of the Custodian Wardens |
-| ![Sagittarum Guard](docs/units/sagittarum.jpg)<br>Sagittarum Guard | ![Leader of the Sagittarum Guard](docs/units/sagittarum_leader.jpg)<br>Leader of the Sagittarum Guard | ![Venatari Custodians](docs/units/venatari.jpg)<br>Venatari Custodians |
-| ![Leader of the Venatari](docs/units/venatari_leader.jpg)<br>Leader of the Venatari | ![Allarus Custodians](docs/units/allarus.jpg)<br>Allarus Custodians | ![Leader of the Allarus](docs/units/allarus_leader.jpg)<br>Leader of the Allarus |
-| ![Prosecutors](docs/units/prosecutor.jpg)<br>Prosecutors | ![Leader of the Prosecutors](docs/units/prosecutor_leader.jpg)<br>Leader of the Prosecutors | ![Vigilators](docs/units/vigilator.jpg)<br>Vigilators |
-| ![Leader of the Vigilators](docs/units/vigilator_leader.jpg)<br>Leader of the Vigilators | ![Vertus Praetors](docs/units/praetor.jpg)<br>Vertus Praetors | ![Contemptor-Achillus Dreadnought](docs/units/achillus.jpg)<br>Contemptor-Achillus Dreadnought |
-| ![Telemon Heavy Dreadnought](docs/units/telemon.jpg)<br>Telemon Heavy Dreadnought | ![Pallas Grav-Attack](docs/units/pallas.jpg)<br>Pallas Grav-Attack | ![Caladius Grav-Tank](docs/units/caladius.jpg)<br>Caladius Grav-Tank |
-| ![Coronus Grav-Carrier](docs/units/coronus.jpg)<br>Coronus Grav-Carrier |  |  |
+| [Trajann Valoris](https://github.com/narfman0/dow4-custodes/blob/main/docs/units/trajann.jpg)<br>Trajann Valoris | [Shield-Captain](https://github.com/narfman0/dow4-custodes/blob/main/docs/units/shield_captain.jpg)<br>Shield-Captain | [Allarus Shield-Captain](https://github.com/narfman0/dow4-custodes/blob/main/docs/units/allarus_captain_spear.jpg)<br>Allarus Shield-Captain |
+| [Shield-Captain on Dawneagle Jetbike](https://github.com/narfman0/dow4-custodes/blob/main/docs/units/dawneagle_captain.jpg)<br>Shield-Captain on Dawneagle Jetbike | [Knight-Centura](https://github.com/narfman0/dow4-custodes/blob/main/docs/units/knight_centura.jpg)<br>Knight-Centura | [Custodian Guard](https://github.com/narfman0/dow4-custodes/blob/main/docs/units/custodian_guard.jpg)<br>Custodian Guard |
+| [Custodian Guard leader with the Vexilla](https://github.com/narfman0/dow4-custodes/blob/main/docs/units/guard_vexilla.jpg)<br>Custodian Guard leader with the Vexilla | [Custodian Guard (Pyrithite Spears)](https://github.com/narfman0/dow4-custodes/blob/main/docs/units/guard_pyrithite.jpg)<br>Custodian Guard (Pyrithite Spears) | [Custodian Guard (Sentinel Blades)](https://github.com/narfman0/dow4-custodes/blob/main/docs/units/custodian_sentinel.jpg)<br>Custodian Guard (Sentinel Blades) |
+| [Leader of the Sentinel Blades](https://github.com/narfman0/dow4-custodes/blob/main/docs/units/sentinel_leader.jpg)<br>Leader of the Sentinel Blades | [Custodian Wardens](https://github.com/narfman0/dow4-custodes/blob/main/docs/units/custodian_warden.jpg)<br>Custodian Wardens | [Leader of the Custodian Wardens](https://github.com/narfman0/dow4-custodes/blob/main/docs/units/warden_leader.jpg)<br>Leader of the Custodian Wardens |
+| [Sagittarum Guard](https://github.com/narfman0/dow4-custodes/blob/main/docs/units/sagittarum.jpg)<br>Sagittarum Guard | [Leader of the Sagittarum Guard](https://github.com/narfman0/dow4-custodes/blob/main/docs/units/sagittarum_leader.jpg)<br>Leader of the Sagittarum Guard | [Venatari Custodians](https://github.com/narfman0/dow4-custodes/blob/main/docs/units/venatari.jpg)<br>Venatari Custodians |
+| [Leader of the Venatari](https://github.com/narfman0/dow4-custodes/blob/main/docs/units/venatari_leader.jpg)<br>Leader of the Venatari | [Allarus Custodians](https://github.com/narfman0/dow4-custodes/blob/main/docs/units/allarus.jpg)<br>Allarus Custodians | [Leader of the Allarus](https://github.com/narfman0/dow4-custodes/blob/main/docs/units/allarus_leader.jpg)<br>Leader of the Allarus |
+| [Prosecutors](https://github.com/narfman0/dow4-custodes/blob/main/docs/units/prosecutor.jpg)<br>Prosecutors | [Leader of the Prosecutors](https://github.com/narfman0/dow4-custodes/blob/main/docs/units/prosecutor_leader.jpg)<br>Leader of the Prosecutors | [Vigilators](https://github.com/narfman0/dow4-custodes/blob/main/docs/units/vigilator.jpg)<br>Vigilators |
+| [Leader of the Vigilators](https://github.com/narfman0/dow4-custodes/blob/main/docs/units/vigilator_leader.jpg)<br>Leader of the Vigilators | [Vertus Praetors](https://github.com/narfman0/dow4-custodes/blob/main/docs/units/praetor.jpg)<br>Vertus Praetors | [Contemptor-Achillus Dreadnought](https://github.com/narfman0/dow4-custodes/blob/main/docs/units/achillus.jpg)<br>Contemptor-Achillus Dreadnought |
+| [Telemon Heavy Dreadnought](https://github.com/narfman0/dow4-custodes/blob/main/docs/units/telemon.jpg)<br>Telemon Heavy Dreadnought | [Pallas Grav-Attack](https://github.com/narfman0/dow4-custodes/blob/main/docs/units/pallas.jpg)<br>Pallas Grav-Attack | [Caladius Grav-Tank](https://github.com/narfman0/dow4-custodes/blob/main/docs/units/caladius.jpg)<br>Caladius Grav-Tank |
+| [Coronus Grav-Carrier](https://github.com/narfman0/dow4-custodes/blob/main/docs/units/coronus.jpg)<br>Coronus Grav-Carrier |  |  |
 
 ### Building pictures
 
 | | | |
 |---|---|---|
-| ![Golden Bastion](docs/buildings/bld_hq.jpg)<br>Golden Bastion | ![Hall of Guardians](docs/buildings/bld_barracks.jpg)<br>Hall of Guardians | ![Forge of the Ten Thousand](docs/buildings/bld_machine_shrine.jpg)<br>Forge of the Ten Thousand |
-| ![Hall of Armouries](docs/buildings/bld_hall.jpg)<br>Hall of Armouries | ![Archivum](docs/buildings/bld_librarium.jpg)<br>Archivum | ![Teleportarium](docs/buildings/bld_teleporter.jpg)<br>Teleportarium |
-| ![Listening Post](docs/buildings/bld_listening_post.jpg)<br>Listening Post | ![Plasma Generator](docs/buildings/bld_generator.jpg)<br>Plasma Generator | ![Power Node](docs/buildings/bld_powernode.jpg)<br>Power Node |
-| ![Sentinel Turret](docs/buildings/bld_turret.jpg)<br>Sentinel Turret | ![Auric Bunker](docs/buildings/bld_bunker.jpg)<br>Auric Bunker |  |
+| [Golden Bastion](https://github.com/narfman0/dow4-custodes/blob/main/docs/buildings/bld_hq.jpg)<br>Golden Bastion | [Hall of Guardians](https://github.com/narfman0/dow4-custodes/blob/main/docs/buildings/bld_barracks.jpg)<br>Hall of Guardians | [Forge of the Ten Thousand](https://github.com/narfman0/dow4-custodes/blob/main/docs/buildings/bld_machine_shrine.jpg)<br>Forge of the Ten Thousand |
+| [Hall of Armouries](https://github.com/narfman0/dow4-custodes/blob/main/docs/buildings/bld_hall.jpg)<br>Hall of Armouries | [Archivum](https://github.com/narfman0/dow4-custodes/blob/main/docs/buildings/bld_librarium.jpg)<br>Archivum | [Teleportarium](https://github.com/narfman0/dow4-custodes/blob/main/docs/buildings/bld_teleporter.jpg)<br>Teleportarium |
+| [Listening Post](https://github.com/narfman0/dow4-custodes/blob/main/docs/buildings/bld_listening_post.jpg)<br>Listening Post | [Plasma Generator](https://github.com/narfman0/dow4-custodes/blob/main/docs/buildings/bld_generator.jpg)<br>Plasma Generator | [Power Node](https://github.com/narfman0/dow4-custodes/blob/main/docs/buildings/bld_powernode.jpg)<br>Power Node |
+| [Sentinel Turret](https://github.com/narfman0/dow4-custodes/blob/main/docs/buildings/bld_turret.jpg)<br>Sentinel Turret | [Auric Bunker](https://github.com/narfman0/dow4-custodes/blob/main/docs/buildings/bld_bunker.jpg)<br>Auric Bunker |  |
 <!-- /shots -->
 
 ## State on 2026-12-29

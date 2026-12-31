@@ -8,7 +8,7 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 **Status:** experimental. It loads, shows its own models, and its AI plays whole matches; nobody has played it by hand yet. Its models have normal, metal, glow and occlusion maps since 0.2.0. See [State on 2026-12-25](#state-on-2026-12-25).
 
 <!-- base -->
-![Chaos Space Marines: units and buildings in the game](docs/base.jpg)
+[Chaos Space Marines: units and buildings in the game](https://github.com/narfman0/dow4-chaos/blob/main/docs/base.jpg)
 <!-- /base -->
 
 ## Commanders
@@ -107,7 +107,7 @@ Upgrades, research, stratagems and abilities have pictures of the pack's own; no
 A bought weapon is seen on the model: the Terminators' autocannon and heavy flamer, the Dreadnought's plasma cannon, the Chaos Lord's daemon maul
 and autocannon.
 
-![Chaos units and commanders with their ability buttons](docs/abilities.jpg)
+[Chaos units and commanders with their ability buttons](https://github.com/narfman0/dow4-chaos/blob/main/docs/abilities.jpg)
 
 *From a test match, 2026-12-30.*
 
@@ -131,7 +131,7 @@ and autocannon.
 ## Screenshots
 
 <!-- shots -->
-![Chaos Space Marines fighting Orks in a test run](docs/match.jpg)
+[Chaos Space Marines fighting Orks in a test run](https://github.com/narfman0/dow4-chaos/blob/main/docs/match.jpg)
 
 *All pictures are from test runs that place the faction's units and buildings on the map at once; in the one above Orks were put next to them.*
 
@@ -139,24 +139,24 @@ and autocannon.
 
 | | | |
 |---|---|---|
-| ![Abaddon the Despoiler](docs/units/abaddon.jpg)<br>Abaddon the Despoiler | ![Chaos Lord](docs/units/lord.jpg)<br>Chaos Lord | ![Sorcerer](docs/units/sorcerer.jpg)<br>Sorcerer |
-| ![Aspiring Champion](docs/units/champion.jpg)<br>Aspiring Champion | ![Daemon Prince](docs/units/daemon_prince.jpg)<br>Daemon Prince | ![Cultists](docs/units/cultist.jpg)<br>Cultists |
-| ![Chaos Space Marines](docs/units/chaos_marine.jpg)<br>Chaos Space Marines | ![Squad champion](docs/units/aspiring_champion.jpg)<br>Squad champion | ![Plague Marines](docs/units/plague_marine.jpg)<br>Plague Marines |
-| ![Khorne Berzerkers](docs/units/berzerker.jpg)<br>Khorne Berzerkers | ![Berzerker champion](docs/units/berzerker_champion.jpg)<br>Berzerker champion | ![Noise Marines](docs/units/noise_marine.jpg)<br>Noise Marines |
-| ![Havocs](docs/units/havoc.jpg)<br>Havocs | ![Possessed Marines](docs/units/possessed.jpg)<br>Possessed Marines | ![Raptors](docs/units/raptor.jpg)<br>Raptors |
-| ![Chaos Terminators](docs/units/terminator.jpg)<br>Chaos Terminators | ![Chaos Bikers](docs/units/biker.jpg)<br>Chaos Bikers | ![Chaos Dreadnought](docs/units/dreadnought.jpg)<br>Chaos Dreadnought |
-| ![Defiler](docs/units/defiler.jpg)<br>Defiler | ![Chaos Predator](docs/units/predator.jpg)<br>Chaos Predator | ![Chaos Land Raider](docs/units/land_raider.jpg)<br>Chaos Land Raider |
-| ![Chaos Vindicator](docs/units/vindicator.jpg)<br>Chaos Vindicator | ![Icon Bearer](docs/units/apostle.jpg)<br>Icon Bearer |  |
+| [Abaddon the Despoiler](https://github.com/narfman0/dow4-chaos/blob/main/docs/units/abaddon.jpg)<br>Abaddon the Despoiler | [Chaos Lord](https://github.com/narfman0/dow4-chaos/blob/main/docs/units/lord.jpg)<br>Chaos Lord | [Sorcerer](https://github.com/narfman0/dow4-chaos/blob/main/docs/units/sorcerer.jpg)<br>Sorcerer |
+| [Aspiring Champion](https://github.com/narfman0/dow4-chaos/blob/main/docs/units/champion.jpg)<br>Aspiring Champion | [Daemon Prince](https://github.com/narfman0/dow4-chaos/blob/main/docs/units/daemon_prince.jpg)<br>Daemon Prince | [Cultists](https://github.com/narfman0/dow4-chaos/blob/main/docs/units/cultist.jpg)<br>Cultists |
+| [Chaos Space Marines](https://github.com/narfman0/dow4-chaos/blob/main/docs/units/chaos_marine.jpg)<br>Chaos Space Marines | [Squad champion](https://github.com/narfman0/dow4-chaos/blob/main/docs/units/aspiring_champion.jpg)<br>Squad champion | [Plague Marines](https://github.com/narfman0/dow4-chaos/blob/main/docs/units/plague_marine.jpg)<br>Plague Marines |
+| [Khorne Berzerkers](https://github.com/narfman0/dow4-chaos/blob/main/docs/units/berzerker.jpg)<br>Khorne Berzerkers | [Berzerker champion](https://github.com/narfman0/dow4-chaos/blob/main/docs/units/berzerker_champion.jpg)<br>Berzerker champion | [Noise Marines](https://github.com/narfman0/dow4-chaos/blob/main/docs/units/noise_marine.jpg)<br>Noise Marines |
+| [Havocs](https://github.com/narfman0/dow4-chaos/blob/main/docs/units/havoc.jpg)<br>Havocs | [Possessed Marines](https://github.com/narfman0/dow4-chaos/blob/main/docs/units/possessed.jpg)<br>Possessed Marines | [Raptors](https://github.com/narfman0/dow4-chaos/blob/main/docs/units/raptor.jpg)<br>Raptors |
+| [Chaos Terminators](https://github.com/narfman0/dow4-chaos/blob/main/docs/units/terminator.jpg)<br>Chaos Terminators | [Chaos Bikers](https://github.com/narfman0/dow4-chaos/blob/main/docs/units/biker.jpg)<br>Chaos Bikers | [Chaos Dreadnought](https://github.com/narfman0/dow4-chaos/blob/main/docs/units/dreadnought.jpg)<br>Chaos Dreadnought |
+| [Defiler](https://github.com/narfman0/dow4-chaos/blob/main/docs/units/defiler.jpg)<br>Defiler | [Chaos Predator](https://github.com/narfman0/dow4-chaos/blob/main/docs/units/predator.jpg)<br>Chaos Predator | [Chaos Land Raider](https://github.com/narfman0/dow4-chaos/blob/main/docs/units/land_raider.jpg)<br>Chaos Land Raider |
+| [Chaos Vindicator](https://github.com/narfman0/dow4-chaos/blob/main/docs/units/vindicator.jpg)<br>Chaos Vindicator | [Icon Bearer](https://github.com/narfman0/dow4-chaos/blob/main/docs/units/apostle.jpg)<br>Icon Bearer |  |
 
 ### Building pictures
 
 | | | |
 |---|---|---|
-| ![Desecrated Stronghold](docs/buildings/bld_hq.jpg)<br>Desecrated Stronghold | ![Chaos Temple](docs/buildings/bld_temple.jpg)<br>Chaos Temple | ![Machine Pit](docs/buildings/bld_machine_pit.jpg)<br>Machine Pit |
-| ![Daemon Pit](docs/buildings/bld_daemon_pit.jpg)<br>Daemon Pit | ![Sacrificial Circle](docs/buildings/bld_circle.jpg)<br>Sacrificial Circle | ![Warp Gate](docs/buildings/bld_warpgate.jpg)<br>Warp Gate |
-| ![Dreadclaw](docs/buildings/bld_dreadclaw.jpg)<br>Dreadclaw | ![Listening Post](docs/buildings/bld_listening_post.jpg)<br>Listening Post | ![Listening Post (fully upgraded)](docs/buildings/bld_listening_post_3.jpg)<br>Listening Post (fully upgraded) |
-| ![Plasma Generator](docs/buildings/bld_generator.jpg)<br>Plasma Generator | ![Power Node](docs/buildings/bld_power_node.jpg)<br>Power Node | ![Heavy Bolter Turret](docs/buildings/bld_turret.jpg)<br>Heavy Bolter Turret |
-| ![Hellfire Tower](docs/buildings/bld_tower.jpg)<br>Hellfire Tower |  |  |
+| [Desecrated Stronghold](https://github.com/narfman0/dow4-chaos/blob/main/docs/buildings/bld_hq.jpg)<br>Desecrated Stronghold | [Chaos Temple](https://github.com/narfman0/dow4-chaos/blob/main/docs/buildings/bld_temple.jpg)<br>Chaos Temple | [Machine Pit](https://github.com/narfman0/dow4-chaos/blob/main/docs/buildings/bld_machine_pit.jpg)<br>Machine Pit |
+| [Daemon Pit](https://github.com/narfman0/dow4-chaos/blob/main/docs/buildings/bld_daemon_pit.jpg)<br>Daemon Pit | [Sacrificial Circle](https://github.com/narfman0/dow4-chaos/blob/main/docs/buildings/bld_circle.jpg)<br>Sacrificial Circle | [Warp Gate](https://github.com/narfman0/dow4-chaos/blob/main/docs/buildings/bld_warpgate.jpg)<br>Warp Gate |
+| [Dreadclaw](https://github.com/narfman0/dow4-chaos/blob/main/docs/buildings/bld_dreadclaw.jpg)<br>Dreadclaw | [Listening Post](https://github.com/narfman0/dow4-chaos/blob/main/docs/buildings/bld_listening_post.jpg)<br>Listening Post | [Listening Post (fully upgraded)](https://github.com/narfman0/dow4-chaos/blob/main/docs/buildings/bld_listening_post_3.jpg)<br>Listening Post (fully upgraded) |
+| [Plasma Generator](https://github.com/narfman0/dow4-chaos/blob/main/docs/buildings/bld_generator.jpg)<br>Plasma Generator | [Power Node](https://github.com/narfman0/dow4-chaos/blob/main/docs/buildings/bld_power_node.jpg)<br>Power Node | [Heavy Bolter Turret](https://github.com/narfman0/dow4-chaos/blob/main/docs/buildings/bld_turret.jpg)<br>Heavy Bolter Turret |
+| [Hellfire Tower](https://github.com/narfman0/dow4-chaos/blob/main/docs/buildings/bld_tower.jpg)<br>Hellfire Tower |  |  |
 <!-- /shots -->
 
 ## State on 2026-12-25

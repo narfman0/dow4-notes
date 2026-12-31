@@ -8,7 +8,7 @@ skirmish lobby, playing on the Orks rules. Single-player skirmish only.
 **Status:** experimental. It loads, shows its own models, and its AI plays whole matches; nobody has played it by hand yet. Its models have normal, metal, glow and occlusion maps since 0.2.0. See [State on 2026-12-25](#state-on-2026-12-25).
 
 <!-- base -->
-![Dark Eldar: units and buildings in the game](docs/base.jpg)
+[Dark Eldar: units and buildings in the game](https://github.com/narfman0/dow4-dark-eldar/blob/main/docs/base.jpg)
 <!-- /base -->
 
 ## Commanders
@@ -37,7 +37,7 @@ skirmish lobby, playing on the Orks rules. Single-player skirmish only.
 | Mandrake | `unit_ork_wurrboy*` |
 | Talos | `unit_ork_deffdread*` |
 | Hellions | `unit_ork_deffkopta*` |
-| Raider | `unit_ork_gunwagon*` |
+| Raider (carries one squad) | `unit_ork_gunwagon*` |
 | Dais of Destruction | `unit_ork_gorkanaut*` |
 | Archon | `unit_ork_warbossuniq*` |
 | Succubus | `unit_ork_bbossuniq*` |
@@ -45,9 +45,16 @@ skirmish lobby, playing on the Orks rules. Single-player skirmish only.
 | Beastmaster | `unit_ork_bbosssquiguniq*` |
 | Alpha Khymera | `unit_ork_alphasquiguniq*` |
 
+## Transports
+
+Not in 0.6.0. The Raider carries one squad, commanders on foot included. Select infantry and right-click on the transport to board; its button
+"Unload" lets everybody out. A squad inside keeps its card in the unit bar, grey, and nobody shoots from inside. When the transport is destroyed,
+its passengers are thrown out with 40 % less health. Vehicles, walkers, Reaver Jetbikes, Hellions, the Khymerae and their Alpha, Shredder Drones and the Devouring Shadow stay outside. The computer player
+does not load its transports.
+
 ## Abilities
 
-*On `main`, not in a release yet; it needs a shared plugin newer than 0.4.7.* Every unit has abilities that fit the Dark Eldar, and the
+*New in 0.6.0; it needs the shared plugin 0.6.0, so update both together. Tested in matches on 2026-12-30.* Every unit has abilities that fit the Dark Eldar, and the
 computer player uses them too. They are built from abilities of the stock game (all factions) with own numbers, names and texts; their
 effects and sounds are stock.
 
@@ -75,7 +82,7 @@ effects and sounds are stock.
 Upgrades, research, stratagems and abilities have pictures of the pack's own; none of the Orks' is left. The research *Soul Thirst*, which did
 nothing for this faction, is off the menu.
 
-![Dark Eldar units and commanders with their ability buttons](docs/abilities.jpg)
+[Dark Eldar units and commanders with their ability buttons](https://github.com/narfman0/dow4-dark-eldar/blob/main/docs/abilities.jpg)
 
 *From a test match, 2026-12-30.*
 
@@ -102,7 +109,7 @@ nothing for this faction, is off the menu.
 ## Screenshots
 
 <!-- shots -->
-![Dark Eldar fighting Orks in a test run](docs/match.jpg)
+[Dark Eldar fighting Orks in a test run](https://github.com/narfman0/dow4-dark-eldar/blob/main/docs/match.jpg)
 
 *All pictures are from test runs that place the faction's units and buildings on the map at once; in the one above Orks were put next to them.*
 
@@ -110,23 +117,23 @@ nothing for this faction, is off the menu.
 
 | | | |
 |---|---|---|
-| ![Archon](docs/units/archon.jpg)<br>Archon | ![Succubus](docs/units/succubus.jpg)<br>Succubus | ![Haemonculus](docs/units/haemonculus.jpg)<br>Haemonculus |
-| ![Beastmaster](docs/units/beastmaster.jpg)<br>Beastmaster | ![Alpha Khymera](docs/units/great_beast.jpg)<br>Alpha Khymera | ![Tormented Slaves](docs/units/slave.jpg)<br>Tormented Slaves |
-| ![Kabalite Warriors](docs/units/warrior.jpg)<br>Kabalite Warriors | ![Wyches](docs/units/wych.jpg)<br>Wyches | ![Kabalite Trueborn](docs/units/trueborn.jpg)<br>Kabalite Trueborn |
-| ![Incubi](docs/units/incubus.jpg)<br>Incubi | ![Scourges](docs/units/scourge.jpg)<br>Scourges | ![Hellions](docs/units/hellion.jpg)<br>Hellions |
-| ![Mandrakes](docs/units/mandrake.jpg)<br>Mandrakes | ![Wracks](docs/units/wrack.jpg)<br>Wracks | ![Khymerae Pack](docs/units/warp_beast.jpg)<br>Khymerae Pack |
-| ![Reaver Jetbikes](docs/units/reaver.jpg)<br>Reaver Jetbikes | ![Talos](docs/units/talos.jpg)<br>Talos | ![Raider](docs/units/raider.jpg)<br>Raider |
-| ![Dais of Destruction](docs/units/dais.jpg)<br>Dais of Destruction | ![Sybarite](docs/units/sybarite.jpg)<br>Sybarite | ![Shredder Drone](docs/units/drone.jpg)<br>Shredder Drone |
+| [Archon](https://github.com/narfman0/dow4-dark-eldar/blob/main/docs/units/archon.jpg)<br>Archon | [Succubus](https://github.com/narfman0/dow4-dark-eldar/blob/main/docs/units/succubus.jpg)<br>Succubus | [Haemonculus](https://github.com/narfman0/dow4-dark-eldar/blob/main/docs/units/haemonculus.jpg)<br>Haemonculus |
+| [Beastmaster](https://github.com/narfman0/dow4-dark-eldar/blob/main/docs/units/beastmaster.jpg)<br>Beastmaster | [Alpha Khymera](https://github.com/narfman0/dow4-dark-eldar/blob/main/docs/units/great_beast.jpg)<br>Alpha Khymera | [Tormented Slaves](https://github.com/narfman0/dow4-dark-eldar/blob/main/docs/units/slave.jpg)<br>Tormented Slaves |
+| [Kabalite Warriors](https://github.com/narfman0/dow4-dark-eldar/blob/main/docs/units/warrior.jpg)<br>Kabalite Warriors | [Wyches](https://github.com/narfman0/dow4-dark-eldar/blob/main/docs/units/wych.jpg)<br>Wyches | [Kabalite Trueborn](https://github.com/narfman0/dow4-dark-eldar/blob/main/docs/units/trueborn.jpg)<br>Kabalite Trueborn |
+| [Incubi](https://github.com/narfman0/dow4-dark-eldar/blob/main/docs/units/incubus.jpg)<br>Incubi | [Scourges](https://github.com/narfman0/dow4-dark-eldar/blob/main/docs/units/scourge.jpg)<br>Scourges | [Hellions](https://github.com/narfman0/dow4-dark-eldar/blob/main/docs/units/hellion.jpg)<br>Hellions |
+| [Mandrakes](https://github.com/narfman0/dow4-dark-eldar/blob/main/docs/units/mandrake.jpg)<br>Mandrakes | [Wracks](https://github.com/narfman0/dow4-dark-eldar/blob/main/docs/units/wrack.jpg)<br>Wracks | [Khymerae Pack](https://github.com/narfman0/dow4-dark-eldar/blob/main/docs/units/warp_beast.jpg)<br>Khymerae Pack |
+| [Reaver Jetbikes](https://github.com/narfman0/dow4-dark-eldar/blob/main/docs/units/reaver.jpg)<br>Reaver Jetbikes | [Talos](https://github.com/narfman0/dow4-dark-eldar/blob/main/docs/units/talos.jpg)<br>Talos | [Raider](https://github.com/narfman0/dow4-dark-eldar/blob/main/docs/units/raider.jpg)<br>Raider |
+| [Dais of Destruction](https://github.com/narfman0/dow4-dark-eldar/blob/main/docs/units/dais.jpg)<br>Dais of Destruction | [Sybarite](https://github.com/narfman0/dow4-dark-eldar/blob/main/docs/units/sybarite.jpg)<br>Sybarite | [Shredder Drone](https://github.com/narfman0/dow4-dark-eldar/blob/main/docs/units/drone.jpg)<br>Shredder Drone |
 
 ### Building pictures
 
 | | | |
 |---|---|---|
-| ![Kabal Fortress](docs/buildings/bld_hq.jpg)<br>Kabal Fortress | ![Hall of Blood](docs/buildings/bld_hall_of_blood.jpg)<br>Hall of Blood | ![Wych Cult Arena](docs/buildings/bld_arena.jpg)<br>Wych Cult Arena |
-| ![Skimmer Shop](docs/buildings/bld_skimmer_shop.jpg)<br>Skimmer Shop | ![Soul Cage](docs/buildings/bld_soul_cage.jpg)<br>Soul Cage | ![Haemonculus Laboratory](docs/buildings/bld_laboratory.jpg)<br>Haemonculus Laboratory |
-| ![Slave Chamber](docs/buildings/bld_foundry.jpg)<br>Slave Chamber | ![Beast Pens](docs/buildings/bld_beast_pens.jpg)<br>Beast Pens | ![Dark Tower](docs/buildings/bld_listening_post.jpg)<br>Dark Tower |
-| ![Dark Tower (upgraded)](docs/buildings/bld_listening_post_2.jpg)<br>Dark Tower (upgraded) | ![Dark Lance Emplacement](docs/buildings/bld_dark_lance.jpg)<br>Dark Lance Emplacement | ![Plasma Generator](docs/buildings/bld_generator.jpg)<br>Plasma Generator |
-| ![Power Node](docs/buildings/bld_node.jpg)<br>Power Node | ![Blade Barricade](docs/buildings/bld_cover.jpg)<br>Blade Barricade | ![Kabal Gate](docs/buildings/bld_gate.jpg)<br>Kabal Gate |
+| [Kabal Fortress](https://github.com/narfman0/dow4-dark-eldar/blob/main/docs/buildings/bld_hq.jpg)<br>Kabal Fortress | [Hall of Blood](https://github.com/narfman0/dow4-dark-eldar/blob/main/docs/buildings/bld_hall_of_blood.jpg)<br>Hall of Blood | [Wych Cult Arena](https://github.com/narfman0/dow4-dark-eldar/blob/main/docs/buildings/bld_arena.jpg)<br>Wych Cult Arena |
+| [Skimmer Shop](https://github.com/narfman0/dow4-dark-eldar/blob/main/docs/buildings/bld_skimmer_shop.jpg)<br>Skimmer Shop | [Soul Cage](https://github.com/narfman0/dow4-dark-eldar/blob/main/docs/buildings/bld_soul_cage.jpg)<br>Soul Cage | [Haemonculus Laboratory](https://github.com/narfman0/dow4-dark-eldar/blob/main/docs/buildings/bld_laboratory.jpg)<br>Haemonculus Laboratory |
+| [Slave Chamber](https://github.com/narfman0/dow4-dark-eldar/blob/main/docs/buildings/bld_foundry.jpg)<br>Slave Chamber | [Beast Pens](https://github.com/narfman0/dow4-dark-eldar/blob/main/docs/buildings/bld_beast_pens.jpg)<br>Beast Pens | [Dark Tower](https://github.com/narfman0/dow4-dark-eldar/blob/main/docs/buildings/bld_listening_post.jpg)<br>Dark Tower |
+| [Dark Tower (upgraded)](https://github.com/narfman0/dow4-dark-eldar/blob/main/docs/buildings/bld_listening_post_2.jpg)<br>Dark Tower (upgraded) | [Dark Lance Emplacement](https://github.com/narfman0/dow4-dark-eldar/blob/main/docs/buildings/bld_dark_lance.jpg)<br>Dark Lance Emplacement | [Plasma Generator](https://github.com/narfman0/dow4-dark-eldar/blob/main/docs/buildings/bld_generator.jpg)<br>Plasma Generator |
+| [Power Node](https://github.com/narfman0/dow4-dark-eldar/blob/main/docs/buildings/bld_node.jpg)<br>Power Node | [Blade Barricade](https://github.com/narfman0/dow4-dark-eldar/blob/main/docs/buildings/bld_cover.jpg)<br>Blade Barricade | [Kabal Gate](https://github.com/narfman0/dow4-dark-eldar/blob/main/docs/buildings/bld_gate.jpg)<br>Kabal Gate |
 <!-- /shots -->
 
 ## State on 2026-12-25

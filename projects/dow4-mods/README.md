@@ -43,10 +43,10 @@ Eight more maps in the skirmish map list:
 
 | | |
 |---|---|
-| ![Labyrinth of Steel with eight bases](docs/labyrinth-8p.jpg) | ![Scarred Land with eight bases](docs/scarred-land-8p.jpg) |
-| ![Shallow Crossing with eight bases](docs/shallow-crossing-8p.jpg) | ![Wrecked Sprawl with eight bases](docs/wrecked-sprawl-8p.jpg) |
-| ![Cold Haven with eight bases](docs/cold-haven-8p.jpg) | ![Badzones with eight bases](docs/badzones-8p.jpg) |
-| ![Cold Haven with six bases](docs/cold-haven-6p.jpg) | ![Badzones with six bases](docs/badzones-6p.jpg) |
+| [Labyrinth of Steel with eight bases](https://github.com/narfman0/dow4-custom-maps/blob/main/docs/labyrinth-8p.jpg) | [Scarred Land with eight bases](https://github.com/narfman0/dow4-custom-maps/blob/main/docs/scarred-land-8p.jpg) |
+| [Shallow Crossing with eight bases](https://github.com/narfman0/dow4-custom-maps/blob/main/docs/shallow-crossing-8p.jpg) | [Wrecked Sprawl with eight bases](https://github.com/narfman0/dow4-custom-maps/blob/main/docs/wrecked-sprawl-8p.jpg) |
+| [Cold Haven with eight bases](https://github.com/narfman0/dow4-custom-maps/blob/main/docs/cold-haven-8p.jpg) | [Badzones with eight bases](https://github.com/narfman0/dow4-custom-maps/blob/main/docs/badzones-8p.jpg) |
+| [Cold Haven with six bases](https://github.com/narfman0/dow4-custom-maps/blob/main/docs/cold-haven-6p.jpg) | [Badzones with six bases](https://github.com/narfman0/dow4-custom-maps/blob/main/docs/badzones-6p.jpg) |
 
 Rings are headquarters as they spawned in a test match (the highest-numbered players are the new ones), yellow R
 requisition points, blue P power nodes.
@@ -144,8 +144,8 @@ A recipe is a JSON file in `BepInEx/plugins/DoW4CustomMaps/recipes/`. It names a
   three decimals. A number sets the value directly; without the field the original value is kept.
 - `expect` holds fingerprints of the game data the recipe was written for; the plugin warns when they differ.
 
-The full format is documented at the top of [`CustomMaps/MapBuilder.cs`](CustomMaps/MapBuilder.cs), and
-[`recipes/`](recipes) and [`recipes-dev/`](recipes-dev) hold working examples. Custom maps reuse the terrain of an
+The full format is documented at the top of [`CustomMaps/MapBuilder.cs`](https://github.com/narfman0/dow4-custom-maps/blob/main/CustomMaps/MapBuilder.cs), and
+[`recipes/`](https://github.com/narfman0/dow4-custom-maps/tree/main/recipes) and [`recipes-dev/`](https://github.com/narfman0/dow4-custom-maps/tree/main/recipes-dev) hold working examples. Custom maps reuse the terrain of an
 existing map; new terrain is not possible this way. Positions and plot ids come from the game's map data, which you
 can dump from your own copy with the ScenarioDump plugin below.
 
@@ -201,11 +201,11 @@ The plugin cannot be built on GitHub's servers, because compiling needs assembli
 
 The developer tools work on a dump of your own game data in `dumps/`, which is deliberately not in this repository.
 
-Changes not yet in a release are listed in [CHANGELOG.md](CHANGELOG.md).
+Changes not yet in a release are listed in [CHANGELOG.md](https://github.com/narfman0/dow4-custom-maps/blob/main/CHANGELOG.md).
 
 ## License and credits
 
-MIT, see [LICENSE](LICENSE). Built on [BepInEx](https://github.com/BepInEx/BepInEx).
+MIT, see [LICENSE](https://github.com/narfman0/dow4-custom-maps/blob/main/LICENSE). Built on [BepInEx](https://github.com/BepInEx/BepInEx).
 
 This is an unofficial fan-made mod. It is not affiliated with or endorsed by KING Art Games, the game's publisher,
 Games Workshop or anyone else connected with Dawn of War IV. Warhammer 40,000: Dawn of War IV and all related

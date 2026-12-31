@@ -1,3 +1,5 @@
+<!-- Copy of ~/workspace/dow4-factions/docs/effects-plan.md. Edit the source, then run tools/sync.py. -->
+
 # Weapon effects and other visual effects of the packs
 
 Task #63. Looks only: range, damage, timing and the simulation stay as they are. State: **the Eldar have their own effects, approved by the owner on
@@ -292,11 +294,11 @@ Table: `pack/effects.json` of dow4-eldar.
 fights then go their own way, so it is not the same shot side by side. The test script holds one tank at 55 %, one at 28 % and a War Walker at 50 % of their health and the headquarters at 40 %,
 and it blows up the Fire Prism at the end. The first film, which the owner approved, is `out/runs/vfx-film5/film/both_small.mp4`.
 
-![Before (left) and after (right) in the first film, every 3 seconds](img/effects-eldar.jpg)
+[Before (left) and after (right) in the first film, every 3 seconds](https://github.com/narfman0/dow4-factions/blob/main/docs/img/effects-eldar.jpg)
 
 **The two changes he asked for:**
 
-![Above: the hit of a lance in the first film, and the same hit at full size, half and a third side by side. Below: damaged tanks in the first film and now](img/effects-eldar-2.jpg)
+[Above: the hit of a lance in the first film, and the same hit at full size, half and a third side by side. Below: damaged tanks in the first film and now](https://github.com/narfman0/dow4-factions/blob/main/docs/img/effects-eldar-2.jpg)
 
 - **The lances' hit** is half as large (`"hitSize": 0.5`), in every direction. It is no longer the brightest thing in the picture.
 - **Fire and smoke** sat too low because the height was counted from the ground under the hovering hull. It is now counted from the hull. The smoke is another of the game's

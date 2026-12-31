@@ -6,7 +6,7 @@ A pack's vehicle is one of the game's vehicles, not drawn, with our model over i
 vehicle, so they came out where ITS guns are: 3 to 4.5 m behind the end of the barrel on Vanquisher, Baneblade and Basilisk, up to 9 m beside it elsewhere.
 Since 2026-12-31 they start at the end of our model's own barrel and go with it when the gun turns.
 
-![Vanquisher, Baneblade and Basilisk firing](img/muzzles.jpg)
+[Vanquisher, Baneblade and Basilisk firing](https://github.com/narfman0/dow4-factions/blob/main/docs/img/muzzles.jpg)
 
 ## How
 

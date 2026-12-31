@@ -18,24 +18,17 @@ project that asks not to be linked and the story of an unreleased campaign are k
 
 | Question | Read |
 |---|---|
-| Where the game is, how it is built, what loads what | `guide/where-the-game-is.md`, `guide/engine-facts.md` |
-| Tools that fail on this game and the fixes (Cpp2IL, BepInEx, Harmony) | `guide/tooling-pitfalls.md` |
-| **Faster testing: a guide for any modder** (skip the intro, load faster, test rules without the game) | [`wiki/faster-testing.md`](wiki/faster-testing.md) |
-| Running the game unattended for tests | `guide/driving-the-game-without-the-user.md` |
-| Maps: scenario data, recipes, building a new map | `guide/scenario-data.md`, `projects/dow4-mods/README.md` |
-| 8-player maps and the lobby | `guide/adding-player-slots.md`, `guide/multiplayer-constraint.md` |
-| The in-game map editor | `guide/engine-facts.md`, `projects/dow4-map-editor/README.md` |
-| Factions: what the engine hard-codes, what works | `guide/factions-and-units.md`, `projects/dow4-tyranids/notes/slots.md` |
-| A faction of its own without riding a donor (injected classes, own data) | `projects/dow4-factions/docs/native-faction.md`, `guide/native-faction-route.md` |
-| Tyranids: state, gaps, next steps | `projects/dow4-tyranids/notes/roadmap.md`, `projects/dow4-tyranids/notes/faction-gaps.md` |
-| Custom models and animation in battle | `projects/dow4-tyranids/notes/model-injection.md`, `guide/models-and-animations.md` |
-| Where models come from; replacing one with your own | `projects/dow4-tyranids/notes/model-sources.md` |
-| Converting DoW1 Ultimate Apocalypse models | `guide/tyranid-prototype-art.md`, `guide/other-ua-races.md`, `projects/dow4-tyranids/notes/ua-tyranids.md`, `projects/dow4-tyranids/notes/ua-races.md` |
-| Space Marine 2 models: triangle counts against DoW4, how extraction would work, licence | `projects/dow4-tyranids/research/sm2-poly-counts.md`, `projects/dow4-tyranids/research/sm2-extraction.md` |
-| Art from other games: which, rules, traps | `guide/references/art-sources.md`, `guide/references/battlesector.md` |
-| Own scripted missions, cutscenes and campaigns | `guide/references/campaigns.md` |
-| DoW4 ModKit: what it does, why the faction work is not built on it | `projects/dow4-factions/docs/modkit.md` |
-| Other mods, news, the Nexus API | `guide/finding-mods-and-news.md` |
+| What is released, in development, or tested | [DoW4 Factions status](projects/dow4-factions/docs/status.md), [GitHub releases](https://github.com/narfman0/dow4-factions/releases) |
+| How to build a faction pack | [Pack authoring](projects/dow4-factions/docs/pack-authoring.md), [AI build orders](projects/dow4-factions/docs/ai/README.md), [balance simulator](projects/dow4-balance/README.md) |
+| What the faction engine hard-codes | [Factions and units](guide/factions-and-units.md), [faction slots](projects/dow4-tyranids/notes/slots.md) |
+| Research on factions without a donor | [Native faction experiments](projects/dow4-factions/docs/native-faction.md), [test notes](guide/native-faction-route.md) |
+| How the game loads maps and data | [Engine facts](guide/engine-facts.md), [scenario data and recipes](guide/scenario-data.md) |
+| Custom maps, 8-player skirmish, and the in-game editor | [Custom Maps](projects/dow4-mods/README.md), [player slots](guide/adding-player-slots.md), [multiplayer limits](guide/multiplayer-constraint.md), [Map Editor](projects/dow4-map-editor/README.md) |
+| Tools, faster tests, and unattended runs | [Tooling pitfalls](guide/tooling-pitfalls.md), [Faster testing](wiki/faster-testing.md), [AutoPlay](guide/driving-the-game-without-the-user.md) |
+| Scripted missions and cutscenes | [Campaigns](guide/references/campaigns.md), [lighting and effects](guide/references/lighting-effects.md) |
+| Models and animation in battle | [Models and animation](guide/models-and-animations.md), [model injection](projects/dow4-tyranids/notes/model-injection.md), [art sources](guide/references/art-sources.md) |
+| Historical art experiments | [DoW1/UA survey](guide/other-ua-races.md), [Tyranid prototype](guide/tyranid-prototype-art.md), [Space Marine 2 research](projects/dow4-tyranids/research/sm2-poly-counts.md) |
+| Other mods and tools | [DoW4 ModKit review](projects/dow4-factions/docs/modkit.md), [mods and news](guide/finding-mods-and-news.md) |
 
 ## The mods
 
@@ -43,13 +36,14 @@ project that asks not to be linked and the story of an unreleased campaign are k
 |---|---|
 | Custom Maps (8-player maps from recipes), AutoPlay test driver, map tools | [narfman0/dow4-custom-maps](https://github.com/narfman0/dow4-custom-maps) |
 | Map Editor (the developers' in-game editor, made safe to open) | [narfman0/dow4-map-editor](https://github.com/narfman0/dow4-map-editor) |
-| Tyranids (a faction plugin) | [narfman0/dow4-tyranids](https://github.com/narfman0/dow4-tyranids) |
+| DoW4 Factions (shared faction pack loader) | [narfman0/dow4-factions](https://github.com/narfman0/dow4-factions) |
 
-No game data, extracted assets or third-party art are in this repo: notes about other games are ours, their files are not here.
+**Faction pack notes:** [Tyranids](projects/dow4-tyranids/README.md), [Eldar](projects/dow4-eldar/README.md), [Dark Eldar](projects/dow4-dark-eldar/README.md), [Tau](projects/dow4-tau/README.md), [Sisters of Battle](projects/dow4-sisters/README.md), [Inquisition](projects/dow4-inquisition/README.md), [Chaos Daemons](projects/dow4-daemons/README.md), [Chaos Space Marines](projects/dow4-chaos/README.md), [Imperial Guard](projects/dow4-guard/README.md), [Adeptus Custodes](projects/dow4-custodes/README.md), [Leagues of Votann](projects/dow4-votann/README.md), [Death Guard](projects/dow4-death-guard/README.md), [Emperor's Children](projects/dow4-emperors-children/README.md), [Thousand Sons](projects/dow4-thousand-sons/README.md), and [World Eaters](projects/dow4-world-eaters/README.md). These pages track development, not necessarily the latest download.
+
+As of 31 December 2026, the latest DoW4 Factions download is the [0.6.0 prerelease](https://github.com/narfman0/dow4-factions/releases/tag/v0.6.0). Transports, new AI build orders, and the Death Guard avatar are documented for 0.7.0, not as features in that download. Tyranids use the shared loader: the [development instructions](projects/dow4-tyranids/README.md#install-or-upgrade) build from a local copy of Dawn of War II: Retribution, and the planned 0.7.0 ZIP uses the output of that conversion. The older art downloads were retired.
+
+This archive is text-only. Links to screenshots, code, and credits that aren't mirrored go to the public source repo.
 
 ## Updating
 
-```
-tools/sync.py        # needs the private twin checked out beside this repo
-git add -A && git commit -m "sync" && git push
-```
+Edit the source, not the generated page. Check `SOURCES.md` and the page's header for its origin. Run `tools/sync.py` only with the private twin beside this repo and with both output checkouts ready to regenerate. The generator reads the current source checkouts, including uncommitted edits; for a targeted refresh, use a clean archive worktree and the pushed source revision. Review `git status --short` and `git diff`, stage only the reviewed paths, then check `git diff --cached` before committing. Run `python -m unittest discover -s tools -v` after changing the generator.

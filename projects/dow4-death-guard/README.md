@@ -8,7 +8,7 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 **Status:** experimental. It loads, shows its own models, and its AI won its check match; nobody has played it by hand yet.
 
 <!-- base -->
-![Death Guard: units and buildings in the game](docs/base.jpg)
+[Death Guard: units and buildings in the game](https://github.com/narfman0/dow4-death-guard/blob/main/docs/base.jpg)
 <!-- /base -->
 
 ## Commanders
@@ -49,7 +49,7 @@ One belfry at a time, and none while he lives. He takes 40 population, and 150 r
 blighted for 30 seconds, for your troops too. He beats a mixed army of his price; anti-tank troops of his price are about even with him. Computer players build the
 belfry and use him on Hard and Very Hard.
 
-![The Rotting Belfry and The Last Toll in a match](docs/last-toll.jpg)
+[The Rotting Belfry and The Last Toll in a match](https://github.com/narfman0/dow4-death-guard/blob/main/docs/last-toll.jpg)
 
 Model, animations and sounds are this project's own. He keeps his own colours in every scheme of the Army Painter.
 
@@ -95,7 +95,7 @@ tanks and lightly armoured, and has only a combi-bolter against infantry. The co
 
 ## Abilities
 
-![Mortarion, the four commanders' wargear, six units with their abilities, three buildings with their research](docs/panels.jpg)
+[Mortarion, the four commanders' wargear, six units with their abilities, three buildings with their research](https://github.com/narfman0/dow4-death-guard/blob/main/docs/panels.jpg)
 
 The Terminators, the Dreadnought, the Lord of Contagion and the Plague Marines carry the weapon you buy for them.
 
@@ -180,7 +180,7 @@ is by KING Art Games.
 ## Screenshots
 
 <!-- shots -->
-![Death Guard fighting Orks in a test run](docs/match.jpg)
+[Death Guard fighting Orks in a test run](https://github.com/narfman0/dow4-death-guard/blob/main/docs/match.jpg)
 
 *All pictures are from test runs that place the faction's units and buildings on the map at once; in the one above Orks were put next to them.*
 
@@ -188,24 +188,24 @@ is by KING Art Games.
 
 | | | |
 |---|---|---|
-| ![Mortarion](docs/units/mortarion.jpg)<br>Mortarion | ![Lord of Contagion](docs/units/lord.jpg)<br>Lord of Contagion | ![Malignant Plaguecaster](docs/units/sorcerer.jpg)<br>Malignant Plaguecaster |
-| ![Herald of Nurgle](docs/units/herald.jpg)<br>Herald of Nurgle | ![Plague Champion](docs/units/champion.jpg)<br>Plague Champion | ![Poxwalkers](docs/units/poxwalker.jpg)<br>Poxwalkers |
-| ![Plague Marines](docs/units/plague_marine.jpg)<br>Plague Marines | ![Plague Spewers](docs/units/plague_flamer.jpg)<br>Plague Spewers | ![Plague Cleavers](docs/units/plague_cleaver.jpg)<br>Plague Cleavers |
-| ![Melta Plague Marines](docs/units/plague_melta.jpg)<br>Melta Plague Marines | ![Blight Launchers](docs/units/blight_launcher.jpg)<br>Blight Launchers | ![Plague champion](docs/units/plague_champion.jpg)<br>Plague champion |
-| ![Rot Raptors](docs/units/raptor.jpg)<br>Rot Raptors | ![Raptor champion](docs/units/raptor_champion.jpg)<br>Raptor champion | ![Blightlord Terminators](docs/units/terminator.jpg)<br>Blightlord Terminators |
-| ![Plaguebearers](docs/units/plaguebearer.jpg)<br>Plaguebearers | ![Blight Drones](docs/units/drone.jpg)<br>Blight Drones | ![Plague Hulk](docs/units/plague_hulk.jpg)<br>Plague Hulk |
-| ![Plague Dreadnought](docs/units/dreadnought.jpg)<br>Plague Dreadnought | ![Chaos Predator](docs/units/predator.jpg)<br>Chaos Predator | ![Chaos Vindicator](docs/units/vindicator.jpg)<br>Chaos Vindicator |
-| ![Chaos Land Raider](docs/units/land_raider.jpg)<br>Chaos Land Raider |  |  |
+| [Mortarion](https://github.com/narfman0/dow4-death-guard/blob/main/docs/units/mortarion.jpg)<br>Mortarion | [Lord of Contagion](https://github.com/narfman0/dow4-death-guard/blob/main/docs/units/lord.jpg)<br>Lord of Contagion | [Malignant Plaguecaster](https://github.com/narfman0/dow4-death-guard/blob/main/docs/units/sorcerer.jpg)<br>Malignant Plaguecaster |
+| [Herald of Nurgle](https://github.com/narfman0/dow4-death-guard/blob/main/docs/units/herald.jpg)<br>Herald of Nurgle | [Plague Champion](https://github.com/narfman0/dow4-death-guard/blob/main/docs/units/champion.jpg)<br>Plague Champion | [Poxwalkers](https://github.com/narfman0/dow4-death-guard/blob/main/docs/units/poxwalker.jpg)<br>Poxwalkers |
+| [Plague Marines](https://github.com/narfman0/dow4-death-guard/blob/main/docs/units/plague_marine.jpg)<br>Plague Marines | [Plague Spewers](https://github.com/narfman0/dow4-death-guard/blob/main/docs/units/plague_flamer.jpg)<br>Plague Spewers | [Plague Cleavers](https://github.com/narfman0/dow4-death-guard/blob/main/docs/units/plague_cleaver.jpg)<br>Plague Cleavers |
+| [Melta Plague Marines](https://github.com/narfman0/dow4-death-guard/blob/main/docs/units/plague_melta.jpg)<br>Melta Plague Marines | [Blight Launchers](https://github.com/narfman0/dow4-death-guard/blob/main/docs/units/blight_launcher.jpg)<br>Blight Launchers | [Plague champion](https://github.com/narfman0/dow4-death-guard/blob/main/docs/units/plague_champion.jpg)<br>Plague champion |
+| [Rot Raptors](https://github.com/narfman0/dow4-death-guard/blob/main/docs/units/raptor.jpg)<br>Rot Raptors | [Raptor champion](https://github.com/narfman0/dow4-death-guard/blob/main/docs/units/raptor_champion.jpg)<br>Raptor champion | [Blightlord Terminators](https://github.com/narfman0/dow4-death-guard/blob/main/docs/units/terminator.jpg)<br>Blightlord Terminators |
+| [Plaguebearers](https://github.com/narfman0/dow4-death-guard/blob/main/docs/units/plaguebearer.jpg)<br>Plaguebearers | [Blight Drones](https://github.com/narfman0/dow4-death-guard/blob/main/docs/units/drone.jpg)<br>Blight Drones | [Plague Hulk](https://github.com/narfman0/dow4-death-guard/blob/main/docs/units/plague_hulk.jpg)<br>Plague Hulk |
+| [Plague Dreadnought](https://github.com/narfman0/dow4-death-guard/blob/main/docs/units/dreadnought.jpg)<br>Plague Dreadnought | [Chaos Predator](https://github.com/narfman0/dow4-death-guard/blob/main/docs/units/predator.jpg)<br>Chaos Predator | [Chaos Vindicator](https://github.com/narfman0/dow4-death-guard/blob/main/docs/units/vindicator.jpg)<br>Chaos Vindicator |
+| [Chaos Land Raider](https://github.com/narfman0/dow4-death-guard/blob/main/docs/units/land_raider.jpg)<br>Chaos Land Raider |  |  |
 
 ### Building pictures
 
 | | | |
 |---|---|---|
-| ![Desecrated Stronghold](docs/buildings/bld_hq.jpg)<br>Desecrated Stronghold | ![Chaos Temple](docs/buildings/bld_temple.jpg)<br>Chaos Temple | ![Machine Pit](docs/buildings/bld_machine_pit.jpg)<br>Machine Pit |
-| ![Daemon Pit](docs/buildings/bld_daemon_pit.jpg)<br>Daemon Pit | ![Sacrificial Circle](docs/buildings/bld_circle.jpg)<br>Sacrificial Circle | ![Warp Gate](docs/buildings/bld_warpgate.jpg)<br>Warp Gate |
-| ![Listening Post](docs/buildings/bld_listening_post.jpg)<br>Listening Post | ![Listening Post (upgraded)](docs/buildings/bld_listening_post_2.jpg)<br>Listening Post (upgraded) | ![Listening Post (fully upgraded)](docs/buildings/bld_listening_post_3.jpg)<br>Listening Post (fully upgraded) |
-| ![Plasma Generator](docs/buildings/bld_generator.jpg)<br>Plasma Generator | ![Power Node](docs/buildings/bld_power_node.jpg)<br>Power Node | ![Heavy Bolter Turret](docs/buildings/bld_turret.jpg)<br>Heavy Bolter Turret |
-| ![Missile Turret](docs/buildings/bld_turret_missile.jpg)<br>Missile Turret | ![Hellfire Tower](docs/buildings/bld_tower.jpg)<br>Hellfire Tower | ![Dreadclaw](docs/buildings/bld_dreadclaw.jpg)<br>Dreadclaw |
+| [Desecrated Stronghold](https://github.com/narfman0/dow4-death-guard/blob/main/docs/buildings/bld_hq.jpg)<br>Desecrated Stronghold | [Chaos Temple](https://github.com/narfman0/dow4-death-guard/blob/main/docs/buildings/bld_temple.jpg)<br>Chaos Temple | [Machine Pit](https://github.com/narfman0/dow4-death-guard/blob/main/docs/buildings/bld_machine_pit.jpg)<br>Machine Pit |
+| [Daemon Pit](https://github.com/narfman0/dow4-death-guard/blob/main/docs/buildings/bld_daemon_pit.jpg)<br>Daemon Pit | [Sacrificial Circle](https://github.com/narfman0/dow4-death-guard/blob/main/docs/buildings/bld_circle.jpg)<br>Sacrificial Circle | [Warp Gate](https://github.com/narfman0/dow4-death-guard/blob/main/docs/buildings/bld_warpgate.jpg)<br>Warp Gate |
+| [Listening Post](https://github.com/narfman0/dow4-death-guard/blob/main/docs/buildings/bld_listening_post.jpg)<br>Listening Post | [Listening Post (upgraded)](https://github.com/narfman0/dow4-death-guard/blob/main/docs/buildings/bld_listening_post_2.jpg)<br>Listening Post (upgraded) | [Listening Post (fully upgraded)](https://github.com/narfman0/dow4-death-guard/blob/main/docs/buildings/bld_listening_post_3.jpg)<br>Listening Post (fully upgraded) |
+| [Plasma Generator](https://github.com/narfman0/dow4-death-guard/blob/main/docs/buildings/bld_generator.jpg)<br>Plasma Generator | [Power Node](https://github.com/narfman0/dow4-death-guard/blob/main/docs/buildings/bld_power_node.jpg)<br>Power Node | [Heavy Bolter Turret](https://github.com/narfman0/dow4-death-guard/blob/main/docs/buildings/bld_turret.jpg)<br>Heavy Bolter Turret |
+| [Missile Turret](https://github.com/narfman0/dow4-death-guard/blob/main/docs/buildings/bld_turret_missile.jpg)<br>Missile Turret | [Hellfire Tower](https://github.com/narfman0/dow4-death-guard/blob/main/docs/buildings/bld_tower.jpg)<br>Hellfire Tower | [Dreadclaw](https://github.com/narfman0/dow4-death-guard/blob/main/docs/buildings/bld_dreadclaw.jpg)<br>Dreadclaw |
 <!-- /shots -->
 
 ## State on 2026-12-28

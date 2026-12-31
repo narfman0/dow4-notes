@@ -8,7 +8,7 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 **Status:** experimental. It loads, shows its own models, and its AI plays whole matches; nobody has played it by hand yet. Its models have normal, metal, glow and occlusion maps since 0.2.0. See [State on 2026-12-25](#state-on-2026-12-25).
 
 <!-- base -->
-![Sisters of Battle: units and buildings in the game](docs/base.jpg)
+[Sisters of Battle: units and buildings in the game](https://github.com/narfman0/dow4-sisters/blob/main/docs/base.jpg)
 <!-- /base -->
 
 ## Commanders
@@ -94,7 +94,7 @@ ones are in bold.
 
 Upgrades, research, stratagems and abilities have pictures of the pack's own; none of the Space Marines' is left.
 
-![Wargear of Canoness, Confessor and Penitent Engine; research; Living Saint, Canoness, Battle Sisters, Legatines](docs/panels.jpg)
+[Wargear of Canoness, Confessor and Penitent Engine; research; Living Saint, Canoness, Battle Sisters, Legatines](https://github.com/narfman0/dow4-sisters/blob/main/docs/panels.jpg)
 
 The Superiors, the Palatine and the Canoness carry the weapon you buy for them. Hand flamers are the exception: the source models have none, so a Superior with one keeps her old weapon.
 
@@ -117,7 +117,7 @@ The Superiors, the Palatine and the Canoness carry the weapon you buy for them. 
 ## Screenshots
 
 <!-- shots -->
-![Sisters of Battle fighting Orks in a test run](docs/match.jpg)
+[Sisters of Battle fighting Orks in a test run](https://github.com/narfman0/dow4-sisters/blob/main/docs/match.jpg)
 
 *All pictures are from test runs that place the faction's units and buildings on the map at once; in the one above Orks were put next to them.*
 
@@ -125,22 +125,22 @@ The Superiors, the Palatine and the Canoness carry the weapon you buy for them. 
 
 | | | |
 |---|---|---|
-| ![Canoness](docs/units/canoness.jpg)<br>Canoness | ![Living Saint](docs/units/living_saint.jpg)<br>Living Saint | ![Palatine](docs/units/palatine.jpg)<br>Palatine |
-| ![Archangel](docs/units/arch_angel.jpg)<br>Archangel | ![Dominion Squad](docs/units/dominion.jpg)<br>Dominion Squad | ![Battle Sister Squad](docs/units/battle_sister.jpg)<br>Battle Sister Squad |
-| ![Sister Superior](docs/units/superior.jpg)<br>Sister Superior | ![Flamer Sisters](docs/units/flamer_sister.jpg)<br>Flamer Sisters | ![Celestian Squad](docs/units/celestian.jpg)<br>Celestian Squad |
-| ![Seraphim Squad](docs/units/seraphim_superior.jpg)<br>Seraphim Squad | ![Sisters Repentia](docs/units/repentia.jpg)<br>Sisters Repentia | ![Repentia Mistress](docs/units/mistress.jpg)<br>Repentia Mistress |
-| ![Heavy Bolter Retributors](docs/units/retributor.jpg)<br>Heavy Bolter Retributors | ![Melta Retributors](docs/units/melta_retributor.jpg)<br>Melta Retributors | ![Legatines](docs/units/legatine.jpg)<br>Legatines |
-| ![Arco-flagellants](docs/units/arcoflagellant.jpg)<br>Arco-flagellants | ![Penitent Engine](docs/units/penitent_engine.jpg)<br>Penitent Engine | ![Immolator](docs/units/immolator.jpg)<br>Immolator |
-| ![Exorcist](docs/units/exorcist.jpg)<br>Exorcist | ![Incarcerator](docs/units/incarcerator.jpg)<br>Incarcerator | ![Confessor](docs/units/confessor.jpg)<br>Confessor |
+| [Canoness](https://github.com/narfman0/dow4-sisters/blob/main/docs/units/canoness.jpg)<br>Canoness | [Living Saint](https://github.com/narfman0/dow4-sisters/blob/main/docs/units/living_saint.jpg)<br>Living Saint | [Palatine](https://github.com/narfman0/dow4-sisters/blob/main/docs/units/palatine.jpg)<br>Palatine |
+| [Archangel](https://github.com/narfman0/dow4-sisters/blob/main/docs/units/arch_angel.jpg)<br>Archangel | [Dominion Squad](https://github.com/narfman0/dow4-sisters/blob/main/docs/units/dominion.jpg)<br>Dominion Squad | [Battle Sister Squad](https://github.com/narfman0/dow4-sisters/blob/main/docs/units/battle_sister.jpg)<br>Battle Sister Squad |
+| [Sister Superior](https://github.com/narfman0/dow4-sisters/blob/main/docs/units/superior.jpg)<br>Sister Superior | [Flamer Sisters](https://github.com/narfman0/dow4-sisters/blob/main/docs/units/flamer_sister.jpg)<br>Flamer Sisters | [Celestian Squad](https://github.com/narfman0/dow4-sisters/blob/main/docs/units/celestian.jpg)<br>Celestian Squad |
+| [Seraphim Squad](https://github.com/narfman0/dow4-sisters/blob/main/docs/units/seraphim_superior.jpg)<br>Seraphim Squad | [Sisters Repentia](https://github.com/narfman0/dow4-sisters/blob/main/docs/units/repentia.jpg)<br>Sisters Repentia | [Repentia Mistress](https://github.com/narfman0/dow4-sisters/blob/main/docs/units/mistress.jpg)<br>Repentia Mistress |
+| [Heavy Bolter Retributors](https://github.com/narfman0/dow4-sisters/blob/main/docs/units/retributor.jpg)<br>Heavy Bolter Retributors | [Melta Retributors](https://github.com/narfman0/dow4-sisters/blob/main/docs/units/melta_retributor.jpg)<br>Melta Retributors | [Legatines](https://github.com/narfman0/dow4-sisters/blob/main/docs/units/legatine.jpg)<br>Legatines |
+| [Arco-flagellants](https://github.com/narfman0/dow4-sisters/blob/main/docs/units/arcoflagellant.jpg)<br>Arco-flagellants | [Penitent Engine](https://github.com/narfman0/dow4-sisters/blob/main/docs/units/penitent_engine.jpg)<br>Penitent Engine | [Immolator](https://github.com/narfman0/dow4-sisters/blob/main/docs/units/immolator.jpg)<br>Immolator |
+| [Exorcist](https://github.com/narfman0/dow4-sisters/blob/main/docs/units/exorcist.jpg)<br>Exorcist | [Incarcerator](https://github.com/narfman0/dow4-sisters/blob/main/docs/units/incarcerator.jpg)<br>Incarcerator | [Confessor](https://github.com/narfman0/dow4-sisters/blob/main/docs/units/confessor.jpg)<br>Confessor |
 
 ### Building pictures
 
 | | | |
 |---|---|---|
-| ![Ecclesiarchal Chapel](docs/buildings/bld_hq.jpg)<br>Ecclesiarchal Chapel | ![Sororitas Convent](docs/buildings/bld_convent.jpg)<br>Sororitas Convent | ![Mechanised Bay](docs/buildings/bld_mechanised_bay.jpg)<br>Mechanised Bay |
-| ![Holy Reliquary](docs/buildings/bld_reliquary.jpg)<br>Holy Reliquary | ![Sanctuary](docs/buildings/bld_sanctuary.jpg)<br>Sanctuary | ![Shrine of the Saint](docs/buildings/bld_shrine.jpg)<br>Shrine of the Saint |
-| ![Listening Post](docs/buildings/bld_listening_post.jpg)<br>Listening Post | ![Listening Post (fully upgraded)](docs/buildings/bld_listening_post_3.jpg)<br>Listening Post (fully upgraded) | ![Power Node](docs/buildings/bld_power_node.jpg)<br>Power Node |
-| ![Inferno Turret](docs/buildings/bld_turret_small.jpg)<br>Inferno Turret | ![Heavy Flamer Emplacement](docs/buildings/bld_turret_large.jpg)<br>Heavy Flamer Emplacement | ![Plasma Generator](docs/buildings/bld_generator.jpg)<br>Plasma Generator |
+| [Ecclesiarchal Chapel](https://github.com/narfman0/dow4-sisters/blob/main/docs/buildings/bld_hq.jpg)<br>Ecclesiarchal Chapel | [Sororitas Convent](https://github.com/narfman0/dow4-sisters/blob/main/docs/buildings/bld_convent.jpg)<br>Sororitas Convent | [Mechanised Bay](https://github.com/narfman0/dow4-sisters/blob/main/docs/buildings/bld_mechanised_bay.jpg)<br>Mechanised Bay |
+| [Holy Reliquary](https://github.com/narfman0/dow4-sisters/blob/main/docs/buildings/bld_reliquary.jpg)<br>Holy Reliquary | [Sanctuary](https://github.com/narfman0/dow4-sisters/blob/main/docs/buildings/bld_sanctuary.jpg)<br>Sanctuary | [Shrine of the Saint](https://github.com/narfman0/dow4-sisters/blob/main/docs/buildings/bld_shrine.jpg)<br>Shrine of the Saint |
+| [Listening Post](https://github.com/narfman0/dow4-sisters/blob/main/docs/buildings/bld_listening_post.jpg)<br>Listening Post | [Listening Post (fully upgraded)](https://github.com/narfman0/dow4-sisters/blob/main/docs/buildings/bld_listening_post_3.jpg)<br>Listening Post (fully upgraded) | [Power Node](https://github.com/narfman0/dow4-sisters/blob/main/docs/buildings/bld_power_node.jpg)<br>Power Node |
+| [Inferno Turret](https://github.com/narfman0/dow4-sisters/blob/main/docs/buildings/bld_turret_small.jpg)<br>Inferno Turret | [Heavy Flamer Emplacement](https://github.com/narfman0/dow4-sisters/blob/main/docs/buildings/bld_turret_large.jpg)<br>Heavy Flamer Emplacement | [Plasma Generator](https://github.com/narfman0/dow4-sisters/blob/main/docs/buildings/bld_generator.jpg)<br>Plasma Generator |
 <!-- /shots -->
 
 ## State on 2026-12-25
