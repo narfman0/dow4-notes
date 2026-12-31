@@ -326,6 +326,6 @@ units unscaled). Not yet compared against the Ork structures they will cover.
   the GLB round trip. Units are DoW units (~1 m), Y-up glTF, no rescale.
 - Hermes `web_search` was not used (broken here). Other agents committed an earlier
   `tools/segdl.py` / `tools/ua_convert.py` in `faed628`; my later edits and the other new tools
-  are uncommitted in the working tree (no assets in git; `src/` and `out/` are ignored).
+  are uncommitted in the working tree.
 - Disk: `src/ua` 30 GB (7.9 GB 7z + 23.5 GB extracted; the 7z can be deleted), `out/ua` 0.7 GB.
 

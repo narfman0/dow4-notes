@@ -2,7 +2,7 @@
 
 # Tyranids for Dawn of War IV
 
-Experimental skirmish faction for [DoW4 Factions](https://github.com/narfman0/dow4-factions). The **0.7.0 development version** uses **Dawn of War II: Retribution** for all Tyranid models, pictures and voices. These are converted on your computer, not bundled with the pack. The old art downloads have been retired. Do not use the 0.6.0 plugin with these tables.
+Experimental skirmish faction for [DoW4 Factions](https://github.com/narfman0/dow4-factions). The **0.7.0 development version** converts Tyranid models, pictures and voices from **Dawn of War II: Retribution** on your computer. The old art downloads have been retired. Do not use the 0.6.0 plugin with these tables.
 
 ![Ravener Alpha leading the swarm in Dawn of War IV](docs/swarm.jpg)
 
@@ -12,9 +12,8 @@ Experimental skirmish faction for [DoW4 Factions](https://github.com/narfman0/do
 
 1. Close the game. Install the DoW4 BepInEx Pack, the matching DoW4 Factions plugin and these pack tables. Move any discontinued standalone `DoW4Tyranids` plugin outside `BepInEx/plugins` first.
 2. Use matching checkouts of `dow4-factions` and `dow4-tyranids` side by side. In `dow4-tyranids`, run `python better_models.py --check`. If Steam cannot find the games, supply `--dow2 DIR` and `--dow4 DIR` with the respective installation directories.
-3. Read the [Retribution licence](https://store.steampowered.com/eula/15620_eula_0). Its modding terms restrict mods to that game. Ownership alone does not grant permission for cross-game use. Only proceed if authorised. Do not redistribute the results.
-4. Run `python better_models.py` (Python 3.10+, NumPy, UnityPy and Pillow 11.2 or newer; no Blender). For an upgrade, add `--force`: the installer **moves all previous models, cards, audio and HUD files**, including custom overrides, to `BepInEx/DoW4-art-backups/tyr-*` before installing clean directories. It does not change other factions. No previous art is needed.
-5. Pick Tyranids in skirmish. The plugin skips the faction if the conversion is missing or old art remains. `--build-only` writes to `out/override` without touching the game. `--remove` archives the art and disables the pack. To roll back, restore the previous plugin, pack tables and matching archived directories together.
+3. Run `python better_models.py` (Python 3.10+, NumPy, UnityPy and Pillow 11.2 or newer; no Blender). For an upgrade, add `--force`: the installer **moves all previous models, cards, audio and HUD files**, including custom overrides, to `BepInEx/DoW4-art-backups/tyr-*` before installing clean directories. It does not change other factions. No previous art is needed.
+4. Pick Tyranids in skirmish. The plugin skips the faction if the conversion is missing or old art remains. `--build-only` writes to `out/override` without touching the game. `--remove` archives the art and disables the pack. To roll back, restore the previous plugin, pack tables and matching archived directories together.
 
 ## Roster
 
@@ -77,4 +76,4 @@ Hormagaunts in the red and black of Hive Fleet Moloch, with the build menu and L
 
 ![Tyranids fighting over a capture point](docs/battle.jpg)
 
-See [credits](CREDITS.md) and [licence](LICENSE).
+See [Credits](CREDITS.md).
