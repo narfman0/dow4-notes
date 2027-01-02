@@ -9,7 +9,7 @@ The game ships Cadians, Scout Sentinels and the Rogal Dorn for its campaign, wit
 Guard faction to play. This pack puts them into one. What the game does not have comes from Ultimate Apocalypse.
 
 **Status:** experimental. 30 of its 36 borrowed models were seen clearly in the game (2026-12-29); its AI won two
-easy matches with allies and lost two even ones, in which stock Mechanicus lost as well. Nobody has played it by hand yet.
+easy matches with allies and lost two even ones, in which stock Mechanicus lost as well.
 
 <!-- base -->
 [Imperial Guard: units and buildings in the game](https://github.com/narfman0/dow4-guard/blob/main/docs/base.jpg)
@@ -43,12 +43,12 @@ easy matches with allies and lost two even ones, in which stock Mechanicus lost 
 | Kasrkin (hellgun, plasma, flamer) | `unit_adm_katadestroy*` | Ultimate Apocalypse model, donor's weapons |
 | Techpriest Enginseer (builder) | `unit_adm_datasmith*` | Ultimate Apocalypse model, donor's rules |
 
-The computer player plans in the donor's roster: it fields everything but the Castellan, the Commissar, the Chimera and the Basilisk.
+The computer player has a build order of its own since 0.7.0 and fields everything on this list, the Castellan, the Commissar, the Chimera and the Basilisk too. Since 0.9.0 it also carries squads in the Chimera, from Medium up.
 
 ## Abilities
 
-*New in 0.6.0; it needs the shared plugin 0.6.0, so update both together. Tested in matches on 2026-12-30.* Every unit has abilities that fit the
-Guard. They are built from abilities of the stock game (all factions) with own numbers, names and texts; their effects and sounds are stock.
+*New in 0.6.0. Tested in matches on 2026-12-30.* Every unit has abilities that fit the
+Guard. They are built from abilities of the stock game (all factions) with own numbers, names and texts; their sounds and most of their effects are stock. Since 0.8.0 a unit glows while one of them runs, and damaged vehicles and buildings smoke and burn (`OwnEffects = false` in the plugin's config turns this off).
 
 | Who | Ability |
 |---|---|
@@ -127,17 +127,22 @@ No usable picture yet: Primaris Psyker, Lord General, Leman Russ Vanquisher, Voi
 ## Limits
 
 - The colour schemes change the Ultimate Apocalypse models only. The game's own models keep the Cadian colours they come with.
-- Not in 0.6.0, whose Chimera carries nobody: the Chimera carries one squad on foot (right click on it to board, button "Unload" to get out). Rough Riders and vehicles stay outside, nobody shoots from inside, and the computer player does not load it. The card of a squad inside stays in the unit bar, grey. A saved game with a squad aboard loads.
+- Since 0.7.0 the Chimera carries one squad on foot (right click on it to board, button "Unload" to get out). Rough Riders and vehicles stay outside, nobody shoots from inside. Since 0.9.0 computer players from Medium up load a fresh squad at the base and let it out about 40 m before the enemy. The card of a squad inside stays in the unit bar, grey. A saved game with a squad aboard loads.
 - Weapon numbers of the game's own units were made for the campaign and are scaled here with the simulator of [dow4-balance](https://github.com/narfman0/dow4-balance); nobody has balanced them in play.
 
 ## Install
 
 1. Install the **DoW4 BepInEx Pack** from Nexus Mods and start the game once.
 2. Download `DoW4Guard-<version>.zip` from this repository's Releases page and unpack it into the game folder, next to
-   `DawnOfWar4.exe`. It holds the shared plugin and this pack (`BepInEx/plugins/DoW4Factions/packs/gua/`). The zips of
-   several factions go over each other; unpack the one with the highest version last, because each brings its own plugin.
-   **Imperial Guard needs plugin 0.4.4 or newer**: with an older one its Cadians and Sentinels are missing.
+   `DawnOfWar4.exe`. Nothing else is needed: from 0.8.0 on the zip adds one folder, `BepInEx/plugins/DoW4Guard/`, with the faction and
+   its own copy of the shared plugin. With several factions the newest copy runs for all of them, so the order of unpacking does not
+   matter.
 3. Pick **Imperial Guard** in the skirmish lobby's faction list.
+
+**Update:** unpack the new zip over the old one. Up to 0.7.0 all factions lay together in `BepInEx/plugins/DoW4Factions/`. They may stay
+there: of a faction that is there twice the newer one is used. Of zips up to 0.7.0 unpack the one with the highest version last.
+
+**Uninstall:** delete `BepInEx/plugins/DoW4Guard/`, and `BepInEx/plugins/DoW4Factions/packs/gua/` if it is there.
 
 ## What is in this repository
 

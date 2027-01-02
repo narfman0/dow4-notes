@@ -5,7 +5,7 @@
 A faction pack for [DoW4 Factions](https://github.com/narfman0/dow4-factions): **Tau Empire** as its own entry in the
 skirmish lobby, playing on the Adeptus Mechanicus rules. Single-player skirmish only.
 
-**Status:** experimental. It loads, shows its own models, and its AI plays whole matches; nobody has played it by hand yet. Its models have normal, metal, glow and occlusion maps since 0.2.0. See [State on 2026-12-25](#state-on-2026-12-25).
+**Status:** experimental. It loads, shows its own models, and its AI plays whole matches. Its models have normal, metal, glow and occlusion maps since 0.2.0. See [State on 2026-12-25](#state-on-2026-12-25).
 
 <!-- base -->
 [Tau Empire: units and buildings in the game](https://github.com/narfman0/dow4-tau/blob/main/docs/base.jpg)
@@ -42,16 +42,16 @@ skirmish lobby, playing on the Adeptus Mechanicus rules. Single-player skirmish 
 
 ## Transports
 
-Not in 0.6.0. The **Devilfish** is a new unit from the Fire Caste Barracks: 200 requisition, 15 power, 20 seconds. It is fast, lightly armoured, shoots at infantry
+*New in 0.7.0.* The **Devilfish** is a new unit from the Fire Caste Barracks: 200 requisition, 15 power, 20 seconds. It is fast, lightly armoured, shoots at infantry
 with burst cannons, and carries two squads on foot, the Ethereal included. Select infantry and right-click on it to board; its button "Unload" lets everybody out.
 A squad inside keeps its card in the unit bar, grey, and nobody shoots from inside. When it is destroyed, its passengers are thrown out with 40 % less health.
-Battlesuits (Crisis, Broadside, the Commander), Krootox Riders and vehicles stay outside. The computer player neither buys nor loads it.
-It needs a shared plugin newer than 0.6.0.
+Battlesuits (Crisis, Broadside, the Commander), Krootox Riders and vehicles stay outside. Since 0.9.0 computer
+players from Medium up buy it, load fresh squads at the base, drive to the front and let them out about 40 m before the enemy.
 
 ## Abilities
 
-*New in 0.6.0; it needs the shared plugin 0.6.0, so update both together. Tested in matches on 2026-12-30.* The bold ones were all tested in matches on 2026-12-30, and the computer
-player uses them. They are built from abilities of the stock game (all factions) with own numbers, names and texts; their effects and sounds are stock.
+*New in 0.6.0. Tested in matches on 2026-12-30.* The bold ones were all tested in matches on 2026-12-30, and the computer
+player uses them. They are built from abilities of the stock game (all factions) with own numbers, names and texts; their sounds and most of their effects are stock. Since 0.8.0 a unit glows while one of them runs, the faction's shots and hits have colours of their own, and damaged vehicles and buildings smoke and burn (`OwnEffects = false` in the plugin's config turns this off).
 
 | Who | Ability |
 |---|---|
@@ -136,7 +136,6 @@ No usable picture yet: Orca Transport.
 
 Open:
 
-- Nobody has played this faction by hand yet: everything here is from AI matches and showcase runs.
 - 6 to 9 of the AI's building sites per match are not confirmed by the game's build scheduler; not looked into.
 - Two commanders only.
 - The AI upgrades its production buildings only in some matches, which thins its unit variety.
@@ -146,9 +145,15 @@ Open:
 
 1. Install the **DoW4 BepInEx Pack** from Nexus Mods and start the game once.
 2. Download `DoW4Tau-<version>.zip` from this repository's Releases page and unpack it into the game folder, next to
-   `DawnOfWar4.exe`. It holds the shared plugin and this pack (`BepInEx/plugins/DoW4Factions/packs/tau/`). The zips of
-   several factions go over each other.
+   `DawnOfWar4.exe`. Nothing else is needed: from 0.8.0 on the zip adds one folder, `BepInEx/plugins/DoW4Tau/`, with the faction and
+   its own copy of the shared plugin. With several factions the newest copy runs for all of them, so the order of unpacking does not
+   matter.
 3. Pick **Tau Empire** in the skirmish lobby's faction list.
+
+**Update:** unpack the new zip over the old one. Up to 0.7.0 all factions lay together in `BepInEx/plugins/DoW4Factions/`. They may stay
+there: of a faction that is there twice the newer one is used. Of zips up to 0.7.0 unpack the one with the highest version last.
+
+**Uninstall:** delete `BepInEx/plugins/DoW4Tau/`, and `BepInEx/plugins/DoW4Factions/packs/tau/` if it is there.
 
 The download brings the faction's models, unit pictures and voices since 0.3.1 (0.3.0 and older hold code and tables only, so
 the faction looks and sounds like the one whose rules it uses). They are converted from Ultimate Apocalypse, the mods it carries

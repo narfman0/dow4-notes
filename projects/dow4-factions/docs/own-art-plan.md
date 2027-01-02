@@ -83,7 +83,7 @@ Second design, started the same evening: pictures first, nothing modelled until 
 
 Predator, Vindicator, Rhino, Land Raider, Dreadnought, and the Dreadnought with the plasma cannon it can buy (not on the list, but the upgrade would have brought the old model back).
 How it is made: [tools/remake/GUIDE.md](https://github.com/narfman0/dow4-factions/blob/main/tools/remake/GUIDE.md), last section. Seen in four short matches on 2027-01-01 (runs `oa2-dark`, `oa2-day2`, `oa2-close`,
-`oa2-close-guns`; script `tools/remake/recipes/chaos/match.sh`), in the sizes the owner chose that day. No plugin fault, no error line naming the pack. Waiting for his yes to film and sheet.
+`oa2-close-guns`; script `tools/remake/recipes/chaos/match.sh`), in the sizes the owner chose that day. No plugin fault, no error line naming the pack. **[owner]** 2027-01-01, after film and sheet: all six approved as they are.
 
 - 28,000 to 34,000 triangles each, one 2K texture. Shape, skeleton, clips and credit stay the old model's.
 - Recipes in `tools/remake/recipes/chaos/`, the paint in `tools/remake/mini/`. Leman Russ and Vanquisher recipes wait in `recipes/guard/`. Models, sheet and Blender files: the private folder on the work machine.
@@ -92,23 +92,39 @@ How it is made: [tools/remake/GUIDE.md](https://github.com/narfman0/dow4-faction
 - **Blue glow, found in the match:** the rear track guards shone violet. Cause: the hidden donor is a grav tank with two to four strong blue lamps under its tail (2100FF, 10 m). Today's tanks get that light too, their dull
   paint hides it. Cure: `"lamps": false` in the model's lines puts the donor's lamps out; seen gone in the next match.
 - **Guns:** turned and tilted over the whole arc, old beside new. The old models cut into themselves too. Cured: the Rhino's magazine in the roof star. New limits for guns that would still swing into the hull:
-  `"left"`, `"right"` and `"down"` in `aim` (Land Raider's side guns 15 degrees inwards, long barrels 7 to 15 down). They need the plugin change below. In the matches all shots of all six models started at most 7 cm from the end of their own barrel (`MuzzleCheck`); the new limits themselves were not provoked there. Left over: the Vindicator's barrel moves up to 12 cm in its
+  `"left"`, `"right"` and `"down"` in `aim` (Land Raider's side guns 15 degrees inwards, long barrels 7 to 15 down). They need the plugin after 0.9.0. In the matches all shots of all six models started at most 7 cm from the end of their own barrel (`MuzzleCheck`); the new limits themselves were not provoked there. Left over: the Vindicator's barrel moves up to 12 cm in its
   collar, as the old one's does up to 10; the Land Raider's hull gun touches its pit beyond about 40 degrees, as the old one's does.
 - **Army colours:** armour first colour, raised panels second, borders and signs third (`pack/paint.json`). Looked at in Alpha Legion, Emperor's Children, Iron Warriors and World Eaters; in a match Alpha Legion, Iron Warriors and World Eaters.
 - **Cards and cut-outs** are made from the new models. `render_portraits.py` used to draw the old model even when the remake was switched on.
 - **Sizes:** the remake keeps the old hull's scale, so a height in `pack/mapping.json` means the same for both. The size pass owns those numbers.
 - The wrecks fall and lie as the old ones do; Predator and Dreadnought also seen falling in a match.
 - Not measured: frame time with many of them, the new models in a whole match played by the computer.
-- **Not on `main` yet:** the plugin's gun limits, `"lamps"` and the card fix (the matches ran with them). They wait until 0.9.0 is out, because the release would have to test them.
+- **The plugin change is on `main` since 2027-01-01, after 0.9.0:** gun limits `"left"`, `"right"`, `"down"`, `"lamps"`, and the card fix in `render_portraits.py`. The published 0.9.0 plugin (`5233813c`), with which the
+  Genestealer Cults and Krieg ship too, does not know these keys and ignores them: the Chaos pack with these models needs the version after it. Match on the rebased change: run `oa2-close-guns2`, plugin `98a9c681`, built before a last rebase that brought no change to `plugin/`
+  (Vindicator, Rhino, three Land Raiders firing): limits read in, lamps out, every shot of the three at the end of its own barrel, no plugin fault. Not seen there: a target just beyond a side gun's inner stop (15 to 50 degrees),
+  or a barrel at its lower stop; that is still Blender only.
+- **Stored:** the approved version of all six is on the private store under `cooked/dow4_mods/chaos/<model>/2027-01-01/`, 108 files, checksums compared. In no pack: they stay switched off until step 7.
 - To switch on, in step 7: names into `out/remake/accepted.txt`, the lines of `recipes/chaos/mapping.json` into `pack/mapping.json`, those of `recipes/chaos/paint.json` into `pack/paint.json`, then models, colours and cards. `testpack.py` does the same to a copy.
+
+## Step 3: the Defiler
+
+How it is made: [art/vehicles/defiler](https://github.com/narfman0/dow4-factions/blob/main/art/vehicles/defiler/README.md). Design only so far; nothing is rigged, in a pack or seen in a match.
+
+- The owner's yes to the vehicles (2027-01-01) came with a word on the infantry that holds here too: more distinct Chaos, more detail, more grimdark. So three descriptions of our own, a picture and a Tripo draft of each, on one sheet beside today's model **[Blender]**:
+  A the iron star (eight-pointed star, daemon head with the cannon in its mouth), B the soul furnace (fire cage with screaming faces, broken chimneys, chains), C the trophy reaper (tusks, stakes, skull cages).
+- All three drafts came out with six free legs, two claws, a turret and a flame nozzle. The drafts follow their pictures closely.
+- Seen at the size of the game's camera: the fire is the strongest mark on dark ground, the star the clearest outline; C's stakes thin out and its tusks make it an elephant.
+- Proposed: D, B's body with A's turret and star, put together roughly from the two drafts. **[open]** the owner's choice.
+- To be put right in the build: claws as bright as chrome, bluish armour, the hard cuts of the mix.
+- Cost so far: three pictures, 0.42 dollars; 90 Tripo credits by the public price table, plus textures, which the table does not give.
 
 ## Steps
 
 | Step | What | State on 2027-01-01 |
 |---|---|---|
 | 1 | One unit: the Chaos Marine squad, from description to a match; the switch | technique, match and switch work; the design was turned down, three new ones wait for the owner's choice |
-| 2 | The five remade Chaos vehicles in the miniature look, the Predator through a match first | finished and seen in matches; film and sheet wait for the owner's yes |
-| 3 | Defiler | after the yes to 2 |
+| 2 | The five remade Chaos vehicles in the miniature look, the Predator through a match first | done: approved by the owner, stored, plugin change on `main`; switched off until step 7 |
+| 3 | Defiler | three designs and a mix drafted, wait for the owner's choice; then skeleton and clips |
 | 4 to 6 | Chaos Space Marines: infantry (7 figures), elites and bikes (5), leaders (6) | after the yes to 1 |
 | 7 | Chaos Space Marines switched over | after 1 to 6 |
 | 8 to 11 | World Eaters (4 more models), Death Guard (9), Thousand Sons (8), Emperor's Children (7), each built and switched over by itself | after 7 |

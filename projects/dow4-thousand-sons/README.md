@@ -36,7 +36,7 @@ get him.
 
 ### The Ring of Obelisks and The Unblinking
 
-New in 0.8.0; needs the shared plugin 0.8.0. The Unblinking is the Thousand Sons' avatar: a one-eyed bird sorcerer in white and gold, blue wings that end in violet, a staff with splinters of crystal
+New in 0.8.0. The Unblinking is the Thousand Sons' avatar: a one-eyed bird sorcerer in white and gold, blue wings that end in violet, a staff with splinters of crystal
 floating round its head, 12 m high, the biggest thing on the field. No building sells him. You pay for him in squads:
 
 1. Own an **upgraded Daemon Pit** and build the **Ring of Obelisks**: 800 requisition, 120 power, 60 seconds. Everybody sees it, from the first moment, and gets a message.
@@ -79,23 +79,23 @@ His wings, robe and gold and the ring's blue stone and gold follow the army's co
 | Tzeentch Sorcerer | `unit_spm_phoboscptuniq*` |
 
 **New in 0.7.0:** Pink Horrors are on sale, in the Chaos Temple beside the Rubric Marines: 260 requisition, no power, 15 seconds. They burn whole squads from close by and have nothing to buy; commanders can join them. Up to 0.6.0 no building made
-them. Computer players buy them too. It needs the shared plugin 0.7.0.
+them. Computer players buy them too.
 
 ## Transports
 
 *New in 0.7.0.* The Chaos Land Raider carries two squads, commanders on foot included. Select infantry and right-click on the transport to board; its button
 "Unload" lets everybody out. A squad inside keeps its card in the unit bar, grey, and nobody shoots from inside. When the transport is destroyed,
-its passengers are thrown out with 40 % less health. Vehicles, walkers, Heralds of Tzeentch on their discs, Screamers, the Lord of Change and Magnus stay outside. The computer player
-does not load its transports.
+its passengers are thrown out with 40 % less health. Vehicles, walkers, Heralds of Tzeentch on their discs, Screamers, the Lord of Change and Magnus stay outside. Since 0.9.0 computer
+players from Medium up use them too: they load fresh squads at the base, drive to the front and let them out about 40 m before the enemy.
 
 New beside it: the **Chaos Rhino**, 280 requisition, 20 power, 20 seconds, from the first vehicle building, without its upgrade. It carries two squads, is faster than the
-tanks and lightly armoured, and has only a combi-bolter against infantry. The computer player does not buy it. It needs the shared plugin 0.7.0.
+tanks and lightly armoured, and has only a combi-bolter against infantry. Computer players buy it since 0.9.0.
 
 ## Abilities
 
-*New in 0.6.0; it needs the shared plugin 0.6.0, so update both together. Tested in matches on 2026-12-30.* Sorcerers lead, empty suits of armour obey: what
+*New in 0.6.0. Tested in matches on 2026-12-30.* Sorcerers lead, empty suits of armour obey: what
 charged or threw grenades like a Space Marine casts a spell instead. The new abilities are built from abilities of the stock game (all factions) with
-own numbers, names and texts; their effects and sounds are stock. **New** ones are in bold.
+own numbers, names and texts; their sounds and most of their effects are stock. Since 0.8.0 a unit glows while one of them runs, the faction's shots and hits have colours of their own, and damaged vehicles and buildings smoke and burn (`OwnEffects = false` in the plugin's config turns this off). **New** ones are in bold.
 
 | Who | Ability |
 |---|---|

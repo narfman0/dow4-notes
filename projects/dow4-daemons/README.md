@@ -5,7 +5,7 @@
 A faction pack for [DoW4 Factions](https://github.com/narfman0/dow4-factions): **Chaos Daemons** as its own entry in the
 skirmish lobby, playing on the Orks rules. Skirmish; online play is experimental, read [the warnings](https://github.com/narfman0/dow4-factions#multiplayer-experimental-read-this-first) first.
 
-**Status:** experimental. It loads, shows its own models, and its AI plays whole matches; nobody has played it by hand yet. Its models have normal, metal, glow and occlusion maps since 0.2.0. See [State on 2026-12-25](#state-on-2026-12-25).
+**Status:** experimental. It loads, shows its own models, and its AI plays whole matches. Its models have normal, metal, glow and occlusion maps since 0.2.0. See [State on 2026-12-25](#state-on-2026-12-25).
 
 <!-- base -->
 [Chaos Daemons: units and buildings in the game](https://github.com/narfman0/dow4-daemons/blob/main/docs/base.jpg)
@@ -49,8 +49,8 @@ skirmish lobby, playing on the Orks rules. Skirmish; online play is experimental
 
 ## Abilities
 
-*New in 0.6.0; it needs the shared plugin 0.6.0, so update both together. Tested in matches on 2026-12-30.* Every unit has abilities that fit the Daemons. All of them were tested in
-matches on 2026-12-30, and the computer player uses them. They are built from abilities of the stock game (all factions) with own numbers, names and texts; their effects and sounds are stock.
+*New in 0.6.0. Tested in matches on 2026-12-30.* Every unit has abilities that fit the Daemons. All of them were tested in
+matches on 2026-12-30, and the computer player uses them. They are built from abilities of the stock game (all factions) with own numbers, names and texts; their sounds and most of their effects are stock. Since 0.8.0 a unit glows while one of them runs, the faction's shots and hits have colours of their own, and damaged vehicles and buildings smoke and burn (`OwnEffects = false` in the plugin's config turns this off).
 
 | Who | Ability |
 |---|---|
@@ -137,7 +137,6 @@ The Bloodletters are led by a Bloodreaper and the Pink Horrors by an Iridescent 
 
 Open:
 
-- Nobody has played this faction by hand yet: everything here is from AI matches and showcase runs.
 - Black parts on: `bld_icon`.
 - The meter's word is a picture and still reads "WAAAGH!", in the pack's colours.
 - The building `bld_gateway` never appears in the game, and some Daemons buildings have no donor building to stand on.
@@ -148,9 +147,15 @@ Open:
 
 1. Install the **DoW4 BepInEx Pack** from Nexus Mods and start the game once.
 2. Download `DoW4Daemons-<version>.zip` from this repository's Releases page and unpack it into the game folder, next to
-   `DawnOfWar4.exe`. It holds the shared plugin and this pack (`BepInEx/plugins/DoW4Factions/packs/dae/`). The zips of
-   several factions go over each other.
+   `DawnOfWar4.exe`. Nothing else is needed: from 0.8.0 on the zip adds one folder, `BepInEx/plugins/DoW4Daemons/`, with the faction and
+   its own copy of the shared plugin. With several factions the newest copy runs for all of them, so the order of unpacking does not
+   matter.
 3. Pick **Chaos Daemons** in the skirmish lobby's faction list.
+
+**Update:** unpack the new zip over the old one. Up to 0.7.0 all factions lay together in `BepInEx/plugins/DoW4Factions/`. They may stay
+there: of a faction that is there twice the newer one is used. Of zips up to 0.7.0 unpack the one with the highest version last.
+
+**Uninstall:** delete `BepInEx/plugins/DoW4Daemons/`, and `BepInEx/plugins/DoW4Factions/packs/dae/` if it is there.
 
 The download brings the faction's models, unit pictures and voices since 0.3.1 (0.3.0 and older hold code and tables only, so
 the faction looks and sounds like the one whose rules it uses). They are converted from Ultimate Apocalypse, the mods it carries

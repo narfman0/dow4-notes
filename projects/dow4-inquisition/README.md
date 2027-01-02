@@ -5,7 +5,7 @@
 A faction pack for [DoW4 Factions](https://github.com/narfman0/dow4-factions): **Inquisition** as its own entry in the
 skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 
-**Status:** experimental. It loads, shows its own models, and its AI plays whole matches; nobody has played it by hand yet. Its models have normal, metal, glow and occlusion maps since 0.2.0. See [State on 2026-12-25](#state-on-2026-12-25).
+**Status:** experimental. It loads, shows its own models, and its AI plays whole matches. Its models have normal, metal, glow and occlusion maps since 0.2.0. See [State on 2026-12-25](#state-on-2026-12-25).
 
 <!-- base -->
 [Inquisition: units and buildings in the game](https://github.com/narfman0/dow4-inquisition/blob/main/docs/base.jpg)
@@ -45,27 +45,27 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 | Grey Knight Librarian | `unit_spm_chflibruniq*` |
 | Brother-Captain | `unit_spm_chaplainuniq*` |
 
-**Not in 0.6.0:** the Incinerator Squad is on sale, in the Grey Knight Barracks beside the Grey Knight Squad: 350 requisition, no power, 15 seconds. It burns whole squads from close by and has nothing to buy; commanders can join it. Up to 0.6.0 no building made
-it. Computer players do not buy it yet. It needs a shared plugin newer than 0.6.0.
+**New in 0.7.0:** the Incinerator Squad is on sale, in the Grey Knight Barracks beside the Grey Knight Squad: 350 requisition, no power, 15 seconds. It burns whole squads from close by and has nothing to buy; commanders can join it. Up to 0.6.0 no building made
+it. Computer players buy it too.
 
 ## Transports
 
-Not in 0.6.0. The Razorback carries one squad and the Land Raider two squads, commanders on foot included. Select infantry and right-click on the transport to board; its button
+*New in 0.7.0.* The Razorback carries one squad and the Land Raider two squads, commanders on foot included. Select infantry and right-click on the transport to board; its button
 "Unload" lets everybody out. A squad inside keeps its card in the unit bar, grey, and nobody shoots from inside. When the transport is destroyed,
-its passengers are thrown out with 40 % less health. A Razorback that is made a Predator loses its room: whoever is inside gets out. Vehicles, walkers, Land Speeder Tempests stay outside. The computer player
-does not load its transports.
+its passengers are thrown out with 40 % less health. A Razorback that is made a Predator loses its room: whoever is inside gets out. Vehicles, walkers, Land Speeder Tempests stay outside. Since 0.9.0 computer
+players from Medium up use them too: they load fresh squads at the base, drive to the front and let them out about 40 m before the enemy.
 
 ## Abilities
 
-*New in 0.6.0; it needs the shared plugin 0.6.0, so update both together. Tested in matches on 2026-12-30.* Two armies in one: the Inquisitor's people work
+*New in 0.6.0. Tested in matches on 2026-12-30.* Two armies in one: the Inquisitor's people work
 unseen, the Grey Knights teleport in and burn what is unclean. The new abilities are built from abilities of the stock game (all factions) with own
-numbers, names and texts; their effects and sounds are stock. **New** ones are in bold.
+numbers, names and texts; their sounds and most of their effects are stock. Since 0.8.0 a unit glows while one of them runs, the faction's shots and hits have colours of their own, and damaged vehicles and buildings smoke and burn (`OwnEffects = false` in the plugin's config turns this off). **New** ones are in bold.
 
 | Who | Ability |
 |---|---|
 | Inquisitorial Storm Troopers | Covert Operatives (invisible from a distance); **Hot-shot Volley**: +20 % damage and more armour penetration for 8 s; equipment: Reports to the Ordo (more Sanction) or Field Medicae (lost members come back) |
 | Grey Knight Squad | Psyk-out Grenades; **Psybolt Volley**: +20 % damage and more armour penetration for 8 s |
-| Incinerator Squad (not in 0.6.0) | Psyk-out Grenades; **Purging Heat**: +25 % damage and more armour penetration for 8 s |
+| Incinerator Squad (new in 0.7.0) | Psyk-out Grenades; **Purging Heat**: +25 % damage and more armour penetration for 8 s |
 | Death Cult Assassins | **Covert Operatives**: invisible from a distance until they strike, their pistols are silent; **Perfect Stroke**: +25 % damage and more armour penetration for 8 s |
 | Interceptor Squad | **Personal Teleporter**: gone, and there again within 50 m |
 | Purifier Squad | **Purifying Fire** (always on): enemies nearby keep losing health and armour |
@@ -147,7 +147,6 @@ The Grand Master, the Inquisitor Lord, the Justicars, the Grey Knights, the Drea
 
 Open:
 
-- Nobody has played this faction by hand yet: everything here is from AI matches and showcase runs.
 - The Supreme Grand Master's storm shield is very dark: painted that way, not a fault of the conversion.
 - The AI upgrades its production buildings only in some matches, which thins its unit variety.
 - Not judged yet: animations in motion, voices by ear, unit pictures in the HUD, stratagem and ability names on screen.
@@ -156,9 +155,15 @@ Open:
 
 1. Install the **DoW4 BepInEx Pack** from Nexus Mods and start the game once.
 2. Download `DoW4Inquisition-<version>.zip` from this repository's Releases page and unpack it into the game folder, next to
-   `DawnOfWar4.exe`. It holds the shared plugin and this pack (`BepInEx/plugins/DoW4Factions/packs/inq/`). The zips of
-   several factions go over each other.
+   `DawnOfWar4.exe`. Nothing else is needed: from 0.8.0 on the zip adds one folder, `BepInEx/plugins/DoW4Inquisition/`, with the faction and
+   its own copy of the shared plugin. With several factions the newest copy runs for all of them, so the order of unpacking does not
+   matter.
 3. Pick **Inquisition** in the skirmish lobby's faction list.
+
+**Update:** unpack the new zip over the old one. Up to 0.7.0 all factions lay together in `BepInEx/plugins/DoW4Factions/`. They may stay
+there: of a faction that is there twice the newer one is used. Of zips up to 0.7.0 unpack the one with the highest version last.
+
+**Uninstall:** delete `BepInEx/plugins/DoW4Inquisition/`, and `BepInEx/plugins/DoW4Factions/packs/inq/` if it is there.
 
 The download brings the faction's models, unit pictures and voices since 0.3.1 (0.3.0 and older hold code and tables only, so
 the faction looks and sounds like the one whose rules it uses). They are converted from Ultimate Apocalypse, the mods it carries

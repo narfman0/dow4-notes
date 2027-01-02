@@ -46,19 +46,19 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 | Avatar of Khaine | `unit_spm_termcptuniq*` |
 
 **New in 0.7.0:** Storm Guardians are on sale, in the Aspect Portal beside the Guardian Defenders: 260 requisition, no power, 15 seconds. They burn whole squads from close by and have nothing to buy; commanders can join them. Up to 0.6.0 no building made
-them. Computer players buy them too. It needs the shared plugin 0.7.0.
+them. Computer players buy them too.
 
 ## Transports
 
 *New in 0.7.0.* The Falcon carries one squad and the Wave Serpent two squads, commanders on foot included. Select infantry and right-click on the transport to board; its button
 "Unload" lets everybody out. A squad inside keeps its card in the unit bar, grey, and nobody shoots from inside. When the transport is destroyed,
-its passengers are thrown out with 40 % less health. A Falcon that is made a Fire Prism loses its room: whoever is inside gets out. Vehicles, walkers, Jetbikes and the Avatar stay outside. The computer player
-does not load its transports.
+its passengers are thrown out with 40 % less health. A Falcon that is made a Fire Prism loses its room: whoever is inside gets out. Vehicles, walkers, Jetbikes and the Avatar stay outside. Since 0.9.0 computer
+players from Medium up use them too: they load fresh squads at the base, drive to the front and let them out about 40 m before the enemy.
 
 ## Abilities
 
-*New in 0.6.0; it needs the shared plugin 0.6.0, so update both together. Tested in matches on 2026-12-30.* Eldar live by speed, foresight and not being hit.
-The new abilities are built from abilities of the stock game (all factions) with own numbers, names and texts; their effects and sounds are stock.
+*New in 0.6.0. Tested in matches on 2026-12-30.* Eldar live by speed, foresight and not being hit.
+The new abilities are built from abilities of the stock game (all factions) with own numbers, names and texts; their sounds and most of their effects are stock. Since 0.7.0 a unit glows while one of them runs, the faction's shots and hits have colours of their own, and damaged vehicles and buildings smoke and burn (`OwnEffects = false` in the plugin's config turns this off).
 **New** ones are in bold.
 
 | Who | Ability |
@@ -157,9 +157,15 @@ Open:
 
 1. Install the **DoW4 BepInEx Pack** from Nexus Mods and start the game once.
 2. Download `DoW4Eldar-<version>.zip` from this repository's Releases page and unpack it into the game folder, next to
-   `DawnOfWar4.exe`. It holds the shared plugin and this pack (`BepInEx/plugins/DoW4Factions/packs/eld/`). The zips of
-   several factions go over each other.
+   `DawnOfWar4.exe`. Nothing else is needed: from 0.8.0 on the zip adds one folder, `BepInEx/plugins/DoW4Eldar/`, with the faction and
+   its own copy of the shared plugin. With several factions the newest copy runs for all of them, so the order of unpacking does not
+   matter.
 3. Pick **Eldar** in the skirmish lobby's faction list.
+
+**Update:** unpack the new zip over the old one. Up to 0.7.0 all factions lay together in `BepInEx/plugins/DoW4Factions/`. They may stay
+there: of a faction that is there twice the newer one is used. Of zips up to 0.7.0 unpack the one with the highest version last.
+
+**Uninstall:** delete `BepInEx/plugins/DoW4Eldar/`, and `BepInEx/plugins/DoW4Factions/packs/eld/` if it is there.
 
 The download brings the faction's models, unit pictures and voices since 0.3.1 (0.3.0 and older hold code and tables only, so
 the faction looks and sounds like the one whose rules it uses). They are converted from Ultimate Apocalypse, the mods it carries

@@ -27,7 +27,7 @@ project that asks not to be linked and the story of an unreleased campaign are k
 | Tools, faster tests, and unattended runs | [Tooling pitfalls](guide/tooling-pitfalls.md), [Faster testing](wiki/faster-testing.md), [AutoPlay](guide/driving-the-game-without-the-user.md) |
 | Scripted missions and cutscenes | [Campaigns](guide/references/campaigns.md), [lighting and effects](guide/references/lighting-effects.md) |
 | Models and animation in battle | [Models and animation](guide/models-and-animations.md), [model injection](projects/dow4-tyranids/notes/model-injection.md), [art sources](guide/references/art-sources.md) |
-| Historical art experiments | [DoW1/UA survey](guide/other-ua-races.md), [Tyranid prototype](guide/tyranid-prototype-art.md), [Space Marine 2 research](projects/dow4-tyranids/research/sm2-poly-counts.md) |
+| Historical art experiments | [DoW1/UA survey](guide/other-ua-races.md), [converting DoW1 art](guide/references/ua-art.md), [Tyranid prototype](projects/dow4-tyranids/notes/ua-tyranids.md), [Space Marine 2 research](projects/dow4-tyranids/research/sm2-poly-counts.md) |
 | Other mods and tools | [DoW4 ModKit review](projects/dow4-factions/docs/modkit.md), [mods and news](guide/finding-mods-and-news.md) |
 
 ## The mods
@@ -40,7 +40,7 @@ project that asks not to be linked and the story of an unreleased campaign are k
 
 **Faction pack notes:** [Tyranids](projects/dow4-tyranids/README.md), [Eldar](projects/dow4-eldar/README.md), [Dark Eldar](projects/dow4-dark-eldar/README.md), [Tau](projects/dow4-tau/README.md), [Sisters of Battle](projects/dow4-sisters/README.md), [Inquisition](projects/dow4-inquisition/README.md), [Chaos Daemons](projects/dow4-daemons/README.md), [Chaos Space Marines](projects/dow4-chaos/README.md), [Imperial Guard](projects/dow4-guard/README.md), [Adeptus Custodes](projects/dow4-custodes/README.md), [Leagues of Votann](projects/dow4-votann/README.md), [Death Guard](projects/dow4-death-guard/README.md), [Emperor's Children](projects/dow4-emperors-children/README.md), [Thousand Sons](projects/dow4-thousand-sons/README.md), and [World Eaters](projects/dow4-world-eaters/README.md). These pages track development, not necessarily the latest download.
 
-As of 31 December 2026, the latest DoW4 Factions download is the [0.6.0 prerelease](https://github.com/narfman0/dow4-factions/releases/tag/v0.6.0). Transports, new AI build orders, and the Death Guard avatar are documented for 0.7.0, not as features in that download. Tyranids use the shared loader: the [development instructions](projects/dow4-tyranids/README.md#install-or-upgrade) build from a local copy of Dawn of War II: Retribution, and the planned 0.7.0 ZIP uses the output of that conversion. The older art downloads were retired.
+As of 1 January 2027, the latest download is the [0.9.0 prerelease](https://github.com/narfman0/dow4-factions/releases/tag/v0.9.0), for the plugin and all fifteen factions; its release page links each faction's own ZIP and lists what is new. To install one, take that faction's ZIP: the shared plugin is inside.
 
 This archive is text-only. Links to screenshots, code, and credits that aren't mirrored go to the public source repo.
 

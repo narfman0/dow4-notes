@@ -84,8 +84,8 @@
   plain injected classes work (see Native faction route), so recheck before ruling injection out.
   Serialize game objects with the game's own `Newtonsoft.Json.JsonConvert`
   and `BattleSerializationUtil.SerializerSettings`.
-- Check for a running game with `ps ... | grep '[D]awnOfWar4.exe'`;
-  `pgrep -f` over ssh matches its own command line, inline `ssh host '...'` scripts included: send the script with `ssh mars 'bash -s' < file`.
+- Check for a running game with `ps ... | grep '[D]awnOfWar4.exe'`. `pgrep -f` over ssh matches its own command line (send scripts with
+  `ssh mars 'bash -s' < file`) and `pkill -f` kills the calling shell: kill PIDs taken from `ps`.
 - A multi-GB Steam download right after an update is usually Proton's
   shader pre-cache (`shadercache/2272360/transcoded_video.foz`), not the game.
   `logs/content_log.txt` says which.

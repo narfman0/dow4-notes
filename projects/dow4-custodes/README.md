@@ -5,7 +5,7 @@
 A faction pack for [DoW4 Factions](https://github.com/narfman0/dow4-factions): **Adeptus Custodes** as its own entry in the
 skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 
-**Status:** experimental. Its AI won its check match; nobody has played it by hand yet.
+**Status:** experimental. Its AI won its check match.
 
 <!-- base -->
 [Adeptus Custodes: units and buildings in the game](https://github.com/narfman0/dow4-custodes/blob/main/docs/base.jpg)
@@ -47,20 +47,19 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 | Shield-Captain on Dawneagle Jetbike | `unit_spm_chaplainuniq*` |
 
 **New in 0.7.0:** the Custodian Guard (Pyrithite Spears) are on sale, in the Hall of Guardians beside the Custodian Guard: 320 requisition, no power, 15 seconds. They burn whole squads from close by and have nothing to buy; commanders can join them. Up to 0.6.0 no building made
-them. Computer players do not buy them yet. It needs the shared plugin 0.7.0.
+them. Computer players buy them too.
 
 ## Transports
 
 *New in 0.7.0.* The Coronus Grav-Carrier carries two squads, commanders on foot included. Select infantry and right-click on the transport to board; its button
 "Unload" lets everybody out. A squad inside keeps its card in the unit bar, grey, and nobody shoots from inside. When the transport is destroyed,
-its passengers are thrown out with 40 % less health. Vehicles, walkers, Vertus Praetors and the Shield-Captain on Dawneagle Jetbike stay outside. The computer player
-does not load its transports.
+its passengers are thrown out with 40 % less health. Vehicles, walkers, Vertus Praetors and the Shield-Captain on Dawneagle Jetbike stay outside. Since 0.9.0 computer
+players from Medium up use them too: they load fresh squads at the base, drive to the front and let them out about 40 m before the enemy.
 
 ## Abilities
 
-*New in 0.6.0; it needs the shared plugin 0.6.0, so update both together. Tested in matches on 2026-12-30.* The Custodes hold their ground in plain sight, the
-Silent Sisters smother the enemy. The new abilities are built from abilities of the stock game (all factions) with own numbers, names and texts; their
-effects and sounds are stock. **New** ones are in bold.
+*New in 0.6.0. Tested in matches on 2026-12-30.* The Custodes hold their ground in plain sight, the
+Silent Sisters smother the enemy. The new abilities are built from abilities of the stock game (all factions) with own numbers, names and texts; their sounds and most of their effects are stock. Since 0.8.0 a unit glows while one of them runs, the faction's shots and hits have colours of their own, and damaged vehicles and buildings smoke and burn (`OwnEffects = false` in the plugin's config turns this off). **New** ones are in bold.
 
 | Who | Ability |
 |---|---|
@@ -124,9 +123,15 @@ Leaders stand out from their squads by white plumes, bare heads or other weapons
 
 1. Install the **DoW4 BepInEx Pack** from Nexus Mods and start the game once.
 2. Download `DoW4Custodes-<version>.zip` from this repository's Releases page and unpack it into the game folder, next to
-   `DawnOfWar4.exe`. It holds the shared plugin and this pack (`BepInEx/plugins/DoW4Factions/packs/cus/`). The zips of
-   several factions go over each other; unpack the one with the highest version last, because each brings its own plugin.
+   `DawnOfWar4.exe`. Nothing else is needed: from 0.8.0 on the zip adds one folder, `BepInEx/plugins/DoW4Custodes/`, with the faction and
+   its own copy of the shared plugin. With several factions the newest copy runs for all of them, so the order of unpacking does not
+   matter.
 3. Pick **Adeptus Custodes** in the skirmish lobby's faction list.
+
+**Update:** unpack the new zip over the old one. Up to 0.7.0 all factions lay together in `BepInEx/plugins/DoW4Factions/`. They may stay
+there: of a faction that is there twice the newer one is used. Of zips up to 0.7.0 unpack the one with the highest version last.
+
+**Uninstall:** delete `BepInEx/plugins/DoW4Custodes/`, and `BepInEx/plugins/DoW4Factions/packs/cus/` if it is there.
 
 ## Where the art comes from
 
@@ -188,8 +193,8 @@ is by KING Art Games.
   floated above the collar.
 - **Since 0.7.0** (after a player's report on 0.5.0): Custodes stand taller than Space Marines, the Telemon taller than a
   Redemptor and with a real stride; swords and greatblades are in the right hand; the Contemptor's blows keep one speed and its flashes go with a blow of its spear;
-  the Sagittarum Guard is rebuilt; infantry fires from its own barrels; the Teleportarium sets squads down by teleport, not by gunship. It needs the shared
-  plugin 0.7.0. What was checked: [custodes-feedback.md](https://github.com/narfman0/dow4-factions/blob/main/docs/custodes-feedback.md).
+  the Sagittarum Guard is rebuilt; infantry fires from its own barrels; the Teleportarium sets squads down by teleport, not by gunship.
+  What was checked: [custodes-feedback.md](https://github.com/narfman0/dow4-factions/blob/main/docs/custodes-feedback.md).
 - **Interface:** gold and red, seen on a stock map with the pack picked in the lobby.
 
-Not tested: playing it by hand, voices by ear. Loading a save works: one made in 0.5.0 loaded in 0.6.0 on 2026-12-31.
+Not tested: voices by ear. Loading a save works: one made in 0.5.0 loaded in 0.6.0 on 2026-12-31.

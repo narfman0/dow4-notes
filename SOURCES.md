@@ -1,6 +1,6 @@
 # Sources
 
-Written by `tools/sync.py` on 2027-01-01. 180 files, 2,665,959 bytes.
+Written by `tools/sync.py` on 2027-01-01. 181 files, 2,706,311 bytes.
 
 ## Project repos at sync time
 
@@ -8,28 +8,27 @@ Written by `tools/sync.py` on 2027-01-01. 180 files, 2,665,959 bytes.
 |---|---|---|---|
 | `dow4-assets` | no remote | no commits | 1 |
 | `dow4-balance` | git@github.com:narfman0/dow4-balance.git | 45c0459 packs: units.json extra "bought" is known | 1 |
-| `dow4-chaos` | git@github.com:narfman0/dow4-chaos.git | d32e80d Berzerkers with jump packs stay Berzerkers; Raptors are a squa | 3 |
-| `dow4-custodes` | git@github.com:narfman0/dow4-custodes.git | 557c7f7 Trajann has numbers of his own in place of the Lion's (needs t | 1 |
-| `dow4-daemons` | git@github.com:narfman0/dow4-daemons.git | a2376b2 Computer player: squad upgrades, research and stratagems per l | 1 |
-| `dow4-dark-eldar` | git@github.com:narfman0/dow4-dark-eldar.git | 595f7b9 Computer player: squad upgrades, research and stratagems per l | 1 |
-| `dow4-death-guard` | git@github.com:narfman0/dow4-death-guard.git | 2433bfa Plague Cleavers with jump packs stay Plague Cleavers | 1 |
-| `dow4-eldar` | git@github.com:narfman0/dow4-eldar.git | d4a7f0e Start Eldar model replacements with Howling Banshee | 1 |
-| `dow4-emperors-children` | git@github.com:narfman0/dow4-emperors-children.git | 601bdcd Flawless Blades with jump packs stay Flawless Blades | 1 |
-| `dow4-factions` | git@github.com:narfman0/dow4-factions.git | 07f7653 DIRECT=1 through box_away/box_away_run/boxmatch: a match witho | 82 |
-| `dow4-guard` | git@github.com:narfman0/dow4-guard.git | 47bf12a Computer player: squad upgrades, research and stratagems per l | 1 |
-| `dow4-inquisition` | git@github.com:narfman0/dow4-inquisition.git | 5a60f0d Computer player: squad upgrades, research and stratagems per l | 1 |
+| `dow4-chaos` | git@github.com:narfman0/dow4-chaos.git | 86c13ac The avatar: signs of his abilities in our colour, soft fog whe | 3 |
+| `dow4-custodes` | git@github.com:narfman0/dow4-custodes.git | 1b33c08 README: computer players use transports since 0.9.0 (dow4-fact | 1 |
+| `dow4-daemons` | git@github.com:narfman0/dow4-daemons.git | 63a09cb Sizes: tanks and other vehicles as large as the game's own bes | 1 |
+| `dow4-dark-eldar` | git@github.com:narfman0/dow4-dark-eldar.git | b3b63e6 README: computer players use transports since 0.9.0 (dow4-fact | 1 |
+| `dow4-death-guard` | git@github.com:narfman0/dow4-death-guard.git | 7754402 The avatar: signs of his abilities in our colour, soft fog whe | 1 |
+| `dow4-eldar` | git@github.com:narfman0/dow4-eldar.git | a2d81e5 README: computer players use transports since 0.9.0 (dow4-fact | 1 |
+| `dow4-emperors-children` | git@github.com:narfman0/dow4-emperors-children.git | 9a42321 The avatar: signs of his abilities in our colour, soft fog whe | 1 |
+| `dow4-factions` | git@github.com:narfman0/dow4-factions.git | 942982e Hearthhold gate: the Trailmaster fits; door_test ways logs the | 82 |
+| `dow4-guard` | git@github.com:narfman0/dow4-guard.git | c90a89d README: the computer player carries squads in the Chimera sinc | 1 |
+| `dow4-inquisition` | git@github.com:narfman0/dow4-inquisition.git | b12c047 README: computer players use transports since 0.9.0 (dow4-fact | 1 |
 | `dow4-map-editor` | git@github.com:narfman0/dow4-map-editor.git | 8607b4c Its own repository: layout, build and package scripts, README | 1 |
 | `dow4-mods` | git@github.com:narfman0/dow4-custom-maps.git | 0a5e1a1 boxrun.sh DIRECT=1: a sandbox run without Steam, on the game's | 2 |
 | `dow4-necromunda` | git@github.com:narfman0/dow4-necromunda.git | 7cddd53 Proof of concept 0.1.0: state and known fault | 3 |
-| `dow4-notes` | git@github.com:narfman0/dow4-notes.git | 2893c1f Colour schemes: models made in colours of their own (paintedIn | 1 |
-| `dow4-sisters` | git@github.com:narfman0/dow4-sisters.git | e0440a6 Computer player: squad upgrades, research and stratagems per l | 1 |
+| `dow4-sisters` | git@github.com:narfman0/dow4-sisters.git | 2ed6ee4 Computer player buys the Rhino; README: computer players use t | 1 |
 | `dow4-sm2` | no remote | 0c4dbc0 The game PC is called mars now (was 9900x) | 1 |
 | `dow4-summoning` | no remote | e614aaa The arrival: 20 s cut with a full sound mix from the game's ef | 1 |
-| `dow4-tau` | git@github.com:narfman0/dow4-tau.git | 88cb2e6 Computer player: squad upgrades, research and stratagems per l | 1 |
-| `dow4-thousand-sons` | git@github.com:narfman0/dow4-thousand-sons.git | cf8d7d0 Ring of Obelisks faces the camera; blue burst and calmer warpf | 1 |
-| `dow4-tyranids` | git@github.com:narfman0/dow4-tyranids.git | f342573 Hormagaunts zoomed in: a denser mesh of our own (for 0.9.0); R | 13 |
+| `dow4-tau` | git@github.com:narfman0/dow4-tau.git | 261ff9a Computer player buys the Devilfish; README: computer players u | 1 |
+| `dow4-thousand-sons` | git@github.com:narfman0/dow4-thousand-sons.git | 9effcce The avatar: signs of his abilities in our colour, soft fog whe | 1 |
+| `dow4-tyranids` | git@github.com:narfman0/dow4-tyranids.git | 3cbcf89 README, texts: the Warriors with talons have the Synaptic Web  | 13 |
 | `dow4-votann` | git@github.com:narfman0/dow4-votann.git | 5236bd0 README pictures: Forge, Armoury and Hearthhold with their gate | 1 |
-| `dow4-world-eaters` | git@github.com:narfman0/dow4-world-eaters.git | 62c956b Berzerkers with jump packs stay Berzerkers | 1 |
+| `dow4-world-eaters` | git@github.com:narfman0/dow4-world-eaters.git | dd015a6 The avatar: signs of his abilities in our colour, soft fog whe | 1 |
 
 ## Files
 
@@ -48,7 +47,7 @@ Written by `tools/sync.py` on 2027-01-01. 180 files, 2,665,959 bytes.
 | `guide/tooling-pitfalls.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Tooling pitfalls"` | 5,160 |
 | `guide/finding-mods-and-news.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Finding mods and news"` | 1,749 |
 | `guide/scenario-data.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Scenario data (dumped)"` | 10,524 |
-| `guide/our-plugins.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Our plugins"` | 6,116 |
+| `guide/our-plugins.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Our plugins"` | 6,138 |
 | `guide/driving-the-game-without-the-user.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Driving the game without the user (works)"` | 2,457 |
 | `guide/adding-player-slots.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Adding player slots (8-player Labyrinth works)"` | 5,937 |
 | `guide/multiplayer-constraint.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Multiplayer constraint"` | 862 |
@@ -71,11 +70,13 @@ Written by `tools/sync.py` on 2027-01-01. 180 files, 2,665,959 bytes.
 | `guide/references/map-editor.md` | `~/.hermes/skills/software-development/dow4-modding/references/map-editor.md` | 5,300 |
 | `guide/references/melee-hands-and-blows.md` | `~/.hermes/skills/software-development/dow4-modding/references/melee-hands-and-blows.md` | 4,306 |
 | `guide/references/model-sizes.md` | `~/.hermes/skills/software-development/dow4-modding/references/model-sizes.md` | 2,743 |
+| `guide/references/model-storage.md` | `~/.hermes/skills/software-development/dow4-modding/references/model-storage.md` | 2,679 |
 | `guide/references/multiplayer-slots.md` | `~/.hermes/skills/software-development/dow4-modding/references/multiplayer-slots.md` | 20,856 |
 | `guide/references/new-pack-stand-ins.md` | `~/.hermes/skills/software-development/dow4-modding/references/new-pack-stand-ins.md` | 1,861 |
 | `guide/references/nexus.md` | `~/.hermes/skills/software-development/dow4-modding/references/nexus.md` | 21,272 |
-| `guide/references/notes-archive.md` | `~/.hermes/skills/software-development/dow4-modding/references/notes-archive.md` | 2,525 |
+| `guide/references/notes-archive.md` | `~/.hermes/skills/software-development/dow4-modding/references/notes-archive.md` | 3,768 |
 | `guide/references/own-infantry.md` | `~/.hermes/skills/software-development/dow4-modding/references/own-infantry.md` | 6,022 |
+| `guide/references/own-sculpts.md` | `~/.hermes/skills/software-development/dow4-modding/references/own-sculpts.md` | 21,784 |
 | `guide/references/parity-check.md` | `~/.hermes/skills/software-development/dow4-modding/references/parity-check.md` | 5,285 |
 | `guide/references/print-kit-avatars.md` | `~/.hermes/skills/software-development/dow4-modding/references/print-kit-avatars.md` | 2,138 |
 | `guide/references/saved-games.md` | `~/.hermes/skills/software-development/dow4-modding/references/saved-games.md` | 2,053 |
@@ -95,15 +96,15 @@ Written by `tools/sync.py` on 2027-01-01. 180 files, 2,665,959 bytes.
 | `guide/references/zip-layout.md` | `~/.hermes/skills/software-development/dow4-modding/references/zip-layout.md` | 15,585 |
 | `projects/dow4-assets/README.md` | `~/workspace/dow4-assets/README.md` | 352 |
 | `projects/dow4-balance/README.md` | `~/workspace/dow4-balance/README.md` | 12,430 |
-| `projects/dow4-chaos/README.md` | `~/workspace/dow4-chaos/README.md` | 20,308 |
+| `projects/dow4-chaos/README.md` | `~/workspace/dow4-chaos/README.md` | 20,417 |
 | `projects/dow4-chaos/docs/stage1-notes.md` | `~/workspace/dow4-chaos/docs/stage1-notes.md` | 6,203 |
 | `projects/dow4-chaos/docs/stage3-review.md` | `~/workspace/dow4-chaos/docs/stage3-review.md` | 7,550 |
-| `projects/dow4-custodes/README.md` | `~/workspace/dow4-custodes/README.md` | 16,253 |
-| `projects/dow4-daemons/README.md` | `~/workspace/dow4-daemons/README.md` | 13,630 |
-| `projects/dow4-dark-eldar/README.md` | `~/workspace/dow4-dark-eldar/README.md` | 12,960 |
-| `projects/dow4-death-guard/README.md` | `~/workspace/dow4-death-guard/README.md` | 18,106 |
-| `projects/dow4-eldar/README.md` | `~/workspace/dow4-eldar/README.md` | 15,442 |
-| `projects/dow4-emperors-children/README.md` | `~/workspace/dow4-emperors-children/README.md` | 18,550 |
+| `projects/dow4-custodes/README.md` | `~/workspace/dow4-custodes/README.md` | 16,831 |
+| `projects/dow4-daemons/README.md` | `~/workspace/dow4-daemons/README.md` | 14,174 |
+| `projects/dow4-dark-eldar/README.md` | `~/workspace/dow4-dark-eldar/README.md` | 13,619 |
+| `projects/dow4-death-guard/README.md` | `~/workspace/dow4-death-guard/README.md` | 18,215 |
+| `projects/dow4-eldar/README.md` | `~/workspace/dow4-eldar/README.md` | 16,191 |
+| `projects/dow4-emperors-children/README.md` | `~/workspace/dow4-emperors-children/README.md` | 18,659 |
 | `projects/dow4-factions/README.md` | `~/workspace/dow4-factions/README.md` | 4,064 |
 | `projects/dow4-factions/docs/abilities-plan.md` | `~/workspace/dow4-factions/docs/abilities-plan.md` | 50,466 |
 | `projects/dow4-factions/docs/ai/README.md` | `~/workspace/dow4-factions/docs/ai/README.md` | 16,093 |
@@ -124,7 +125,7 @@ Written by `tools/sync.py` on 2027-01-01. 180 files, 2,665,959 bytes.
 | `projects/dow4-factions/docs/ai/wea.md` | `~/workspace/dow4-factions/docs/ai/wea.md` | 4,956 |
 | `projects/dow4-factions/docs/ai-ids.md` | `~/workspace/dow4-factions/docs/ai-ids.md` | 39,605 |
 | `projects/dow4-factions/docs/avatars-plan.md` | `~/workspace/dow4-factions/docs/avatars-plan.md` | 97,796 |
-| `projects/dow4-factions/docs/building-doors.md` | `~/workspace/dow4-factions/docs/building-doors.md` | 12,302 |
+| `projects/dow4-factions/docs/building-doors.md` | `~/workspace/dow4-factions/docs/building-doors.md` | 18,211 |
 | `projects/dow4-factions/docs/building-performance.md` | `~/workspace/dow4-factions/docs/building-performance.md` | 13,409 |
 | `projects/dow4-factions/docs/chaos-legions-plan.md` | `~/workspace/dow4-factions/docs/chaos-legions-plan.md` | 22,632 |
 | `projects/dow4-factions/docs/custodes-feedback.md` | `~/workspace/dow4-factions/docs/custodes-feedback.md` | 11,737 |
@@ -138,7 +139,7 @@ Written by `tools/sync.py` on 2027-01-01. 180 files, 2,665,959 bytes.
 | `projects/dow4-factions/docs/game-mechanics.md` | `~/workspace/dow4-factions/docs/game-mechanics.md` | 23,064 |
 | `projects/dow4-factions/docs/garrisons.md` | `~/workspace/dow4-factions/docs/garrisons.md` | 5,509 |
 | `projects/dow4-factions/docs/genestealer-cults-look.md` | `~/workspace/dow4-factions/docs/genestealer-cults-look.md` | 7,899 |
-| `projects/dow4-factions/docs/genestealer-cults-plan.md` | `~/workspace/dow4-factions/docs/genestealer-cults-plan.md` | 21,437 |
+| `projects/dow4-factions/docs/genestealer-cults-plan.md` | `~/workspace/dow4-factions/docs/genestealer-cults-plan.md` | 26,454 |
 | `projects/dow4-factions/docs/heads-check.md` | `~/workspace/dow4-factions/docs/heads-check.md` | 13,665 |
 | `projects/dow4-factions/docs/icons-plan.md` | `~/workspace/dow4-factions/docs/icons-plan.md` | 21,087 |
 | `projects/dow4-factions/docs/jump-packs.md` | `~/workspace/dow4-factions/docs/jump-packs.md` | 5,615 |
@@ -149,8 +150,8 @@ Written by `tools/sync.py` on 2027-01-01. 180 files, 2,665,959 bytes.
 | `projects/dow4-factions/docs/muzzles.md` | `~/workspace/dow4-factions/docs/muzzles.md` | 13,678 |
 | `projects/dow4-factions/docs/native-faction.md` | `~/workspace/dow4-factions/docs/native-faction.md` | 10,276 |
 | `projects/dow4-factions/docs/online-evening.md` | `~/workspace/dow4-factions/docs/online-evening.md` | 5,035 |
-| `projects/dow4-factions/docs/own-art-plan.md` | `~/workspace/dow4-factions/docs/own-art-plan.md` | 12,858 |
-| `projects/dow4-factions/docs/pack-authoring.md` | `~/workspace/dow4-factions/docs/pack-authoring.md` | 73,829 |
+| `projects/dow4-factions/docs/own-art-plan.md` | `~/workspace/dow4-factions/docs/own-art-plan.md` | 15,149 |
+| `projects/dow4-factions/docs/pack-authoring.md` | `~/workspace/dow4-factions/docs/pack-authoring.md` | 74,301 |
 | `projects/dow4-factions/docs/pack-credits.md` | `~/workspace/dow4-factions/docs/pack-credits.md` | 5,616 |
 | `projects/dow4-factions/docs/parity-plan.md` | `~/workspace/dow4-factions/docs/parity-plan.md` | 7,117 |
 | `projects/dow4-factions/docs/passes/README.md` | `~/workspace/dow4-factions/docs/passes/README.md` | 10,045 |
@@ -186,21 +187,20 @@ Written by `tools/sync.py` on 2027-01-01. 180 files, 2,665,959 bytes.
 | `projects/dow4-factions/docs/vehicle-deaths.md` | `~/workspace/dow4-factions/docs/vehicle-deaths.md` | 10,031 |
 | `projects/dow4-factions/docs/votann-plan.md` | `~/workspace/dow4-factions/docs/votann-plan.md` | 11,392 |
 | `projects/dow4-factions/docs/weapon-upgrades.md` | `~/workspace/dow4-factions/docs/weapon-upgrades.md` | 21,447 |
-| `projects/dow4-guard/README.md` | `~/workspace/dow4-guard/README.md` | 11,284 |
-| `projects/dow4-inquisition/README.md` | `~/workspace/dow4-inquisition/README.md` | 14,474 |
+| `projects/dow4-guard/README.md` | `~/workspace/dow4-guard/README.md` | 11,817 |
+| `projects/dow4-inquisition/README.md` | `~/workspace/dow4-inquisition/README.md` | 15,087 |
 | `projects/dow4-map-editor/README.md` | `~/workspace/dow4-map-editor/README.md` | 5,474 |
 | `projects/dow4-mods/README.md` | `~/workspace/dow4-mods/README.md` | 14,382 |
 | `projects/dow4-mods/dumps/build-27447005/NOTE.txt` | `~/workspace/dow4-mods/dumps/build-27447005/NOTE.txt` | 666 |
 | `projects/dow4-necromunda/README.md` | `~/workspace/dow4-necromunda/README.md` | 1,719 |
 | `projects/dow4-necromunda/docs/plan.md` | `~/workspace/dow4-necromunda/docs/plan.md` | 7,938 |
 | `projects/dow4-necromunda/docs/release-readme.md` | `~/workspace/dow4-necromunda/docs/release-readme.md` | 1,678 |
-| `projects/dow4-notes/README.md` | `~/workspace/dow4-notes/README.md` | 4,154 |
-| `projects/dow4-sisters/README.md` | `~/workspace/dow4-sisters/README.md` | 15,535 |
+| `projects/dow4-sisters/README.md` | `~/workspace/dow4-sisters/README.md` | 16,041 |
 | `projects/dow4-sm2/README.md` | `~/workspace/dow4-sm2/README.md` | 2,750 |
 | `projects/dow4-summoning/README.md` | `~/workspace/dow4-summoning/README.md` | 1,973 |
-| `projects/dow4-tau/README.md` | `~/workspace/dow4-tau/README.md` | 13,249 |
-| `projects/dow4-thousand-sons/README.md` | `~/workspace/dow4-thousand-sons/README.md` | 18,168 |
-| `projects/dow4-tyranids/README.md` | `~/workspace/dow4-tyranids/README.md` | 9,756 |
+| `projects/dow4-tau/README.md` | `~/workspace/dow4-tau/README.md` | 13,845 |
+| `projects/dow4-thousand-sons/README.md` | `~/workspace/dow4-thousand-sons/README.md` | 18,350 |
+| `projects/dow4-tyranids/README.md` | `~/workspace/dow4-tyranids/README.md` | 9,449 |
 | `projects/dow4-tyranids/notes/faction-gaps.md` | `~/workspace/dow4-tyranids/notes/faction-gaps.md` | 6,569 |
 | `projects/dow4-tyranids/notes/faction_branches.tsv` | `~/workspace/dow4-tyranids/notes/faction_branches.tsv` | 3,455 |
 | `projects/dow4-tyranids/notes/model-injection.md` | `~/workspace/dow4-tyranids/notes/model-injection.md` | 31,558 |
@@ -214,4 +214,4 @@ Written by `tools/sync.py` on 2027-01-01. 180 files, 2,665,959 bytes.
 | `projects/dow4-tyranids/research/sm2-poly-counts.md` | `~/workspace/dow4-tyranids/private/sm2-poly-counts.md` | 3,627 |
 | `projects/dow4-tyranids/out/ua-survey/report.md` | `~/workspace/dow4-tyranids/out/ua-survey/report.md` | 3,962 |
 | `projects/dow4-votann/README.md` | `~/workspace/dow4-votann/README.md` | 17,465 |
-| `projects/dow4-world-eaters/README.md` | `~/workspace/dow4-world-eaters/README.md` | 18,536 |
+| `projects/dow4-world-eaters/README.md` | `~/workspace/dow4-world-eaters/README.md` | 18,645 |

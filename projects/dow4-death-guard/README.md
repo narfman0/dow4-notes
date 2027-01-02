@@ -89,11 +89,11 @@ them. Computer players buy them too.
 
 *New in 0.7.0.* The Chaos Land Raider carries two squads, commanders on foot included. Select infantry and right-click on the transport to board; its button
 "Unload" lets everybody out. A squad inside keeps its card in the unit bar, grey, and nobody shoots from inside. When the transport is destroyed,
-its passengers are thrown out with 40 % less health. Vehicles, walkers, Blight Drones and Mortarion stay outside. The computer player
-does not load its transports.
+its passengers are thrown out with 40 % less health. Vehicles, walkers, Blight Drones and Mortarion stay outside. Since 0.9.0 computer
+players from Medium up use them too: they load fresh squads at the base, drive to the front and let them out about 40 m before the enemy.
 
 New beside it: the **Chaos Rhino**, 280 requisition, 20 power, 20 seconds, from the first vehicle building, without its upgrade. It carries two squads, is faster than the
-tanks and lightly armoured, and has only a combi-bolter against infantry. The computer player does not buy it.
+tanks and lightly armoured, and has only a combi-bolter against infantry. Computer players buy it since 0.9.0.
 
 ## Abilities
 

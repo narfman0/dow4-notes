@@ -119,12 +119,69 @@ it. It covers what is drawn (steam, sparks, lamps), not the joints, which the pl
 
 Runs: `tools/work_test.sh film | odd | light | many | replay`; films side by side: `tools/film_beside.py`.
 
+## The other twelve Votann buildings (#77, after 0.9.0)
+
+All thirteen go up piece by piece now. The Forge, the Armoury and the Hearthhold have a gate, and show what they make as the Muster Hall does; the others show an upgrade or
+research in cyan.
+
+**Names:** the stock game's "Armoury" with the tank lift (`production2`) is this pack's **Brôkhyr Forge**; the pack's own Einhyr Armoury is `production3`.
+
+### A vehicle that comes up on a lift
+
+Some vehicles have a clip of their own for coming out (`StartAnimationDuration`; the Sagitaur on the Gladiator's rules 5 s) and stand in the middle of the building until it is over. So:
+
+`"stages": {"door": "door", "lift": 1.1}`: the door stays shut until only 1.1 s of that clip are left. A unit without such a clip opens it at once, in the same building. In
+`effects.json`, `"when": "lift"` is the time before (the Forge: amber light on the ramp). It reads `TransitPuppetSharedState` on the simulation's thread and changes nothing there. Nothing in it is
+Votann's: another pack needs the key and a hall with room for the vehicle.
+
+### What the measurements asked for
+
+`tools/door_test.sh ways <out dir> <repo>` makes each unit in turn; the log's `exits` and `drawn` lines give its place and its height above the ground.
+
+| Building | Largest unit | The game's own floor | What was built |
+|---|---|---|---|
+| Brôkhyr Forge | Hekaton, 9.6 m wide, 8.4 m high, 13.2 m long | 2.5 m, ramp from 7.5 to 11.2 m out | The old hall was 11.6 m wide, smaller than the tank needs. **The Forge is larger now** (18.9 by 21 m, the place of the stock building); gate 10.2 by 8.5 m, four leaves that slide, open in 0.6 s because the Hekaton drives off at once |
+| Einhyr Armoury | Steeljack, 4.2 m wide and high | 0.6 to 0.7 m, down at 15.4 m | the round vault door sinks into the ground; a causeway leads out |
+| Hearthhold | squad and High Kâhl (3.1 m) | 0.2 to 0.4 m | units are first seen 4.5 to 7.5 m out and walk, so a gate in the wall (7.3 m) would open too late: a gate tunnel, gate at 14.8 m |
+
+### What was seen in the game
+
+Last match on the merged state: `votb-final`, plugin f2fc220b, commit 94199f9. The table: plugin f7657165 (0.9.0 with this work on top), no plugin fault in any run; before the rebase: `votb-ways4`, `votb-ways6`, `votb-lift`.
+
+| Case | Result |
+|---|---|
+| Forge: Pioneer, Steeljack, Sagitaur, Hekaton | all four come out through the open gate (`votb-ways3`); the Hekaton again after the gate was made faster: leaves fully aside before its nose is there, no contact with the frame (`votb-usual`) |
+| Armoury: four units; Hearthhold: squad and High Kâhl | gate open before the first one is there, shut behind the last (`votb-ways4`, `votb-ways6`) |
+| Hearthhold: Trailmaster, its largest and fastest unit (speed 16) | the leaves are aside when his front wheel reaches the sill, 0.75 s after they start; nothing touches (`votb-trail`, plugin f2fc220b). A faster unit would need a faster gate |
+| Hearthhold: Grimnyr, Einhyr Champion, Iron-master | not filmed: on foot, slower than the Trailmaster. A match sells only the commander chosen in the lobby; for a test, list him first under `heroes` in a copy of `pack.json` |
+| Saved while the tank stands on the lift behind the shut gate, loaded | the gate waits, opens, shuts behind it (`votb-lift`) |
+| Forge at work: looked away and back; saved and loaded | lights, steam and progress lamps as before (`votb-making`) |
+| Forge half built: given up, destroyed, saved and loaded | falls as it stands, or goes on where it was (`votb-odd2`) |
+| Going up | Forge and Hearthhold `votb-built3`, Armoury `votb-built5`, Fane `votb-built4`, Teleport Crest Array, Bulwark Emplacement and Sentry Gun `votb-built6`, Seam Tap and Core Generator `votb-points3`, Prospect Marker `votb-post5` (its third tier went up after the film had ended: in the log only) |
+| Upgrade in cyan | Armoury: skylights, clear; Forge: only the melt in the bowl turns pale blue, easy to miss |
+| Eight Forges at work in view | effects +0.03 and +0.08 ms a frame on average, joints 0.27 ms; gates moving +0.72, -0.58 and +0.97 ms (few samples, they scatter) (`votb-many`; limits 1 and 2 ms) |
+| Eight Forges under construction in view | effects +0.40 ms a frame on average (`votb-sites`) |
+| Sentry Gun and Bulwark Emplacement, rebuilt | both turn and fire along their barrels, to either side (`votb-guns2`) |
+| A recorded match replays the same | yes: Forge built, upgraded, Sagitaur and Steeljack made, recorded with all of it shown, replayed with `OwnEffects = false`: 3,001 of 3,001 ticks equal (`votb-replay`) |
+| Jumping frames in the film | none of a building; what the search finds is welding light, gunfire and the game's own camera shake (ground and buildings move alike) |
+
+Film: `~/.cache/dow4-build/vot-buildings/vot-buildings.mp4` on `ai`. Not tried: a multiplayer battle.
+
+For test scripts: the basic Forge (`_s1`) takes an order for a Sagitaur and never pays for it; raise `_s2`. A building raised within about 20 m of the headquarters takes it along
+when it is destroyed, and the match is over. A post is bought on a taken point with the stock id (`upgrade bdg_com_requisition_s1 upg_spm_listeningpost`). On
+`DeepDesert_mp_4P` slot 2 is an ally of slot 1.
+
 ## For the other buildings
 
-- **Armoury (Space Marine rules, `production2`):** the game brings the tank up on a lift in the middle first; it reached the front wall only after 6.8 s (108 ticks). A
-  gate that opens at the start would show it rising out of our floor. Either a hatch and lift in our model, or a gate that opens later (the clip can wait).
+- **Armoury (Space Marine rules, `production2`):** the tank comes up on a lift in the middle first. Solved with `"lift"`, see "A vehicle that comes up on a lift" above; the hall has to hold
+  the largest vehicle of the pack.
 - **Ork workshop (`production3`; Daemons on Ork rules):** vehicles come up out of the floor too.
 - **Headquarters:** commanders and the first squads come out there; the Space Marine exit is 22.6 m from the middle.
 - Where a building has no wall at the exit (Daemon altar), an opening in the steps or an effect may suit it better than a door.
+
+- **Made for the Genestealer Cults on Ork rules** (#133, pack repository, branch `buildings-anim` until the owner's yes: `art/buildings`, `tests/buildings.sh`): all four halls and the bomb squig hut. What was learnt there: the tank of `production3` starts at
+  the middle on the floor and is at the gate after two seconds, so a gate that opens at the start fits. The squig hut counts its waiting squigs as on their way out: its gate stays open. **A stage clip
+  must hold only the joints it moves:** Blender's exporter writes every joint into every clip, the plugin lays all that are not at rest, and `make` then held the breathing growth still and squashed what
+  `work` had brought out. `only_own` in the pack's `art/install_buildings.py` throws them out.
 
 Check a building with `tools/door_test.sh packs <out dir> <pack repo>`; the log's `exits` lines give every model's way in metres.
