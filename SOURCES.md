@@ -172,7 +172,7 @@ Written by `tools/sync.py` on 2027-01-01. 181 files, 2,716,435 bytes.
 | `projects/dow4-factions/docs/passes/tyr.md` | `~/workspace/dow4-factions/docs/passes/tyr.md` | 31,912 |
 | `projects/dow4-factions/docs/passes/vot.md` | `~/workspace/dow4-factions/docs/passes/vot.md` | 30,251 |
 | `projects/dow4-factions/docs/passes/wea.md` | `~/workspace/dow4-factions/docs/passes/wea.md` | 25,030 |
-| `projects/dow4-factions/docs/planetary-conquest.md` | `~/workspace/dow4-factions/docs/planetary-conquest.md` | 6,227 |
+| `projects/dow4-factions/docs/planetary-conquest.md` | `~/workspace/dow4-factions/docs/planetary-conquest.md` | 5,429 |
 | `projects/dow4-factions/docs/requests.md` | `~/workspace/dow4-factions/docs/requests.md` | 63,771 |
 | `projects/dow4-factions/docs/resources.md` | `~/workspace/dow4-factions/docs/resources.md` | 22,898 |
 | `projects/dow4-factions/docs/saved-games.md` | `~/workspace/dow4-factions/docs/saved-games.md` | 5,142 |
