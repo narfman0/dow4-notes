@@ -138,10 +138,10 @@ arrow the unit looks the same and the bought weapon does not show. "game's ..." 
 | AdeptusMechanicus | vehicle | `upg_*_tchnoarchuniq_weapon_mechadendrites` | gua psyker, tau ethereal |
 | AdeptusMechanicus | vehicle | `upg_*_tchnoarchuniq_weapon_phosphorblaster` | gua psyker, tau ethereal |
 | AdeptusMechanicus | vehicle | `upg_*_tchnoarchuniq_weapon_plasmacaliver` | gua psyker, tau ethereal |
-| Ork | unit | `upg_*_deffdread_megablasta` | dae soul_grinder, dke talos, tyr carnifex/norn |
-| Ork | unit | `upg_*_deffdread_melee` | dae soul_grinder, dke talos, tyr carnifex -> norn |
-| Ork | unit | `upg_*_deffdread_rokkit` | dae soul_grinder, dke talos, tyr carnifex/norn |
-| Ork | unit | `upg_*_deffdread_skorcha` | dae soul_grinder, dke talos, tyr carnifex/norn |
+| Ork | unit | `upg_*_deffdread_megablasta` | dae soul_grinder, dke talos, tyr carnifex |
+| Ork | unit | `upg_*_deffdread_melee` | dae soul_grinder, dke talos, tyr carnifex -> carnifex_claws |
+| Ork | unit | `upg_*_deffdread_rokkit` | dae soul_grinder, dke talos, tyr carnifex |
+| Ork | unit | `upg_*_deffdread_skorcha` | dae soul_grinder, dke talos, tyr carnifex |
 | Ork | unit | `upg_*_gunwagon_killkannon` | dae slaughterer, dke raider, tyr biovore |
 | Ork | unit | `upg_*_gunwagon_zzapgun` | dae slaughterer, dke raider, tyr biovore |
 | Ork | vehicle | `upg_*_bbosssquiguniq_weapon_axelarge` | dae juggernaut, dke beastmaster, tyr swarmlord |
@@ -155,7 +155,7 @@ arrow the unit looks the same and the bought weapon does not show. "game's ..." 
 | Ork | vehicle | `upg_*_warbossuniq_weapon_kustom` | dae bloodthirster, dke archon, tyr hive_tyrant |
 | Ork | vehicle | `upg_*_warbossuniq_weapon_shokk` | dae bloodthirster, dke archon, tyr hive_tyrant |
 | Ork | vehicle | `upg_*_warbossuniq_weapon_twin` | dae bloodthirster, dke archon, tyr hive_tyrant |
-| SpaceMarine | unit | `upg_*_asintjumppack_chainswd` | csm berzerker/raptor, cus venatari/vigilator, dgu plague_cleaver/raptor, eld banshee/swooping_hawk, emc flawless_blade/raptor, inq death_cultist/interceptor, sob repentia/seraphim, tso rubric_blade/screamer, vot beserk/salvager_jump, wea berzerker/raptor |
+| SpaceMarine | unit | `upg_*_asintjumppack_chainswd` | csm berzerker -> berzerker_jump, cus venatari/vigilator, dgu plague_cleaver -> plague_cleaver_jump, eld banshee/swooping_hawk, emc flawless_blade -> flawless_blade_jump, inq death_cultist/interceptor, sob repentia/seraphim, tso rubric_blade/screamer, vot beserk/salvager_jump, wea berzerker -> berzerker_jump |
 | SpaceMarine | unit | `upg_*_dreadnoughtrdm_onsgatling` | csm dreadnought, cus achillus, dgu dreadnought, eld wraithlord_dcannon -> wraithlord, emc dreadnought, inq dreadnought, sob penitent_engine, tso dreadnought, vot steeljack, wea dreadnought |
 | SpaceMarine | unit | `upg_*_dreadnoughtrdm_plasmainci` | csm dreadnought, cus achillus, dgu dreadnought, eld wraithlord -> wraithlord_dcannon, emc dreadnought, inq dreadnought, sob penitent_engine, tso dreadnought, vot steeljack, wea dreadnought |
 | SpaceMarine | unit | `upg_*_eliminator_lasfusil` | csm noise_champion/noise_marine, cus sagittarum/sagittarum_leader, dgu blight_launcher/plague_champion, eld dark_reaper, emc noise_champion/noise_marine, inq marksman, sob retributor/superior, tso cabalist, vot hearthkyn_rail, wea autocannon |

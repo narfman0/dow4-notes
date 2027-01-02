@@ -2,7 +2,7 @@
 
 # Our plugins
 
-- Source lives in `~/workspace/dow4-mods/` on `ai` (one folder per plugin),
+- Source lives in `~/workspace/dow4-mods/` on `ryza` (one folder per plugin),
   public repo `narfman0/dow4-custom-maps` (main, push direct). `.gitignore`
   keeps `dumps/`, `packs/`, `diag/`, `ref/`, `build/`, `dist/` out: before
   every push check `git ls-files` for game data. `tools/build.sh [plugins]`
@@ -74,7 +74,7 @@
   `InitAvailableScenarios`, and answers `BattleSerializationUtil.Load*` for
   its ids. Its own log: `BepInEx/dumps/CustomMaps/custommaps.log`.
 - Keep scenario ids in the `<Biome>_<MasterScene>_<name>` form.
-- Build on `ai`: rsync the game's `BepInEx/core` and `BepInEx/interop` into
+- Build on `ryza`: rsync the game's `BepInEx/core` and `BepInEx/interop` into
   a ref folder, then `dotnet build -c Release -p:RefDir=<ref folder>` with a
   .NET 9 SDK (targets net6.0). Copy the DLL to
   `BepInEx/plugins/<Name>/` on `mars`.

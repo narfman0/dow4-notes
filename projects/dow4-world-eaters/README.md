@@ -5,7 +5,7 @@
 A faction pack for [DoW4 Factions](https://github.com/narfman0/dow4-factions): **World Eaters** as its own entry in the
 skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 
-**Status:** experimental. It loads, shows its own models, and its AI won its check match; nobody has played it by hand yet.
+**Status:** experimental. It loads, shows its own models, and its AI won its check match.
 
 <!-- base -->
 [World Eaters: units and buildings in the game](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/base.jpg)
@@ -34,6 +34,23 @@ do not get him.
 This is so since 0.6.0. In 0.5.0 he cost 700 requisition and 60 power, could be bought from the start, and computer players did not
 get him.
 
+### The Furnace Arena and The Unquenched
+
+New in 0.8.0. The Unquenched is the World Eaters' avatar: a horned giant whose chest is a barred furnace that burns out of his back, an axe in his right fist and a cleaver in place of his left hand,
+12 m high, the biggest thing on the field. No building sells him. You pay for him in squads:
+
+1. Own an **upgraded Daemon Pit** and build the **Furnace Arena**: 800 requisition, 120 power, 60 seconds. Everybody sees it, from the first moment, and gets a message.
+2. Select infantry and right-click on the arena. The squads go in and are gone for good; each fills it by its price, less for men already lost. It is full at 1500, and the fire in its maw and ring
+   grows with every squad. Commanders, Angron, vehicles and Bloodcrushers stay outside.
+3. The bell tolls for 30 seconds, then he comes and the arena is used up. If it is destroyed before that, everything you gave is lost.
+
+One arena at a time, and none while he lives. He takes 40 population, and 150 requisition and 6 power a minute. His blows hit whole groups and hurt buildings even more; **Furnace Heat** (always on)
+burns enemies close to him and takes 2 of their armour, and **Furnace Roar** makes enemies within 40 m 30 % slower and 20 % weaker for 10 seconds. He is slow, cannot retreat or be revived, and where he falls the
+ground is scorched for 30 seconds, for your troops too. His rules and numbers are those of the Death Guard's avatar. Computer players build the arena and use him on Hard and Very Hard.
+
+Both models were generated with Tripo from our own description, then taken apart, rigged and animated by this project; the sounds are this project's own.
+His skin and bronze and the arena's banners and bronze follow the army's colours in the Army Painter.
+
 ## Units
 
 | World Eaters | Space Marines unit it is a twin of |
@@ -42,7 +59,7 @@ get him.
 | World Eaters Legionaries | `unit_spm_intercessor*` |
 | Burners | `unit_spm_infernus*` |
 | Khorne Berzerkers | `unit_spm_asintercessor*` |
-| Raptors | `unit_spm_asintjumppack*` |
+| Khorne Berzerkers (Jump Packs): the same squad after the upgrade | `unit_spm_asintjumppack*` |
 | Possessed | `unit_spm_bladeguard*` |
 | Autocannon Havocs | `unit_spm_eliminator*` |
 | Havocs | `unit_spm_eradic*` |
@@ -54,38 +71,39 @@ get him.
 | Chaos Vindicator | `unit_spm_gladiator_valiant*` |
 | Chaos Land Raider (carries two squads) | `unit_spm_repulsorexec*` |
 | Chaos Rhino (carries two squads) | extra unit, on sale in the first vehicle building |
+| The Unquenched (new in 0.8.0) | extra unit, comes out of the Furnace Arena |
 | Angron | `unit_spm_primarch*` |
 | Lord of Khorne | `unit_spm_termcptuniq*` |
 | Daemon Prince of Khorne | `unit_spm_chflibruniq*` |
 | Blood Apostle | `unit_spm_chaplainuniq*` |
 | Skull Hunter | `unit_spm_phoboscptuniq*` |
 
-**Not in 0.6.0:** Burners are on sale, in the Chaos Temple beside the World Eaters Legionaries: 320 requisition, no power, 15 seconds. They burn whole squads from close by and have nothing to buy; commanders can join them. Up to 0.6.0 no building made
-them. Computer players do not buy them yet. It needs a shared plugin newer than 0.6.0.
+**New in 0.7.0:** Burners are on sale, in the Chaos Temple beside the World Eaters Legionaries: 320 requisition, no power, 15 seconds. They burn whole squads from close by and have nothing to buy; commanders can join them. Up to 0.6.0 no building made
+them. Computer players buy them too.
 
 ## Transports
 
-Not in 0.6.0. The Chaos Land Raider carries two squads, commanders on foot included. Select infantry and right-click on the transport to board; its button
+*New in 0.7.0.* The Chaos Land Raider carries two squads, commanders on foot included. Select infantry and right-click on the transport to board; its button
 "Unload" lets everybody out. A squad inside keeps its card in the unit bar, grey, and nobody shoots from inside. When the transport is destroyed,
 its passengers are thrown out with 40 % less health. Vehicles, walkers, Bloodcrushers, the Daemon Prince and Angron stay outside. The computer player
 does not load its transports.
 
 New beside it: the **Chaos Rhino**, 280 requisition, 20 power, 20 seconds, from the first vehicle building, without its upgrade. It carries two squads, is faster than the
-tanks and lightly armoured, and has only a combi-bolter against infantry. The computer player does not buy it. It needs a shared plugin newer than 0.6.0.
+tanks and lightly armoured, and has only a combi-bolter against infantry. The computer player does not buy it.
 
 ## Abilities
 
-*New in 0.6.0; it needs the shared plugin 0.6.0, so update both together. Tested in matches on 2026-12-30.* Khorne hates sorcery, hiding and running away, so
+*New in 0.6.0. Tested in matches on 2026-12-30.* Khorne hates sorcery, hiding and running away, so
 the abilities that did just that are gone. The new ones are built from abilities of the stock game (all factions) with own numbers, names and texts;
-their effects and sounds are stock. **New** ones are in bold.
+their sounds and most of their effects are stock. Since 0.8.0 a unit glows while one of them runs, and damaged vehicles and buildings smoke and burn (`OwnEffects = false` in the plugin's config turns this off). **New** ones are in bold.
 
 | Who | Ability |
 |---|---|
 | Jakhals | **Howling Rush**: 40 % faster and +15 % damage for 8 s. They are no longer invisible from a distance; equipment: Praise the Blood God (more Blood Tithe) or Blood Stimms (lost members come back) |
 | World Eaters Legionaries | Frag Grenades; **Blood Price**: +30 % damage and more armour penetration for 8 s, but 15 % more damage taken |
-| Burners (not in 0.6.0) | Frag Grenades; **Blood Price** |
+| Burners (new in 0.7.0) | Frag Grenades; **Blood Price** |
 | Khorne Berzerkers | **Blood Rage**: +25 % damage and 25 % faster for 8 s |
-| Raptors | Jump Pack Assault |
+| Khorne Berzerkers with jump packs | Jump Pack Assault, and **Blood Rage** stays |
 | Possessed | **Warp-Knit Flesh** (always on): badly hurt, the squad heals |
 | Autocannon Havocs | **Suppressing Fire**: enemies within 45 m are slower and deal less damage for 8 s. They are no longer invisible from a distance |
 | Havocs | **Braced Fire**: 35 % faster fire and more armour penetration for 10 s, but much slower on their feet |
@@ -96,6 +114,7 @@ their effects and sounds are stock. **New** ones are in bold.
 | Chaos Predator, Chaos Vindicator | **Smoke Launchers**: 35 % less damage taken for 8 s |
 | Chaos Land Raider | Frag Launcher, Plasma Destroyer Overcharge |
 | Angron | Daemonic Roar, Daemonic Charge; **Red Angel's Rage** (always on): World Eaters near him deal 20 % more damage |
+| The Unquenched (new in 0.8.0) | **Furnace Heat** (always on); **Furnace Roar**: enemies within 40 m are 30 % slower and deal 20 % less damage for 10 s |
 | Lord of Khorne | Call to Slaughter; equipment: **Headlong Charge**, Stench of Slaughter |
 | Daemon Prince of Khorne | **Claim the Skull**: kills one of a squad and heals him; equipment: **Reaping Blow**, **Descent of Wrath** (dives onto the enemy), **Boiling Blood** (enemies take more damage), Endless Slaughter |
 | Blood Apostle | The Red Creed (always on); equipment: Dark Zeal (a charge), Dark Sermon, Litany of Endurance |
@@ -121,16 +140,23 @@ The Red Butchers and the Dreadnought carry the weapon you buy for them.
 | Power Node | `bdg_spm_powernode*` |
 | Heavy Bolter Turret | `bdg_spm_turretsmall*` |
 | Hellfire Tower | `bdg_spm_turretlarge*` |
+| Furnace Arena (new in 0.8.0) | extra building, on the rules of `bdg_spm_production3_s1` |
 
 ## Install
 
 1. Install the **DoW4 BepInEx Pack** from Nexus Mods and start the game once.
 2. Download `DoW4WorldEaters-<version>.zip` from this repository's Releases page and unpack it into the game folder, next to
-   `DawnOfWar4.exe`. It holds the shared plugin and this pack (`BepInEx/plugins/DoW4Factions/packs/wea/`). The zips of
-   several factions go over each other; unpack the one with the highest version last, because each brings its own plugin.
+   `DawnOfWar4.exe`. Nothing else is needed: from 0.8.0 on the zip adds one folder, `BepInEx/plugins/DoW4WorldEaters/`, with the faction and
+   its own copy of the shared plugin. With several factions the newest copy runs for all of them, so the order of unpacking does not
+   matter.
 3. Pick **World Eaters** in the skirmish lobby's faction list.
 
-The download brings the faction's models, unit pictures and voices. They are converted from Ultimate Apocalypse, the mods it
+**Update:** unpack the new zip over the old one. Up to 0.7.0 all factions lay together in `BepInEx/plugins/DoW4Factions/`. They may stay
+there: of a faction that is there twice the newer one is used. Of zips up to 0.7.0 unpack the one with the highest version last.
+
+**Uninstall:** delete `BepInEx/plugins/DoW4WorldEaters/`, and `BepInEx/plugins/DoW4Factions/packs/wea/` if it is there.
+
+The download brings the faction's models, unit pictures and voices. The Unquenched and the Furnace Arena were generated with Tripo from our own description. All others are converted from Ultimate Apocalypse, the mods it
 carries and Dawn of War: Soulstorm, and are not ours: see
 [dow4-factions, Credits](https://github.com/narfman0/dow4-factions/blob/main/CREDITS.md).
 
@@ -154,7 +180,7 @@ look changes, not his rules; his unit card still shows the other model.
 
 | Your game | Units |
 |---|---|
-| Warhammer 40,000: Space Marine 2 | 6: Jakhals, World Eaters Legionaries, Khorne Berzerkers, Raptors, Havocs, Khorne Dreadnought |
+| Warhammer 40,000: Space Marine 2 | 6: Jakhals, World Eaters Legionaries, Khorne Berzerkers (on foot and with jump packs), Havocs, Khorne Dreadnought |
 | Warhammer 40,000: Battlesector with its Daemons of Khorne DLC | 2: Daemon Prince of Khorne, Bloodcrushers |
 
 They stay on your machine and are never part of a download.
@@ -183,11 +209,10 @@ is by KING Art Games.
 | [Angron](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/angron.jpg)<br>Angron | [Lord of Khorne](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/lord.jpg)<br>Lord of Khorne | [Daemon Prince of Khorne](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/prince.jpg)<br>Daemon Prince of Khorne |
 | [Blood Apostle](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/apostle.jpg)<br>Blood Apostle | [Skull Hunter](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/executioner.jpg)<br>Skull Hunter | [Jakhals](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/jakhal.jpg)<br>Jakhals |
 | [World Eaters Legionaries](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/legionary.jpg)<br>World Eaters Legionaries | [Burners](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/burner.jpg)<br>Burners | [Khorne Berzerkers](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/berzerker.jpg)<br>Khorne Berzerkers |
-| [Berzerker champion](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/berzerker_champion.jpg)<br>Berzerker champion | [Raptors](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/raptor.jpg)<br>Raptors | [Raptor champion](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/raptor_champion.jpg)<br>Raptor champion |
-| [Possessed](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/possessed.jpg)<br>Possessed | [Havocs](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/havoc.jpg)<br>Havocs | [Autocannon Havocs](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/autocannon.jpg)<br>Autocannon Havocs |
-| [Bloodcrushers](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/juggernaut.jpg)<br>Bloodcrushers | [Blood Slaughterer](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/slaughterer.jpg)<br>Blood Slaughterer | [Red Butchers](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/terminator.jpg)<br>Red Butchers |
-| [Khorne Dreadnought](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/dreadnought.jpg)<br>Khorne Dreadnought | [Chaos Predator](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/predator.jpg)<br>Chaos Predator | [Chaos Vindicator](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/vindicator.jpg)<br>Chaos Vindicator |
-| [Chaos Land Raider](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/land_raider.jpg)<br>Chaos Land Raider |  |  |
+| [Berzerker champion](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/berzerker_champion.jpg)<br>Berzerker champion | [Khorne Berzerkers (Jump Packs)](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/berzerker_jump.jpg)<br>Khorne Berzerkers (Jump Packs) | [Possessed](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/possessed.jpg)<br>Possessed |
+| [Havocs](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/havoc.jpg)<br>Havocs | [Autocannon Havocs](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/autocannon.jpg)<br>Autocannon Havocs | [Bloodcrushers](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/juggernaut.jpg)<br>Bloodcrushers |
+| [Blood Slaughterer](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/slaughterer.jpg)<br>Blood Slaughterer | [Red Butchers](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/terminator.jpg)<br>Red Butchers | [Khorne Dreadnought](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/dreadnought.jpg)<br>Khorne Dreadnought |
+| [Chaos Predator](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/predator.jpg)<br>Chaos Predator | [Chaos Vindicator](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/vindicator.jpg)<br>Chaos Vindicator | [Chaos Land Raider](https://github.com/narfman0/dow4-world-eaters/blob/main/docs/units/land_raider.jpg)<br>Chaos Land Raider |
 
 ### Building pictures
 
@@ -207,4 +232,4 @@ is by KING Art Games.
 - **Resource:** **Blood Tithe**: Khorne cares not from whence the blood flows: every death counts, their own as well.
 - **Buildings** are the Chaos Space Marines' in this legion's colours.
 
-Not tested: playing it by hand, the HUD colour, voices by ear, animations judged in motion, stratagem and ability names on screen, other maps, matches between two Chaos factions.
+Not tested: the HUD colour, voices by ear, animations judged in motion, stratagem and ability names on screen, other maps, matches between two Chaos factions.

@@ -5,7 +5,7 @@
 A faction pack for [DoW4 Factions](https://github.com/narfman0/dow4-factions): **Eldar** as its own entry in the
 skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 
-**Status:** experimental. It loads, shows its own models, and its AI plays whole matches; nobody has played it by hand yet. Its models have normal, metal, glow and occlusion maps since 0.2.0. See [State on 2026-12-25](#state-on-2026-12-25).
+**Status:** experimental. It loads, shows its own models, and its AI plays whole matches. Its models have normal, metal, glow and occlusion maps since 0.2.0. See [State on 2026-12-25](#state-on-2026-12-25).
 
 <!-- base -->
 [Eldar: units and buildings in the game](https://github.com/narfman0/dow4-eldar/blob/main/docs/base.jpg)
@@ -45,12 +45,12 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 | Warlock | `unit_spm_chaplainuniq*` |
 | Avatar of Khaine | `unit_spm_termcptuniq*` |
 
-**Not in 0.6.0:** Storm Guardians are on sale, in the Aspect Portal beside the Guardian Defenders: 260 requisition, no power, 15 seconds. They burn whole squads from close by and have nothing to buy; commanders can join them. Up to 0.6.0 no building made
-them. Computer players do not buy them yet. It needs a shared plugin newer than 0.6.0.
+**New in 0.7.0:** Storm Guardians are on sale, in the Aspect Portal beside the Guardian Defenders: 260 requisition, no power, 15 seconds. They burn whole squads from close by and have nothing to buy; commanders can join them. Up to 0.6.0 no building made
+them. Computer players buy them too. It needs the shared plugin 0.7.0.
 
 ## Transports
 
-Not in 0.6.0. The Falcon carries one squad and the Wave Serpent two squads, commanders on foot included. Select infantry and right-click on the transport to board; its button
+*New in 0.7.0.* The Falcon carries one squad and the Wave Serpent two squads, commanders on foot included. Select infantry and right-click on the transport to board; its button
 "Unload" lets everybody out. A squad inside keeps its card in the unit bar, grey, and nobody shoots from inside. When the transport is destroyed,
 its passengers are thrown out with 40 % less health. A Falcon that is made a Fire Prism loses its room: whoever is inside gets out. Vehicles, walkers, Jetbikes and the Avatar stay outside. The computer player
 does not load its transports.
@@ -65,7 +65,7 @@ The new abilities are built from abilities of the stock game (all factions) with
 |---|---|
 | Rangers | Shadow Cloak (unseen from a distance); equipment: Guiding Runes (more Psychic Might) or Healing Stones (lost members come back) |
 | Guardian Defenders | Plasma Grenades; **Fleet of Foot**: 40 % faster for 8 s |
-| Storm Guardians (not in 0.6.0) | Plasma Grenades; **Fleet of Foot** |
+| Storm Guardians (new in 0.7.0) | Plasma Grenades; **Fleet of Foot** |
 | Howling Banshees | **Banshee Howl**: enemies within 25 m are slower and deal less damage for 8 s |
 | Swooping Hawks | Skyleap |
 | Striking Scorpions | **Shadow Cloak** (always on): unseen from a distance until they attack |
@@ -149,7 +149,6 @@ The Exarchs of the Banshees, Swooping Hawks and Dark Reapers have figures of the
 
 Open:
 
-- Nobody has played this faction by hand yet: everything here is from AI matches and showcase runs.
 - Some objective texts still name the donor ("Build a Thunderhawk Relay").
 - The AI upgrades its production buildings only in some matches, which thins its unit variety.
 - Not judged yet: animations in motion, voices by ear, unit pictures in the HUD, stratagem and ability names on screen.

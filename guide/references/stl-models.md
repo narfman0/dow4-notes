@@ -5,11 +5,41 @@
 A printable sculpt can become a unit stand-in (`models/override/<model>.tyrm`) without a new rig: keep our model's skeleton
 and clips, bake the sculpt's detail into maps. Filmed in the game walking and fighting: Swarmlord, Old One Eye and a Norn (walkers,
 `fit.py <model>`, 3-7 min a build, 26-34k triangles). Zoanthrope (floats, `pilot.py`): filmed moving and in a fight.
-The Norn is the Carnifex's melee upgrade (`upg_tyr_deffdread_melee`).
+The historical Norn was the Carnifex’s melee upgrade (`upg_tyr_deffdread_melee`); the current upgrade uses the Tyrant Guard.
 
-## The four Tyranid units are in the normal pack (owner's decision, 2026-12-27)
+## Finding a kit in his library
 
-- Zoanthrope, Swarmlord, Old One Eye (sculpts by VOD) and Norn (Kaitech) ship in the public Tyranid zip, credited in both CREDITS.md. The
+0. "I have an X", "do we have an X", "use one of mine" means this library first, not Downloads. Never answer "there is none" from a `find` over the share: the hits drown in films, fonts and
+   books and `head` cuts them off. The kits' own preview pictures (`Previews/*.png` in the zip, `unzip -p` over ssh) make a sheet for his choice in a minute.
+1. Search the catalogue, not the folders: `git pull` in `~/workspace/model-index`, then `docs/catalog.json` (`t` title, `p` paths, `c` maker, `l` terms, `s` bytes, `th` thumbnails under
+   `docs/thumbs/`; some fields are missing on some entries, use `.get`). Titles hide the subject ("Keres" = Lord of Change, "the-ultimate-radical-centrist" = winged Daemon Prince), so match
+   the paths too and judge by picture: `/usr/bin/python3 scripts/kit_catalog_sheet.py <out.jpg> "<search>"...` draws one labelled sheet.
+   He shortens makers' handles: an odd word in a question about models or licences is probably a maker, so match it against `c` and the paths before reading it any other way.
+   Asked for a maker's terms, go through ALL of that maker's archives (text files, cards, `.3mf` metadata): one kit can state what another leaves out. Then read his shop and profile pages
+   (MyMiniFactory, Cults3D, Patreon, Thangs): a general statement there often covers what the kit leaves open. Say whether the words found are about this kit or the shop as a whole.
+   Credit is not permission: with "personal use only" the unit may stay in the private game, but is held out of zip, repository and viewer until the maker agrees or the owner decides knowing the
+   terms. Hand him a ready message to the maker, and do not let a release wait for the answer.
+2. `ssh srv unzip -l` on the best ones. Wanted: unsupported parts in separate files. Pull only those with `unzip -p` over ssh into `~/.cache/dow4-build/<topic>/kits/`, not whole archives.
+3. `/usr/bin/python3 scripts/kit_merge.py <out.npz> <parts>...` joins the parts as they lie, thins them and prints every part's box; then `views.py` (below) with several `.npz` in one call.
+   A pile round the origin = laid out for printing, to be seated by hand.
+4. A rough seat is enough for a choice: read front and back of each part off a four-view picture, turn all to one facing, put pegs into sockets by the printed numbers, look again.
+5. Show him ONE sheet: a row per kit, front and three-quarter view, tinted, name, maker and state of the parts as caption. Say what is only rough or left out, the terms, the work still to come
+   (colours, skeleton, clips), and which one you would take first.
+6. Note picks, makers, terms and archive paths on the board task, and delete the parts of kits not proposed. Leave out files marked as leaked from a paid shop.
+
+Chaos giants rendered so far, in `Chaos/Daemons/01_HQ/` unless noted; none rigged yet:
+
+- Great Unclean One, reposed (jimjimjimmyjim, CC): one closed body per pose, `walking1.STL` strides; weapons in a 3mf
+- Bloodthirster `Manzazuu+Demon+Lord` (jason Andrew, CC BY-NC): parts apart, several heads and weapons; rough seats in `~/.cache/dow4-build/avatars/kits/asm_t2.py`
+- Lord of Change "Keres" (Landon Alumbaugh, CC BY-NC): in place except the outer wings
+- Keeper of Secrets (Jo_Ba, CC BY-NC-SA): in place, four arms, slight from above
+- Winged Daemon Prince (EmanG, no terms in the archive, `Chaos Space Marines/other/`): in place, wings and sword apart
+
+## Four Tyranid units from kits (pattern only)
+
+Treat these builds as historical examples, not reusable Tyranid outputs: their rigs and clips are from withdrawn mods. For the standalone Norn sculpt exception in SKILL.md, start with the assembled, baked `~/.local/share/dow4-nids/norn.glb` (Kaitech, *Space Alien Big N*), not a fresh kit assembly or the original GLB as a drop-in. The library original is `Media/Art/Warhammer 40000/Tyranids/other/kaitech/Kaitech Norn.zip` on `srv`; use the internal title as well as the maker’s name to look up the terms. Keep the archived comparison model in `~/.local/share/dow4-archive/norn-sculpt` and the fitting scripts in `~/.cache/dow4-build/stl` out of clean-ups.
+
+- Zoanthrope, Swarmlord, Old One Eye (sculpts by VOD) and Norn (Kaitech) shipped in the public Tyranid zip, credited in both CREDITS.md. The
   art stays git-ignored in `dow4-tyranids/out/`; only tables are committed.
 - Their GLBs are `out/glb/stl_<model>.glb` and `mapping.json` says `"source": "stl_<model>"`: with the old source name a pack rebuild
   would convert the old mod's model over them. `pack_models.py <repo> <model>` rebuilds them. `pack_paint.py` cannot: their `.paint` files come
@@ -77,6 +107,29 @@ softly where out of reach); `on_floor` lifts thick bodies that sink in borrowed 
 (`'bip01 head '` in `storm_trooper`): the head then stays behind in clips while the rest pose looks right. Seat parts from peg spacing and socket
 centres read off `grid.py` pictures of the single parts: the first try fitted. Lobby values: check every pack.json right before the first commit, a
 value noted in a plan can be taken by another session by then.
+
+## Scrubbing maker identity from a model archive
+
+To remove a maker's name and credits from a sculpt archive (retiring a kit, or before it goes public), sweep every file by type — the name hides in a different place per format:
+
+- Rename the archive file itself; the maker's name is often only in the filename. Inside a kit zip the credit is usually a logo baked into a promo/cover image (`cover.png`, `Previews/*`), not text: view it, then `zip -d <zip> <entry>` to drop it. Entry names and STL headers are usually generic ("Exported from Blender", "CHITUBOX_Engine_export").
+- .blend: `zstd -dc` to decompress, then grep; also open in Blender and list `bpy.data.texts` plus image/action/object/material/collection names.
+- .glb: check the JSON chunk (`asset.copyright`, `extras`, node/mesh/image names) AND the binary chunk for embedded PNG `tEXt`/`iTXt`.
+- .png: walk chunks for `tEXt`/`iTXt`/`zTXt`/`eXIf`. .paint/.tyrm: gunzip and scan.
+
+Ignore binary noise: mesh/animation floats, BC-compressed textures and chitubox projects throw random byte runs that match a short maker name case-insensitively. Only printable-context text and real datablock/entry names count — a raw `grep -i <name>` over a blend or tyrm reports false hits; bound the match to printable characters (`[ -~]{0,30}<name>[ -~]{0,30}`).
+
+To leave a clean keepable model, re-export a GLB from the blend through `tools/blender.sh` (animations + embedded textures) and verify the new file's JSON and binary chunks; the already-exported GLB is usually clean even when the source zip is branded. Scrubbing branding is not deletion: keep the kit and fitting scripts the owner has set aside.
+
+## Inspecting a model file (GLB / .tyrm)
+
+`scripts/model_inspect.py <file.glb|file.tyrm> [...]` prints, without a viewer or numpy: GLB mesh vert/tri counts, material texture wiring (base/normal/metalRough/occlusion/emissive -> image names), animation names and skin joint counts; TYRM joints/textures/verts/tris and clip names/fps/frames/loop; plus a credit scan bounded to printable context. Give it a GLB and the released `.tyrm` together to check the GLB covers every clip and texture the game model uses (it reports missing clips, extras, and whether tri counts match). A complete game material wires baseColor, normal and metallicRoughness+occlusion (the shared ORM); emissive is optional. The TYRM byte layout it parses is documented in `dow4-factions/tools/glb2tyrm.py`.
+
+1. Run `/usr/bin/python3 scripts/model_inspect.py <supplied.glb> <archived.glb> <live.tyrm>` on the files available. Measure before decimating: an archived GLB with game-scale triangle counts and wired normal/ORM maps may already be the finished bake. Keep its UVs and maps rather than decimating it again and losing silhouette. Inspect the live override separately; it may be built from a different source. Triangle counts can rule out a match, but equal counts do not prove it.
+2. Compare a supplied GLB to the credited archive. If `sha256sum` differs, parse the GLB 2.0 chunks and compare parsed JSON and the BIN chunk separately. In Python, read the JSON chunk length with `struct.unpack_from('<I', data, 12)[0]`, decode `data[20:20+n]` with `json.loads`, and compare all chunks after `20+n` byte-for-byte for self-contained GLBs. If removing only `asset.generator` makes the JSON match and all remaining chunks match, the exporter label changed but the embedded geometry, textures, skin and animation did not. Confirm the maker and rig source against the archived pack’s credits; filenames and raw binary text hits do not establish attribution.
+3. Treat approval of a sculpt as approval of geometry and appearance, not of an embedded rig or clips. If the rig is out of scope, rebind the mesh to an allowed skeleton, generate new skin weights and export only approved actions. Inspect the output before it reaches the packer.
+
+- A connected-shell count over a baked GLB's shared vertex indices fragments into thousands of tiny "shells" at every UV-atlas seam: that is one skinned mesh / one draw call, not thousands of parts. Judge completeness by material wiring + clip coverage, not shell count.
 
 ## Own skeleton and own clips (no rig to borrow)
 

@@ -43,6 +43,10 @@ Working example: `dow4-votann/voices/` (`cast.py` descriptions, `lines.json` tex
 - Whisper on srv answers one request at a time, about 2.3 s each: ask the second recogniser only when the first heard other words. Judge
   homophones (sights/sites, hole/whole, ours/hours) by a table, not by speaking the line again. 97 % of the lines were right at the first take.
 - Besides words check: cut off at the end, a hole over 1 s, words per second, pitch far from the set's median (the voice slipped).
+- **Send the owner a listening sample as soon as a pack's voices exist**, before the release asks for it: the checks above prove words and pitch, never whether a voice fits, and no worker or reviewer has ears.
+  One mp3 of about a minute: per set one selection line and one attack line, then announcer, buildings and creature sounds; 0.45 s between lines of a set, 1.1 s between sets (ffmpeg `aresample=44100,apad=pad_dur=..` per
+  input, then `concat`). Run it through `volumedetect` and the recogniser first. In the message: the order of the voices, which line the recogniser misheard, that you cannot judge the tone, and "name the voice that does not fit".
+  Generated speech lies in `<pack>/out/audio/speech/<set>/<event>/NN_*.ogg`, its texts in `voices/lines.json`.
 - The plugin looks for the event first, then for the voice: a small commander set with a second set behind it changes voice in the middle of
   a match for every event it lacks. Give it at least one line for each event.
 

@@ -36,6 +36,16 @@ Strikes of models that cannot show a paired move: `plugin/CodiMoves.cs`. Offline
   failed every time: a weapon in an outstretched hand is a metre off, and a stock enemy dies closer than that. `Destroy` of both classes
   starts with a jump and must not be hooked. Set the hidden flag again each time a pooled piece is handed out.
 
+## Ordinary deaths (shots, blasts): `ReactionVisualPuppet`, type Killed
+
+- The game swaps the soldier for a corpse object at once and keeps it about 1 s. `plugin/Felled.cs` knows these objects; the model falls on them without hanging under them,
+  because the object is switched off a frame early and `HideCorpses` hides everything below a root named "corpse", our own mesh included.
+- Loose pieces (`SpawnDebris`) are drawn by the entity renderer: keep `ArmyPainterDestructible.SetVisibility(true)` from running, `forceRenderingOff` does nothing. A log line "ours True" only
+  says whose piece it is, not that it is hidden.
+- A dead member's entity can outlive its picture: never decide "no body" by asking whether the entity is alive, in fog or parked.
+- Test: `tools/fall_test.sh <pack> <repo> <out> <unit>...`, `tools/fall_read.py <out>`; `FallAtOnce=false HidePieces=false` = the old way. Look at EVERY film frame of the fall (a model missing for
+  0.25 s did not show in a sheet of 16). Log lists are capped: in a whole match go by the counters in the status line, not by counting lines.
+
 ## Vehicles (walkers, tanks, bikes, and commanders who are vehicles in the data)
 
 - The unit is gone from the simulation at once, but the vehicle's own entity and object stay 2-16 s for the wreck animation, so "entity gone"
@@ -86,6 +96,8 @@ Strikes of models that cannot show a paired move: `plugin/CodiMoves.cs`. Offline
   strike path.
 
 ## Testing it
+- "The Playable is null" from `WrappedAnimator.GetTime`: no clip loaded yet. Test the handle at `WrappedAnimator` +0x58 first. The `status:` line counts
+  `waits` and `faults`; a log limited to N lines per run says nothing about how long a fault lasted.
 
 Order: `tools/sync_check.py` (offline, all models) -> `tools/sync_fight.sh <run> <pack id>` (`OVERRIDE=1` for stand-ins, `DRY=1` to
 preview) -> read the log counters -> `tools/sync_film.py out.png <run> <film>:<frame>,<frame>...` for close-ups -> look at them.
@@ -109,6 +121,12 @@ After the last code change or merge, rerun the packs that change touches; name t
   about a second.
 - Judge by the `body off` figure (body to unit distance, about 1 m at most in a lunge) as well as by eye: in a crowd a body metres off its
   unit looks like just another fighter. Exactly 0.00 on every frame is a fault, not a perfect fit: the model is scaled to nothing.
+- To show that a move on an exception list (`NotMirrored`, `NotMirroredLeft`) really stays as it is: two runs of one staging with `PoseLog=true`, one with
+  `RightHanded=false` (or `LeftHanded=false`), and compare the checksums in `poses.tsv` by model, rig, clip and frame: the listed move must be the same, all others differ.
+- Which paired moves come up is chance: five launches with Celestians never played one given move. Variety comes from EVEN fights (equal numbers of Bladeguard, assault
+  intercessors, Choppa Boys) in waves of `foes` orders with `HumanPlayer=true`, before a fixed `look`, at speed 5: 26 kinds of moves in one launch, uneven ones gave 12.
+  Do not chase a single move for more than two launches; say that it was not seen.
+- `determinism.sh` takes no `OVERRIDE`: for a local better model put it into `out/models/override/` of a pack copy and point `PACKS_FROM` at the folder of copies.
 - A log line saying a death was taken over proves the hand-over, not the picture. Watch the film from the fall to at least 3 s after it
   before telling the user that deaths work: a vanished model and the late donor corpse both came with a clean log and 0 plugin faults.
 - The follow camera must stand still while filming; the game drops puppets the main camera no longer sees.

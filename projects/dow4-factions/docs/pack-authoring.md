@@ -6,16 +6,21 @@ Run commands from the repository root unless noted otherwise.
 
 ## How a pack works
 
-A pack is a folder `BepInEx/plugins/DoW4Factions/packs/<id>/`:
+A pack is a folder `BepInEx/plugins/<any folder>/packs/<id>/`. A faction's release zip has a folder of its own there, `DoW4Eldar/` for example, with a copy of the
+plugin beside `packs/`; BepInEx runs the copy with the highest version only, and that one loads the packs of all folders, in the order of their ids. `DoW4Factions/`
+is the folder of the plugin alone, of packs without a copy of the plugin (Nexus, our test scripts, everything up to 0.7.0) and of whatever the plugin writes,
+whichever copy runs. An id that is there twice: the higher version in `needs-plugin.txt` is used, then the one beside the running plugin, then the first folder by
+name; the log names the one left out (`plugin/PackFolders.cs`, `tools/pack_folders_check.sh`). The files of a pack:
 
 | file | what it holds |
 |---|---|
 | `pack.json` | `id` (2-8 letters, used in identifiers), `name`, `value` (optional: the lobby faction value the pack would like, 10-30; it gets that one when no other pack or mod has it, else the highest free one, see "Lobby faction values"), `donor` (`SpaceMarine`, `Ork`, `Necron`, `AdeptusMechanicus`), `heroes` (own id, donor commander, name, blurb, card; the first is the lobby's default; `"primarch": true` takes one off the lobby's list, he is then bought in the match beside the commander, by a person or by a computer player from Medium up, at the price and under the condition of `units.json` `offers`), optional `subfaction`, optional `hud` (donor HUD sprite name parts, the hue band to replace and the hue it becomes; `minSat` and `wash` for donor HUDs that are grey, see below), optional `hideEffects` / `keepEffects` (donor status effects, see below), optional `resource` (the pack's own name and income rule for the donor's faction resource, see "A resource of its own" below) |
 | `units.json` | own units: `id`, `donor` unit, multipliers `squad`, `hp`, `speed`, `damage`, `cost`, `time`, `spacing` and combat keys `armor`, `invuln`, `ap`, `melee`, `tag`, `concealed`, `aoc`, `population`, `upkeep`, `limit`, `sweep`, `fall`, `transport`, `boards` (see "Unit numbers" below); `stats`: the same keys for every donor unit whose id starts with a prefix (longest prefix wins, a `units` entry wins over both); `buildings` multipliers |
 | `names.json` | `names`: text key -> text; `prefixes`: id prefix -> name for every `_name` key starting with it; `words`: replacements applied to donor texts the pack has no text for (whole words; a plural s is carried over; the `resource` name of `pack.json` stands in for the donor's resource by itself); `weapons`: donor weapon -> name, read by `tools/pack_words.py` only; `keep`: names of the donor that suit the pack as they are, read by `tools/text_check.py` only. See "Texts" below |
-| `mapping.json` | which model (`models/*.tyrm`, own skeleton and clips) is drawn over which donor unit or building, and which clip plays when; a key whose model is not built gives way to the next longest key that fits, and only when none is built does the unit keep its donor look. Wrecks (`..._wreck`) are only dressed by a key that names them whole. A key may give `"none"` instead of a model: that puppet is hidden and nothing is drawn in its place (made-up example: `"xyz_leader_escort*": "none"` hides the models that walk beside a commander `unit_xyz_leader` cloned from a vehicle-with-escort unit; their puppets are called `md_<unit id without unit_>_escort`; no pack does this now). Keys are tried against a clone's own puppet name first, then against the donor model it was cloned from. Per model: clip lists `idle`, `move`, `melee`, `fire`, `die`; `yaw`, `lift`, `moveSpeed`; `leftHanded` (true: the figure holds its blade in the left hand and a pistol, a gun, a shield or nothing in the right; the paired melee moves of a donor that strikes with the right are then shown mirrored, `tools/hand_check.py` names the models that may need it); `rightHanded` (true: the same for a blade in the right hand on a donor that strikes with the left: assault intercessors, terminators, the Intercessor sergeant, the captain with the assault cannon; `tools/blade_check.py` names them); `ring` (vehicles): the selection ring times this, for a hull so much larger than the donor's footprint that it hides the ring; `aim`: the guns that follow the target (see "Attacks and guns" below); `paintedIn`: the nine colour numbers a model was converted in when they are not those of the pack's first scheme (see "Colour schemes"); size: by default the model is drawn as tall as the donor unit or building it stands on (measured in the game), `fit` multiplies that (default 1.0), and `height` (metres) sets the size outright instead |
+| `mapping.json` | which model (`models/*.tyrm`, own skeleton and clips) is drawn over which donor unit or building, and which clip plays when; a key whose model is not built gives way to the next longest key that fits, and only when none is built does the unit keep its donor look. Wrecks (`..._wreck`) are only dressed by a key that names them whole. A key may give `"none"` instead of a model: that puppet is hidden and nothing is drawn in its place (made-up example: `"xyz_leader_escort*": "none"` hides the models that walk beside a commander `unit_xyz_leader` cloned from a vehicle-with-escort unit; their puppets are called `md_<unit id without unit_>_escort`; no pack does this now). Keys are tried against a clone's own puppet name first, then against the donor model it was cloned from. Per model: clip lists `idle`, `move`, `melee`, `fire`, `die`; `yaw`, `lift`, `moveSpeed`; `leftHanded` (true: the figure holds its blade in the left hand and a pistol, a gun, a shield or nothing in the right; the paired melee moves of a donor that strikes with the right are then shown mirrored, `tools/hand_check.py` names the models that may need it); `rightHanded` (true: the same for a blade in the right hand on a donor that strikes with the left: assault intercessors, terminators, the Intercessor sergeant, the captain with the assault cannon; `tools/blade_check.py` names them); `ring` (vehicles): the selection ring times this, for a hull so much larger than the donor's footprint that it hides the ring; `aim`: the guns that follow the target (see "Attacks and guns" below); `paintedIn`: the nine colour numbers a model was converted in when they are not those of the pack's first scheme (see "Colour schemes"); size: by default the model is drawn as tall as the donor unit or building it stands on (measured in the game), `fit` multiplies that (default 1.0), and `height` (metres) sets the size outright instead; `levels` (since 0.9.0, no pack of ours uses it yet; the player can turn it off with `[General] CloseUpModels = false`): other meshes of the model for when it is large or small on the screen, `"levels": {"near": {"above": 0.08}, "far": {"below": 0.015}}`, shares of the screen's height. The files are `<model>~near.tyrm` and `<model>~far.tyrm` with a `.paint` each, made on the model's own skeleton in the same rest pose (`tools/dow2_level.py` for a Retribution one); the plugin refuses others and says why in `factions.log` |
 | `voices.json` | which voice set (a folder of `audio/speech/`) answers for which units; `"advisorExact": true` for an advisor that speaks words: its events are the game's notification ids (`notify_base_attacked`), and one without a line stays silent. A folder `packs/<id>/audio/override/` in the game with its own `index.json` (and `voices.json`) replaces all of the pack's voices; Ogg Vorbis or 16 bit WAV |
 | `icons.json`, `icons/` | the pack's own pictures for upgrades, research and stratagems (see "Icons" below) |
+| `effects.json` | what shots, abilities, damage and engines look like in place of the donor's: other effects of the game, in the pack's colours. Pictures and sound only. Keys: [docs/effects-plan.md](effects-plan.md), section 3 |
 | `ai.json` | the computer player's own build order: army lists, phases, three late armies, turrets, upgrades. Without it the pack plays its donor's. Keys and an example: [docs/ai/README.md](ai/README.md) |
 | `sources.json` | for the art tools only: which of your source files each model is built from |
 | `models/`, `cards/`, `audio/` | in the release zips, or built locally by the tools; never part of this repository |
@@ -152,6 +157,36 @@ included. `tools/pack_check.py <pack repo>` reports values the plugin would refu
 | `aoc` | multiplier, 0 = none | Armour of Contempt: `ModelSimulationData` / `VehicleSimulationData._armourOfContempt` with `OVERRIDE_KEY_ArmourOfContempt`, and `CombatSimulationData.ArmorOfContemptMultiplierPerModelKill`; 0 also clears `GainArmorOfContemptPerKill` |
 | `transport` | `{"squads": N}` | the unit carries N squads of its player: right click on it with infantry selected = they board, a button "Unload" lets them out ([docs/transports-plan.md](transports-plan.md)). Passengers take no place in the donor's reserve and do not show in its bar. The room is that of the unit as it is: an upgrade that makes another unit of it without `transport` lets everybody out |
 | `boards` | `false` | this unit is never carried: for cavalry, bikes, beasts and commanders who are no man on foot. The game tags most of these as infantry (`HeavyInfantry`), so each needs the entry; vehicles and walkers are refused anyway |
+| `own` | object | the pack's own numbers in place of the donor's, see "Numbers of the pack's own" below |
+| `icon` | sign, or `{"the donor's": "ours"}` | the sign over the squad (since 0.9.0): `LightMelee`, `HeavyMelee`, `LightRanged`, `HeavyRanged`, `Sniper`, `Psychic`, `ArmorPen`, `EnergyBlast`, `Flame`, `Rocket`, `Shell`, `Throwable`, `Jump` or `Mobility`. The object is for a rule that covers several loadouts; `"*"` in it = every sign it does not name. Looks only |
+
+### Numbers of the pack's own (`own`)
+
+A twin is a copy of what the donor is when the battle is set up. When another mod has changed the donor (a balance mod for the Lion), the twin
+is changed too. `own` puts the pack's numbers there first; the multipliers and points of the table above then work on these
+(`plugin/Own.cs`). What is not named still comes from the donor, and so do changes by an official patch.
+
+```json
+{ "id": "unit_tst_hero", "donor": "unit_spm_primarch_lion", "own": {
+    "hp": 17500, "contempt": 250, "speed": 5.5, "turn": 1000,
+    "armor": 8, "invuln": 0.2, "vision": 70, "shootRange": 12, "meleeRange": 11, "attackRange": -5,
+    "retreatTime": 14, "retreatSpeed": 5.5, "downedAt": 30, "rating": 20,
+    "weapons": { "wpn_spm_primarch_melee": { "damage": 2700, "ap": 10, "invulnAp": 0, "minRange": 0, "maxRange": -1, "optimalRange": 14, "cooldown": 0 } },
+    "orders": ["abi_com_retreat", "abi_com_general_hero_reinforcement"],
+    "abilities": ["abi_spm_primarch_aggroreduction"],
+    "slots": ["upg_spm_lion_battlecry", "upg_spm_lion_charge"] } }
+```
+
+- Values are plain, in the game's units, and are the ones that count in a skirmish: an override of the game's is set to the same. `hp`, `contempt`,
+  `speed` and `turn` belong to the vehicle when the unit has one (commanders are vehicles; their escort keeps its own), else to every model.
+  `weapons` takes `damage`, `blast`, `ap`, `invulnAp`, `minRange`, `maxRange`, `optimalRange`, `cooldown` by the donor's weapon id.
+- `orders` (abilities with a button in the command grid), `abilities` (linked to the unit) and `slots` (upgrades that sit in a slot from the start) are
+  whole lists in donor ids: what the donor has beyond them goes, what he lacks comes back. What `abilities` gives by `give` comes on top.
+- What an ability does is set in `abilities` under the donor's id: `"abi_spm_lion_battlecry": {"cooldown": 45, "duration": 15, "radius": 30, "buff": {...}}`; for charges and
+  leaps also `refill` (seconds for one charge) and `hit` (`{"damage": 80, "ap": 10, "radius": 18}`, the circle at the end).
+- The price is no part of `own`: a build option in `offers` with `price` and `time` has the pack's own.
+- `[Test] DonorDrift=true` changes the Lion first, the way a balance mod does; `[Test] DataDetail=<id prefixes>` writes every value of the entries
+  to `debug/data_detail_N.txt`. The copies of a unit whose numbers are all its own are the same with and without the first.
 
 Projectiles and combi weapons are assets shared by every unit that fires them, so a twin whose `damage` is not 1 or
 whose `ap` is not 0 gets its own copies (`prj_`, `apj_`, `wpc_<pack>_<unit>_<n>`, weapons `wpn_<pack>_<unit>_<n>` as
@@ -235,7 +270,7 @@ their models, weapons, animations and voices, and no file of its own (`plugin/Na
 | `icons` | donor upgrade id -> stock upgrade whose icons it shows, or a picture of the game by its key (`UpgradeIconsAtlas$$Icon_upg_imp_sentinel_multilaser`) |
 | `looks` | donor unit id prefix -> stock unit whose card, icon, voice name and `Attach_*` tags it takes |
 | `drop` | donor unit id prefix, or an extra unit's id -> upgrade ids it does not offer; `"*"` = all; `"loadout"` = also the button of the weapon it comes with, for a unit that does not use it |
-| `extra` | new unit id -> `{ "donor": <any stock unit>, "card": ..., "cardFrom": ..., ...stats }`: a unit beyond the donor's roster. Its picture: `card` = a pack model's, `cardFrom` = a stock unit's (the game's own Cadian commander has none and shows a white box). `equipment` = an id of your own (`upg_<pack>_...`) for the weapon shown in its panel: names.json gives it `<id>_name` and `<id>_description`, icons.json a wide picture under that id; without it the panel names the donor's weapon |
+| `extra` | new unit id -> `{ "donor": <any stock unit>, "card": ..., "cardFrom": ..., ...stats }`: a unit beyond the donor's roster. Its picture: `card` = a pack model's, `cardFrom` = a stock unit's (the game's own Cadian commander has none and shows a white box). `equipment` = an id of your own (`upg_<pack>_...`) for the weapon shown in its panel: names.json gives it `<id>_name` and `<id>_description`, icons.json a wide picture under that id; without it the panel names the donor's weapon. `bought` = `{ <donor upgrade id>: <an id of your own, upg_<pack>_...> }` for weapons a man of the squad can buy, when the pack also fields the donor's squad with other numbers or another figure: the extra unit then buys a copy, names.json needs its `_name` and `_description`, and `mapping.json` draws the man by the copy's id without `upg_` (`csm_raptor_hmrplasma`; the squad itself by `csm_raptor`, its leader by `csm_raptor_1`) |
 | `offers` | `{ "at": <donor building prefix>, "like": <donor unit it makes>, "unit": <extra or donor unit>, "price": [requisition, power], "time": s }`. Also for a hero no building of the donor makes (`"primarch"` in `pack.json`): `at` the headquarters, `like` one of the commanders; he then has this price in place of a multiple of theirs. `"needs"`: the donor id of a building the slot must own, finished and at exactly that stage (`bdg_spm_production3_s2` = the third production building, upgraded). Until then the button is grey and its text says `Requires an upgraded <building>`. `"marks": true`: whoever may join the `like` unit may join this one too, and it can bleed like that one (the game's flamer squad lacks the marks for both). `"rating"`: how much a unit is worth to an enemy computer player, for one the game gave 0 (the Space Marines' main squad has 8; the number stands as written, `stats` do not scale it). The price stands as written only when the unit has no `cost` in `stats`, which would multiply it: give its running cost as `upkeep` |
 | `altars` | new building id -> `{ "donor": <donor building>, "needs": <donor building>, "price": [requisition, power], "time": s, "unit": <extra unit>, "full": worth, "bell": s }`: a building beyond the donor's that takes squads and brings one unit for them (`plugin/Altars.cs`). It has the donor building's health, size and delivery, and sells nothing. The player sends infantry in by right click; each squad is gone for good and adds its price (1 power = 5 requisition, less for men lost; a commander who leads it stays outside and does not count). At `full` a bell tolls for `bell` seconds, then the unit comes and the building is used up. If it falls before, all is lost. One at a time, none while the unit lives. A computer player builds one from Hard up (`plugin/AltarAi.cs`): it saves for it when its army is as large as the phase asks for, then sends in the squads it has beyond that. Everyone sees it, with a message and a mark on the map. Its model goes into `mapping.json` under the new id. No released pack has one yet |
 
@@ -344,8 +379,14 @@ sprite names, and first tables for the packs: [docs/resources.md](resources.md).
 yourself from a game you own. An optional `<model>.json` beside it holds the `mapping.json` fields that differ
 (`fit`, `height`, `yaw`, `lift`, `moveSpeed`, `leftHanded`, `rightHanded`, clip lists; the two hands and `muzzle` are never taken over from the pack's model); `packs/<id>/cards/override/<model>.png` replaces its
 picture. If the file is broken or has none of the idle or move clips it names, the pack's own model is used.
-`tools/pack_override.py <pack repo> <model> <your.glb>` makes the files. They are never part of a release.
+`tools/pack_override.py <pack repo> <model> <your.glb>` makes the files. They are never part of a release. When the pack's own folder has no `override`
+folder of that kind, the one in `DoW4Factions/packs/<id>/` is used, so that files from before 0.8.0 stay in use (not for the Tyranids, whose whole art is such a folder).
 A GLB material's normal, metallic-roughness and occlusion pictures are used too (`--maxmap 0` leaves them out).
+
+### The name in the Army Painter
+
+The Army Painter lists a model under its file name (`hive_tyrant` = "Hive Tyrant"). `"title"` on the model in `mapping.json` gives another
+one (since 0.7.0), for a model whose unit has been renamed.
 
 ### Feet that keep up
 
@@ -434,7 +475,7 @@ handles single units, `tools/dow3_files.py` reads that game's files. The same ru
 [licence](https://store.steampowered.com/eula/285190_eula_1) (6(e)) does not allow copying, modifying or derivative works,
 so using it is your decision, and the results are for your machine only.
 
-[Tyranids: setup and conversion instructions](https://github.com/narfman0/dow4-tyranids#install-or-upgrade).
+[Tyranids: how their art is made](https://github.com/narfman0/dow4-tyranids#making-the-art-again).
 
 ## Build
 
@@ -444,7 +485,8 @@ tools/build.sh          # needs a .NET 9 SDK and the game's BepInEx core/interop
 
 ## Art
 
-Each faction repository has its own install instructions and credits. The shared build tools write to each pack’s `out/` folder from its own sources; `tools/package_pack.py` makes the pack ZIPs from there.
+Each faction repository has its own install instructions and credits. The shared build tools write to each pack’s `out/` folder from its own sources; `tools/package_pack.py` makes the pack ZIPs from there
+(`RELEASE_ZIP="<zip> <zip> ..."` with `tools/box_away.sh` tries them in the game, unpacked in that order).
 
 ```bash
 DRY=1 tools/pack_all.sh     # check that every model job finds its source files; builds nothing
@@ -495,8 +537,18 @@ built models and says which guns do not look ahead there; with `Census=true` the
 with the angle between gun and target.
 
 `"stages"` in a building's mapping makes its model show what it does: `{"build": clip, "fill": clip, "full": clip, "fall": clip}` = shown by how far construction is, by how full an
-altar's meter is, while its bell tolls, and where it is destroyed. `"cast": {ability id: clip}` gives a unit a clip for an ability, `"quiet": true` keeps the donor's wreck from
+altar's meter is, while its bell tolls, and where it is destroyed. `"front": "camera"` turns a building with a face by quarters to the player's camera, `"corner"` the corner between its front and its right side, `"camera-round"` a round one exactly; places in `effects.json` then count from that front. Such a building keeps none
+of the everyday effects of the donor building under it. `fill` lays only the joints over the rest that it moves or makes larger. `"cast": {ability id: clip}` gives a unit a clip for an ability, `"quiet": true` keeps the donor's wreck from
 blowing up under a creature's body (`plugin/Stages.cs`).
+`"door": clip` opens a building for what it has made and shuts it again. `"work": clip` = a loop while it makes a unit, `"make": clip` = shown by how far that unit is,
+`"study": clip` = a loop while it is upgraded or researches, `"pace": [4, 0.4]` = the speed of its idle clip meanwhile (making, studying). Sparks, steam and light
+for the same moments: `"work"` in `effects.json`. All of it: [docs/building-doors.md](building-doors.md).
+
+`"jump"` in the mapping of a model over jump troops names its clips for a jump (since 0.9.0): four (off the ground, up, down, landing), for example `["fly_launch", "fly_climb", "fly_descend", "fly_land"]`,
+or one for all of it. The model rises with the donor's jump in any case; without the key it keeps its pose up there. It can also stand in the `mapping` block of `sources.json` (`plugin/Jumps.cs`).
+
+`"burst": [shots, seconds between them]` on a line of `"shots"` in `effects.json` draws so many shots for each one the game's gun fires (since 0.9.0), for a model whose gun fires faster than the donor's. What hits, and when,
+stays the game's (`plugin/Shots.cs`; example: the Retributors in dow4-sisters).
 
 `"muzzle"` in a model's mapping says where its barrels end: `{"<bone of the game's vehicle>": ["<joint>", x, y, z]}`. Muzzle flash, shell and beam of that gun
 start there instead of at the hidden vehicle's gun. `tools/muzzles.py --write` fills it in from `tools/muzzles.json` ([docs/muzzles.md](muzzles.md)).
@@ -611,6 +663,17 @@ A source model carries every wargear option at once. Per model, `pack/sources.js
           "mapping": { "fit": 1.1, "move": ["run_1"] } }   // hand corrections to the drafted mapping entry
 ```
 
+The same figure with other gear needs no source model: `"graft"` in place of `"source"` puts it together from two converted models of the pack
+(their bones must have the same names), here a squad that gets jump packs:
+
+```json
+"berzerker_jump": { "graft": { "on": "berzerker", "cut": {"korn_body": -0.3}, "drop": [], "from": "raptor",
+                               "parts": ["chaos_jump_pack"], "clips": ["fly_launch", "fly_climb", "fly_descend", "fly_land"] },
+                    "donor": ["asintjumppack"], "mapping": { "height": 3.05 } }
+```
+
+`pack_convert.sh` does it after the conversions (`tools/pack_graft.py` explains the keys). `"lender": true` on a model: converted only to lend, not in the game.
+
 The lists are JSON arrays of whole names, spelled as the model spells them, so names with spaces or commas work;
 `tools/whm_info.py <model.whm>` lists a model's meshes, their sizes and what each animation shows or hides, without
 Blender. Without a `clips` list a model exports the clips its mapping entry plays. `tools/draft_art.py` turns
@@ -646,9 +709,11 @@ A voice set from another race's speech folder is written `race/set` in `voices.j
 
 ## Transports in skirmish
 
-Not in 0.6.0. Select infantry and right-click on one of your transports: they walk over and board. The transport's button "Unload" lets everybody out.
+*Since 0.7.0.* Select infantry and right-click on one of your transports: they walk over and board. The transport's button "Unload" lets everybody out.
 Squads and commanders on foot only. A squad inside keeps its card in the unit bar, grey; nobody shoots from inside, and when the transport is
-destroyed its passengers are thrown out with 40 % less health. The computer player does not load its transports.
+destroyed its passengers are thrown out with 40 % less health. Small figures under the bar over your own transports show how full they are: filled = a squad
+inside, outline = a free place (since 0.9.0; `TransportSeats = false` under `[General]` takes them away). Since 0.9.0 computer players from Medium up
+use theirs: they load squads at the base, drive to the front, let them out about 40 m before the enemy and fight on as a tank.
 
 | Faction | Carries one squad | Carries two squads |
 |---|---|---|
@@ -665,7 +730,7 @@ destroyed its passengers are thrown out with 40 % less health. The computer play
 | Tau Empire | | Devilfish |
 
 The Rhinos and the Devilfish are bought for carrying: cheap, fast, lightly armed, from the first vehicle building (Rhino, 280 requisition and 20 power) and from
-the Fire Caste Barracks (Devilfish, 200 and 15). Computer players do not buy them.
+the Fire Caste Barracks (Devilfish, 200 and 15). Computer players buy them since 0.9.0.
 
 **The game's own Space Marines and Orks** have them in skirmish, as soon as one faction pack is installed. `StockTransports = false` under `[General]` in
 `BepInEx/config/narfman0.dow4.factions.cfg` leaves both as the game made them. Campaign, crusade and Last Stand are never changed; online it counts only

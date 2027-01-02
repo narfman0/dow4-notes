@@ -1,8 +1,9 @@
 <!-- Copy of ~/workspace/dow4-factions/docs/avatars-plan.md. Edit the source, then run tools/sync.py. -->
 
-# Commander, primarch, avatar: plan (steps 1 to 7 done: the Death Guard have their avatar; the other four packs follow)
+# Commander, primarch, avatar: plan (steps 1 to 7 done; the Death Guard, the Thousand Sons, the Chaos Space Marines, the Emperor's Children and the World Eaters have their avatar)
 
-**Steps 4 to 8 are for 0.7.0 (the owner, 2026-12-31).** The primarchs' price, condition and purchase by computer players are for 0.6.0
+**Steps 4 to 8 are for 0.8.0; avatars were taken out of 0.7.0 (the owner, 2026-12-31, 16:15).** The Death Guard's avatar is back on `main` of dow4-death-guard since the
+evening of that day, with the body from the Tripo model and his fog. The primarchs' price, condition and purchase by computer players are for 0.6.0
 and done: [result](#result-the-primarchs-price-condition-and-computer-players).
 
 Written 2026-12-29 from the plugin source, a SpaceMarine data dump, the game's class names and old match logs.
@@ -105,6 +106,25 @@ Order after the Death Guard: World Eaters, Thousand Sons, Emperor's Children, Bl
 - The towers are drawn 15 m high. Nobody has decided that number; the headquarters has 16.5, the Daemon Pit 12.
 - The water stands above the ground inside a stone rim, because a building cannot dig into the map [inferred].
 
+### Drafts for the other four packs, 2026-12-31
+
+Three avatars and three buildings each, to choose from. **The owner has not chosen yet.** Not for 0.7.0. Scripts: [`art/avatars/`](https://github.com/narfman0/dow4-factions/blob/main/art/avatars/README.md).
+
+| Pack | Avatars | Suggested | Buildings | Suggested |
+|---|---|---|---|---|
+| [World Eaters](https://github.com/narfman0/dow4-factions/blob/main/docs/img/avatars-drafts-we.jpg) | A The Stoker, B The Walking Gate, C The Crucible | C | 1 The Ring of Chimneys, 2 The Iron Maw, 3 The Closed Fist | 2 |
+| [Thousand Sons](https://github.com/narfman0/dow4-factions/blob/main/docs/img/avatars-drafts-ts.jpg) | A The Hollow Pilgrim, B The Risen Sun, C The Open Eye | C | 1 The Nine, 2 The Broken Needle, 3 The Winding Stair | 1 |
+| [Emperor's Children](https://github.com/narfman0/dow4-factions/blob/main/docs/img/avatars-drafts-ec.jpg) | A The Soprano, B The Trio, C The Last Bow | C | 1 The Shell, 2 The Hall of Mirrors, 3 The Grand Proscenium | 2 |
+| [Black Legion](https://github.com/narfman0/dow4-factions/blob/main/docs/img/avatars-drafts-bl.jpg) | A The Pillar King, B The Hollow Crown, C The Quartered Lord | B | 1 The Four Stairs, 2 The Crossing, 3 The Four Horns | 1 |
+
+- These names are only labels for choosing. The names of avatars and buildings stay as decided above.
+- Judged from the game's camera, from the front and from behind. The camera is measured now, from `out/runs/av7-both2`: 105 m away, 78 m across the picture, about 45 degrees down.
+- Every avatar is 12 m high. The buildings are 9 to 17 m high and 14 to 20 m wide; those heights are proposals. The Daemon Pit is 19 by 20 m, so they should fit its places [inferred].
+- Widths of the avatars: 11 to 18 m. The narrowest passages are 14 m. The path does not care, but arms, ring or wings can stand in a wall there. Of the suggested ones the Thousand Sons'
+  ring (15.5 m) and the Emperor's Children's fan (14.5 m) are over it.
+- **Not proven:** the pictures are Blender's, not the game's. Rough shapes without skeleton, clips or textures, in no pack, in no match. Mirrors show little but the sky in the game [inferred
+  from the belfry's water], so the drafts have pearly glass instead of a true mirror.
+
 ## What the game and plugin offer
 
 | Need | Found | State |
@@ -142,7 +162,7 @@ Order after the Death Guard: World Eaters, Thousand Sons, Emperor's Children, Bl
 6. **Numbers.** Primarch, avatar and both, each against armies of equal cost; no leader wins alone against equal cost in anti-armour units. **Done 2026-12-31, same result; the last part holds only narrowly.**
 7. **Art**, only once the rules hold: bell-tower and avatar, before/after pictures, owner's approval, then the pack. **Models finished 2026-12-31,
    [result](#result-of-step-7-the-models), approved by the owner the same day and on sale in the Death Guard pack.**
-8. The other four packs, one at a time.
+8. The other four packs. **Done 2027-01-01, all four on `main`:** Thousand Sons, Chaos Space Marines, Emperor's Children, World Eaters, each with a result of its own below.
 
 ## Result of step 1
 
@@ -476,7 +496,7 @@ Not proven, or open:
 
 ## Result of step 7: the models
 
-**Approved by the owner on 2026-12-31, looks and sounds ("Yes to all"). Both are in the Death Guard pack on `main`, for 0.7.0.**
+**Approved by the owner on 2026-12-31, looks and sounds ("Yes to all"). Not in 0.7.0: see the top of this page.**
 
 [Draft beside finished model beside the match, for avatar and tower, and the tower's states](https://github.com/narfman0/dow4-factions/blob/main/docs/img/avatar-last-toll.jpg)
 
@@ -537,8 +557,376 @@ Staged: money for both, the upgraded Daemon Pit of both set down by the test, sq
 No plugin fault, no simulation fault.
 In that match the Death Guard's Chaos Temple was drawn turned by 180 degrees: a `yaw` meant for the belfry only had landed on it too. Found in review and taken out in dow4-death-guard `418967c`; no match since, the entry is again what it was before.
 
-**Art that is not in git and has to be in the 0.7.0 zip** (`dow4-death-guard/out/`, made by `tools/avatar_art.py ../dow4-death-guard last_toll rotting_belfry`; the zip takes the whole folders):
+**Art that is not in git and must NOT be in the 0.7.0 zip** (was in `dow4-death-guard/out/`, now in the archive named at the top; made by `tools/avatar_art.py ../dow4-death-guard last_toll rotting_belfry`; the zip takes the whole folders):
 `models/avatar.tyrm`, `models/belfry.tyrm`, `cards/avatar.png`, `cards/belfry.png`, `cards/cut/avatar.png`, `cards/cut/belfry.png`, `audio/speech/last_toll/` (32 files) with their entries in `audio/index.json`. There are no `.paint` files: he and the belfry keep their own colours in every scheme.
+
+## Result: The Last Toll's body, from a Tripo model
+
+**For 0.8.0. The owner took the body on 2026-12-31 ("he is good") and asked for green plague fog around him at all times: [below](#his-plague-fog).** Name, sounds, abilities and numbers stay. The Rotting Belfry he
+turned down ("the sacrifice building is bad"): [it has a new model](#result-the-rotting-belfry-from-a-tripo-model).
+A body from a print kit was finished first and not taken (the owner, 2026-12-31: Tripo for all five); it is on the branches `guo-avatar`.
+
+| | First body | This body |
+|---|---|---|
+| Triangles | 41,724 | 46,906 (from 1,073,156) |
+| Bones | 34 | 39 |
+| Shows | stand (2), walk, two blows, Death Knell, death | the same and a third blow, with the left claw |
+| Width | 13 m standing | 11.2 m walking, 11.6 m standing, at most 13.2 m in a blow and in Death Knell |
+| Army colours | none, his own in every scheme | skin, pads and straps follow the scheme (`avatar.paint`) |
+
+[Tripo model beside finished model beside the match, passage, army colours, fall, unit panel](https://github.com/narfman0/dow4-factions/blob/main/docs/img/avatar-last-toll-tripo.jpg)
+
+Made with our own tools, no Tripo credits. The bell in the belly and the one on the chain were cut free and swing by themselves, with their clappers. Chain and bell crowns are new.
+
+**Seen in the game** (plugin `9131b73b`, without a window, no plugin fault in any of the three runs):
+
+- `tripo-whole2` (`WHAT=whole tools/avatar_film.sh`): the whole way out of the belfry, from the building site to the collapse; he walks, fights, tolls the Death Knell. World Eaters, Black Legion and
+  Thousand Sons colours apply (log: `paint: dgu/avatar in World Eaters: 4096 px`).
+- `tripo-blows1` (`WHAT=blows`): all three blows, and the fall.
+- `tripo-pass3` (`WHAT=passage`): he walks through the passages of 16 m and 15 m on Labyrinth of Steel and arrives.
+
+**Open:**
+
+- The red stock building that flashed in the films when the belfry collapses was the film camera's timing, not the match; repaired apart from this (#99, `58433c4`).
+- No passage of 14 m was walked; the widest clip has 0.8 m to spare there.
+- Three of the pack's 10 colour schemes were seen in the game, eight in Blender.
+- One run (`tripo-pass2`) never left the lobby on `mars`; the same run again was fine.
+
+**For the other four avatars** (tools and traps: [`art/leaders/README.md`](https://github.com/narfman0/dow4-factions/blob/main/art/leaders/README.md), "An avatar from a Tripo model"):
+
+- `onepiece.py`, `weights.py`'s way through the flesh, `anim.py` (chains, bells, clappers, floor, widths) and `avatar_film.sh` are ready. New per model: where to cut, joints, clips, which places take the army's colours.
+- The model's own pictures are good enough to keep. They come out too dark and too even from 105 m: lighten skin, and push one strong colour (here the raw wound).
+- Look at what is grown together before planning clips. What shall swing has to be cut free; thin links are made new.
+- Army colours need large places. Skin alone takes too little of them: pads and straps got a coat.
+
+### His plague fog
+
+**Green plague fog is around him from the moment he comes out until he falls** (the owner, 2026-12-31: "he should emanate green fog pestilence at all times"). It lies low around his feet, stays behind him when he
+walks, and some of it sinks out of his belly from under the bell. It is a picture only: no damage, no rule. It follows `OwnEffects` and `MostEffects`, is first in line when there are too many effects, and is
+not shown at the lowest effects quality, like every effect of the packs.
+
+[Standing, walking and fighting, from the game's camera and close; after his death the fog thins out and the blight comes up](https://github.com/narfman0/dow4-factions/blob/main/docs/img/avatar-last-toll-fog.jpg)
+
+- **Made with** `pack/effects.json`, key `aura` ([effects plan](effects-plan.md)): one of the game's smokes at six places, in `#86e040`. An avatar of another pack needs only a line of its own there.
+- **Why the old blight was pale:** smoke and steam are drawn in grey, and our colouring left greys alone on purpose (black smoke shall stay black). `greys=1` colours them too. The blight where he falls is now green as
+  well (key `fall`).
+- **When he falls** the fog thins out in about four seconds. At first it was gone in one picture: the game's own stop takes an effect off at once, so an aura only stops making new particles.
+- The orange flash of the donor Dreadnought's explosion, 6 s after his death, lit the whole screen: its lights are off now. A few black scraps of that wreck still flew for half a second: [repaired with #107](#the-leftovers-of-all-five-107).
+
+**Killed in the middle of a paired blow** (he stayed on his feet in `tripo-whole2`): it cannot last in a normal match. The game holds a death back until the paired blow is over; he strikes on with no health left and
+then falls. In `fog3` and `fog4` he was brought to 2 to 6 % of his health in the middle of fights with Bladeguard, Assault Intercessors, Terminators and a Dreadnought,
+and the enemy did the rest: 27 deaths, and by the log he fell every time, at most 109 ticks (6.8 s) after the last of his health. He stood because the test's own order `fell` gave him a touch of health again each second, which began the wait anew; repaired in `PlayerOrders.cs`.
+One thing was wrong in the match too: the blight came where and when he lost his health, up to those seconds before he fell. It now comes where and when he falls (`plugin/Giants.cs`).
+
+The same is on film in `fog-film-whole`: the test killed him in the middle of a blow, he struck on for 133 ticks and fell.
+
+**Seen in the game** (no plugin fault in any run):
+
+| Run | Plugin | What it shows |
+|---|---|---|
+| `fog-film-fog2` | `acff2bbc` | he stands, walks, fights and falls, each from the game's camera and from close by; the blight; no flash of the wreck |
+| `fog-film-whole` | `c1b2533e` | the whole way out of the belfry: the fog starts in the moment he is there; walk, Death Knell, fight, fall, three army colours |
+| `fog-cost` | `acff2bbc` | frame times, below |
+| `fog-det6` | `c1b2533e` | replay, below |
+| `fog-pushed` | `d90e9ee2`, commit `bab864f` as on `main` | he stands, walks, fights and falls once more, after the merge with the effects of the other packs |
+
+**Frame times** (`fog-cost`, on `ai`, 1080p medium, the same saved battle of 12 squads, 16 Ork units and him, windows of 20 s with and without the fog): of six pairs two were disturbed by another program. The other four:
+with the fog -2.5, -2.6, +0.8 and +0.9 ms, on average **0.8 ms less**. So the fog costs less than the battle itself varies, and stays inside the limit of 1 ms.
+
+**The replay is the same** (`fog-det6`, `tools/determinism.sh` step H, all systems compared every tick): 2401 of 2401 ticks. Recorded with the fog, played again with `OwnEffects = false`; enemy fire kills him at
+tick 573 and the blight comes at 576 in both.
+
+**Between the two builds** an aura was also made to burn off the screen. In the first whole film (`fog-film-whole1`) the film camera saw him without fog while the player's camera looked elsewhere, and a player who jumps to him
+would have waited two seconds for it. The six clouds are now always there, last in line when there are too many effects.
+
+**Open:**
+
+- ~~The old belfry stands in until the new one is made.~~ [The new one](#result-the-rotting-belfry-from-a-tripo-model).
+- ~~Close up, a few black scraps and a glowing stick of the donor's wreck fly from his body, 6 s after his death. His Death Knell marks its victims with the game's red flames.~~ Both [repaired with #107](#the-leftovers-of-all-five-107).
+- Three runs on `mars` hung while the battle loaded (`Could not open file ns:` in the `Player.log` of the one that was kept, never in the good runs). Cause not known; the same runs went through afterwards, two of them on `ai`.
+
+## Result: the Rotting Belfry from a Tripo model
+
+**For 0.8.0, on `main` of dow4-factions and dow4-death-guard since 2027-01-01. The owner took it after the film ("Yes to all"), the puff of steam included.** He had turned the old one down on 2026-12-31 and chosen model B, the plague
+cauldron under a giant bell. Name, price, rules, meter, panel and sounds are the old ones. Made with our own tools, no Tripo credits.
+
+[Old model, Tripo model, finished model; the four states from the player's camera; building, avatar, fall; army colours, panel, card](https://github.com/narfman0/dow4-factions/blob/main/docs/img/avatar-belfry-tripo.jpg)
+
+| | Old belfry | This one |
+|---|---|---|
+| Size in the game | 18.3 x 16.0 m, 15 m high | 16.2 x 16.8 m, 13 m high |
+| Triangles, joints, clips | 24,526, 28, 5 | 37,041 (from 1,165,636), 42, 5 |
+| Army colours | none | bells, rim of the vat, collars, banners; gold or steel on clasp, pipes and the bell's rims |
+
+- **Goes up** out of the ground wedge by wedge, then ribs, clasp, chains, bells, slime and the two fires on the stairs.
+- **Fills:** empty it is a puddle on a dark floor; the slime rises to the rim, and from a quarter on one pipe after another begins to run. A little green vapour hangs where it runs (`effects.json`, `"filled"`).
+- **Full:** the great bell swings towards the stairs and back with its clapper, the small ones ring, the slime boils, the fires flare.
+- **Falls:** the clasp breaks, the bell drops into the vat and throws up slime, the ribs come down, the vat bursts and runs out. The same when he comes out.
+- The stairs turn to the player's camera (`"front": "camera-round"`). The plugin is the one on `main`, nothing in it was changed for this.
+
+**Seen in the game** (`belfry-tripo3`, `WHAT=altar BHEAD=140 BPITCH=30 RING="worldeaters thousandsons" tools/avatar_film.sh`, plugin `13b908a5`, commit `83bee7e`, no window, no plugin fault): built in 60 s; squads in, meter 750, 1210, 1472,
+1500; the bell for 30 s; The Last Toll comes; a second one destroyed; World Eaters and Thousand Sons colours. `tools/film_frames.py` finds no picture that flashes up for one frame. Two runs before it
+(`belfry-tripo1`, `belfry-tripo2`) showed the two faults that are repaired: the spill drawn for one frame when the site became the building, and an empty vat that looked half full.
+
+**After the yes, a match on the code that went to `main`** (`belfry-main2`, `WHAT=model tools/altar_test.sh`, plugin `0505afe1`, commit `47299c8`, no window, no plugin fault; the same match before the last merge, `belfry-main1`, went the same way), a person and a Very Hard computer player, both Death Guard:
+
+[A site half built, falling and gone; filled to two thirds, after loading, the bell; the computer player's as a site, filling, after loading](https://github.com/narfman0/dow4-factions/blob/main/docs/img/avatar-belfry-match.jpg)
+
+| | What happened |
+|---|---|
+| A site destroyed half built | vat and stairs sink into the dust, the stumps of the ribs are last to go; after about 5 s the place is empty, no avatar in production, a new one can be ordered |
+| Computer player | orders its own at tick 644, it stands at 1604, four squads fill it (460, 722, 984, 1500), its avatar comes at 3540 |
+| Saved and loaded at 1012 of 1500 | both belfries stand as before with their slime at the old height; two more squads, the bell, The Last Toll comes |
+
+Staged: money, the upgraded Daemon Pit of both and the squads set down by the test, orders by script, the site's fall by a destroy command, the game's own quick save and load in the running match.
+
+**Open:**
+
+- Not seen with this model: a save loaded from the main menu after a fresh start (the old one did, `alt4-load4`), and seven of the pack's ten army colours in the game.
+
+**The white puff of steam in the film is gone**: it was the Space Marine building's own, and since `f3d8ff7` ([found with the Altar of the Four](#result-the-fourfold-and-the-altar-of-the-four-chaos-space-marines-from-tripo-models))
+altars keep none of that building's everyday effects. In `belfry-main2` it is in none of the pictures, in `belfry-main1` it still was. The vat's dust cloud in the fall is the game's and stays.
+
+## Result: The Unblinking and the Ring of Obelisks (Thousand Sons), from the Tripo models
+
+**For 0.8.0, on `main` of dow4-factions and dow4-thousand-sons since 2027-01-01. The owner took both after the film ("Yes!"), the red flash of the Gaze included.** Made with our own tools, no Tripo credits.
+
+[Tripo model, finished model, match](https://github.com/narfman0/dow4-factions/blob/main/docs/img/avatar-unblinking.jpg)
+
+| | The Unblinking | Ring of Obelisks |
+|---|---|---|
+| Triangles, joints, clips | 46,438, 45, 8 | 30,873, 46, 5 |
+| Size in the game | 12 m high, 11.4 to 13.1 m wide in all clips (stand, walk, three blows, ability, death) | 14 m high |
+| New against the Tripo model | staff, crystal and two rings of splinters cut free; they turn | two of the nine stones are copies; the lights under and between the stones |
+| Army colours | robe, wings, gold | blue stone, gold |
+
+- **The ring fills:** one stone after another lights up and rises off its socket. Full: nine lines of light meet round the crystal and the stones turn. It goes up in pieces (platform, crystal, then the stones come
+  down one by one) and falls in pieces (the crystal bursts, the stones break through the middle).
+- **His own:** Unblinking Gaze (the button) and Warp Glare (always on), with the numbers of the Death Guard's avatar; blue and violet warp mist, warpfire where he falls, 32 computed sounds.
+- **New in the plugin:** the meter's clip may make joints larger, not only move them, and what it lifted sinks back when the building falls. `"front": "camera-round"` turns a round building exactly to the
+  player's camera. `tools/avatar_film.sh` shows the building in other army colours with `RING=`.
+- **Size only where the meter's clip changes it:** at first it wrote the size of every joint it moved, which would have stopped the mirrors of the Emperor's Children's theatre, which flash by their size. In the ring it
+  moves 9 joints and resizes 9.
+
+| Run | Plugin (DLL sha256) | What it shows |
+|---|---|---|
+| `avts-pass1` | `00ec087e` | he walks through the passages of 16 m and 15 m on Labyrinth of Steel |
+| `avts-whole2` | `00ec087e` | the whole way; his fall in full |
+| `avts-whole3` | `ee1d6997`, commit `149f204` | the whole way again with the ring facing the camera; meter 750, 1230, 1492, 1500, bell, he comes; log lines of the army colours: ring in two, he in three other schemes |
+| `avts-main1` | `300ac73f`, commit `1f4fbd5` | `main` with this work, a person's slot and a Very Hard computer player with a ring each in one match, below |
+| `avts-main2` | `28b46407`, commit `9b832ca` | together with The Last Toll's fog from `main`: he stands, walks, fights, uses the Gaze, falls, with his mist; World Eaters and Black Legion in the log, Thousand Sons beside them |
+| `avts-main3` | `a8a97f42`, commit `49adf64`, pack `cf8d7d0` | the same with both as they went to `main`; the pack had got effects of its own for its other units in between (#82) |
+| `avts-main4` | `06cec95a`, commit `16c496f`, pack `cf8d7d0` | the whole way once more after the repair of the meter's clip (above): half, full, bell, he comes, he falls, a second ring destroyed; the same pictures as in `avts-whole3` |
+
+No run had a plugin fault.
+
+**The computer player uses him** (`avts-main1`; the upgraded Daemon Pit was set down for it and it got 1200 requisition and 200 power seven times): it saved, ordered the ring at tick 644, gave five squads (262, 480, 262, 480, 480),
+the bell tolled at 3758, he came at 4240 and struck for the first time at 5907. In the same match the person's slot lost a half built ring, built another, filled it with an order and a right click, and
+walked its own avatar from the ring to the passage of 16 m and through it, a second one through that of 15 m. All of it by script.
+
+
+**Open:**
+
+- ~~The Gaze flashes red on him and on the enemies it hits.~~ Blue now, [repaired with #107](#the-leftovers-of-all-five-107).
+- No passage of 14 m was walked; the widest clip has 0.9 m to spare there.
+- A computer player that earns the ring without gifts was not seen with this pack, nor whether it rings the Gaze itself. A person's mouse and an online match were not tried.
+- Killed in the middle of a paired kill he first ends it, then falls.
+- `avts-whole1` never got past loading the map on `mars`, nor did the World Eaters' run of the same second; the same run again was fine.
+- The film the owner saw is from `avts-whole3` and `avts-whole2`. After it one line of `effects.json` was taken out; it coloured the Scarab Occult Lord's burst, not this avatar.
+
+## Result: The Fourfold and the Altar of the Four (Chaos Space Marines), from Tripo models
+
+**For 0.8.0, on `main` of dow4-factions and dow4-chaos since 2027-01-01. The owner took both after the film ("Yes to all").** Rules and numbers are The Last Toll's and the Rotting Belfry's.
+
+| | The Fourfold | Altar of the Four |
+|---|---|---|
+| Triangles | 47,469 (from 921,991) | 40,579 (from 1,116,834 and the new parts) |
+| Bones | 35 | 48, every piece and stream has its own |
+| Shows | stand (2), walk, three blows, Curse of the Four, death | goes up in 24 pieces; a stream lights up with every quarter of the meter, red, blue, green, violet; the fire grows while the bell tolls; falls in pieces |
+| Width | 12.3 m standing, 11.4 m walking, at most 13.3 m in a blow; 16.6 m where he falls | 14 m |
+| Army colours | his plates and their gold edges | banners and gold |
+| Always about him | a wisp of vapour in each god's colour, under the limb that is his | vapour at the foot of each stream that runs |
+| Abilities | Ruinous Presence (always), Curse of the Four (button): Creeping Rot and Death Knell under other names | |
+
+Made with our own tools, no Tripo credits. New in the plugin: `"front": "corner"` in `mapping.json`. The altar shows all four streams at once from one corner, and that corner turns to the player's camera, as near as
+quarter turns allow: where the camera looks straight along a building place's edge one side faces it, and the streams beside it are seen on the stairs left and right.
+
+**The white steam beside the altar is gone.** It was the Space Marine building's own: two places near its roof (`VFX/Steam_07` and `_08`, "[Idle] Steam Subtle" in its effect list) are handed to one
+shared steam graph when the building appears, so hiding or moving them afterwards did nothing (the two tries at the Rotting Belfry). Now the building's everyday effects (idle, production, research) are taken off the
+list before one of them starts (`plugin/DonorEffects.cs`, `FilterBuilding`), only for buildings shown in stages, so for the
+other packs' altars too (seen with this one only). Damage stays. This also ends four error lines in the game's log for each altar, about braziers it could not find.
+
+[Tripo models beside the finished ones beside the match; the altar filling, from the player's camera](https://github.com/narfman0/dow4-factions/blob/main/docs/img/avatar-fourfold-altar.jpg)
+
+**Seen in the game** (without a window; no plugin fault in any run that reached the battle):
+
+| Run | Plugin | Seen |
+|---|---|---|
+| `csm-whole3` (`WHAT=whole`) | `14ee9892` | ordered and built, four squads in (750, 1150, 1412, 1500), the bell, The Fourfold at tick 2752; walks, Curse of the Four (`ability log`), fights, falls, beside Abaddon; Word Bearers, Alpha Legion, Iron Warriors (`paint: csm/avatar in Word Bearers: 4096 px`) |
+| `csm-altar1` (`WHAT=altar`) | `14ee9892` | the building from its front and from the player's camera: built, each stream, full, destroyed |
+| `csm-pass1` (`WHAT=passage`) | `14ee9892` | he walks through the passages of 16 m and 15 m on Labyrinth of Steel and arrives |
+| `csm-blows2` (`WHAT=blows`) | `3f35a57b` | his blows from close by, then he leaves the fight and falls; no single bright frame any more (`tools/film_frames.py`: largest jump 1.9, before 183) |
+| `csm-main1` (`altar_test.sh` `WHAT=both`) | `044939bf` | `main` with this work, a person's slot and a Very Hard computer player with an altar each in one match, below |
+| `csm-main2` (`WHAT=altar`) | `044939bf` | the altar again from the same places as in `csm-altar1`: the white steam is gone, all else looks the same ([before and now](https://github.com/narfman0/dow4-factions/blob/main/docs/img/altar-steam.jpg)); meter 750, 1150, 1412, 1500, bell, he comes; a second one destroyed |
+
+`044939bf` was built from `09a7db2`; what went to `main` after it (`05c0d31`) changed texts only. `3f35a57b` is `14ee9892` with four finished plugin commits of the sister branches (vapour that thins out when he falls, the light of the donor's wreck off, `"camera-round"`).
+
+**The computer player uses it** (`csm-main1`; the upgraded Daemon Pit was set down for it, and it got requisition and power as gifts): it saved, ordered the altar at tick 644, gave five squads (262, 262, 550, 146 for a
+squad with losses, 320), the bell tolled at 6238 and The Fourfold came at 6720. The run ended soon after, so its Fourfold was not seen fighting. In the same match the person's slot lost a half built altar, built another,
+filled it with orders and a right click (750, 1012, 1412, 1500), and walked its Fourfold from the altar to the passage of 16 m and through it, a second one through that of 15 m. All of it by script.
+
+**Changed after the first film** (`csm-whole1`): the altar had turned a flat side to the camera, with two streams half hidden; his plates took so little of the army's colours that three schemes looked alike; the
+spoiled ground was too bright.
+
+**Open:**
+
+- A computer player that earns the altar without gifts was not seen with this pack, nor its Fourfold in a fight.
+- His sounds are made and packed, but nobody has listened to them yet; the film has no sound.
+- A person's mouse, a saved game and an online match were not tried with this pack.
+- No passage of 14 m was walked; the widest blow has 0.7 m to spare there.
+- Three of nine colour schemes were seen in the game.
+- His skirts dip up to 0.6 units (3.5 m) under the floor as he lies dead; nothing of it shows.
+- Two runs on `mars` were lost to the machine: a fault of the graphics driver while the map loaded (`Xid 69`), and a lobby that never started, together with another session's game at the same second.
+
+## Result: The Final Encore and the Mirrored Theatre (Emperor's Children)
+
+**For 0.8.0, on `main` of dow4-factions and dow4-emperors-children since 2027-01-01. The owner took both after the film ("Yes to all").** Rules and numbers are those of The Last Toll and the Rotting Belfry.
+
+| | The Final Encore | Mirrored Theatre |
+|---|---|---|
+| Triangles, bones | 49,320, 43 | 41,995, 37 |
+| Shows | stand (2), walk, three blows (swords, claws, a pirouette with a thrust), Deafening Finale, death | goes up in pieces, its six mirrors light up one by one, they flash while the bell tolls, falls in pieces |
+| Size | 12 m high; 10.7 m wide walking, at most 13.4 m in a blow, 14.7 m in death | 13 m high, 14 m footprint; its front turns to the player's camera |
+| Army colours | claws, cloth, gold | curtains, stage, gold |
+| Abilities | Cutting Reflections (always on), Deafening Finale | |
+
+[Tripo models beside finished models beside the match](https://github.com/narfman0/dow4-factions/blob/main/docs/img/avatar-final-encore.jpg)
+
+Made with our own tools, no Tripo credits. His fan leaned back in the model and was a thin line from the game's camera; he carries it 15 degrees further forward. The light in the mirrors and on the stage is new.
+
+**Seen in the game** (without a window, no plugin fault in any run):
+
+| Run | Plugin | What it shows |
+|---|---|---|
+| `ec-whole2` (`WHAT=whole tools/avatar_film.sh`) | `52c335e8`, branch | the whole way from the building site to the collapse, walk, fight, Deafening Finale, fall, beside Fulgrim. Building and avatar in Black Legion and Thousand Sons colours |
+| `ec-both1` (`WHAT=both tools/altar_test.sh`) | `52c335e8` | the pack as players get it. A theatre destroyed half built, one built and filled (order and right click), his panel, his way through the passages of 16 m and 15 m. A Very Hard computer player built, filled and used its own theatre and fought with him |
+| `ec-blows1` (`WHAT=blows`) | `52c335e8` | blows and fall; six more army colours apply (log: `paint: emc/avatar in Word Bearers: 4096 px`) |
+| `ec-main1` (`WHAT=all`) | `ca49e01e` | `main` with this work and the pack's own shots and glows (#82): site, squads in, the mirrors light up, they still flash while the bell tolls (log: `its fill clip moves 13 joints and resizes 0`), he comes, walks, fights, Deafening Finale, falls, a second theatre destroyed |
+| `ec-main2` (`WHAT=fall`) | `6019870c`, the plugin's code as on `main` | after the merge with the Chaos Space Marines' avatar: the damaged theatre burns on its wall, then falls; the white steam of the donor building is gone here too |
+
+The film the owner saw is from `ec-whole2` and `ec-blows1`. **Changed after it:** the pack got effects of its own in the meantime (#82), and their fire on damaged buildings hung in the air over the open stage
+(`ec-main1`); the theatre has a line of its own in `effects.json` now, with the fire on its wall.
+
+**The same for the other four, for 0.8.0** (`rel080-fire3`, `rel080-alone`, all at 30 % of their health, from three sides and from the game's camera): on the Death Guard's Rotting Belfry and the Thousand Sons' Ring of Obelisks
+the fire hung in the air too; both have a line of their own now. The Altar of the Four and the Furnace Arena keep the packs' general places: there the flames touch the model. A flame rises about 2 m, so a place has to lie
+on the model over that height, not only at its foot.
+
+[Fire on the damaged Rotting Belfry and Ring of Obelisks, before and in 0.8.0](https://github.com/narfman0/dow4-factions/blob/main/docs/img/altar-fire.jpg)
+
+**Open:** no passage of 14 m was walked (the widest blow has 0.6 m to spare there). Only Very Hard was tried, not Hard. The theatre's collapse disappears in the donor's dust after about a second. The sounds were measured
+(as loud as the pack's other voices), nobody has listened to them. The fan hides most of him from straight behind. The round violet patches on the ground after his death are mist now, [repaired with #107](#the-leftovers-of-all-five-107).
+
+## Result: The Unquenched and the Furnace Arena (World Eaters), from Tripo models
+
+**For 0.8.0, on `main` of dow4-factions and dow4-world-eaters since 2027-01-01. The owner took avatar, building and the fire on his back after the film ("Yes to all").** Rules and numbers are those of The Last Toll and the
+Rotting Belfry. Art: `art/leaders/unquenched`, `art/leaders/furnace_arena`. Made with our own tools, no Tripo credits beyond the two models that were there.
+
+[Tripo model beside finished model beside the match; the fire grows with the meter; roar, army colours, beside Angron, the falls](https://github.com/narfman0/dow4-factions/blob/main/docs/img/avatar-unquenched.jpg)
+
+| | The Unquenched | Furnace Arena |
+|---|---|---|
+| Triangles, joints | 48,470, 32 | 43,151, 21 |
+| Shows | stand (2), walk, three blows, Furnace Roar, death | goes up in pieces, the fire in maw and ring grows with the meter, falls in pieces |
+| Size | 12 m high; at most 13.9 m wide at any moment of standing, walking, blows and roar, 15.4 m in death | 16 m high; its front turns to the player's camera |
+| Army colours | skin and bronze | banners and bronze |
+| Always about him | the furnace burns out of his back, black smoke over it | its chimneys smoke |
+| Abilities | Furnace Heat (always on), Furnace Roar | |
+
+**Seen in the game** (without a window, no plugin fault in any run):
+
+| Run | Plugin | What it shows |
+|---|---|---|
+| `we-whole3` (`WHAT=whole BHEAD=115 RING=... tools/avatar_film.sh`) | `e7d8c56f`, branch | the arena goes up, three squads go in, the fire grows, he comes, walks, roars, fights, falls; a second arena is destroyed; he beside Angron |
+| `we-both1` (`WHAT=both tools/altar_test.sh`) | `e7d8c56f` | built and filled by a person; a Very Hard computer player with money and the upgraded Daemon Pit as a gift builds its own, sends four squads in and gets him. He walks through the passages of 16 m and 15 m |
+| `we-fire2` (`WHAT=fog`) | `0270ae00` | the fire on his back from the game's camera, in the blows, gone when he falls |
+| `we-cost1` | `a16f59e6` | frame times, below |
+| `we-main1` | `fea3c3b9` | after the merge with `main`: arena filled while the camera looks elsewhere, he comes, fights, falls twice; he and the arena in all ten army colours (log: `paint: wea/avatar in Night Lords`, `paint: wea/belfry in Night Lords`) |
+| `we-main4` | `3fe80a55`, the plugin's code as on `main` | the whole way once more on the code for `main`, every frame of the player's own screen at two of his deaths and at the fall of an arena |
+
+The film the owner saw is from the first and the third. **Changed after it:**
+
+- **The fires throw no light on the ground any more.** The full arena took **3.0 ms** a frame with it and takes **0.44 ms** without; his own two fires 0.6 and 0.1 ms. The limit is 1 ms on average and 2 ms in the busiest
+  seconds. From the game's camera the pictures are the same but for a faint red on the stones around the maw. Measured over quiet ground with the fires off and on in turn, 1080p medium, on `ai`, windows of 6 s
+  that differ by less than 0.1 ms (`we-cost1`). **His own numbers are weaker:** while he stood there another program disturbed most windows, and they rest on one or two quiet windows each: one without fire (11.65 ms), one with the full fire (12.22 ms),
+  two with the fire without light (11.72 and 11.79 ms). In a battle of 12 squads and 16 Ork units the same windows differ by
+  2 ms with or without him, so there it does not show.
+- **A full-screen flash 6 s after an avatar's death is gone, for all five packs.** The donor Dreadnought's wreck blows up then, unseen since #90. But the game starts that explosion after the plugin's turn in the frame, so
+  the player saw it for exactly one frame, orange over the whole screen. The films could not show it, because their cameras draw in the plugin's turn. Now the plugin looks for it right before the picture is drawn
+  (`Stages.Late`); before in `we-main2`, after in `we-main4`, every frame of the player's screen compared. The same for the explosion of a falling altar.
+- The steam of the donor building beside the arena is gone (#94's repair).
+
+**The odd picture at his death** (film at 120.5 s: the falling pose, the standing one again, then he falls) is the film camera's, not the game's: on the player's own screen he falls without a jump, in both deaths of
+`we-main2` frame by frame. Nothing to repair in his clips, which are smooth there.
+
+**Off the screen** (`"filled"`): a building the camera does not look at is not drawn at all, nor is its fire. When the camera comes to it for the first time, the arena stands there **empty for about 0.4 s**: a dark maw and a dull ring, the lava stream flickers, then lava and
+flames jump to the 95 % that fit the meter (`we-main1`, meter at 1430 of 1500; its film picture by picture at 32.3 to 33.0 s, and its log: model loaded 08:01:31.301, meter known 08:01:31.686). The cause, read from the code and not
+tested: the plugin asks for an altar's meter only once it is drawn for the first time (`Stages.Follow`), and the answer comes from the simulation a few ticks later.
+
+**New in the plugin and the tools, for every altar:** `"joint"` for an effect that a joint of the model carries; `"front": "camera-round"`, `"filled"` and the tools that take their ids from the pack went to `main` with #92.
+
+**Open:**
+
+- ~~A part-filled altar is empty for about 0.4 s when the player sees it for the first time.~~ [repaired with #107](#the-leftovers-of-all-five-107).
+- No passage of 14 m was walked. Over a whole swing two of the blows sweep 14.8 and 14.9 m.
+- At the game's lowest effects setting the flames are missing, as all effects of ours are; the lava in the maw and the ring still rises.
+- Hard was not run, only Very Hard. His numbers were not fought again with this body.
+- The sounds are computed and were checked as pictures of their spectrum, not by ear.
+
+## The leftovers of all five (#107)
+
+**On `main` of dow4-factions and the five packs since 2027-01-01, for 0.9.0.** Looks only; all five avatars.
+
+[Before and after](https://github.com/narfman0/dow4-factions/blob/main/docs/img/avatar-leftovers.jpg)
+
+| What was wrong | Cause | Now |
+|---|---|---|
+| His ability (Death Knell, Unblinking Gaze, Curse of the Four, Deafening Finale, Furnace Roar) hung **red** flames on him and his victims, his lasting one thin red arrows | the abilities are made from two of the game's, and the sign is an entry in the effect list of the *victim's* model, the same for everybody's abilities | the pack's colour: `"marks"` in `pack/effects.json`, `plugin/Marks.cs` |
+| The ground he spoils was **round puffs** beside his soft fog | the game's steam, a small thick cloud at each of 19 places | the smoke of his fog at 15 places; it gathers and thins out instead of being there and gone in one picture |
+| **Black scraps** of the stock Dreadnought flew off 6 s after his death | splinters and dust were left alone, for the sake of falling buildings | nothing of the stock wreck is drawn for a creature (`Stages.Late`) |
+| At his death the falling pose stood there **for one picture**, then he stood again and fell | the film camera's, not the game's: a camera that draws by itself can get the skin of the frame before. On the player's own screen it never was, frame by frame | the films get one skin per model (`Overlay.OneSkin`, only while a film runs) |
+| A part-filled altar stood **empty for 0.4 s** when it first came into view | its meter was asked for only once it was drawn; and a new model was drawn once as it was built, before its first pose | asked for from the moment it stands, also in a loaded battle (`Stages.Seek`), and posed before the first picture |
+| White steam of the stock building beside an altar | two entries in the stock building's effect list | gone since `f3d8ff7`; the picture in the Death Guard README is new |
+
+**Whose sign it is:** the message that hangs the sign names the victim, not who did it. So the plugin remembers where such an ability was used and counts the signs near it for its time (45 m and 11 s; for the lasting one
+30 m and 7 s) as his. Two of these abilities beside each other: the nearer one counts. In a fight with a stock Terminator Captain who uses the game's own version within those 45 m, his victims get the avatar's colour too
+for those seconds; not tried. He himself wears the sign by his model, whoever caused it.
+
+**His bright flash** half a second after the ability is the game's second beat of the same sign. It was there in red (film of the first body, 80 s) and is there in the pack's colour, at about a third of that strength (`light=0.35`).
+
+**What the fog costs.** The first version, as thick as his own, took 5 ms of the graphics card on `mars` and 17 ms on `ai`: every layer of smoke is drawn over the last. It now has about a tenth of the layers.
+Measured over quiet ground with all of it on the screen, 1080p medium, windows of 5 to 9 s with and without it in turn: on average **1.1 ms on `ai`** (0.6 to 1.8, `left-cost5`), the old puffs 0.3 ms; a little thicker,
+on `mars`, 0.6 ms (`left-cost3`). It lies there for 30 s after an avatar's death, so the limit for the busiest seconds counts, 2 ms.
+
+**Seen in the game:**
+
+| Run | Plugin | What it shows |
+|---|---|---|
+| `left-csm8` | `51e900b5`, the plugin code of `67a387b` | The Fourfold, every point on the code as pushed: signs, death on the player's screen and in the film, fog, 6 s after it, the altar's first pictures out of view and after two loaded games |
+| `left-csm7` | `91e7a40b` | found: a man 24 m away kept a red arrow (the radius was 20 m) |
+| `left-dgu5` | `6ab3c95f` | The Last Toll: the same points, and no steam beside the Rotting Belfry |
+| `left-tso5`, `left-wea5` | `6ab3c95f` | Gaze and Roar on him and his victims, fog a quarter thicker than now |
+| `left-emc6`, `left-csm6`, `left-cost5` | `d0ca0d99` | fog as it is now; its price |
+| `left-dgu1`, `left-cost2`, `left-cost3` | trials | the other kinds of fog that were tried |
+
+No plugin fault in any of them. Films: `~/.cache/dow4-build/leftovers/films/` on `ai`. `left-csm5` on `mars` never got past loading the map, as some runs there before; the same order again was fine.
+
+**The replay is the same** (`left-det2`, step H of `tools/determinism.sh`, plugin `9a66876d`): 2401 of 2401 ticks, every system compared. Recorded with the effects, played again with `OwnEffects = false`; he uses the Death Knell at tick 520 and
+falls at tick 576 in both. The build pushed
+was not recorded again: after that run only drawing code changed (whose sign it is), the packs' colours, and what came in from `main`.
+
+The film script: `WHAT=signs tools/avatar_film.sh`.
+
+**Open:** the signs of the primarchs' and leaders' abilities made from the same two (Corroding Fog, Wall of Noise, Shattering Chord, the Invictor's Fragstorm) are still red: a line each in `marks` would do it. Not tried online.
 
 ## Result of steps 5 and 6: the computer player and the numbers
 
@@ -656,8 +1044,8 @@ Not proven, or open:
 
 ## Art rules
 
-- Avatars and sacrificial buildings are original designs: own name, silhouette, colours and emblem. No existing character, kit,
-  miniature or other game's model is copied, not even with new geometry. Path and rigs: `art/leaders/README.md`.
+- **Changed by the owner, 2026-12-31:** the bodies of the five avatars come from Tripo models made from our own written descriptions; `docs/pack-credits.md` says so. Only the finished, baked model goes out.
+- Names, buildings and sounds stay original designs. Path and rigs: `art/leaders/README.md`.
 - The models now in the commander and primarch tiers stay as they are, with their credits.
 
 ## Not in this plan

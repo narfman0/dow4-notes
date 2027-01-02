@@ -46,12 +46,7 @@
   started"; check `~/.local/share/Steam/logs/console_log.txt`. The same
   stall happens when the monitor sleeps: `kscreen-doctor --dpms on` over ssh
   only works with the steam process's env (WAYLAND_DISPLAY etc., see
-  `dow4-tyranids/tools/testrun.sh`); bare it core-dumps. Never edit a shell
-  script while a background run of it is going (bash reads it lazily and
-  dies mid-run with a syntax error, leaving the plugin installed). With the
-  monitor blanked (DPMS off) Steam stalls at `LaunchApp waiting for user
-  response to ShowInterstitials` and launches the moment the screen wakes:
-  `kscreen-doctor --dpms on` first (batchrun does), and never leave
+  `dow4-tyranids/tools/testrun.sh`); bare it core-dumps. Never leave
   `autoplay/request.json` behind after a failed launch. A Medium AI 4v4 needs over 30 minutes to finish.
 - Every map is a window onto a master world (19 real ones, ~1000x1000 to
   1700x1700; maps use 350-1000 square windows). A world has 35-54 zones and
@@ -64,6 +59,4 @@
   UnityPy extractor, Windows .bat) and its Map Loader (Nexus 103,
   `BepInEx/DoW4MapLoader/maps/*.dow4map`, in-memory) claim terrain sculpt/
   paint, placed objects with collision/cover, lighting, all game modes incl.
-  Last Stand, and `slot_add` up to 12 players (credits our repo). Zips sit in
-  mars `~/Downloads` (0.88.0-source, loader 0.56.0); not installed or
-  tested alongside CustomMaps.
+  Last Stand, and `slot_add` up to 12 players (credits our repo). Not tested alongside CustomMaps.

@@ -46,7 +46,8 @@ Read it when starting DoW4 modding work and when the user asks what is next.
   - "Works for the computer player", "by a scripted order" and "by a mouse click" are three different proofs. Name the one there is.
   - A fault found on one pack: work out from the donor which other packs share it (ten are on Space Marine rules, three on Ork, two on Mechanicus)
     and whether released versions have it, and write that reach into the new task.
-- **What goes into which release** stands in `dow4-factions/docs/status.md`. Read it before moving a task to Ready, adding to a pack or proposing a release: a feature held
+- **What goes into which release** stands in `dow4-factions/docs/status.md` and as labels on the board (`board.py releases` of the skill `hermes-host-admin` prints the blockers per version); keep
+  the two the same. Read it before moving a task to Ready, adding to a pack or proposing a release: a feature held
   back must not reach a pack's `main`, not even half-built. A new faction is a download of its own and may be built before the current release is out; its
   plugin changes must do nothing for the other packs. Work on transports or avatars changes packs people already have, so it waits for its release or his word.
   Splitting or deferring: skill `hermes-host-admin`, `references/task-pipeline.md` "I might defer it".
@@ -65,17 +66,41 @@ Read it when starting DoW4 modding work and when the user asks what is next.
   and wait for that pack's faction pass, which changes the same tables.
 - An install on `mars` while it is off: get his yes first, then leave a waiting user service on `ai` (`systemd-run --user --unit=<name> --collect`) that tries every
   2 minutes for a few days. The script checks `no-games`, a running game, the plugin folder and the checksum of the tested DLL, keeps the old DLL OUTSIDE the
-  game folder (a second DLL below `plugins/` would load too), then reports to the room and closes the task. Try it on a local folder first; pattern:
+  game folder (with two copies below `plugins/` BepInEx runs the one with the highest version and skips the rest, read in its code: a leftover can win), then reports to the room and closes the task. Try it on a local folder first; pattern:
   `~/.cache/dow4-build/heads/install_all.sh`. It ends when `ai` restarts: say so. All he has to do is switch the PC on.
 - Tasks about the computer player cover the faction as a whole: own build order, every new unit, use of the new abilities, upgrades and stratagems. A task for one
   mechanic alone (loading transports) was too narrow for him. By default a pack's AI follows a copy of the donor's build order and never buys units the donor lacks.
 - Squads and heroes have other names in each pack: read `names.json` or `docs/passes/<pack>.md` before naming one as an example for a faction.
+- **Own art** (replacing borrowed models): label `own art`, tab "Own art" on the board, overview task 109, steps "Own art 1" to "12". One faction at a time: finished models stay switched off beside the
+  old ones (a switch, not a branch: art is not in git) until that faction's rollout task changes them all over in one release. Never start, triage or chain the later steps without the owner's word.
+  **The same holds for every faction, Tyranids included: no single new sculpt goes into a live pack, not even one he praised.** Build up the whole faction aside, then swap it once. So do not offer "put this one into the next release";
+  show about four finished units at a time and ask only whether one has to be made again. Sharper pictures or repairs of the models in use are not meant and ship as usual.
+- **"Do the rest of X"** (vehicles, buildings) after he has approved a sample: take the list from the data, not from memory or the one open task. Read `models` in `pack/mapping.json` with `pack/sources.json` on `origin/main` of EVERY pack
+  that shares the art (Chaos: the undivided pack, the four legions and the Daemons), strike what is approved or has a task, and file the remainder as one task in the approved look, chained after the running one. Tell him by name what is
+  in it, which ones only get a new surface (shape and credit stay) and which get a model of their own.
+- **New factions (Genestealer Cults first, then Krieg):** own models from our own descriptions instead of print kits, whatever an older plan says; stand-ins from our other packs are for tests only. Aim at running on the published plugin without a change:
+  then the new download can carry that same version number and no other faction has to be released again. What needs a plugin change is left out and listed. When a question to him offers such a thing (a repaint of the game's own models, a new rule), write its price into the question itself: "yes means a new plugin version, so this
+  faction can no longer go out as X". "Needs a plugin change" alone does not tell him that, and he decides the other way once he knows: keeping the published version comes before extras, which get a task of their own on hold. Creatures shared with the Tyranids (Genestealer, Broodlord) are made for the new faction first.
 - "Needs you" waits for the user's answer: do not start those.
+- An optional release item goes in Later with the `X if ready` label and a comment on the release task. When the owner changes an existing task’s asset or scope, use `tasks_update` on the same task: rewrite the title and description, preserve its scheduling and acceptance gates, and use `task_comments_update` to correct any now-contradictory comments you authored on it or its release task. Approval of an asset does not by itself authorize dispatch or publication. Record what he approved and what stays excluded; do not create a duplicate task.
 - New work gets a task there. Design details stay in the repo (`dow4-factions/docs/`: `avatars-plan.md`, `transports-plan.md`,
   `multiplayer.md`); a task holds only the link, what done means, what blocks it and the decision needed.
 - Before proposing a task for Ready, dry-run its command from the checkout it names and write any missing step (a plugin rebuild, a tool) into the task:
   whoever picks it up has not seen the session that wrote it.
-- "Update the tasks" in DoW4 work means this board. Look here before proposing new tasks: another session may have written them already.
+- "Update the tasks" in DoW4 work means this board. Look here before proposing new tasks: another session may have written them already. Also read the matching tasks' comments BEFORE saying what was
+  never tried or is undecided: other chats record trials and his decisions only there. "Is this a task yet?": name the task that covers it, its column and what it waits for; when its title or text lags behind
+  decisions in its comments, bring that same task up to date and mark new proposals as not approved.
+- "Is there a task for this? If not, make one" = search, measure, file, ask, all in the same turn:
+  1. Search with several words and WITHOUT a done filter: a finished task for one pack often measured the others and left them alone. Read its text, comments and document.
+  2. Measure what the files give without a game run, so that the task opens with numbers and a first-try table, not with the wish alone.
+  3. File it in Needs you with the one question, his wish quoted, what is settled already, what stays out, the order against running tasks and "done when". Add a release label, and a
+     comment on the release task. A wish to have a task is not yet the go to build it.
+  4. Answer: no or yes first, the board number, the finding in a small table, the proposal by groups, the question.
+  After his yes take the question and "not approved" out of the text, since a worker reads the text before the comments, and move it to Ready with his words and the limits.
+- "Could these be done together?": read both tasks, their cards and the branch diff, and compare which files and models each one changes. Verdict first, then why. Tasks that only sound
+  alike stay separate and run side by side; joining a new task to one that is half done slows both. Look also for the task that DOES overlap, which may not be the one he named: say
+  which of the two owns the shared numbers, as a comment on both tasks and, when cards are running, with `hermes kanban comment <card> --author owner-room`.
+- The number shown on the board (`identifier`, `#101`) can differ from the `id` the tools take (102). Name a task to him by its title and the number he sees; use the `id` only in calls.
 - A plan document goes to `main` as soon as it is worth reading, results so far included, even while its test code still sits on a branch
   (say in the document what is not on `main` yet). He asks whether the plan is checked in, and tasks link to the `main` copy.
   Push only the documents from a temporary worktree of `origin/main`, and commit the same text on the branch so the later merge is clean.
@@ -83,3 +108,14 @@ Read it when starting DoW4 modding work and when the user asks what is next.
   tested code to `main` (test modes off by default), comment and move the tasks, remove the branch and its worktrees, then say in a few lines
   what is proven, what is open and which task comes next. Start nothing new after that.
 - A project made by the `hermes` account is invisible to the user until it is shared: `project_users_create`, `narfman0`, permission 2.
+
+## Sizing a faction's art
+
+1. Count distinct models, not table entries: `models` in `pack/mapping.json`, joined with `source` in `pack/sources.json`. Weapon variants and legion copies share a source; all packs together have about 435 entries not our own but
+   some 270 sources. For Votann and Custodes the source names do not show which sculpts are shared, so call that count approximate.
+2. Take out what is done: buildings in `out/remake/accepted.txt`, sources starting with `own_`, and remakes still waiting outside the packs (comments on the board).
+3. Say what carries over. Chaos Space Marines come first: most of their figures, and all five shared vehicles, serve the four legions too.
+4. Price it as in skill `hermes-host-admin`, "What does this cost?". Measured: a Tripo character or building with rig, clips, matches and review took about 0.4 % of a week, a scripted vehicle with its look about 0.3 %,
+   a building remade in a large batch under 0.1 %. Measure again when the plan or the model changes. Batches are cheaper because most of the use is loading and re-reading context, not writing.
+5. Name what is unproven. Results for giants and tanks say little about squads, which are small on screen and need matching weapons and movements: propose one line infantry unit and one vehicle as a trial up to a match.
+6. Say which credits can go: a remake on the old skeleton and clips still owes them, and so do borrowed voices. Only an own design with its own rig and clips drops the credit for a model.

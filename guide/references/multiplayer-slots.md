@@ -72,6 +72,12 @@ NO HEAD from the tool can be a real fault: the conversion took only some of the 
 - Start: the lobby service hands every client `GameStartParameters` (ServerId, ServerPort, TransferToken, GameSeed); each client simulates, the
   server relays commands in ticks and compares checksums. A mismatch reaches `Game.OnAsyncErrorReceived(asyncTick, endTick)`; players see
   "Connection Error 32: synchronization issue".
+- For a player report, ask for both existing `Player.log` files before a retest. Search for `Async Error received: Async happened at tick` and `Final handled tick`; the first number is the server-detected mismatch, not necessarily the tick the underlying divergence began. Compare nearby spawn/production lines and exceptions, plus the two `debug/factions.log` files if still available (a new launch overwrites the latter). If a new run is needed, 0.6.0's `[Multiplayer] Record = true` on both clients logs `# async-error`, checksums and orders; compare the two `online/` folders with `tools/online_compare.py`. A matching lobby code does not cover third-party gameplay mods. When a compatibility report names a unit that our pack clones, compare the other mod's documented targets against the exact release's donor ids before proposing a long run; a donor overlap is a lead, not proof that peers diverged.
+- Builds after 0.7.0 compare a code of the game's unit data in the lobby (`plugin/Fingerprint.cs`): it differs when another mod changed units on one PC. To name the entry, compare both players'
+  `debug/data_lobby.tsv`, or run `tools/online_compare.py` on two recordings. It does not see mods that change behaviour in the battle without touching data.
+  When changing what it reads, prove it with THREE runs: `MODE=rematch tools/online_lobby.sh` (same code in both lobbies and battles), and a pack match with and without `DonorDrift=true`
+  (only the changed unit differs, our copies do not). Reading "everything" gives false alarms: handles to loaded art and names filled in when a unit is fielded change while the game runs.
+- `units.json` `own` = the pack's own numbers in place of the donor's (`plugin/Own.cs`, docs/pack-authoring.md). In a test, order a second ability more than 32 ticks after a battle cry: it blocks others for 2 s.
 - Lobby data: `LobbyClient.SetUserProperty(key, value)` / `SetSessionProperty`; values come back as strings into the user's `Properties`.
   The faction goes as a plain number. Unknown whether the server takes a key of our own.
 - `LobbyReturnCode` has version and checksum mismatch. The game's checksum covers scenario, battle plan and config files, not plugin data, so a
@@ -152,7 +158,8 @@ The gate is built (`plugin/Gate.cs`, `GateRules.cs`, `FaultWatch.cs`); state and
 - `Game.UnloadBattle` is overridden without a base call, so a hook on it never runs. `Lobby.WatchEnd` asks the application's state instead.
   `Game.DisposeBattle` does run, but `Game.SetupBattle` calls it too, for the battle before.
 - The game's replay file holds the operators' names: recordings of online matches are not for publishing.
-- The evening with a second player: `docs/online-evening.md`, `tools/online_zip.py`, `tools/online_evening.sh`. Give him or anybody else the zip only after an
+- A recorded match with a second player (`docs/online-evening.md`, `tools/online_zip.py`, `tools/online_evening.sh`) is for a reported desync only: the owner closed the planned test evening on the
+  players' word, so do not ask him for a date or a partner again. Build the zip anew from the current release first. Give him or anybody else the zip only after an
   independent review of exactly that build.
 - A script that sets the owner's plugins aside and puts them back must survive being cut off at any line and run twice: delete a folder only when it holds our own
   marker file, and stop on leftovers of an earlier try. An unconditional `rm -rf` of the target removes his own install on the second run. Test each cut on a made-up folder.

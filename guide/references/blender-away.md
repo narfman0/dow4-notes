@@ -23,6 +23,8 @@ gaming there. Game runs stay on `ai`.
 - Files stay on `ai` (sshfs in a bwrap sandbox, same paths). sshfs traps: newer versions refuse absolute symlinks (`no_contain_symlinks`), and
   Blender's add-on wheel reinstall breaks the user folder over the network, so that folder goes along as a throwaway copy.
 - Measured: a final building remake 114-127 s there, 152 s on `ai`, files byte for byte the same; about 1 s extra per start.
-- Trying a remake recipe without touching the real result: set `DOW4_WS=<scratch workspace>`. The recipe writes to
+- Trying a remake recipe without touching the real result: `build.sh` starts Blender with `env -i` and does NOT pass `DOW4_WS` on, so the GLB still lands in the real
+  `out/remake/<model>/` (seen 2026-12-31) while only the picture goes to the scratch folder. Use a model name that has no accepted build, or call Blender yourself with
+  `DOW4_WS=<scratch workspace>` set. The recipe then writes to
   `$DOW4_WS/dow4-<race>/out/remake/`, wherever the recipe file itself lies; without it a `fast` test overwrites the accepted final build.
   Accepted finals are also on the asset server (`cooked/dow4-factions/<race>-remake/`).

@@ -3,7 +3,7 @@
 # Scenario data (dumped)
 
 - Full JSON dump of game build 27288060 (Patch 1) is at
-  `~/workspace/dow4-mods/dumps/build-27288060/` on `ai`: `scenarios/`,
+  `~/workspace/dow4-mods/dumps/build-27288060/` on `ryza`: `scenarios/`,
   `battlefields/`, `battleplans/` (skirmish only; build-27447005 has all), `scenarios.tsv` index.
   Read these before asking the game anything. Game data, do not publish.
 - Every scenario id has three files with the same id:
@@ -37,18 +37,7 @@
   DeepDesert_mp_4P; Cold Haven = FrozenTombs_mp_4p; Frost Complex =
   RuinedForest_mp_4p; Factory Assault = Scrapyard_4P; Machine District =
   Manufactorum Skirmish_4P.
-- Expansion survey (`tools/survey.py`: no args = per-player room table,
-  `<id>` = mirrored pairs of base sites; pictures in `diag/survey/`). Room
-  per player after +2, vs Labyrinth 8P's 24.6k walkable: Scarred Land 41k
-  (3 clean pairs, 50 free fort plots, best 8P candidate), Shallow Crossing
-  31k (one clean pair (8,179)/(390,160), left-right mirror), Wrecked Sprawl
-  73k at 6 / 54k at 8 (4 FFA -> 8 needs 4 sites; symmetry is loose),
-  Badzones 54k at 6 (asymmetric, pairs lopsided). Small 2v2 maps (Factory
-  Assault, Machine District) have no or one pair. Five annihilation maps
-  sit hidden (`ShowInMenu` 0, no base template): Scrapyard_4P_FFA_01,
-  Manufactorum Skirmish_4P_FFA_01, DesertIndustries 2P AlongTheDam,
-  Manufactorum 2P_01_reduced9, NorthernFortress_2P_02; unhiding needs a
-  recipe option and is untested.
+- Which maps have room to grow, hidden maps: `references/map-drafts.md` "Expansion survey".
 - Scarred Land 8P is built (`recipes/DesertWasteland_BarrenFrontline_Custom_ScarredLand_8P.json`,
   HQ 7 at (166,150) between HQs 2/3, HQ 8 at (-157,-168) between 5/6;
   self-run verified: 8 HQs, 18 req / 11 power, AI builds at 7 and 8).
@@ -86,10 +75,7 @@
   autorun of ~170 s, `tools/runcheck.py <run dir> <id>` for the verdict.
   Built this way and self-run verified (all HQs, AI builds at the new
   bases): Shallow Crossing 8P, Wrecked Sprawl 8P (4 FFA -> four teams of
-  two), Cold Haven 6P, Badzones 6P. Shallow Crossing's shipped sites
-  (0,167)/(402,156) are the map-edge pair from an earlier draft; the
-  current tool only lists the more forward (52,175) pair there, because it
-  keeps one pair per 60-unit neighbourhood. Left out as not deep enough
+  two), Cold Haven 6P, Badzones 6P. Left out as not deep enough
   (nearest enemy / the map's own closest enemy HQ gap, `--free`): Frost
   Complex 488/718, Ruin's Promise 386/545, Factory Assault 254/410;
   Machine District 312/343 is deep but the map is small. Dark Ravine and

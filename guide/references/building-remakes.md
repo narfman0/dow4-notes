@@ -7,6 +7,15 @@ sharper textures alone do not (see `faction-packs.md`, "Raising model quality").
 
 ## What the owner wants
 
+- **New building work (doors, clips, extras) goes only into sculpts of our own** ("I only want to invest in our own sculpts"). Our remakes count as our
+  own, also where they follow a Dawn of War design: "of course it should be dow lore accurate and inspired". Not ours: the Imperial Guard's buildings
+  (Ultimate Apocalypse, Soulstorm) and the Tyranids' (Retribution); leave them out unless they get buildings of our own first.
+- **Building animation is one pass per building:** going up, working (making a unit, upgrading) and the door are made together, one faction at a time, so that no model is opened three times.
+  Weapon effects are a separate job, and no release waits for this. Start with ONE sample building and its film; the rest of that faction follows his yes, the other packs after that.
+  Propose it concretely: for each state what he will see on that very building, in order (floor and towers, ribs, walls, lamps last), not "more visual appeal".
+- **Buildings of a new faction get their movement from the start,** not in a later pass: a door that opens on every building that makes units, construction and work clips, and the faction's own sign of life running
+  all the time (Genestealer Cults: pulsating violet glow). Plan the hollow hall and the moving parts into the first draft, and show a film from the game with the HQ and one unit building before the rest.
+- Do not promise frame rate from leaner building models or LODs: measured, next to nothing (under "Limits"). The dearest part of a building is the donor's lamps, not its triangles.
 - Before/after pictures of EVERY new model before anything is accepted. Nothing goes into a pack until he has said yes to
   that faction's full set; the in-game check comes after that.
 - Iterate in the asset server viewer, not in the game. The game is for frame rate and the final check.
@@ -47,6 +56,23 @@ sharper textures alone do not (see `faction-packs.md`, "Raising model quality").
    `aim check` lines only exist for guns that found a target. Name both gaps in the report. The isolated Steam and test
    copy are shared with other sessions: a run queues, look before stopping anything.
 
+## Units with the same kit
+
+`Kit(race, model)` takes any model of `mapping.json`: a tank (150 bones) and an infantryman (99 bones, 13 clips) built with skeleton, pose and mapped clips intact.
+Every part hangs on ONE bone (no blended weights), and `compare.jpg` shows idle only, so infantry also needs a sheet of its movements.
+- The old pictures have light, shadow and dirt painted into the colour (Predator 5/50/95 %: 15/56/131); a remake comes out cleaner (34/71/147). The game lights both itself (normal map, mask map).
+  `tools/remake/grime.py`: `grime(K, 1.25, lift=1.25, rusty=.75)` right after `materials(K)` paints soot, runs, rust and mud in. Darkening alone looks flat: `lift` lightens open plates so the seams
+  stand out, but 1.7 and more loses black armour. Worked example with side-by-side sheets, 1 minute a try: `~/.cache/dow4-build/concepts/tripo/ua1/grime/` (`try.py`, `look.py`).
+- **QA before showing anything (owner asked for it after finding the Grey Knight's hands on backwards):** `tools/remake/qa.sh <race>/<model>`, then read `qa.jpg` picture by picture yourself, also when
+  a worker reports `gates ok`. The distance numbers and a "fits better mirrored" test both missed the backwards hand. First use also found a filled-in door recess, glaring signs and a grating too bright.
+- **Compare looks at the size they have in a match before recommending one.** Close-ups oversell: grime alone was hard to tell from the old Chaos tanks at match size, while the miniature look (`concept-review.md`, "Keeping the
+  tabletop look") still stood out. `~/.cache/dow4-build/concepts/style/truesize.py` scales the 45-degree `game` renders to the measured match camera (78 m across the picture) and sets old and new side by side; `WIDTH = 3840`
+  fits his 2160-high screen. It is still Blender light: say so, and leave dark paint to be judged in a match.
+- The miniature look goes ON TOP of a finished remake, so remake and look are two stages of one job, not rival workflows. When two chats got a yes to different looks, put both on one sheet and ask for one answer.
+- **Blender first (owner, twice):** shapes, grime, hands and movement are judged in Blender; a match comes last and only for what Blender cannot show.
+- Results of the first test: tanks clearly better, Grey Knight small to moderate (his silver looks like stone, the old painted metal reads better). Owner approved the Predator.
+A worker can decline a unit that is recognisably a Games Workshop character design (Dark Eldar Warrior): report it, do not rephrase the brief to get round it.
+
 ## Limits
 
 Triangles follow the game's own finished buildings, counted from the `_idle` prefabs of the local extract:
@@ -61,8 +87,14 @@ Triangles follow the game's own finished buildings, counted from the `_idle` pre
 | Cover, banner | - | - | 12k |
 
 Stock building bodies have NO LODs (only small props have LODGroups; the meshes carry one level), and neither has our
-plugin. A base of 17 buildings at ~43k each cost nothing measurable against the old models (19.9 and 20.0 ms a frame,
-one run each, RX 5700 XT, 1080p medium).
+plugin. Measured (`dow4-factions/docs/building-performance.md`, 4K high, RTX 5070 Ti): half the triangles saves ~0.2 ms of 20.7 with one base
+on the screen, 0.75 ms of 24.6 with 123 buildings; off the screen buildings cost nothing.
+
+- **Thinning a finished model:** `tools/thin_tyrm.py` keeps points and pictures; down to half it looks the same close up, at a quarter it breaks.
+  Below that, or for a mesh of many small statues, thin AND bake the pictures anew (`tools/thin_rebake.py`, no recipe needed).
+- **Measuring frame cost:** `tools/building_cost.sh` with `PICTURE="3840x2160 high" NOWS=1`. At 1080p the processor is the limit and the frame time shows nothing;
+  a "now" window between every two ways takes the match's swing out. A test on the other place of `mars` throws whole windows off (24 ms, then 40): read the "calm windows" column.
+- **LODs on a skinned model:** `Levels.cs` is the switch for real use. With Unity's `LODGroup`, `updateWhenOffscreen` on skins the hidden levels too and eats the gain.
 
 ## Running the workers
 
@@ -99,6 +131,14 @@ Worked example: `~/workspace/dow4-votann/art/buildings/` (`common_votann.py` = `
 - The compare page frames the camera on the left model: for taller tiers point `out/surface/<model>.glb` at the new GLB.
 - `audit.py` turns the yaw bone about its LOCAL y: heights it prints for own bones that lie flat mean nothing; look at `turnclose.py`.
 
+### Own design without any stand-in (Genestealer Cults, `art/buildings` of dow4-genestealer-cults)
+
+- `CKit` takes the box in metres; `build.sh <model> draft` renders the unbaked model in 1 to 2 minutes, so all shape rounds happen before the first bake (5 to 9 minutes on `srv`).
+- Copy the recipe to a folder under `~/workspace/dow4-*` and `cd` there before calling `blender_away.py`: a path outside it (also the current folder) keeps the job off `srv`. Each parallel call needs its own copy folder.
+- `finish` joins points in the same place, whatever part they belong to: parts on two door leaves that touch become a sheet across the open gate.
+- Linked motion (crank, rod, beam): work out every part's matrix from the crank and check six moments of the loop side by side; separate sine curves drift apart.
+- Halls look black through an open gate: give inner walls a weak glow of their own (0.2 to 0.3).
+
 ## Reviewing
 
 A worker's "clearly better" and `gates ok` say nothing about likeness. Compare old and new part by part, and send back:
@@ -131,3 +171,48 @@ and hangs in the air, which no audit and no picture at rest shows. Fix = stand h
 - A leaning model: fit the axis from its foot points, model it upright, tilt the whole frame.
 - Keep each `<model>.blend`: it holds the final layout with the named materials, which later masks (army colours,
   `references/army-painter.md`) are baked from.
+
+## Doors (units walk out instead of popping up)
+
+Read `dow4-factions/docs/building-doors.md` first. The game starts every new unit in the MIDDLE of the
+building and walks it out along the donor's route, so a model needs a hollow hall from behind the middle to the gate, high enough for the largest unit, floor at
+the height of the donor's floor collider. `K.door(...)` + `with K.on(name)` in kit.py, clip "door", mapping `"stages": {"door": "door"}`.
+
+- After a change to a model render its menu card: `TINT=<r,g,b> tools/pack_cards.sh <repo> <model>` rewrites EVERY card of the pack, and without the pack's
+  own `TINT` (Votann 52,60,68) in the wrong background. Compare with the old `out/cards` and put all other cards back.
+- Test and film with `tools/door_test.sh` (stock, packs, door, show, still). On OrkTest a raised building near slot 1 stayed out of the picture; Deep Desert 4P works and is brighter.
+- To see a building on the player's own screen, let the player own it (pack on slot 1) or an ally. An enemy's lies in the fog, and a squad set down for sight shoots it to pieces. Look at the picture before
+  believing a "0 pixels moved": bare ground stands still too.
+- `produce <unit>` takes the first building that offers it, which can be the HQ: check the building named in the log line before judging the film.
+- Turn the building so that the gate faces the game's camera (Deep Desert slot 1: turn 225), else the usual view hides the door.
+- Comparing frame times of two models: start both runs together on `mars`'s two places; runs at different times differed by 30 % for the same scene.
+
+## Construction and work (pattern for all factions, owner's yes of 2027-01-01: the Votann barracks, on `main`)
+
+Stage clips `build`, `make`, `work`, `study` (`K.part`, `K.key` in kit.py), `"work"` lines in `effects.json`; check the model without the game with `tools/remake/stages.py`, in it with `tools/work_test.sh`.
+
+- Sparks, steam and light need `PICTURE="... medium"`: at the lowest effects quality the plugin starts none, and a `low` film looks as if the table were wrong.
+- `"for"` of a building line takes the `bdg_` id, never the model name: a wrong one is silent. Look for `effects: Work on ...` in the log.
+- Try several effects in ONE run: `pack/effects_a.json` ... and the order `own table a` (`work_test.sh tables`). Delete those files before a commit.
+- An own light: `Light.intensity` in candela after `InitDefaultHDAdditionalLightData`, disabled until its strength is set. `HDAdditionalLightData.intensity` does nothing in this Unity version and the light flashes once. 20,000 to 40,000 cd read from the usual camera.
+- `Stages.HideLights` runs twice a second over everything under the donor: whatever we hang there must be skipped by name, or it flickers for one frame. Check films for one-frame changes of brightness, not only for jumps.
+- Glow colours come out paler in the game than in Blender: 255,76,10 reads as forge orange, 255,134,44 as pale yellow.
+- Frame time of our effects: order `blink <name> <seconds>` (`work_test.sh many`): drawn and not drawn by turns of 0.3 s, compared with the turns beside it; good to about 0.2 ms on `mars`. Whole windows with and without, seconds apart, swing by up to 10 ms (speed change, other runs): four runs of them decided nothing. Make walkers, because for a squad the game flies a gunship over each hall, and give them up with `cancel <unit> all` (several `cancel`s in one tick hit the same one).
+- What hangs under a donor object must be destroyed in `Extras.Clear`, not only forgotten: the object goes back to the game's pool and comes back after "load" with our lamp still on it. So test every new light or effect with save and load WHILE it is on (`work_test.sh light`).
+- `art/install_buildings.py` rewrites the whole `mapping.json`: put the hand-written file back afterwards and edit the one entry. (Votann's saves only when an entry changed.)
+- **A stage clip must hold only the joints it moves.** Blender's exporter writes every joint into every clip and the plugin lays all that are not at rest over the idle pose, so `make` freezes an idle movement (breathing growth) or squashes what `work` brought out. Cure: `only_own` in the Genestealer Cults pack's `art/install_buildings.py` (drops channels that do not change).
+- **Parts that are there only at times leave a black stain in the baked shadows:** move them aside while baking (`_bake` in the same pack's `art/buildings/common_cult.py`).
+- In a film run ask for a unit that only this hall makes: `produce` goes to the first building that offers it, often the headquarters.
+- **Vehicles on a lift:** `"stages": {"door": "door", "lift": 1.1}` keeps the gate shut until 1.1 s of the unit's own coming-out clip are left; units without such a clip open it at once.
+- **Measure before modelling a gate:** `door_test.sh ways` gives each unit's path and floor height; take the vehicle's size from `docs/tank-sizes.md`. The hall may have to grow to the stock building's size, and a gate close to where units first appear cannot open in time: put it at the end of a tunnel, or let the leaves slide fast (0.6 s).
+- **Votann is the worked example for a whole pack:** `common_votann.py` (`pieces`, `lamps`, `study`, `bar`), all modes of `work_test.sh` (its header lists them).
+
+### Staging building tests: what wasted runs
+
+- Print the orders before queueing a new mode (replace the final `exec` by an `echo "$ORDERS"`): a clash with the script's own variables (`N` counts the orders) or a missing camera argument costs a whole place in the line.
+- An order that was "sent" proves nothing: look for `PAID` or `work ... makes`. Tanks need the upgraded building (`_s2`).
+- Never raise a building within 20 m of the own headquarters: destroying it takes the headquarters along, the match ends and the run sits at the result screen until its time limit.
+- `raze` takes the OLDEST building of an id, so a spare one raised for its conditions goes first.
+- A requisition post is bought on the taken point with the stock id: `upgrade bdg_com_requisition_s1 upg_spm_listeningpost`.
+- On 2v2 maps slot 2 is an ally: give `foes` slot 3, or guns stay silent.
+- Search films for jumps per tile, then look at the hits: welding light and gunfire trigger it, and the game's camera shakes when a gunship passes (ground and building move alike).

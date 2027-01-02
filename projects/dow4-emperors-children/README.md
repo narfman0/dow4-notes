@@ -5,7 +5,7 @@
 A faction pack for [DoW4 Factions](https://github.com/narfman0/dow4-factions): **Emperor's Children** as its own entry in the
 skirmish lobby, playing on the Space Marines rules. Skirmish; online play is experimental, read [the warnings](https://github.com/narfman0/dow4-factions#multiplayer-experimental-read-this-first) first.
 
-**Status:** experimental. It loads, shows its own models, and its AI won its check match; nobody has played it by hand yet.
+**Status:** experimental. It loads, shows its own models, and its AI won its check match.
 
 <!-- base -->
 [Emperor's Children: units and buildings in the game](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/base.jpg)
@@ -34,6 +34,23 @@ do not get him.
 This is so since 0.6.0. In 0.5.0 he cost 700 requisition and 60 power, could be bought from the start, and computer players did not
 get him.
 
+### The Mirrored Theatre and The Final Encore
+
+New in 0.8.0. The Final Encore is the Emperor's Children's avatar: a masked dancer with two claws, two swords and a fan of broken mirrors on his back,
+12 m high, the biggest thing on the field. No building sells him. You pay for him in squads:
+
+1. Own an **upgraded Daemon Pit** and build the **Mirrored Theatre**: 800 requisition, 120 power, 60 seconds. Everybody sees it, from the first moment, and gets a message.
+2. Select infantry and right-click on the theatre. The squads go in and are gone for good; each fills it by its price, less for men already lost. It is full at 1500, and its mirrors light up one
+   after the other. Commanders, Fulgrim, vehicles and Fiends of Slaanesh stay outside.
+3. The bell tolls for 30 seconds, then he comes and the theatre is used up. If it is destroyed before that, everything you gave is lost.
+
+One theatre at a time, and none while he lives. He takes 40 population, and 150 requisition and 6 power a minute. His blows hit whole groups and hurt buildings even more; **Cutting Reflections** (always on)
+hurts enemies close to him and takes 2 of their armour, and **Deafening Finale** makes enemies within 40 m 30 % slower and 20 % weaker for 10 seconds. He is slow, cannot retreat or be revived, and where he
+falls the ground is spoiled for 30 seconds, for your troops too. His rules and numbers are those of the Death Guard's avatar. Computer players build the theatre and use him on Hard and Very Hard.
+
+Both models were generated with Tripo from our own description, then taken apart, rigged and animated by this project; the sounds are this project's own.
+His claws, cloth and gold and the theatre's curtains, stage and gold follow the army's colours in the Army Painter.
+
 ## Units
 
 | Emperor's Children | Space Marines unit it is a twin of |
@@ -42,7 +59,7 @@ get him.
 | Emperor's Children Legionaries | `unit_spm_intercessor*` |
 | Tormentors | `unit_spm_infernus*` |
 | Flawless Blades | `unit_spm_asintercessor*` |
-| Raptors | `unit_spm_asintjumppack*` |
+| Flawless Blades (Jump Packs): the same squad after the upgrade | `unit_spm_asintjumppack*` |
 | Daemonettes | `unit_spm_bladeguard*` |
 | Noise Marines | `unit_spm_eliminator*` |
 | Blastmasters | `unit_spm_eradic*` |
@@ -60,32 +77,31 @@ get him.
 | Herald of Slaanesh | `unit_spm_chaplainuniq*` |
 | Lord Kakophonist | `unit_spm_phoboscptuniq*` |
 
-**Not in 0.6.0:** Tormentors are on sale, in the Chaos Temple beside the Emperor's Children Legionaries: 320 requisition, no power, 15 seconds. They burn whole squads from close by and have nothing to buy; commanders can join them. Up to 0.6.0 no building made
-them. Computer players do not buy them yet. It needs a shared plugin newer than 0.6.0.
+**New in 0.7.0:** Tormentors are on sale, in the Chaos Temple beside the Emperor's Children Legionaries: 320 requisition, no power, 15 seconds. They burn whole squads from close by and have nothing to buy; commanders can join them. Up to 0.6.0 no building made
+them. Computer players buy them too.
 
 ## Transports
 
-Not in 0.6.0. The Chaos Land Raider carries two squads, commanders on foot included. Select infantry and right-click on the transport to board; its button
+*New in 0.7.0.* The Chaos Land Raider carries two squads, commanders on foot included. Select infantry and right-click on the transport to board; its button
 "Unload" lets everybody out. A squad inside keeps its card in the unit bar, grey, and nobody shoots from inside. When the transport is destroyed,
 its passengers are thrown out with 40 % less health. Vehicles, walkers, Fiends of Slaanesh and Fulgrim stay outside. The computer player
 does not load its transports.
 
 New beside it: the **Chaos Rhino**, 280 requisition, 20 power, 20 seconds, from the first vehicle building, without its upgrade. It carries two squads, is faster than the
-tanks and lightly armoured, and has only a combi-bolter against infantry. The computer player does not buy it. It needs a shared plugin newer than 0.6.0.
+tanks and lightly armoured, and has only a combi-bolter against infantry. The computer player does not buy it.
 
 ## Abilities
 
-*New in 0.6.0; it needs the shared plugin 0.6.0, so update both together. Tested in matches on 2026-12-30.* Two things make this legion: perfect blades and
-unbearable noise. Each ability was seen working, and computer players use them. The new abilities are built from abilities of the stock game (all factions) with own numbers, names and texts; their effects and
-sounds are stock. **New** ones are in bold.
+*New in 0.6.0. Tested in matches on 2026-12-30.* Two things make this legion: perfect blades and
+unbearable noise. Each ability was seen working, and computer players use them. The new abilities are built from abilities of the stock game (all factions) with own numbers, names and texts; their sounds and most of their effects are stock. Since 0.8.0 a unit glows while one of them runs, the faction's shots and hits have colours of their own, and damaged vehicles and buildings smoke and burn (`OwnEffects = false` in the plugin's config turns this off). **New** ones are in bold.
 
 | Who | Ability |
 |---|---|
 | Cultists | Shroud of Shadow (unseen from a distance); equipment: Praise the Dark Prince (more Excess) or Combat Elixirs (lost members come back) |
 | Emperor's Children Legionaries | Frag Grenades; **Rapture**: +30 % damage and more armour penetration for 8 s, but 15 % more damage taken |
-| Tormentors (not in 0.6.0) | Frag Grenades; **Rapture** |
+| Tormentors (new in 0.7.0) | Frag Grenades; **Rapture** |
 | Flawless Blades | **Perfect Stroke**: +25 % damage and far more armour penetration for 8 s |
-| Raptors | Jump Pack Assault |
+| Flawless Blades with jump packs | Jump Pack Assault, and **Perfect Stroke** stays |
 | Daemonettes | **Quicksilver** (always on): 20 % less melee damage taken |
 | Noise Marines | **Wall of Noise**: enemies within 45 m are 25 % slower and deal 20 % less damage for 8 s. They are no longer hidden from a distance |
 | Blastmasters | **Shattering Chord**: enemies within 45 m lose armour and take 15 % more damage for 8 s |
@@ -96,6 +112,7 @@ sounds are stock. **New** ones are in bold.
 | Chaos Predator, Chaos Vindicator | **Smoke Launchers**: 35 % less damage taken for 8 s |
 | Chaos Land Raider | Frag Launcher, Plasma Destroyer Overcharge |
 | Fulgrim | Daemonic Roar: everybody within 30 m deals 75 % more damage and takes 80 % less for 15 s; Daemonic Charge; **Phoenician's Perfection** (always on): Emperor's Children near him deal 10 % more damage and are 15 % faster |
+| The Final Encore (new in 0.8.0) | **Cutting Reflections** (always on); **Deafening Finale**: enemies within 40 m are 30 % slower and deal 20 % less damage for 10 s |
 | Lord Exultant | Call to Slaughter; equipment: **Perfect Duel** (one mighty blow that throws back whoever stands around), Maddening Allure, Fire Overwatch |
 | Sorcerer of Slaanesh | Doombolt; equipment: Warp Lightning, Chains of Torment, Warp Shield, Warptime |
 | Herald of Slaanesh | Dance of Excess (always on); equipment: Headlong Dance, Quickening Rhythm, Dazzling Steps |
@@ -123,16 +140,23 @@ The Sonic Dreadnought has a sonic blaster and, bought, a blastmaster. The Noise 
 | Power Node | `bdg_spm_powernode*` |
 | Heavy Bolter Turret | `bdg_spm_turretsmall*` |
 | Hellfire Tower | `bdg_spm_turretlarge*` |
+| Mirrored Theatre (new in 0.8.0) | extra building, on the rules of `bdg_spm_production3_s1` |
 
 ## Install
 
 1. Install the **DoW4 BepInEx Pack** from Nexus Mods and start the game once.
 2. Download `DoW4EmperorsChildren-<version>.zip` from this repository's Releases page and unpack it into the game folder, next to
-   `DawnOfWar4.exe`. It holds the shared plugin and this pack (`BepInEx/plugins/DoW4Factions/packs/emc/`). The zips of
-   several factions go over each other; unpack the one with the highest version last, because each brings its own plugin.
+   `DawnOfWar4.exe`. Nothing else is needed: from 0.8.0 on the zip adds one folder, `BepInEx/plugins/DoW4EmperorsChildren/`, with the faction and
+   its own copy of the shared plugin. With several factions the newest copy runs for all of them, so the order of unpacking does not
+   matter.
 3. Pick **Emperor's Children** in the skirmish lobby's faction list.
 
-The download brings the faction's models, unit pictures and voices. They are converted from Ultimate Apocalypse, the mods it
+**Update:** unpack the new zip over the old one. Up to 0.7.0 all factions lay together in `BepInEx/plugins/DoW4Factions/`. They may stay
+there: of a faction that is there twice the newer one is used. Of zips up to 0.7.0 unpack the one with the highest version last.
+
+**Uninstall:** delete `BepInEx/plugins/DoW4EmperorsChildren/`, and `BepInEx/plugins/DoW4Factions/packs/emc/` if it is there.
+
+The download brings the faction's models, unit pictures and voices. The Final Encore and the Mirrored Theatre were generated with Tripo from our own description. All others are converted from Ultimate Apocalypse, the mods it
 carries and Dawn of War: Soulstorm, and are not ours: see
 [dow4-factions, Credits](https://github.com/narfman0/dow4-factions/blob/main/CREDITS.md).
 
@@ -142,7 +166,7 @@ carries and Dawn of War: Soulstorm, and are not ours: see
 
 | Your game | Units |
 |---|---|
-| Warhammer 40,000: Space Marine 2 | 4: Cultists, Emperor's Children Legionaries, Raptors, Sonic Dreadnought |
+| Warhammer 40,000: Space Marine 2 | 3: Cultists, Emperor's Children Legionaries, Sonic Dreadnought |
 
 They stay on your machine and are never part of a download.
 
@@ -171,10 +195,9 @@ is by KING Art Games.
 | [Herald of Slaanesh](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/herald.jpg)<br>Herald of Slaanesh | [Lord Kakophonist](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/kakophonist.jpg)<br>Lord Kakophonist | [Cultists](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/cultist.jpg)<br>Cultists |
 | [Emperor's Children Legionaries](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/legionary.jpg)<br>Emperor's Children Legionaries | [Tormentors](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/flamer.jpg)<br>Tormentors | [Flawless Blades](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/flawless_blade.jpg)<br>Flawless Blades |
 | [Chaos Terminators](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/terminator.jpg)<br>Chaos Terminators | [Noise Marines](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/noise_marine.jpg)<br>Noise Marines | [Blastmasters](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/blastmaster.jpg)<br>Blastmasters |
-| [Squad champion](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/noise_champion.jpg)<br>Squad champion | [Raptors](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/raptor.jpg)<br>Raptors | [Raptor champion](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/raptor_champion.jpg)<br>Raptor champion |
-| [Daemonettes](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/daemonette.jpg)<br>Daemonettes | [Fiends of Slaanesh](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/fiend.jpg)<br>Fiends of Slaanesh | [Seducer](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/seducer.jpg)<br>Seducer |
-| [Sonic Dreadnought](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/dreadnought.jpg)<br>Sonic Dreadnought | [Chaos Predator](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/predator.jpg)<br>Chaos Predator | [Chaos Vindicator](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/vindicator.jpg)<br>Chaos Vindicator |
-| [Chaos Land Raider](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/land_raider.jpg)<br>Chaos Land Raider |  |  |
+| [Squad champion](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/noise_champion.jpg)<br>Squad champion | [Flawless Blades (Jump Packs)](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/flawless_blade_jump.jpg)<br>Flawless Blades (Jump Packs) | [Daemonettes](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/daemonette.jpg)<br>Daemonettes |
+| [Fiends of Slaanesh](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/fiend.jpg)<br>Fiends of Slaanesh | [Seducer](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/seducer.jpg)<br>Seducer | [Sonic Dreadnought](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/dreadnought.jpg)<br>Sonic Dreadnought |
+| [Chaos Predator](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/predator.jpg)<br>Chaos Predator | [Chaos Vindicator](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/vindicator.jpg)<br>Chaos Vindicator | [Chaos Land Raider](https://github.com/narfman0/dow4-emperors-children/blob/main/docs/units/land_raider.jpg)<br>Chaos Land Raider |
 
 ### Building pictures
 
@@ -197,4 +220,4 @@ is by KING Art Games.
   In the Army Painter he keeps his own colours in every scheme.
 - **Buildings** are the Chaos Space Marines' in this legion's colours.
 
-Not tested: playing it by hand, voices by ear, animations judged in motion, other maps, matches between two Chaos factions.
+Not tested: voices by ear, animations judged in motion, other maps, matches between two Chaos factions.

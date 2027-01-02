@@ -8,6 +8,13 @@
   again. The bought unit then is the DONOR's (stats, name) and only looks right, because the model mapping also matches donor
   ids. `Hive.RepairUpgrades` puts them back after registration (log: `after registration N upgrades named donor ids again`).
   Lesson: read rewritten data back AFTER registration, and never take the right model on screen as proof of the right unit.
+- An upgrade that swaps the whole squad (`asintercessor` -> `asintjumppack`) lands on a unit with its own `stats`, mapping, name, card and voice lines. Compare both rules:
+  different multipliers can make the upgrade lower the squad's health. The owner dislikes a squad turning into somebody else under a plain equipment name (Berzerkers ->
+  Raptors); the same figure with the new gear is the default, another unit only where the upgrade's name says so.
+- Same figure with other gear: `"graft"` in `pack/sources.json` (`tools/pack_graft.py`, run by `pack_convert.sh`) makes it out of two converted models of the pack: parts off,
+  parts and clips of the other on. A model that only lends gets `"lender": true`; its glb stays in `out/glb`, its `.tyrm` and cards leave `out/`, else the release zip ships them.
+- An `extra` squad shares its donor's upgrades, so its leader turns into the donor's leader when he buys a weapon. `"bought"` in the `extra` entry gives it copies of its own.
+  Worked example for both: `dow4-factions/docs/jump-packs.md`.
 - Price and time: units.json `"upgrades": { "<donor upgrade id prefix>": { "cost": 2.0, "time": 1.5 } }`. A unit's own `cost`
   does nothing for a unit that has no build option.
 - Test: `[Test] BuyUpgrade=<unit id>:<upgrade id>:<unit id it becomes>` with `BuyAt`, together with `Showcase`. It buys through

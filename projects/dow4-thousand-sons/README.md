@@ -5,7 +5,7 @@
 A faction pack for [DoW4 Factions](https://github.com/narfman0/dow4-factions): **Thousand Sons** as its own entry in the
 skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 
-**Status:** experimental. It loads, shows its own models, and its AI won its check match; nobody has played it by hand yet.
+**Status:** experimental. It loads, shows its own models, and its AI won its check match.
 
 <!-- base -->
 [Thousand Sons: units and buildings in the game](https://github.com/narfman0/dow4-thousand-sons/blob/main/docs/base.jpg)
@@ -34,6 +34,23 @@ do not get him.
 This is so since 0.6.0. In 0.5.0 he cost 700 requisition and 60 power, could be bought from the start, and computer players did not
 get him.
 
+### The Ring of Obelisks and The Unblinking
+
+New in 0.8.0; needs the shared plugin 0.8.0. The Unblinking is the Thousand Sons' avatar: a one-eyed bird sorcerer in white and gold, blue wings that end in violet, a staff with splinters of crystal
+floating round its head, 12 m high, the biggest thing on the field. No building sells him. You pay for him in squads:
+
+1. Own an **upgraded Daemon Pit** and build the **Ring of Obelisks**: 800 requisition, 120 power, 60 seconds. Everybody sees it, from the first moment, and gets a message.
+2. Select infantry and right-click on the ring. The squads go in and are gone for good; each fills it by its price, less for men already lost. It is full at 1500: one after another the nine
+   obelisks light up and rise off their sockets. Commanders, Magnus, vehicles, Heralds of Tzeentch and Screamers stay outside.
+3. A bell tolls for 30 seconds, then he comes and the ring is used up. If it is destroyed before that, everything you gave is lost.
+
+One ring at a time, and none while he lives. He takes 40 population, and 150 requisition and 6 power a minute. His blows hit whole groups and hurt buildings even more; **Warp Glare** (always on) hurts
+enemies close to him and takes 2 of their armour, and **Unblinking Gaze** makes enemies within 40 m 30 % slower and 20 % weaker for 10 seconds. He is slow, cannot retreat or be revived, and where he falls the
+ground burns with warpfire for 30 seconds, for your troops too. His rules and numbers are those of the Death Guard's avatar. Computer players build the ring and use him on Hard and Very Hard.
+
+Both models were generated with Tripo from our own description, then taken apart, rigged and animated by this project; the sounds are this project's own.
+His wings, robe and gold and the ring's blue stone and gold follow the army's colours in the Army Painter.
+
 ## Units
 
 | Thousand Sons | Space Marines unit it is a twin of |
@@ -54,24 +71,25 @@ get him.
 | Chaos Vindicator | `unit_spm_gladiator_valiant*` |
 | Chaos Land Raider (carries two squads) | `unit_spm_repulsorexec*` |
 | Chaos Rhino (carries two squads) | extra unit, on sale in the first vehicle building |
+| The Unblinking (new in 0.8.0) | extra unit, comes out of the Ring of Obelisks |
 | Magnus the Red | `unit_spm_primarch*` |
 | Scarab Occult Lord | `unit_spm_termcptuniq*` |
 | Exalted Sorcerer | `unit_spm_chflibruniq*` |
 | Lord of Change | `unit_spm_chaplainuniq*` |
 | Tzeentch Sorcerer | `unit_spm_phoboscptuniq*` |
 
-**Not in 0.6.0:** Pink Horrors are on sale, in the Chaos Temple beside the Rubric Marines: 260 requisition, no power, 15 seconds. They burn whole squads from close by and have nothing to buy; commanders can join them. Up to 0.6.0 no building made
-them. Computer players do not buy them yet. It needs a shared plugin newer than 0.6.0.
+**New in 0.7.0:** Pink Horrors are on sale, in the Chaos Temple beside the Rubric Marines: 260 requisition, no power, 15 seconds. They burn whole squads from close by and have nothing to buy; commanders can join them. Up to 0.6.0 no building made
+them. Computer players buy them too. It needs the shared plugin 0.7.0.
 
 ## Transports
 
-Not in 0.6.0. The Chaos Land Raider carries two squads, commanders on foot included. Select infantry and right-click on the transport to board; its button
+*New in 0.7.0.* The Chaos Land Raider carries two squads, commanders on foot included. Select infantry and right-click on the transport to board; its button
 "Unload" lets everybody out. A squad inside keeps its card in the unit bar, grey, and nobody shoots from inside. When the transport is destroyed,
 its passengers are thrown out with 40 % less health. Vehicles, walkers, Heralds of Tzeentch on their discs, Screamers, the Lord of Change and Magnus stay outside. The computer player
 does not load its transports.
 
 New beside it: the **Chaos Rhino**, 280 requisition, 20 power, 20 seconds, from the first vehicle building, without its upgrade. It carries two squads, is faster than the
-tanks and lightly armoured, and has only a combi-bolter against infantry. The computer player does not buy it. It needs a shared plugin newer than 0.6.0.
+tanks and lightly armoured, and has only a combi-bolter against infantry. The computer player does not buy it. It needs the shared plugin 0.7.0.
 
 ## Abilities
 
@@ -83,7 +101,7 @@ own numbers, names and texts; their effects and sounds are stock. **New** ones a
 |---|---|
 | Cultists | Shroud of Shadow (invisible from a distance); equipment: Praise the Changer (more Cabal Power) or Fleshchange (lost members come back) |
 | Rubric Marines | Frag Grenades; **Warpfire Bolts**: +20 % damage and more armour penetration for 8 s |
-| Pink Horrors (not in 0.6.0) | Brimstone Bomb; **Splitting Flesh** (always on): lost members come back one by one, free |
+| Pink Horrors (new in 0.7.0) | Brimstone Bomb; **Splitting Flesh** (always on): lost members come back one by one, free |
 | Khopesh Rubricae | **Hollow Armour**: 35 % less damage taken for 8 s |
 | Screamers of Tzeentch | Swoop |
 | Possessed | **Warp-Knit Flesh** (always on): badly hurt, the squad heals |
@@ -96,6 +114,7 @@ own numbers, names and texts; their effects and sounds are stock. **New** ones a
 | Chaos Predator, Chaos Vindicator | **Smoke Launchers**: 35 % less damage taken for 8 s |
 | Chaos Land Raider | Frag Launcher, Plasma Destroyer Overcharge |
 | Magnus the Red | Crimson King's Command: everybody within 30 m deals 75 % more damage and takes 80 % less for 15 s (at least 10 % of every blow always gets through); **Crimson Storm**: warp lightning at up to 50 m; **Crimson King's Design** (always on): Thousand Sons near him deal 10 % more damage and take 10 % less |
+| The Unblinking (new in 0.8.0) | **Warp Glare** (always on); **Unblinking Gaze**: enemies within 40 m are 30 % slower and deal 20 % less damage for 10 s |
 | Scarab Occult Lord | Call to Slaughter; equipment: Crushing Doom, Warp Withdrawal, Fire Overwatch |
 | Exalted Sorcerer | Doombolt; equipment: Doombolt: Warp Lightning, Chains of Torment, Warp Shield |
 | Lord of Change | Threads of Fate (always on); equipment: **Bolt of Change** (lightning at up to 50 m), Whispered Secrets, Fate Denied |
@@ -119,16 +138,23 @@ Upgrades, research, stratagems and abilities have pictures of the pack's own; no
 | Power Node | `bdg_spm_powernode*` |
 | Heavy Bolter Turret | `bdg_spm_turretsmall*` |
 | Hellfire Tower | `bdg_spm_turretlarge*` |
+| Ring of Obelisks (new in 0.8.0) | extra building, on the rules of `bdg_spm_production3_s1` |
 
 ## Install
 
 1. Install the **DoW4 BepInEx Pack** from Nexus Mods and start the game once.
 2. Download `DoW4ThousandSons-<version>.zip` from this repository's Releases page and unpack it into the game folder, next to
-   `DawnOfWar4.exe`. It holds the shared plugin and this pack (`BepInEx/plugins/DoW4Factions/packs/tso/`). The zips of
-   several factions go over each other; unpack the one with the highest version last, because each brings its own plugin.
+   `DawnOfWar4.exe`. Nothing else is needed: from 0.8.0 on the zip adds one folder, `BepInEx/plugins/DoW4ThousandSons/`, with the faction and
+   its own copy of the shared plugin. With several factions the newest copy runs for all of them, so the order of unpacking does not
+   matter.
 3. Pick **Thousand Sons** in the skirmish lobby's faction list.
 
-The download brings the faction's models, unit pictures and voices. They are converted from Ultimate Apocalypse, the mods it
+**Update:** unpack the new zip over the old one. Up to 0.7.0 all factions lay together in `BepInEx/plugins/DoW4Factions/`. They may stay
+there: of a faction that is there twice the newer one is used. Of zips up to 0.7.0 unpack the one with the highest version last.
+
+**Uninstall:** delete `BepInEx/plugins/DoW4ThousandSons/`, and `BepInEx/plugins/DoW4Factions/packs/tso/` if it is there.
+
+The download brings the faction's models, unit pictures and voices. The Unblinking and the Ring of Obelisks were generated with Tripo from our own description. All others are converted from Ultimate Apocalypse, the mods it
 carries and Dawn of War: Soulstorm, and are not ours: see
 [dow4-factions, Credits](https://github.com/narfman0/dow4-factions/blob/main/CREDITS.md).
 
@@ -195,4 +221,4 @@ is by KING Art Games.
   are under the same licence: share them with credit, not for money, under the same terms. SebTheis does not endorse this mod.
 - **Buildings** are the Chaos Space Marines' in this legion's colours.
 
-Not tested: playing it by hand, the HUD colour, voices by ear, animations judged in motion, other maps, matches between two Chaos factions.
+Not tested: the HUD colour, voices by ear, animations judged in motion, other maps, matches between two Chaos factions.

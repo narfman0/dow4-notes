@@ -2,8 +2,9 @@
 
 # Weapon effects and other visual effects of the packs
 
-Task #63. Looks only: range, damage, timing and the simulation stay as they are. State: **the Eldar have their own effects, approved by the owner on
-2026-12-31 and on `main` for 0.7.0; the other packs are not changed**, they are a task of their own. Without a file `pack/effects.json` a pack looks as before.
+Tasks #63 and #82. Looks only: range, damage, timing and the simulation stay as they are. State (2027-01-01): **all 15 packs have
+their own effects on `main`, each measured inside the frame-time limit and seen on film. The Eldar, approved by the owner on 2026-12-31, are out with 0.7.0; the 14 others and the
+Eldar's later changes come with 0.8.0.** What is not proven, the borrowed shot sounds above all, stands at the end of section 6. Without a file `pack/effects.json` a pack looks as before.
 
 ## What was decided (owner, 2026-12-31: "yes to all")
 
@@ -59,7 +60,8 @@ What the pictures settled:
 - **Recolouring works** (seen: plasma in violet and pink, a green Necron beam in pink, a flamer's sparks in blue). It does not reach a hue that is
   painted into a picture: the tracer of a bolt rifle stays orange, and so do the red cores of the plasma hit and the green flash of the big particle beamer. For those another effect
   has to be taken.
-- The flames of the flamers did not show in the test lanes, so whether they take a colour is **not known yet** (needed for Thousand Sons, Inquisition, Death Guard).
+- **Flames take a colour** (seen in blue, green, pink and white). Their hue is neither in the picture nor in the start colour but in a stream of numbers the particles hand to the
+  shader (`CustomDataModule`), which is recoloured too.
 - The bright red burst that can fill the screen is one of two: `Ability_TermCpt_FearMadeManifest_Base` (sits on the Terminator Captain's models only) or
   `Debuff_AnglesOfDeath_Large`. No Eldar unit showed either in these runs; the packs that do get the smaller one with their own tables.
 
@@ -208,20 +210,26 @@ factions keep the game's objects.
 
 - A gun that fires single shots can look like a beam: it stands for `beam` seconds at each shot.
 - A gun that fires without a break (flamers) can only look like another beam or flame.
-- Rockets, grenades and other things that fly as objects of their own (`ProjectileData`) are not changed by this. Nor are the shots of abilities that throw such an object.
+- Rockets, grenades, psychic bolts and other things that fly as objects of their own (`ProjectileData`) are not changed by this but by `plugin/Blasts.cs` (keys `flying` and `blasts`): the
+  drawing code is handed a copy of the game's object with another picture, the simulation keeps its own numbers and never sees the copy.
 
 **Colours** (`plugin/EffectColour.cs`). The game keeps one pool of effects per asset id. A colour gets an id of its own that Unity's asset system is told to answer with the
 same effect, so the coloured ones fill a pool of their own and are coloured once, when the pool makes them, not at every shot. Start colours, colours over the life of a particle,
 lights, material and graph colours take the new hue and keep their brightness; white cores and black smoke stay. **It works**, violet and pink included.
 
 **Glow, damage, engines** (`plugin/Extras.cs`). Four times a second a list is made of what could be shown; the first `MostEffects` (40) of it are: near before far, nothing off the
-screen or beyond 130 m, glow before damage before engines. Taken from the game's pool and given back. At effects quality "low" there are none.
+screen or beyond 130 m, auras before glow before damage before engines. Taken from the game's pool and given back. At effects quality "low" there are none. An aura is also made off the screen (last in line),
+so that it is there when the camera jumps to its owner. It goes beside him instead of hanging on him, and when he falls it only stops making new particles: the game's own stop takes an effect off the screen in one picture.
 
 **Switches** in the config file: `OwnEffects = false` turns everything off (the look of 0.6.0), `MostEffects` is the limit. In the sample as filmed first the switch only
 turned off the shots; glow, damage and engines went on. Repaired since, and seen in the replay below: not one effect started.
 
 **Sizes.** An effect in another size is made the same way as one in another colour: a pool of its own, each one changed once when the pool makes it (size and speed of the
 particles, the place they come from). The scale of the object is no use, the game sets it at every start.
+
+**Forms** (`form`, for `glow`, `damage`, `engine`, `flying` and `blasts`): `"size=0.42 speed=1.8 life=1.6 rate=0.6 grey=3 alpha=1 light=0.5 trail gather"`, each a factor on what the game's effect has: size and speed of
+the particles, how long they live, how many come, how bright and how thick they are. `trail` = they stay in the air where they were made while the vehicle drives on; without it a
+cloud moves with the vehicle as if glued to it. `gather` = it comes up from nothing; some of the game's smokes start as if they had been there all along.
 
 ### `pack/effects.json`
 
@@ -230,12 +238,21 @@ particles, the place they come from). The scale of the object is no use, the gam
 | `shots` | a list; the first line whose `gun` fits is taken |
 | `gun` | the game's weapon ids or names of looks (`weapon_bolter_rifle`), `*` and `?` allowed |
 | `like` | the weapon or look it takes; without it only the colour changes |
-| `colour` | `"#rrggbb"`, then `whites=0..1` (colours the white parts too) and `light=` (brighter or darker) |
+| `colour` | `"#rrggbb"`, then `whites=0..1` (colours the white parts too), `greys=0..1` (colours everything, grey too: **smoke, steam and fog need it**, the game draws them in grey and they stay pale without it) and `light=` (brighter or darker). With `greys` several layers take the colour one over the other: name a paler one than you want |
 | `flash` | `false` = no muzzle fire and no shells; or another weapon's |
 | `hit`, `sound` | another weapon's; `false` = the gun's own |
 | `hitSize` | the hit so many times as large: `0.5` = half |
+| `light` | the light that its bolts, beams, flashes and hits throw, so many times the game's: `0` = none, without the key as in the game. **Each light costs time and a squad fires many bolts** (section 6), so every changed gun has `0`, except the Eldar's, which keep their light and are inside the limit with it. Not the `light=` inside `colour`, which makes the colour itself brighter |
+| `speed` | how fast the drawn bolt flies, a whole number that takes the place of the look's own (not a factor). The simulation keeps its own, so the moment of the hit does not change. No pack uses it yet |
 | `beam` | `[shortest, longest]` seconds a beam stands |
-| `glow`, `damage`, `engine` | lists of lines with `for` (ability ids, else model names of `mapping.json` or `bdg_` ids), `effect` (asset id), `colour`, `size`, `at` (`[[right, share of the height, forward], ...]`), `below` (damage: share of health), `seconds` (glow). The height counts from the model's ground, for `damage` from its lowest point: the hull of a skimmer hangs 2 m in the air |
+| `flying` | rockets, shells, psychic bolts on their way: `what` (the game's projectile ids), then `like` (another projectile) or `effect` (asset id), `colour`, `size` or `form` |
+| `blasts` | what bursts where they land, and where a vehicle dies: the same keys, `what` = ids of explosions and areas (`*aoe_prjctl_...`, `expl_..._destruction`) |
+| `bursts` | an effect on the donor's own list of a model (a burst of an ability) in another `colour` or `size`, by its asset id `effect` |
+| `aura` | what a unit always has about him, from its first moment to its death: the keys of the next row without `below` and `seconds`. First in line when `MostEffects` is reached. `filled` (0 to 1, for an altar, `bdg_` id): only once it stands and its meter is so full, so that its fire can grow. `joint`: a joint of our model carries it, `at` then counts in metres from there |
+| `fall` | `colour` and `form` of the vapour over the ground a fallen avatar spoils (`"fall"` in `units.json`); `effect` = another effect (asset id) for it, `rings` = from how many places it comes, from the middle outwards: `[1, 5, 9]`. **Large soft smoke is dear**: its price is the number of layers over each other, so few thick ones (`rate=0.036 alpha=2.9`), not many thin ones |
+| `marks` | the sign the game hangs on those an ability hits, and on him who uses it: `for` (ability ids), `status` (the game's name of the sign: `Debuff` = red flames, `IngrainedSuperiority` = thin red arrows over the head), `colour`, `form`, `by` (model name of `mapping.json` that wears the sign himself), `radius` (45 m) and `seconds` (11) in which a sign counts as his |
+| `glow`, `damage`, `engine` | lists of lines with `for` (ability ids, else model names of `mapping.json` or `bdg_` ids), `effect` (asset id), `colour`, `size`, `at` (`[[right, share of the height, forward], ...]`), `below` (damage: share of health), `seconds` (glow), `form`. The height counts from the model's ground, for `damage` from its lowest point: the hull of a skimmer hangs 2 m in the air |
+| `work` | what a building shows while it is built, makes a unit, is upgraded or opens its gate: as above with `when`, `"at": "set"`, `count` and `lamp`; [building-doors.md](building-doors.md), "Construction and work". Last of all when it gets crowded |
 
 ## 4. The budget
 
@@ -271,7 +288,7 @@ everything.
   cannot rule out a small one of about half a millisecond. It was one battle with one pack.
 - The limits: 40 extras at once on the whole screen (reached in this battle, 1050 wishes left out), nothing beyond 130 m or off the screen, engines dropped first, then damage, then
   glow. One glow for each man, one or two fires for each vehicle or building. The list costs 0.25 ms four times a second.
-- Not done yet: the thinner smoke for more than two units which he agreed to. The Eldar have no smoke; eight other packs do.
+- The thinner smoke launchers for more than two units, which he agreed to: done with the other packs, section 6.
 
 ## 5. The sample: Eldar
 
@@ -303,7 +320,20 @@ and it blows up the Fire Prism at the end. The first film, which the owner appro
 - **The lances' hit** is half as large (`"hitSize": 0.5`), in every direction. It is no longer the brightest thing in the picture.
 - **Fire and smoke** sat too low because the height was counted from the ground under the hovering hull. It is now counted from the hull. The smoke is another of the game's
   effects (`Smoke_Damage_Building`, made smaller), chosen from twelve that were tried on the tanks. On a War Walker or Wraithlord, which are narrower, it hides part of the
-  upper body.
+  upper body. **Replaced the same day, below.**
+
+**The smoke, once more (2026-12-31, evening).** The dense smoke read as a round dark ball standing still over the vehicle. It is now two smaller ones out of step with each
+other: a pale cloud (`Smoke_Damage_Vehicle`, three times as bright) and a small dark one (`Smoke_Damage_Building`). Both rise faster, have a ragged edge and stay behind when the
+vehicle drives. The pale one shows on dark ground, the dark one on sand. On walkers they are half as large and start behind the shoulders, so the body stays visible. The jetbike (not filmed) has the pale one
+only.
+
+[Left before, right now: Falcon and Fire Prism with a War Walker beside them on dark ground, the same vehicles on sand](https://github.com/narfman0/dow4-factions/blob/main/docs/img/effects-eldar-smoke.jpg)
+
+- About 20 other variants were filmed on tanks and walkers in five launches (chimney, exhaust and building smoke of the game, thinner, stretched, brighter): the chimney smoke breaks into
+  beads when the vehicle drives, the dark ones vanish on dark ground, the pale ones alone are weak on sand.
+- Frame times (`fx2-smokecost`, plugin `cf3ea51e64a8074b`, on `ai`, five windows of 25 s each, six vehicles kept smoking): off 34.48 ms, everything 34.56 ms on average (**+0.08 ms**); 95 of
+  100 frames under 44.59 and 43.94 ms (**-0.65 ms**). Inside the limits of 1 and 2 ms.
+- Same battle with the old and the new smoke: `fx2-smokefilm/film/both.mp4`; on sand: `fx2-smoke5/film/desert.mp4`. The simulation is not touched by this, so no new replay was made for it.
 
 **Replay:** recorded with the effects on, played again with `OwnEffects = false`: 3841 ticks (240 s) with equal checksums (`vfx-det5`, plugin `52cf99977c8911b9`). While it was recorded 34 guns were
 drawn as others, 3405 sounds were asked for, and glow, hull lights, smoke and fire were playing; in the replay nothing of ours was started. The script damages the vehicles at the
@@ -317,9 +347,94 @@ because the test script itself wrote the health at different ticks (2806 and 281
   started, no fault. A match between two packs with effects of their own was not: only the Eldar have a table.
 - Shots of abilities that throw an object of their own (the Autarch's charged shot, the Wave Serpent's salvo) stay stock.
 
-## 6. What is left
+## 6. The other packs (#82)
 
-1. A task of its own: tables for the ten other packs by the list in section 1, the thinner smoke for more than two units, the smaller red burst, one round of matches with films. Test first
-   whether flames take a colour. For trying out effects in one launch: the orders `own table <x>` (reads `effects_<x>.json`) and `fx <asset id>~x0.5` (another size), both in
-   `plugin/PlayerOrders.cs`.
+Tables: `pack/effects.json` in each pack's repository, for **0.8.0**; 0.7.0 has only the Eldar with the repaired smoke.
+
+| Pack | Its own look | Unchanged |
+|---|---|---|
+| Dark Eldar | splinter weapons: thin green darts without muzzle fire; lances violet; what the vehicles throw: violet balls; green liquifier flames | - |
+| Tau | pulse weapons: blue bolts; Hammerhead: a blue beam with a small blue hit in place of the fireball; ion and fusion light blue | flamers, missiles |
+| Tyranids | green spit, bile in place of flames, acid balls in place of rockets, a green burst in place of scrap when a big one dies | - |
+| Chaos Daemons | Pink Horrors pink fire, Blue Horrors and towers blue, Blight Drones and Plaguebearers green | Soul Grinder |
+| Thousand Sons | inferno bolts blue, flames blue and white, Pink Horrors pink | tanks |
+| Emperor's Children | sonic weapons: a pink wave, the Dreadnought's Blastmaster too | bolters, tanks |
+| Death Guard | Plague Spewers and Blight Launchers green | bolters, tanks |
+| Leagues of Votann | blasters a blue stream; beamers, rail rifles and the tanks' big guns blue beams | bolters |
+| Custodes | tanks, towers and Sagittarum Guard: blue beams | bolters, melta of the Wardens |
+| Inquisition | incinerators: white flames | the rest |
+| Chaos Space Marines, World Eaters, Sisters of Battle, Imperial Guard | no shots changed | all shots |
+
+All 14, by the owner's list of extras: a glow while an ability runs, smoke and fire on damaged vehicles and buildings, light under what hovers. The rest of what changed:
+
+- **Psychic powers** (review point 2). The Librarian's Smite and lightning, which nine packs borrow for their own casters, are objects that fly, not guns: red in the game, now in the pack's colour from
+  the gathering to the hit. The Farseer's is blue. Seen on film for the Farseer, the Sorcerers and the Librarian of the Inquisition.
+- **Walkers and Dreadnoughts** (review point 1) have the small smoke behind the shoulders, as the War Walker has now.
+- **The bright burst of the heavy tanks** is half as large, and blue where the gun is. So is the red burst of the Terminator Captain.
+- **Smoke launchers:** with more than two units in smoke each gets fewer puffs, down to a third (`plugin/Smoke.cs`). Seen with six tanks: 21 to 30 clouds, each at 0.95 to 0.67.
+
+[Before and after for the ten packs with shots of their own, at the moment of the film where the pack's colour is strongest](https://github.com/narfman0/dow4-factions/blob/main/docs/img/effects-packs.jpg)
+
+The films (`tools/effect_fights.py`) load the same saved battle with the effects off and on; the two fights then go their own way. They show the tables of `main`: `~/.cache/dow4-build/vfx2/films2/<pack>.mp4`, 14 s
+each, before on the left, after on the right (Guard and Dark Eldar share a battle, so do Thousand Sons and Daemons). Counted over them the pack's colour is in no frame before, and after in 56 of 167 frames looked at
+(Dark Eldar), 16 of 168 (Tau), 60 of 168 (Tyranids), 6 of 168 (Daemons, the pink fire alone), 9 of 168 (Thousand Sons), 11 of 168 (Emperor's Children), 18 of 167 (Death Guard), 6 of 167 (Votann), 7 of 168
+(Custodes). White cannot be counted for the Inquisition, whose armour is white; the picture shows it. The large orange flash and the yellow columns are the game's own: both sides have them equally often.
+
+**Frame times: inside the limit** (1 ms on average, 2 ms in the busiest seconds). About 26 squads and vehicles a side with their own models, half of the vehicles kept damaged; the same saved battle loaded
+again and again in one launch, effects off and on in turn, 25 s each, 1080p medium, normal speed, on the player's machine without a window (`tools/effect_fights.py cost`). Tables as on `main`; plugin
+`8b56cceceb6fb47a` for the runs `fx2-G`, `0daa6249cf068370` (`main` at `bab864f`) for the others. Where two packs fight each other the number holds the effects of both.
+
+| Battle | Off | On against off, average | The single pairs | 95 of 100 frames | Run |
+|---|---|---|---|---|---|
+| Tyranids against the game's Space Marines | 33.1 ms | **-0.22 ms** | +0.4 -1.1 +0.4 -0.6 | -0.54 ms | `fx2-G-tyr` |
+| Dark Eldar against the game's Space Marines | 23.1 ms | **+0.37 ms** | +1.2 -1.2 +0.1 +1.4 | +0.49 ms | `fx2-G-dke` |
+| Imperial Guard against the game's Orks | 26.5 ms | **-0.71 ms** | -1.6 -0.7 -0.1 -0.4 | -1.09 ms | `fx2-G-gua` |
+| Thousand Sons against Chaos Daemons | 29.3 ms | **-0.22 ms** | +0.6 -0.3 -1.0 | -0.12 ms | `fx2-M1` |
+| Death Guard against Dark Eldar | 30.4 ms | **-0.57 ms** | -0.8 -0.2 -0.8 | -1.30 ms | `fx2-M1` |
+| Leagues of Votann against the game's Orks | 26.6 ms | **+0.09 ms** | -0.0 +0.5 -0.2 | -0.52 ms | `fx2-M3` |
+| Custodes against the game's Orks | 27.9 ms | **+0.30 ms** | +0.2 +0.6 +0.1 | +0.17 ms | `fx2-M3` |
+| Inquisition against the game's Orks | 32.4 ms | **-0.20 ms** | -0.0 -0.4 -0.1 | -1.16 ms | `fx2-M4` |
+| Sisters of Battle against the game's Orks | 33.0 ms | **+0.54 ms** | +1.3 -0.6 +0.9 | -0.75 ms | `fx2-M4` |
+| Emperor's Children against the game's Orks | 26.9 ms | **-0.12 ms** | +0.3 -0.4 -0.3 | -0.51 ms | `fx2-M5` |
+| Tau against the game's Orks | 26.2 ms | **+0.14 ms** | +0.0 -0.6 +1.0 | +0.27 ms | `fx2-M5` |
+| Eldar against the game's Orks | 21.7 ms | **-0.70 ms** | -1.3 -0.5 -0.3 | -1.58 ms | `fx2-M5` |
+| Chaos Space Marines against the game's Orks | 22.2 ms | **+0.39 ms** | +0.0 +0.9 +0.2 | -0.37 ms | `fx2-M6` |
+| World Eaters against the game's Orks | 23.4 ms | **-0.10 ms** | -0.5 -0.2 +0.4 | -0.01 ms | `fx2-M6` |
+
+One pair swings by about 1 ms either way, so a mean of three or four says "no cost that shows", not which pack is cheaper. The numbers hold for that machine (RTX 5070 Ti); a slower one was not measured with these tables.
+
+The first tables were over the limit by 5 to 7 ms. What cost the time was found without a battle (`tools/effect_price.py`: a dozen of one effect, or ten to fourteen guns with one look, over empty ground, on `ai`, where an
+empty window differs by 0.1 ms and a battle by several):
+
+| What | Cost a frame | Now |
+|---|---|---|
+| the light a fire on a damaged vehicle throws | 0.2 ms **each** | none: the flames are the same, the ground beside them is no longer lit; the Eldar's too |
+| the same fire 1.4 to 2.8 times as large, in the World Eaters' arena (five or six of them) | 3.0 ms with their light, 0.44 ms without, all together | no light |
+| the lascannon's blue burst as the hit of a beam | about 2 ms for 14 guns | the small burst of the Eye of Mork in the pack's colour, 0.1 ms; the Eldar's lances keep the blue one |
+| the Kustom Mega-Blasta's spit | 0.6 ms for ten guns over empty ground, +5 ms in a Tyranid army | the slugga's shot in the pack's colour without muzzle fire, 0.1 ms |
+| the light of bolts and hits | about half of the first tables' cost in battle | none; the Eldar's four kinds of shot keep it |
+| smoke of a damaged vehicle | 0.05 ms each | unchanged |
+| glow, light under the hull, flames without light, bursts | 0.02 ms each or less | unchanged |
+| for comparison, the game's own ten zzap guns | 10 ms | Dark Eldar and Tyranids, who replace them, save that |
+
+- What stood here before, that glow, smoke and fire cost nothing, was wrong as far as the fire goes: it had been measured with few burning vehicles, and the Guard went to `main` with it. Repaired there.
+- Measure on a quiet machine. On `ai` Blender and ffmpeg moved the same battle by 5 ms and more from one window to the next; one such run (`fx2-M2`, Chaos and World Eaters: 63 ms a frame with the effects off) was
+  thrown away and repeated as `fx2-M6`.
+
+**Match and replay** (plugin `1a0814ecea713ac1`, commit `6a890ff`, tables as on `main`). A whole match of computer players with Tyranids, Guard and Emperor's Children against Daemons, a stock army and Dark Eldar: won after
+4.8 minutes, no fault (`fx2-H-match`). A battle recorded with the effects on and played again with them off: 3841 ticks (240 s) the same (`fx2-H-det`). The one scripted move order in it was not carried out, because
+its unit was dead by then; an earlier recording with the order was the same too (`fx2-i-det2`, older tables). What came to the plugin since then is from other tasks (fog of an avatar, altars).
+
+### Not proven
+
+- Nobody has heard the borrowed shot sounds: the test machines have none (review point 4).
+- The psychic powers of the Tyranids, Dark Eldar and Daemons are in the tables but no film shows one: only slot 1 can be told to cast, and it takes Space Marine packs on this map.
+- When the effects are switched off and on inside one launch, as the films do, a caster's first gathering stays red. In a battle that starts with them on it is right (`fx2-probe`). A player cannot
+  switch them inside a battle.
+- The white flame of the Inquisition's Dreadknight is very bright for a quarter of a second.
+
+## 7. What is left
+
+1. The owner's look at the films of the other packs (above). For trying out effects in one launch: the orders `own table <x>` (reads `effects_<x>.json`) and `fx <asset id>~x0.5` (another size), both in
+   `plugin/PlayerOrders.cs`. `tools/effect_guns.py` says without the game what each gun of a pack becomes, and what is wrong with a table.
 2. Flamer squads, Krieg and Genestealer Cults use the same keys.

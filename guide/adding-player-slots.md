@@ -59,7 +59,7 @@
   patch backend"); capture an instance by prefixing a cheap instance method
   (`BattleParticipantSystem.DoesBattleSlotHaveValidOperator`).
   Runs over ~4 min of play exceed the foreground limit: start autorun.sh
-  with `background=true` and sleep-poll its log. If the call is cut off
+  in the background and check its log now and then. If the call is cut off
   anyway the game still finishes and quits by itself: check
   `autoplay/status.json` on the host, then rsync `autoplay/` by hand. If a launch ever sits in
   the menu (bad request), kill `DawnOfWar4.exe` on mars; never leave it up.

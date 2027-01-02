@@ -27,7 +27,7 @@
   Say what the mod lacks, and offer that gap (or other work) instead of a rival version.
   Mod 126 Chaos Rises (zorelmo; read from its page, never run here): Chaos Space Marines faction with its
   own `Addressables/ChaosRises` folder, god picked in the match (Khorne gives Lord, Berzerkers, Terminators, vehicles, melee blessings);
-  no separate World Eaters faction, no Angron, Eightbound, Jakhals or daemon units, its AI always plays Undivided. It overlaps `dow4-chaos`.
+  no separate World Eaters faction, no Angron, Eightbound or Jakhals; AI always Undivided. Art rights: `references/art-sources.md`.
   DoW4 ModKit (mod 12,
   ToasterOven0714, source zip on its Files tab, login needed): JSON+model
   packs for new factions, units, buildings, research, skinned infantry,
@@ -43,17 +43,7 @@
 - Tyranid faction project: `~/workspace/dow4-tyranids` (public `narfman0/dow4-tyranids`;
   `src/`/`out/` hold third-party art, git-ignored, never publish). Read
   `notes/slots.md` first (enum use sites, options, spike packs), then
-  `notes/model-injection.md`, `ua-tyranids.md`, `model-sources.md`. Art policy
-  (user's decision): Ultimate Apocalypse models are the default and what a
-  release is built from; better models are local stand-ins a player converts
-  from games they own, never shipped. The plugin reads
-  `models/override/<model>.tyrm` (+ optional `<model>.json` with the mapping
-  fields that differ, `cards/override/<model>.png`) and falls back to the
-  packaged model when the file is broken or lacks idle/move clips (verified in
-  game; cards override untested). `tools/make_override.py <model> <glb>` makes
-  them into `out/override/models/`; `OVERRIDE=<dir>` on `testrun.sh` installs
-  them for a test. New art work = one converter per source game that emits a
-  GLB; do not plan art that has to be shipped. `dow4-factions` has the same override folders.
+  `notes/model-injection.md`, `ua-tyranids.md`, `model-sources.md`. **Tyranids use Retribution art and sound.** The sole exception is Kaitech’s standalone Norn mesh and baked textures: credit Kaitech, replace the old UA rig and clips with Retribution’s. No other external art. Drop Gargoyles and Harpy; name replacements for actual variants. Audit upgrades and ZIPs for stale overrides. See `references/stl-models.md` and `references/art-sources.md`.
 - Slot facts: `FactionFlags` = `1 << faction`, Destructibles = 64, so a new
   enum value must be >= 7. Lobby dropdown = `BattleSlotConfig.
   GetAvailableFactionsAsList()` (Enum.GetValues filtered by the slot's
@@ -82,8 +72,7 @@
   EntityInfoComponent with the dead member's id. `Game.SetupBattle` prefix
   (`__4` BattleSetup, `__5` multiplayer) and `ApplicationUpdateBehaviour.Update`
   work. Our implementation: `~/workspace/dow4-tyranids/plugin/Overlay.cs`.
-  Discovery cost: `FindObjectsOfType<VisualPuppetController>` takes ~70 ms
-  (thousands of pooled objects): never per frame. Use postfixes on
+  Discovery cost: `FindObjectsOfType<VisualPuppetController>` takes ~70 ms: never per frame. Use postfixes on
   `KingArt.Dow.Pool.ModelInstance.OnRetrieveInstance` / `RefreshID(int,
   KingArt.BattleLib.Factions.FactionSchemeID, string)` and read the
   EntityInfoComponent a frame later. Those hooks hear only of objects handed out by the pool. Infantry goes back to the pool out of
@@ -163,9 +152,11 @@
   more features) and run ONE combined test at the end. Code that all packs
   share is proven on ONE faction, the others are checked outside the game
   (he objects to a match per faction); when another session's runs are in the
-  queue, say which runs are yours. Per-step runs are for hunting a crash only. `tools/showcase.sh <name>` spawns every
-  Tyranid building/unit at 6 s near slot 1 and photographs them. AutoPlay
-  camera `views` are unreliable (fog, wrong height); use the plugin's photos.
+  queue, say which runs are yours. Per-step runs are for hunting a crash only.
+- **"It cannot be done" is not a finished answer:** show the mechanism and TRY the way round it for our test
+  machines (emulators, unwrapping accepted); specific tool first, generalized after it works.
+- **No long `sleep` while a queue, a match or a build runs:** work beside it, poll once, end the turn with a
+  status when only the wait is left.
 - Faction leftovers (dow4-tyranids `notes/faction-gaps.md`): Waaagh is
   `OrkResourceBroker` (compiled, per slot) + global `ResourceConfiguration.
   MainResourceConfig` (shared with Orks, never edit). HUD = prefab
@@ -219,8 +210,6 @@
   A plugin photo camera must copy `Camera.main.cullingMask` (else helper
   meshes `InvisibleFloorHeight` render as white quads) and must NOT render
   through the main camera or copy its HDAdditionalCameraData (motion blur).
-  `tools/testrun.sh` uninstalls the plugin after every run: rerun
-  `tools/install.sh` before telling the user it is installed.
 - The `dow4-tyranids` repo's git-ignored `private/` folder holds notes that must stay out of that repo's history.
 - A new lobby faction (works, `plugin/Faction7.cs`): postfix
   `BattleSlotConfig.GetAvailableFactionsAsList` to add `(Faction)7`; prefix

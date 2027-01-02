@@ -1,6 +1,6 @@
 <!-- Copy of ~/workspace/dow4-factions/docs/transports-plan.md. Edit the source, then run tools/sync.py. -->
 
-# Transports: plan, steps 1 to 4 done
+# Transports: plan, steps 1 to 6 done
 
 **For 0.7.0 (the owner, 2026-12-31), all transports together.** 0.6.0 has none. The Chimera's entry was out of the Guard pack for that release
 (dow4-guard `8e67fb9`) and is back on its `main` since 2026-12-31, so `tools/transport_test.sh` runs with the pack as it is.
@@ -8,7 +8,7 @@
 Written 2026-12-29 from the game's code (Game Patch 2), DoW4 ModKit 0.5.0 (decompiled, read only) and the pack tables.
 **The Imperial Guard Chimera carries a squad since 2026-12-30: [result of step 1](#result-of-step-1-the-guard-chimera). Slots with a real reserve and saved games
 since 2026-12-31: [step 2](#result-of-step-2-the-reserve-filter). Every hull that is built carries since 2026-12-31, the game's own Space Marines and Orks included:
-[step 3](#result-of-step-3-every-built-hull).** The Rhinos and the Devilfish are in since 2026-12-31: [step 4](#result-of-step-4-rhino-and-devilfish). Still a plan: the computer player. Marks: **[code]** read in the dump, **[inferred]** concluded from it, **[page]** another mod's own
+[step 3](#result-of-step-3-every-built-hull).** The Rhinos and the Devilfish are in since 2026-12-31: [step 4](#result-of-step-4-rhino-and-devilfish). Computer players use them since 2027-01-01: [step 5](#result-of-step-5-the-computer-player). Marks: **[code]** read in the dump, **[inferred]** concluded from it, **[page]** another mod's own
 description, **[game]** seen in a run.
 
 **The owner's decision (2026-12-29):** go. The stock Space Marines and Orks get transports too, with a switch to turn that off,
@@ -62,7 +62,8 @@ Approved 2026-12-30, with the numbers in "Who gets what".
 - A destroyed transport throws its squads out with 40 % less health, whatever the vehicle. (The game kills the occupants of a destroyed relay.)
 - Orders go through the game's command stream, so they stay usable for multiplayer. (Not `EnterStructureCommand`, which takes
   buildings only: `MoveCommand` with the transport as its target, and `UseAbilityCommand` for the button.)
-- The computer player keeps using these units as tanks; it does not load them for now. The later task on the computer player as a whole (build orders, all units, abilities) covers it.
+- Computer players, from Medium up (decided 2026-12-30): load a fresh squad at the base, drive to the front, let it out about 40 m before the enemy, then fight on as a tank. Below
+  40 % health the squad gets out at once. Never commanders, never squads that are already fighting.
 
 ## Who gets what
 
@@ -99,8 +100,9 @@ strong when the owner plays. The Rhino is cheap, fast, lightly armed and availab
 - [x] **Save and load** with passengers aboard (2026-12-31: Guard and Inquisition in step 2, both stock factions in step 3).
 - [x] **Balance.** Prices stay (decided 2026-12-30); simulator run 2026-12-31: no pack's strength changed.
 - [x] **New art:** Devilfish and Rhinos: model, card, build option. Built, tested, seen by the owner and merged 2026-12-31.
-- [ ] **Computer player** loads and unloads squads: a proposal first, after all hulls carry.
+- [x] **Computer player** loads and unloads squads (2027-01-01, for 0.9.0, [result](#result-of-step-5-the-computer-player)).
 - [x] **READMEs.** Each pack's unit table and a section "Transports", the same in this repository's README (2026-12-31).
+- [x] **A hull holds still while a squad is on its way to it** (2027-01-01, for 0.9.0, [result](#result-of-step-6-a-hull-holds-still)).
 - [x] **Show who is inside** (2026-12-31): the squad's card stays in the unit bar, grey.
 
 ## Result of step 1: the Guard Chimera
@@ -261,7 +263,7 @@ The simulator knows the two new keys now.
 - The change to the stock units leaves nothing behind (step B with the switch off; the replay puts everything in and takes it out again before the battle,
   `[Test] StockTransportsFirst`): the same in 2401 of 2401 ticks. The entry on the map's upgrade list is not part of that test.
 
-**Not proven:** an online match. A click by hand: the tests send the right click through the game's own mouse mode, the button as its command. Nobody has played with it.
+**Not proven:** an online match. A click by hand: the tests send the right click through the game's own mouse mode, the button as its command.
 
 **Runs** (`out/runs/`, not in the repository), first digits of the plugin's sha256: `tr3-spm5`, `tr3-ork5` and the replays `bc6bf552`; `tr3-hulls1` and `tr3-off` `7ae479c1`,
 `tr3-hulls2` `4fe00a3a`, `tr3-hulls3` to `5` `eb0be1f3`: later builds differ from these in the stock factions' part and in log lines only.
@@ -295,7 +297,7 @@ when it is destroyed both lose 40 % of their health. Films of the drive and a fi
 chance alone is 1. The simulator does not know what carrying is worth. At 260 / 20 the Devilfish pulled Tau down to -1, so it costs 200 / 15.
 
 **Not proven:** a click by hand (the tests give the button's command in code); a long match; an online match; the recorded-battle replay with these hulls.
-The computer player does not buy them: they stand in no list of the packs' `pack/ai.json`. For that each needs a list of its own under `lists` with the pack's own id
+(Until 2027-01-01) the computer player does not buy them: they stand in no list of the packs' `pack/ai.json`. For that each needs a list of its own under `lists` with the pack's own id
 (`unit_csm_rhino`, `unit_wea_rhino`, `unit_dgu_rhino`, `unit_tso_rhino`, `unit_emc_rhino`, `unit_sob_rhino`, `unit_tau_devilfish`) and a weight in `phases`; there is no use in it before computer
 players load squads. On the Chaos Rhino the tracks do not turn: the model has no clip for driving, like the packs' other Chaos tanks.
 
@@ -308,3 +310,112 @@ repaired `pack_paint.py`; the World Eaters' Rhino seen in Iron Warriors (grey, n
 **Runs** (`out/runs/`): `rhino3-csm`, `-wea`, `-dgu`, `-tso`, `-emc`, `-sob`, `devilfish3-tau`, all on plugin `0c887f97`; the films of the Rhinos are from `rhino2-csm` and `rhino2-sob` (`60526a80`),
 where the panel still lacked the weapon entry. After the runs only the first line of the hulls' description was shortened ("Carries two squads").
 Merged build: `hull5-sob`, `hull5-tau`, `hull5-wea-colours`, plugin `a236be6f`, no plugin faults.
+
+## Result of step 5: the computer player
+
+2027-01-01, for 0.9.0. Code: `plugin/TransportsAi.cs`. Works for every slot whose units can carry, with or without an `ai.json`, and for the game's own Space Marines and Orks while
+`StockTransports` is on.
+
+**What it does.** A carrier at the base takes the nearest squads that may ride, up to its room, waits at most 12 s for one more that is being made, and drives to the enemy nearest to the
+slot's own squads in the field. Everybody gets out as soon as an enemy (unit or building) is within 40 m, the carrier is below 40 % health, it has not got on for 6 s, or the drive has
+lasted 150 s. After that carrier and squads are ordinary units again, and that carrier rests for 30 s.
+
+**How** [code]. Units on a trip are taken out of the list the game's plan is made from (`SkirmishAIPlanner.FindAvailableUnits`). Squads board through the same code as a person's. The Unload
+button stays grey for a computer player, so that the game's own use of abilities does not throw squads out anywhere.
+
+**My readings of the rules, easy to change:**
+
+- "Fresh" = at least 90 % health, in no fight, within 70 m of a carrier that stands at the base. So a squad that came back and was made up again may ride too, not only a new one.
+- A new carrier waits up to 45 s (60 s when a squad is being made). Medium buys about one squad a minute and sends it off at once: without the wait, two Devilfish bought in a 12-minute
+  match made no trip at all (`tr5-drive7`), with it three carriers made five (`tr5-drive9`).
+- Squads that build, or take a point, are left alone, and so are Gretchin and Datasmiths. No trip when the enemy is nearer than 100 m.
+
+**The new hulls are bought**: a list and a weight for the six Rhinos (from the late mid game on) and the Devilfish (from the early mid game on) in `pack/ai.json`. Share of fights won in the
+simulator (`plan_fights.py --n 100 --plans own`, error 1), before -> after. It does not know what carrying is worth:
+
+| | CSM | WEA | DGU | TSO | EMC | SOB | TAU |
+|---|---|---|---|---|---|---|---|
+| medium | 49 -> 49 | 57 -> 56 | 57 -> 57 | 57 -> 57 | 54 -> 53 | 58 -> 58 | 48 -> 48 |
+| hard | 47 -> 47 | 48 -> 48 | 53 -> 53 | 44 -> 44 | 51 -> 50 | 48 -> 47 | 40 -> 41 |
+| insane | 54 -> 52 | 58 -> 56 | 58 -> 58 | 56 -> 54 | 58 -> 59 | 56 -> 55 | 43 -> 42 |
+
+**Seen in matches** [game], `tools/transport_orders.py trips <run>`; no plugin faults in any of them. "Staged" = the test put a hull and two squads into each base three times; the
+computer player did the rest by itself.
+
+| Run, build | Who | Trips, squads let out, metres to the nearest enemy then |
+|---|---|---|
+| `tr5-drive9` `bcddb6e7`, not staged, 13 min | Thousand Sons Medium; Tau Hard | 3 trips, 5 squads, 37 to 39 m; 2 trips, 4 squads, 39 m |
+| `tr5-drive10` `bcddb6e7`, not staged, 18 min | Eldar Hard; the game's own Orks Hard | 5 trips, 6 squads, 37 to 40 m; 1 trip, 2 squads, 39 m. Death Guard and the Guard bought or used none |
+| `tr5-drive6` `5f863601`, staged | Emperor's Children, Guard, stock Space Marines, Dark Eldar, stock Orks, Very Hard | 15 trips, 20 squads, 38 to 40 m: all three donors and both stock factions in one match |
+| `tr5-drive5` `c0220d00`, staged, `StockTransports=false` | Sisters, Guard, Dark Eldar, all Medium | 8 trips, 10 squads. The stock Space Marines and Orks: none, as the switch says |
+| `tr5-drive3` `eafa077f`, staged | Guard on Easy | three Chimeras with squads beside them, no trip: below Medium they stay tanks |
+| `tr5-drive8` `bcddb6e7`, staged, two carriers hurt to 35 % on the way | Chaos Rhino, Devilfish | everybody out in the look at which it was seen, 235 and 167 m before the enemy. Also one carrier that did not get on for 6 s: out at 62 m |
+| `tr5-drive4` `c0220d00`, staged, saved and loaded on the way | Chaos, Tau, stock Space Marines | three full carriers in the loaded game drove on and let their squads out |
+| `tr5-final` `b9732558`, staged, the merged build | Chaos, Tau, Dark Eldar, stock Space Marines and Orks, Very Hard | 15 trips, 22 squads, 33 to 40 m |
+
+Nobody was left inside: at the end of the ten matches with this code (`tr5-drive2` to `-drive10`, `tr5-final`) no squad sat in a carrier, except in `tr5-drive8`, which ended while one was 101 s into its drive, moving.
+
+**Replay** (`STEPS=H tools/determinism.sh`, `tr5-det6`, build `b9732558`): a battle in which computer players of Tau and Chaos each load two squads, drive and let them out, played again
+from its recorded commands: the same in 2801 of 2801 ticks, the trips too.
+
+**A squad whose path ends short of its transport** (from the altars' fault, #3). Tested first with the old code: 16 squads of four sizes, set down on all sides, one order each
+(`WHAT=near`): all 16 got in, so the fault was **not reproduced** for transports. The altars' cure is in all the same (a squad that has arrived gets in from up to 12 m, before 5 m),
+because computer players board through that path; no run has needed it. 16 of 16 with the new code too, and `WHAT=hold` and `WHAT=holdgone` of step 6 give the same as before (`tr5-near1`, `tr5-hold1`, `tr5-holdgone`; old code `tr5-near0b`).
+`[Test] OldBoarding=true` = the old rule.
+
+**Not proven:** whether a computer player wins more, or less, with it (the simulator cannot say, and no series of matches was played); an online match; how it looks on the screen
+(read from the logs only).
+
+Test: `WHAT=drive [STAGE=1] [LEVELS="4 4 1 2 4 4"] [LOADAT=tick] OTHERS="<repo> ..." tools/transport_test.sh <pack> <out dir> [AiTransports=false] [General.StockTransports=false]`.
+
+## Result of step 6: a hull holds still
+
+The owner, 2027-01-01: transports often drive away when a unit is ordered to board. Most of that was the click, repaired in [sisters-feedback.md](sisters-feedback.md#6-the-click); this is the rest. For 0.9.0.
+
+**Cause** [code, game]. When a unit has nearly reached the goal of its walk, the game clears the place: it collects the idle units standing there and orders them aside
+(`UnitSystem.ResolvePathTargetCluster`, `AddOverlappingClusterUnits`). It spares the walker's attack target, not the unit it walks to. So a squad sent to the spot of a hull sent the hull
+away, although another squad was on its way to board it.
+
+**Now** the plugin tells the game to spare a hull that somebody has the order to board (`Transports.HoldStill`). The game can spare one unit at a time. Further wanted hulls beside it come off its
+list afterwards, and the answer "found somebody new", on which the game asks again, is given afresh, so that it comes to an end (`HoldTheOthers`). That second part was not in the approved
+proposal: with the first alone, the second of two hulls side by side still left, 13.6 m (`hold-new-csm`). A hull that nobody is to board makes way as in the stock game. `[Test] HullsHold=false` = as up to 0.8.0.
+
+[Above as up to 0.8.0, below now](https://github.com/narfman0/dow4-factions/blob/main/docs/img/transports-hold.jpg)
+
+Test: `WHAT=hold tools/transport_test.sh <pack> <out dir> [HullsHold=false]`. A squad boards from 30 m; half a second later others, 12 to 16 m away, are sent to the hull's own place.
+How far the hull had moved when the squad got in, last line: where it came to rest [game]:
+
+| | Chaos Rhino, before | now | Dark Eldar Raider, before | now |
+|---|---|---|---|---|
+| a squad gets in from right beside it, on each of the four ticks between two looks of the plugin | 0.0 | 0.0 | 0.0 | 0.0 |
+| one other squad sent there | 13.1 m | 0.0 | 14.9 m | 0.0 |
+| two others, from two sides | 11.4 m | 0.0 | 18.3 m | 0.0 |
+| two hulls side by side, a squad for each, a third one sent between them | 14.6 and 14.1 m | 0.0 and 0.0 | 10.9 and 6.6 m | 0.0 and 0.0 |
+| two squads sent there, nobody boards: it makes way | 12.3 m | 14.3 m | 19.0 m | 11.3 m |
+
+**Replay**, first version (`STEPS=H tools/determinism.sh`, a person's Dark Eldar; one hull, then two hulls side by side, held while other squads were sent there): the same in 2401 of 2401 ticks. As it is now, with a squad told to
+stop and a squad shot dead by three Gorkanauts on its way as well: the same in 2881 of 2881 ticks (`hold4-det`).
+
+**When the squad does not arrive** the hull is let go again. The first version forgot that for a squad that was killed on its way: nobody struck it off the list, and the hull stayed held for
+the rest of the battle (found in the review, seen in `hold3-old-ork`). Now a squad comes off the list at the next look, every 4th tick, when it is dead, in the reserve, or stands still more than 5 m away, and when
+the hull is destroyed (`Transports.Forget`, `Follow`). Test: `WHAT=holdgone tools/transport_test.sh <any pack> <out dir>`, the game's own Orks with a Gunwagon; a squad of ten Choppa Boyz has the order to board from
+30 m, ten Shoota Boyz and the Meganobz are sent to the wagon's place. How far the wagon went [game]:
+
+| | first version | now |
+|---|---|---|
+| the squad boards | 0.0 | 0.0 |
+| it is told to stop half way, then the others are sent | 18.7 m | 18.7 m |
+| it is killed half way, then the others are sent | **0.0, still held when the run ended, 11 s later** | 18.4 m |
+
+A stop was noticed by the first version too, on each of the four ticks between two looks.
+
+**What stays as it is:** once the squad is inside, the hull makes way again, with the squad in it. When others are sent to the hull's place first and the order to board comes after that, the
+hull is already leaving; the squad follows and gets in where it stops (`hold-new-csm`, orders one tick apart).
+
+**Not proven:** an online match; the same by hand with a mouse (the scripted orders are the commands a click gives); packs on Mechanicus rules, which go through the same code. The Dark Eldar
+squads in the table have 8 models, not ten; squads of ten are the Orks' in the second table. Read in the code, not seen in a match: a squad that goes into the reserve on its way, a hull that is destroyed
+while a squad walks to it, and a walk that ends too far off because there is no way through.
+
+**Runs** (`out/runs/`), first digits of the plugin's sha256: `hold2-old-csm`, `hold2-new-csm`, `hold2-old-dke`, `hold2-new-dke` `6529b392`; `hold-det` `f1c7fbb6`, which differs from it in
+when the log names a held hull again and in another change on `main` (`SyncMoves.cs`). First version, without the second part: `hold-old-*`, `hold-new-*` `9fedd4e2`.
+As it is now: `hold4-new-ork`, `hold4-det` `3ed919c3` = commit `d288e75`, on `main` as `cbbb02c` with the same plugin files; `hold3-old-ork` `b2891f4a`, the first version with the test's `stop` order added.

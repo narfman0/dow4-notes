@@ -135,3 +135,229 @@ Found on the way, both older than the pictures:
 Both fixed for all packs on 2026-12-30, with pictures at 1920 x 1080 and 2560 x 1440: [unit-panel.md](../unit-panel.md).
 
 Not proven: with a release zip.
+
+## The Norn Emissary (for 0.8.0, task #88)
+
+A new unit, `unit_tyr_norn_emissary`, model `norn_emissary`. The key `norn` stays the Tyrant Guard, which the Carnifex' melee upgrade brings.
+
+- **Shape:** Kaitech's sculpt "Space Alien Big N", mesh and baked textures of `norn.glb` only (33,965 triangles; pictures 2048 since 0.9.0, 1024 in 0.8.0). Its own skeleton, weights and
+  17 clips are never read. `tools/dow2_sculpt.py` works out new weights from the shape (14 closed pieces: limbs, hips and tail along a chain of bones, the rest on one bone each) and puts it on
+  Retribution's Swarmlord skeleton with the bone swords' joints; the clips are the Swarmlord's (`melee_blade`), turned into no other pose, only moved with
+  the joints. Tyrant Guard, Carnifex and Hive Tyrant lack joints for four arms and a tail. Its flesh and shell take the pack's colours, the claws stay red.
+- **Size and gait:** 8.0 m; the run clip's planted foot makes 3.68 m/s at that size, the unit walks 4.7 m/s, so the clip runs at 1.27 times.
+- **Numbers:** sold by the Hive Cyst for 750 requisition and 90 power, 40 s, 15 population, 104 requisition a minute. Donor: the melee Deff Dread;
+  14,400 health, armour 7, damage 1.6 times, speed 0.85 times, class Monster, no gun.
+- **Ability:** Singular Purpose, the squig's bite: 12 m, every 40 s, kills a member and heals it. Not the Battering Charge of the Carnifex.
+- **Computer player:** list `emissary` in `pack/ai.json`, mostly in the late army "beasts".
+- **Strength** (simulator, 300 fights per opponent and tier): +2.7 % with it, +2.5 % without, chance 1.0. Build orders won: hard 45 %, medium 52 %,
+  insane 52 %, with an error of 1 (the page in docs/ai says 48, 54, 54 for the order without it). For the same money two Carnifexes beat it, two Barbed Stranglers do not.
+
+The owner has seen the film and keeps unit and sculpt as they are (2026-12-31).
+
+**He ships from 0.8.0 on,** the owner's decision (`"ship": true` in `tools/dow2.json`), credited to Kaitech as the maker; README and CREDITS name him. Mesh and textures are in the zip only,
+not in a repository or the public viewer. Without that key `tools/package_pack.py` builds the Tyranid zip without him:
+
+| | without `ship` | with `"ship": true` (now) |
+|---|---|---|
+| model, textures, card, cut-out, his voice set | left out | in |
+| button at the Hive Cyst, lists of the computer player | none | as in `pack/` |
+| the unit's id, numbers, ability and name | stay known, sold nowhere; looks and sounds like the Tyrant Guard | the Norn Emissary |
+
+The id stays because a saved game with an id that the pack does not know cannot be loaded at all ([saved-games.md](../saved-games.md)).
+Text of README and CREDITS about a sculpt that is held back can stand there as `<!-- with <model>: ... -->`: the packer shows it or takes it out. Open: his picture in the README's gallery.
+A player who makes the art again from Retribution has no sculpt: the finished model of the download stays.
+
+Seen in the game (2026-12-31, plugin `b71e50c9...`, runs under `out/runs/`):
+
+- Bought at the Hive Cyst, 750 and 90 taken; card, panel, tooltip; walked, fought, used the ability (+799 health), died and lay there: `norn08-3`, `norn08-film`.
+- A computer player on hard, given 700 and 90 every 30 s, bought one after 2 min 20 s and used the ability three times: `norn08-ai`, won, 0 plugin faults.
+- From a trial zip: the 0.6.0 save with the historical Norn loads, that one is the Tyrant Guard; a Norn Emissary put beside it is saved and loaded too: `norn08-load`.
+- Both zips (`tools/package_pack.py`, 0.7.0 numbers, plugin `7eb1f476...`), checked file by file: none of the 218 withdrawn files, no STL, no GLB. Without him 890 files, none
+  of them his; `ai.json`, README and CREDITS equal those from before he existed. With him 930 files.
+- The zip without him, a match of computer players (`norn08-without`): won, no error line, none bought.
+- A save made with him (two on the field, a third being made at the Hive Cyst; zip with him, `norn08-save`), loaded into the zip without him (`norn08-without-load`): it loads and
+  plays on. All three are there with their name, 14,400 health and ability, and look like Tyrant Guards; the third is finished. The Hive Cyst's menu has no button
+  for him. Saved and loaded once more there. On the
+  commit after the rebase (plugin `0bea27c1...`, `norn08-without-load2`) a loaded one used Singular Purpose: done, 40 s of cooldown. 0 error lines in all of these.
+
+Seen on the way: in such a loaded battle the Hive Cyst of the save would still take an order for him (the test gave one, without the menu); a player has no button for it.
+
+Not proven: a computer player buying it without gifts, the other colour schemes, paired kills by eye. Like every walker of the Orks it ends with the donor's explosion.
+
+## Tyrant Guard and Warriors with talons, Carnifex with claws (for 0.9.0, task #85)
+
+**State on 2027-01-01:** built, tested and on `main` for 0.9.0, no release. Agreed on 2026-12-31; names, red talons, the Guard's size, the claws (old saves included) and both abilities approved by the owner on 2027-01-01 ("Yes to all"). All three are other builds of Retribution
+creatures the pack has already; models come from the local conversion (`tools/dow2.json`) and are in the zip.
+
+| | What it is | Where, price | Numbers against its donor | Ability |
+|---|---|---|---|---|
+| **Tyrant Guard**, 3 (up to 6) | slow melee wall, 3.0 m each | Hive Cyst, 400 + 40, 25 s | Meganobz: health x1.5, armour +1, speed x0.8, damage x0.55, armour piercing -2, no gun | **Guardian Organism:** Tyranids within 20 m take 25 % less damage for 10 s, every 45 s |
+| **Tyranid Warriors (Talons)**, 4 (up to 7) | fast melee, four scythes, no gun; `rare` armour, blood-red talons | Spawning Pool, 360 + 40, 20 s | Meganobz: one more man, health x0.5, armour -2, speed x1.25, damage x0.6, armour piercing -1, no gun | **Adrenal Surge:** 40 % faster, 20 % more damage for 8 s, every 40 s; and the Synaptic Web of the other Warriors |
+| **Carnifex, Crushing Claws** | the Carnifex himself, gun gone; upgrade "Crushing Claws" in place of "Call a Tyrant Guard" | his upgrade, 90 (was 180), normal time (was x1.5) | melee Deff Dread: health x1.3 (was 1.6), damage x1.4 (was 1.3), speed x1.05 | Battering Charge, as before |
+
+- **The double price is gone** because it paid for another creature with a quarter more health. Now he has the health of every Carnifex (x1.3).
+- **Ids:** `unit_tyr_tyrant_guard`, `unit_tyr_warrior_talons` are new. The clawed Carnifex keeps `unit_tyr_deffdread_melee`, so a Tyrant Guard in a save of 0.8.0 is a Carnifex with claws after loading.
+  Model key `norn` stays the Tyrant Guard (scale 1.2 -> 0.8); new keys `warrior_talons` and `carnifex_claws`.
+- `"cast"` in `tools/dow2.json`: a clip for an ability (here the Guard ducks behind its shell) is converted too.
+
+**Balance** (`dow4-balance`, `battle.py pack tyr`, chance about +-1): whole faction +4 before, +4 after (late armies +8 -> +6). Armies of nothing but one squad, late, against the four stock factions, % stronger for the same money:
+
+| Squad | % |
+|---|---|
+| Carnifex / with claws and the price of them | +66 / +57 (the Tyrant Guard he became before: +51) |
+| Tyranid Warriors with guns (Spawning Pool) | +31 |
+| **Tyrant Guard** | +18 |
+| Genestealers | +5 |
+| **Warriors with talons** | -3 |
+
+So neither replaces the Carnifex or the Genestealers. The abilities are not in these figures.
+
+**Seen in matches** (script `tools/tyr_squads_test.sh`; last run `tyrnew-3`, plugin `c34bf99e...` built from `c5838d5`; nothing in `plugin/` was changed for these; the deaths were repaired after them):
+
+- Player (`tyrnew-1`, `tyrnew-2`, `tyrnew-3`): both squads in their building's menu with card and tooltip, bought by order at the price above, came out, grew to 6 and 7 at veteran level 3 and 6, used their ability (damage taken by Guard
+  and Warriors x0.90 -> x0.65, of which the Synaptic Web is 0.10; speed 5.6 -> 7.9), struck and killed Orks. A Carnifex bought his claws for 90 and broke a Deff Dread. The clawed Carnifex falls with his own death; how the two squads fall: "Deaths" below.
+- Computer player: `tyrnew-ai`, with the lists of `pack/ai.json` as they are, bought the Warriors twice, three Carnifexes and the claws, and used Adrenal Surge. It did not buy the Guard. `tyrnew-ai2`, the same match with the Guard's
+  weight raised from 1 to 8 for the test, bought it twice and used its ability. In both, slot 1 was given extra money; the other Tyranid player without it bought none of the new units in 12 minutes.
+- Save of the released 0.8.0 zip (`tyrnew-oldsave`, loaded in `tyrnew-load`): one finished Tyrant Guard, one Carnifex whose upgrade was being grown, one without. All three load; the Guard is a clawed Carnifex with the right card and panel and fights, the half-grown one
+  is finished, the third can buy the claws, and a new Tyrant Guard squad is sold in that same game. The 0.8.0 save with the Norn Emissary loads too.
+- **Found, older than this task:** a Carnifex, with either weapon, still dies in the walker's orange fireball. The pack's rule for a green burst (`blasts`, `expl_ork_*_destruction`) never takes hold: the log says `aoe_expl_ork_deffdread_destruction stays as it is (no effect)`, in earlier runs and for other packs too. The fireball comes from somewhere else. Not touched here.
+- **Deaths** (repaired after the review, 2027-01-01). In `tyrnew-2` and `tyrnew-3` orange Ork armour burst out of falling Guards and Warriors with talons, and in `tyrnew-3` five of six Guards left no body. Both are
+  older faults of the plugin, shared by every pack: the Warriors with guns did the same in the old way (`fall-old`). Worst on these squads, because the Meganob is hung with seven pieces of armour. Repaired for all
+  packs: no piece of the donor is drawn, each model falls at once instead of after a second, and always leaves its body. `fall-3` (plugin `ee2af605...`): Guards 9 of 9, Warriors with talons 12 of 12, Warriors with
+  guns 9 of 9. How and what is proven: [sync-kills.md](../sync-kills.md), "Deaths outside a paired move".
+- **Texts** (same review): Hardened Chitin works on the tag `Type_Infantry`; the Tyrant Guard is heavy infantry like the Warriors, so it is named among the exceptions. README: the Warriors with talons have the Synaptic Web too.
+- Not seen: a computer player buying the Guard without help, an online match, the other colour schemes.
+
+## Up close: no picture smaller than its source (for 0.9.0, task #122)
+
+Every model already has Retribution's most detailed mesh; what was lost up close was lost in our conversion. Repaired in `tools/retribution.py`, `tools/pack_dow2.py` and `tools/dow2_glb.py`:
+
+- Normal and mask maps stopped at 1024 while the colour went to 2048. They now have the same limit, `--maxtex`.
+- `pack_dow2.py` run by itself stopped at 1024 for everything (the Norn Emissary of 0.8.0 fits that). Its defaults are now the installer's, 2048.
+- Where a model's pictures are laid into one (`lay_out`), a wide picture could land in a place half its width. Now every picture gets at least its own size; only the border of 2 points on each side comes off.
+
+Measured in the finished files against the source, normal map of the largest part (decibel; +6 halves the error):
+
+| Model | size of its place, before -> now (source) | dB before -> now |
+|---|---|---|
+| Carnifex, Barbed Strangler Carnifex | 510 x 1022 -> 1020 x 2044 (1024 x 1024) | 29.9 -> 34.7 |
+| Hive Tyrant, Swarmlord | 510 x 1022 -> 1020 x 2044 (1024 x 1024) | 28.8 -> 33.7 |
+| Old One Eye, body / claws | 510 x 510 -> 1020 x 1020 (1024 x 1024) / 254 x 510 -> 1020 x 508 (1024 x 512) | 28.4 -> 33.1 / 27.6 -> 34.4 |
+| HQ | 510 x 1022 -> 2044 x 1020 (2048 x 1024) | 24.7 -> 32.0 |
+| Norn Emissary | 1024 -> 2048 (2048) | 20.9 -> 29.6 |
+| **Ravener, Ravener Alpha**, lower claws (colour and maps) | 252 x 508 -> 508 x 252 (512 x 256) | 26.8 -> 30.0 |
+
+- **Nine models changed, not the seven of the task.** The Raveners had the same fault on their lower claws, and the rule "no picture smaller than its source" repairs them too. They need no more memory.
+- The other 23 are the same byte for byte. In the nine, mesh, weights, clips, bounds and `.json` are the same; only pictures and their places on the sheet differ.
+- Graphics memory: +8 MB each for six models, +10 MB for the Norn Emissary with its paint picture +2: 60 MB with all seven on the field.
+- `tools/test_dow2_paint.py` fails when a picture gets less than its source; with `DOW2_GAME` and `DOW2_REPO` set it checks the real pictures of every model.
+
+Seen in the game (2027-01-01, `tyrclose-1` and `tyrclose-2`, high settings, plugin `0e7fbda4...`, 0 plugin faults): before and now one after the other on the same spot, in the same pose, from the same camera.
+
+- **Norn Emissary: clearly sharper.** The ridges and grooves of the carapace are there; before they were smooth.
+- HQ: somewhat crisper. The two stood on different donor buildings, so the light on them is not quite the same.
+- Carnifex and Old One Eye: fine scratches on the shell, only when looked for. Hive Tyrant and Ravener: no difference to be seen.
+- At the normal game camera: no difference on any of them. The coarse outlines stay, they come from the small meshes.
+
+Not seen in the game: Swarmlord, Barbed Strangler Carnifex and Ravener Alpha (checked in the files only); a full match; the other colour schemes.
+
+## Up close: a denser mesh near the camera (task #124; kept aside by #127, not in 0.9.0)
+
+**State on 2027-01-01:** the switch is in the plugin and on (`CloseUpModels` under `[General]`), but no pack has a model for it, so it loads and does nothing. The Hormagaunt of our own made for it is
+in **no pack and no download**. The owner liked it ("Yes to all"), and it was on `main` for about an hour; then he decided: "lets keep these new sculpts aside and build up to the whole faction before
+swapping". So 0.9.0 shows Retribution's meshes close up as well, and the own ones come in together, when every creature has one.
+
+**Where it is.** On `ryza`, `~/workspace/dow4-own-art/tyranids/hormagaunt/`: `NOTES.md` there has the steps and the patches that switch it on, for both repositories; the converter's copy of the mesh is
+`~/.local/share/dow4-nids/hormagaunt~near`.
+
+**How a pack gets one.** `tools/dow2.json` names the level (`"levels"` of the model: from which size on, and the checksum of its files). `pack_dow2.py` makes it with the model, from the mesh folder
+`<model>~near` beside the sculpts (`~/.local/share/dow4-nids`). The unit card and its cut-out are then drawn from the dense mesh. A player who converts for himself has no such folder: the level that
+came with the download stays. The packer stops when a listed level is missing or any other is there, and `tools/test_levels_pack.py` also fails when the table lists one that the owner has not released.
+
+**Seen while it was in the pack** (0 plugin faults in all three):
+
+- `hg-match` (plugin `f8b720e6...`): a whole match of computer players, won, with the camera zoomed in from the start to the end: up to 48 dense ones at a time, about 2,100 changes of mesh, 0.05 ms a frame at most for choosing.
+- `hg-save` (same plugin, `tools/save_test.sh tyr`): bought and placed Hormagaunts, zoomed in and out, saved, loaded, zoomed again, leader upgrade and leap, 200 s more of play. 15 of 15 dense before the save and 31 in view after
+  it, in the same colours; what slot 1 has and may do is the same before and after.
+- `hg-final`: the merged plugin (`fb7d9551...`) once more, two squads zoomed in, in a fight and back out.
+
+**Seen after it was taken out** (`nohorm-1`, plugin `f3c6cb19...`, 0 plugin faults): two squads at the normal camera, at 25 m and at 11 m: Retribution's Hormagaunts at every distance, the 0.8.0 picture in the panel. The log
+says "no model with levels" and counts no change of mesh. The packer stops with the approved Hormagaunt still in `out/override`, and goes through without it (965 files, none of a level).
+
+**The switch** (`plugin/Levels.cs`, rule in `plugin/LevelRules.cs`). A model may have further meshes, denser ones shown *above* a share of the screen's height and thinner ones shown
+*below* one, as many as wanted. #81 measured thinner ones for the swarm: [no gain](../swarm-performance.md), none is in the pack. One renderer changes its mesh on the same bones, so the pose cannot jump. Back to the coarser mesh it goes
+only at 85 % of the size at which the finer one came. Every level has a `.paint` of its own. With the switch off, or for a model without `levels`, nothing is loaded or done.
+#79 has a switch of its own for thinner
+meshes (`plugin/Lod.cs` on its branch `building-performance`, `Lod.Group` and `Lod.Swap`); it was read first and not used here, because its levels share the model's pictures and joint order, while
+this mesh has pictures and colours of its own, and because it has no slack at the border. `Lod.Swap` changes the mesh in the same way. Its finding fits: triangles cost next to nothing.
+
+**The model.** 13,995 triangles against 2,260, pictures 2048, from our own written description through Tripo (HD 3.5, two jobs, 60 credits by the public price list; the tools do not show
+what was charged). No picture or mesh of anyone else's went into the generator. Afterwards it was bent into the rest pose of Retribution's skeleton, measured against today's mesh,
+which also served to match size and colours. Skeleton and clips stay Retribution's, and so does Relic's credit. Height 2.08 against 2.07.
+
+**Army colours:** mean colour of flesh and shell, all nine schemes worked out with the plugin's own sum: at most 2.3 of 255 away from today's. Seen in the game in Leviathan's
+own colours, Behemoth and Kraken.
+
+**Where it changes:** at 8 % of the screen's height, about 39 m from the camera. The game's camera goes from 7 to 130 m and starts at 100 m, where a gaunt takes up 3 %.
+
+**Time of a frame** (1920 x 1080, medium, Radeon RX 5600 XT; runs `hg-1` and `hg-2`, off - on - on - off, 4 s each, mean in ms):
+
+| | switch off | on | dense ones on the screen |
+|---|---|---|---|
+| 90 standing, normal camera | 17.1 | 17.4 | 0 |
+| 90 standing, 30 m | 16.4 | 15.5 | 69 |
+| fight, 30 m | 21.9 | 22.1 | 63 to 81 |
+| fight, normal camera | 24.3 | 23.6 | 0 |
+
+That is `hg-2`; `hg-1` says the same. Two measurements of the same thing differ by up to 4 ms in the fight and 2 ms standing, so a cost below that would not show. The choosing itself takes 0.1 ms
+a frame for 90 models. Not measured: a weaker graphics card, high settings, several dense units at once.
+
+**While zooming** (`hg-3`): compared picture by picture, the change cannot be seen. The one jump in that film, at the end of the way in, is the game's own camera tilting up at its nearest point.
+
+**Checks:** `tools/levels_check.sh` (the rule, without the game), `tools/levels_test.sh` and `tools/levels_film.py` (films and times). Those games ran with plugin `ca997378...` (commit `07a5bed`); `hg-1` with the
+build before the last rebase. Run `hg-off`: same pack, switch off, no level loaded, 0 plugin faults.
+
+**Not tried:** a level *below* in the game (only its rule is checked), a weaker graphics card, an online match (only the picture changes, nothing of the simulation).
+
+## Up close: the Termagant (task #126, the first of three)
+
+**State on 2027-01-01:** made and seen in the game, **in no pack and no download.** Like the Hormagaunt it is kept aside until the whole faction can be swapped (the owner, 2027-01-01).
+Everything about it lies on `ryza` in `~/workspace/dow4-own-art/tyranids/termagant/` (README there: the commands in order; `show/`: film and sheets; `final/`: the mesh folder).
+
+**The model.** 16,398 triangles against 2,659, pictures 2048, from our own written description through Tripo: the creature with empty hands and its weapon as two models (HD 3.5, 60 credits by the
+public price list; the tools do not show what was charged). On Retribution's skeleton, with its clips. Of the faults of the Hormagaunt trial: the head carries a helmet of plates with a tall comb of
+five, the rib cage is open with dark hollows behind the ribs, and every arm has an upper arm, a forearm and a hand of its own. The hose from the weapon arm to the shoulder is there too. Height 2.23
+against 2.07: the comb.
+
+**Army colours:** mean colour of flesh and shell in all nine schemes, worked out with the plugin's own sum, on what can be seen: at most 4.2 of 255 away from today's.
+
+**In the game** (`tg-2`, plugin `a785fedf...`, commit `edd9646`, 0 plugin faults): standing, close up, running, fighting, dying, scheme Kraken, and the game's own camera zooming in and out. Behemoth was
+filmed in `tg-1`, with the plates of the back still flatter; in `tg-2` that squad had walked out of the picture.
+
+**Different from today's, for the owner to judge:** the face is longer and the teeth are fewer and pale instead of grey; the plates of the back are narrower, with two rows of spikes instead of one
+broad saw-tooth; the eyes do not shine.
+
+**Not tried:** the time of a frame with many of them (the Hormagaunt's 14,000 triangles cost nothing that could be measured), a whole match, a saved game, the card made from it.
+
+**When the faction is swapped:** the five files of `final/` named in `tools/dow2_level.py` (`FILES`) to `~/.local/share/dow4-nids/termagant~near`, `"levels"` for `termagant` in `tools/dow2.json`, then as for the Hormagaunt: conversion, card,
+README and CREDITS of the pack, one match and one saved game on the merged plugin.
+
+## Own models: Genestealer and Broodlord (task #126, for the Cult first)
+
+**[owner]** 2027-01-01: the models of our own stay aside until the whole faction can be swapped at once; Genestealer and Broodlord come first, because they become the Purestrains and the Patriarch of the
+Genestealer Cults; the other Tyranids follow after the Cult and the Krieg.
+
+**State on 2027-01-01:** both made, **in no pack and no download, seen in Blender only, not in a match.** On `ryza` in `~/workspace/dow4-own-art/tyranids/` (README there: all units in order with their
+triangles, how the next one is made, what is open for the swap); film and sheets in `group1/`.
+
+| | Today | Ours | What is different |
+|---|---|---|---|
+| Genestealer | 3,112 triangles | 15,999 | one row of eleven tall spines from neck to hips, bare ribs, violet muscle on the limbs, black talons; the trunk is leaner |
+| Broodlord | 3,326 | 21,999 | a heavier body of his own with a violet shell on the back and a ridged skull; today he is the Genestealer with blades. Blades as today |
+| the same with claws | - | 22,000 | for the Patriarch: his own claw hands instead of the blades |
+
+- Same skeleton and clips as today's (Retribution's Genestealer): standing, running, the melee moves and both deaths were looked at side by side, no torn skin seen.
+- Army colours: mean of flesh and shell at most 11 of 255 away from today's in all nine schemes, worked out with the plugin's own sum. The Broodlord shows more shell than today (29 % of the surface against 13 %).
+- From our own descriptions through Tripo, 90 credits by the public price list for the two (360 for all Tyranids so far, unused tries and the unfinished Warrior included).
+- The Ripper is made too (7,000 triangles against 413) and has not been shown yet; for the Warrior the Tripo models are there.
+- **Not tried:** a match, the time of a frame, cards, a saved game.

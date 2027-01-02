@@ -2,10 +2,19 @@
 
 # Weapon hand, blows of long actions, leg repairs
 
-- **Weapon in the wrong hand:** donors strike with the right hand and `SyncMoves` turns our limbs like the donor's, so a left-handed figure cuts with its
-  shield or pistol in paired moves while its own clips look right. `dow4-factions/tools/hand_check.py [<pack>]` lists such models; weapons on a joint of
-  their own (two-handed axes) are listed falsely, look at them. Repair of one figure: `dow4-custodes/art/figure.py mirror` on the finished GLB, then
-  `pack_models`, card and cut-out again. For many models mirror the paired move in the plugin instead.
+- **Weapon in the wrong hand:** `SyncMoves` turns our limbs like the donor's, so a figure whose blade is in the other hand than the donor's cuts with its
+  shield or pistol in paired moves while its own clips look right. The donors do NOT all strike with the right hand: right = Bladeguard, Terminator captain
+  with sword or hammer, Librarian, Primarch; left = assault intercessors, jump packs, Terminators, the captain with the assault cannon; riflemen use both.
+  Measure the pair before turning or mirroring anything: `dow4-factions/tools/blade_check.py [<pack>]` (how far the model's own blade travels as it is and
+  mirrored). `tools/hand_check.py` only says which hand holds the blade; weapons on a joint of their own (two-handed axes) are listed falsely.
+  Cure for a blade in the left hand: `"leftHanded": true` in `mapping.json` and `sources.json` (a local better model: its own `.json`); the plugin mirrors the
+  moves of the donors in `SyncMoves.RightHanded`. A blade in the right hand on a left-striking donor: `"rightHanded": true` in the same places
+  (donors in `SyncMoves.LeftStriking`). `"leftHanded": false` means only "looked at". Moves whose mirrored blade misses the opponent stay as they are:
+  `tools/mirror_check.py` lists them (`NotMirrored`, `NotMirroredLeft`). A local better model can hold its blade in the other hand than the pack's own (the Howling
+  Banshee does): `blade_check.py` shows it with a `*`. A death on film: a pack copy with `hp` 0.12, strong `FOES`, `SyncFilmDeaths=true`. Details: `docs/sync-kills.md`.
+- **Proving a visual change harmless in a replay:** `determinism.sh` step B may show no paired move at all (read `sync moves N ... mirrored M` in both
+  `factions.log`). Use step H with `GRANT="160 look x y|161 foes <unit> x y 3|..."`, `REC=`/`REP=` with the switch off and on.
+- **Before/after of the same blow:** `[Test] SyncFilm=24 SyncFilmOf=<models>`; `PoseLog=true` with `tools/pose_compare.py <run> <run>` for models that must not change.
 - **Slow-motion walkers:** a donor's close-combat action can last 4 to 5 s and hold two or three hits. `CodiMoves.Plan` shows one own blow per hit, landing on
   it. The log line `blows <model>` (Census on) gives clip, times and rate; `[Test] Blows=false` is the old way.
 - **Effect without a blow:** a donor's action carries effects of its own (`VfxInfo`), started at bones looked up by name in `SyncPuppet._vfxBones`: the

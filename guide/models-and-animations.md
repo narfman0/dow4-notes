@@ -2,21 +2,21 @@
 
 # Models and animations
 
-Extraction pipeline lives in `~/workspace/dow4-assets` on `ai` (private, game
+Extraction pipeline lives in `~/workspace/dow4-assets` on `ryza` (private, game
 data, never publish; README there). `src/Base` = rsync of
 `Addressables/Base` (59 GB). Steps: `tools/index_bundles.py src/Base
 index.jsonl` -> `tools/catalog.py` (units.json: 157 variants) ->
 `tools/list_renderers.py` (renderers.json) -> `tools/ap_archetypes.py` ->
 `tools/export_units.py [--faction F] [--only v1,v2]` (out/glb/<fac>/<variant>.glb
-+ .json report). GLB is the one deliverable format (user's choice);
-`tools/batch_fbx.sh` (Blender glb->fbx) exists but is not run. Then
++ .json report). GLB is the one deliverable format (user's choice). Then
 `tools/validate.py`, `tools/previews.sh`. validate flags ~27 files whose
 clips move the whole body far away: that is root motion (paired-kill
 victims thrown, ui talking head offset), not corruption.
 The exported pack is also served on the LAN (see the `(private)` section at the
 end). Python =
-`~/.cache/unitypy-venv` (UnityPy, numpy, pillow; keep it out of scratch, which is pruned); Blender via `tools/blender.sh` (strips
-the Hermes venv, else Fedora Blender cannot import numpy).
+`~/.cache/unitypy-venv` (UnityPy, numpy, pillow; keep it out of scratch, which is pruned); Blender via `tools/blender.sh` (`env -i`, strips
+the Hermes venv so Fedora's system numpy/cattrs resolve — the glTF exporter needs them; clearing only
+PYTHONPATH/VIRTUAL_ENV with `env -u` still fails with ModuleNotFoundError numpy).
 
 Why a custom exporter (AssetStudio/AssetRipper give empty rigs):
 - Root prefab `<pkg>/<unit>/<variant>/prefabs/<variant>.prefab` has the

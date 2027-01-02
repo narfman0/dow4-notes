@@ -16,6 +16,9 @@ Counting which units were bought over many matches hides a slot that dies early 
   game's `PurchaseScheduler` only the most urgent wish acts per round, so one stuck building stops all buying. `plugin/AiPatience.cs` cures it (`[Test] AiPatience=0` = old behaviour).
 - **Gifts flatter some donors:** a computer player buys one thing a round however rich it is. Cheap squads that take several purchases (Guard, Tau) fall behind in gift matches; check
   a base loss against a match without gifts before calling a pack weak.
+- **A won match does not prove a late-game purchase:** VeryHard against VeryEasy can end before the later phases buy anything. For an upgrade or unit of phase 4 and up, find an `ai buy:` line
+  with that phase; an entry in the build order only shows that it is wanted. Without the line call it unproven and use a longer match (`ENEMIES=4`).
+- **A donor unit in `spawns.tsv` is not yet a leak:** read its slot first. A stock enemy of the donor faction drops and builds the same units.
 - **Compare a fix with the old behaviour in the same slots**, then once more in other slots: positions on Scarred Land are not equal.
 - The Tyranids load only with their local models: `OVERRIDE=1`, no `NOART`, and `out/` of the checkout that has them. Else the log says "incomplete Retribution conversion" and a
   STOCK faction silently plays the slot: check the `slot N plays` lines of every run.

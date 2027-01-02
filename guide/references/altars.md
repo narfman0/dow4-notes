@@ -2,8 +2,9 @@
 
 # A building of the pack's own that takes squads (avatars step 4)
 
-Code `plugin/Altars.cs`, key `"altars"` in `units.json`, test `tools/altar_test.sh` with `WHAT=all|near|bell|save|load|both|enemy`. The Death Guard pack has the first one
-(Rotting Belfry, The Last Toll), numbers included; `tools/avatar_pack.py` only copies a pack for the tests. Result and what is unproven: `docs/avatars-plan.md` "Result of step 4" and "step 7".
+Code `plugin/Altars.cs`, key `"altars"` in `units.json`, test `tools/altar_test.sh` with `WHAT=all|near|bell|save|load|both|enemy`. Five packs have one on `main`, each with its avatar
+(Death Guard, World Eaters, Thousand Sons, Emperor's Children, Chaos Space Marines): copy numbers and keys from the pack nearest to the new one and compare field by field. Without the `altars` key the
+plugin code does nothing. `tools/avatar_pack.py` only copies a pack for the tests. Result and what is unproven: `docs/avatars-plan.md` "Result of step 4" and "step 7".
 
 **The next avatar (own model, own building), in this order:** recipes in `art/leaders/<name>`; `tools/avatar_art.py <pack repo> <avatar> <building>`; looks in `mapping.json` (`stages`, `cast`,
 `quiet`; `plugin/Stages.cs`), `sources.json`, `voices.json`; then `altars`, `extra`, `drop` with `loadout`, abilities (`take` the donor's button and `abi_com_retreat`), names, and a picture in
@@ -58,3 +59,17 @@ Code `plugin/AltarAi.cs`, `plugin/Giants.cs`; test `tools/avatar_rules.sh rules|
 - An approved rule ("more on buildings") is checked against the numbers again after every balance change: tuning `sweep` for troops had turned it round unnoticed.
 - The weapon in the WARGEAR row is a slot of its own that `"drop": ["*"]` keeps; `"loadout"` in the list takes it off.
 - `CombatAreaOfEffect` with `AffiliationType.All` hurts friends too. Duration 0 damages once.
+- Which side a building shows: on High Stratum the game's camera looks at 315, so there it already sees a building placed square from a corner. `"front": "camera"` for a face, `"corner"` for one that shows most from the corner between its
+  front and right side, `"camera-round"` for a round one; never a `yaw` of 45 on top. Check it on a still of the game's camera (`order_*.png`), not on the film: the film camera's `HEAD` 340 stands on the other side.
+  Film the building with `WHAT=altar BHEAD=140 BPITCH=30 RING="worldeaters thousandsons" tools/avatar_film.sh`, so that the owner sees its front.
+- Army colours of an avatar: draw the masks on the body before the bake. `paint: mean share` under about 0.1 for the first colour means that all schemes look alike in the match, though the log says recoloured.
+- A meter is read from 105 m at 45 degrees: a level that only rises hardly shows. Make the empty state look empty (a puddle on a dark floor) and let separate things start one after another (pipes, lights).
+- Look at the FIRST pictures in which a half-filled building comes into view (camera elsewhere while it fills, also after loading a save), not only at a contact sheet: `Stages.Follow` asks for its state only once it is drawn,
+  so it can stand empty for about 0.4 s and then jump. A sheet that goes from empty ground straight to the burning building hides this. Check `Stages.cs` for whether that is repaired before writing "fits at first sight".
+- At rest nothing may stick out that a clip hides: the game can draw one frame of the rest pose when the site turns into the building. Keep such parts small and low in the model itself.
+- An effect of the donor building that stays visible although its renderers are hidden (the white puff beside the altars) is drawn by ONE shared graph for the whole map, which got the place when the building appeared:
+  hiding or moving it later does nothing. Take its entry off `ModelInstanceVfxController._effectConfigs` right after `InitializeStructureConfigs`, before anything starts (`DonorEffects.FilterBuilding`; buildings with
+  `stages` have it since 05c0d31). The log's `donor effects: <bdg id> '<name>' type .. target ..` lines list every entry.
+- The camera's heading depends on the map: 315 on High Stratum (a square building shows a corner), 0 on Labyrinth of Steel (it shows a side). Look at a building on both.
+- Run `tools/film_frames.py` on a fall before showing it: one white frame is the donor wreck's light and does not show on a sheet of stills.
+- A run on `mars` that hangs in `Starting`: `journalctl -k | grep -i xid` there. An `Xid` at the time of the last log line is the graphics driver, not the model: run again.

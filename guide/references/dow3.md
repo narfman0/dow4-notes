@@ -23,6 +23,12 @@ first game whose table (`battlesector.json`, `dow3.json`) knows the pack. The `s
 - Normal map: x in alpha, y in green, glow in red. `_ptn` r/g/b are the player colour zones (`tint`); paint that is in the colour
   picture itself needs `swap` (hue range to colour).
 
+## Blender reference shots
+
+1. Reuse `<pack>/out/dow3/<model>.glb` for a quick look; do not rerun the game or reconvert the pack just for a comparison. Check `tools/dow3.json` for the unit's orientation, selected meshes and idle action.
+2. Run `tools/blender_away.py -b --python-exit-code 7 --python <script> -- <glb> <out_dir>`. Follow `tools/render_portraits.py` for glTF import, Workbench base-color texture selection and action setup. Freeze one frame of the idle action in its armature object slot. Orbit orthographic cameras front, back and both sides, with a three-quarter view if useful. Frame from evaluated mesh vertices projected into each camera plane so crest, boots and props fit. Render transparent PNGs.
+3. Crop by alpha with Pillow and composite onto a common neutral background. Use one scale across turnaround shots; when comparing to a provider preview, match visible height, align feet and label the different source, pose and lighting. Open the final sheet and check every angle before sending. This verifies the local render, not Tripo output, animation or gameplay.
+
 ## Looks in DoW4
 
 - Blender renders come out darker than the game: bone `e8dcc0` blew out to white there, `c4b89c` was chosen instead; the
@@ -30,7 +36,5 @@ first game whose table (`battlesector.json`, `dow3.json`) knows the pack. The `s
 - `aim_check.py --override` reports 18 degrees for the Falcon turret: a false alarm, its one gun sits beside the turret's centre.
 - Showcase run: snapshot repo with `out/models/override`, then `boxmatch.sh eld <run> Showcase=eld ShowcaseOnly=units`. Some
   photos are hidden by scenery; swap those units' places with `UnitPositions=x;y|...` (order = the "spawned" lines in factions.log).
-- Comparison sheet for a README (user wants one with every set of better models): two runs with the same `UnitPositions`, one
-  without `override/`, then crops side by side: `~/.cache/dow4-build/dow3shots/pairs.py`. Game screenshots only, no Blender
-  renders. Match photos by `_<model>_Idle.png`, else `wraithlord` also finds `wraithlord_dcannon`.
+- For a source-choice question, check the existing `docs/better_models.jpg` before scheduling a new run. Check visible models against `tools/dow3.json`, not the number of crops: say which entries are obscured or missing and label which side is current. To make or refresh the README comparison, use two runs with the same `UnitPositions`, one without `override/`, then crop side by side (`~/.cache/dow4-build/dow3shots/pairs.py`). Use game screenshots for that sheet, not Blender renders. Match photos by `_<model>_Idle.png`, or `wraithlord` also finds `wraithlord_dcannon`.
 - Judge colours on the full photo of every unit, not a few crops: "fixed" was once reported while the Falcon was still white.

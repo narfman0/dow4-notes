@@ -28,9 +28,20 @@ scheme, Daemons by the player's config.
 - Remade building: `pack/paint.json` maps Blender material names to 0/1/2. To choose them, ask the OLD building: nearest
   old surface point in 3D and colour votes for its zone. Do not guess from names. Needs the `.blend` beside the GLB.
 - Cap a share at what the picture holds of the default colour, else a pale scheme over a red default turns cyan.
-- Tyranids come from `tools/convert_all.sh` in their own repo with its own converter; a generated `pack/art.tsv` may lie beside it.
-  `pack_paint.py` goes by `out/glb/<model>.job` (there = `pack_convert.sh` made it) and refuses a model whose shares do not give its
-  own picture back (limit 8 %).
+- For Retribution use `tools/pack_dow2.py`, not the DoW1 bake. Pack all materials into one power-of-two atlas and remap UVs: `Paint.cs` recolours only the first texture. Use native team masks; explicitly log and visually review diffuse/alpha estimates for scenery without masks. Write matching `.tyrm`, `.paint` and JSON with `paintedIn` in `out/override/models/`. Check dimensions and mip counts, then exercise `Recolour.cs` with a contrasting scheme at delivery resolution: small DXT textures exaggerate colour error. See `art-sources.md` for conversion and tests.
+- For `pack_convert.sh` builds, `pack_paint.py` identifies them by `out/glb/<model>.job` and refuses shares that do not reproduce the original picture (limit 8 %).
+- A tint in grey schemes (teal on red armour, brown on blue): shares scaled wrongly. Scale by the factor the light step put on the colour (`times.npy` of `surface_glb.py --keep`),
+  never by the change in brightness: that step also adds a little grey. Repaired in World Eaters, Thousand Sons, Emperor's Children, Inquisition, the Daemons' Plaguebearer and Blight Drone; the Custodes never had it.
+  First ask whether the tint is in the source's fixed part (black conversion): Rubric Marines and Plague Marines stay coloured in every scheme.
+- `pack/art.tsv` in a checkout can be older than the models (`FAILED ... does not name it`, `other materials`): `draft_art.py <survey> <copy of the repo> --out <dir>` and
+  measure from that copy, its `out` a link to the real one. Team colour files of Thousand Sons, Emperor's Children (`pack/*.teamcolour`) and Custodes are not in the
+  scratch folder: copy `team_colours` elsewhere, add them under `chaos_marine_race/`, set `TC_ROOT`.
+- Blotches (blue and gold, dark patches) in every scheme but the first = the `.paint` does not lie on the model's picture: the figure was rebuilt and
+  the file is the old one, or it is upside down. The DDS inside is stored bottom up: `pack_paint.write` turns it, `shares_in` does NOT turn it back, so
+  `[::-1]` after every read. Custodes figures: `art/install.py --paint <model> <share.npy>` in dow4-custodes, never `pack_paint.py --force`.
+- Check of a grey scheme on a pack without one: add Iron Warriors' colours as an extra scheme to `schemes.json` of a test copy, name that copy in `PACKS`.
+- Pictures of all units in several schemes, one run of 6 min (32 units x 3 schemes: 8 min, `seconds` 660, `maxSeconds` 800): `EXTRA='{"scenario":"","mode":"","seconds":560,"maxSeconds":700,"untilFinished":false}' tools/box_away.sh wea <out>
+  Painter=full:wea@worldeaters+ironwarriors+blacklegion`. `factions.log` has each model's box on the screen for cropping.
 - After a change to the tool: `pack_paint.py <repo> --compare <dir> [model ...]` makes the shares afresh beside the shipped ones. About
   50 s a model, 1.6 GB, all packs over an hour: run it as a `systemd-run --user` unit (a child of the code kernel dies with it).
 - A model converted in a colour file of its own (`sources.json` "teamcolour"; the legions' daemons) needs `"paintedIn": [nine numbers]` in its
@@ -68,7 +79,7 @@ copy with all eight packs; the real stage and its light were NOT seen, the test 
 - Stage: hide the donor's `ArmyPainterSceneManager.Model` and stand the pack model on it (`Overlay.Stand`). All copies share one
   donor puppet, so the game reloads nothing when another model is picked: call `RefreshSubModel` yourself.
 - Texts `painter_<faction number>_*` do not exist for pack values: ask with the donor's number.
-- `models/override/` models (from other games) have no `.paint`: they keep their own colours in every scheme.
+- Check the active `models/override/` directory for the model's own `.paint` before diagnosing a fixed colour. A base model's mask does not match the override's UVs; test a non-default scheme because the default bypasses recolouring.
 - Active scheme: the game stores it per faction value in the player's profile and uploads it. Pack values are given out at
   run time, so stop `UserProfileManager.SetArmyPainterScheme`, `RemoveArmyPainterScheme` and `UploadArmyPainterScheme` for them,
   answer the service's `SetActiveScheme`/`IsActiveScheme`/`ClearActiveScheme` from the plugin's config, and offer no pack in

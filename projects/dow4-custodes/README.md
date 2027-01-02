@@ -46,12 +46,12 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 | Knight-Centura | `unit_spm_chflibruniq*` |
 | Shield-Captain on Dawneagle Jetbike | `unit_spm_chaplainuniq*` |
 
-**Not in 0.6.0:** the Custodian Guard (Pyrithite Spears) are on sale, in the Hall of Guardians beside the Custodian Guard: 320 requisition, no power, 15 seconds. They burn whole squads from close by and have nothing to buy; commanders can join them. Up to 0.6.0 no building made
-them. Computer players do not buy them yet. It needs a shared plugin newer than 0.6.0.
+**New in 0.7.0:** the Custodian Guard (Pyrithite Spears) are on sale, in the Hall of Guardians beside the Custodian Guard: 320 requisition, no power, 15 seconds. They burn whole squads from close by and have nothing to buy; commanders can join them. Up to 0.6.0 no building made
+them. Computer players do not buy them yet. It needs the shared plugin 0.7.0.
 
 ## Transports
 
-Not in 0.6.0. The Coronus Grav-Carrier carries two squads, commanders on foot included. Select infantry and right-click on the transport to board; its button
+*New in 0.7.0.* The Coronus Grav-Carrier carries two squads, commanders on foot included. Select infantry and right-click on the transport to board; its button
 "Unload" lets everybody out. A squad inside keeps its card in the unit bar, grey, and nobody shoots from inside. When the transport is destroyed,
 its passengers are thrown out with 40 % less health. Vehicles, walkers, Vertus Praetors and the Shield-Captain on Dawneagle Jetbike stay outside. The computer player
 does not load its transports.
@@ -66,7 +66,7 @@ effects and sounds are stock. **New** ones are in bold.
 |---|---|
 | Prosecutors | Shrouding (unseen from a distance); **Null Grenades**; equipment: Thoughtmark Signals (more Vigilance) or Vigil Medicae (lost members come back) |
 | Custodian Guard | **Golden Vigil**: Custodes within 20 m deal 15 % more damage for 8 s; Searing Shot with one of the leader's weapons |
-| Custodian Guard (Pyrithite Spears) (not in 0.6.0) | **Purging Heat**: +25 % damage and more armour penetration for 8 s |
+| Custodian Guard (Pyrithite Spears) (new in 0.7.0) | **Purging Heat**: +25 % damage and more armour penetration for 8 s |
 | Vigilators | They fight with their greatblades and no longer shoot; **Silent Advance**: +40 % speed and +15 % damage for 8 s |
 | Venatari Custodians | Venatari Harness (jump) |
 | Custodian Guard (Sentinel Blades) | **Praesidium Shields** (always on): Custodes within 20 m take 10 % less damage |
@@ -186,7 +186,7 @@ is by KING Art Games.
 - **Knight-Centura** shares the Vigilators' sculpt in other colours; the Coronus was photographed, not filmed.
 - **Since 0.6.0:** the leaders of the Vigilators and the Prosecutors and the Sagittarum Guard have a neck; their helmets
   floated above the collar.
-- **For 0.7.0, on `main`, in no release yet** (after a player's report on 0.5.0): Custodes stand taller than Space Marines, the Telemon taller than a
+- **Since 0.7.0** (after a player's report on 0.5.0): Custodes stand taller than Space Marines, the Telemon taller than a
   Redemptor and with a real stride; swords and greatblades are in the right hand; the Contemptor's blows keep one speed and its flashes go with a blow of its spear;
   the Sagittarum Guard is rebuilt; infantry fires from its own barrels; the Teleportarium sets squads down by teleport, not by gunship. It needs the shared
   plugin 0.7.0. What was checked: [custodes-feedback.md](https://github.com/narfman0/dow4-factions/blob/main/docs/custodes-feedback.md).

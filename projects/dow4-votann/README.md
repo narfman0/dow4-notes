@@ -5,7 +5,7 @@
 A faction pack for [DoW4 Factions](https://github.com/narfman0/dow4-factions): **Leagues of Votann** as its own entry in the
 skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 
-**Status:** experimental. Its AI won its check matches; nobody has played it by hand yet.
+**Status:** experimental. Its AI won its check matches.
 
 <!-- base -->
 [Leagues of Votann: units and buildings in the game](https://github.com/narfman0/dow4-votann/blob/main/docs/base.jpg)
@@ -43,25 +43,25 @@ skirmish lobby, playing on the Space Marines rules. Single-player skirmish only.
 
 ## Transports
 
-Not in 0.6.0. The Sagitaur carries one squad and the Hekaton Land Fortress two squads, commanders on foot included. Select infantry and right-click on the transport to board; its button
+*New in 0.7.0.* The Sagitaur carries one squad and the Hekaton Land Fortress two squads, commanders on foot included. Select infantry and right-click on the transport to board; its button
 "Unload" lets everybody out. A squad inside keeps its card in the unit bar, grey, and nobody shoots from inside. When the transport is destroyed,
-its passengers are thrown out with 40 % less health. Vehicles, walkers, Hernkyn Pioneers and the Trailmaster stay outside. The computer player
-does not load its transports.
+its passengers are thrown out with 40 % less health. Vehicles, walkers, Hernkyn Pioneers and the Trailmaster stay outside. Since 0.9.0 computer
+players from Medium up use them too: they load fresh squads at the base, drive to the front and let them out about 40 m before the enemy.
 
-**Not in 0.6.0:** Hearthkyn Warriors (Blasters) are on sale, in the Hearthkyn Muster Hall beside the Hearthkyn Warriors: 340 requisition, no power, 15 seconds. They burn whole squads from close by and have nothing to buy; commanders can join them. Up to 0.6.0 no building made
-them. Computer players do not buy them yet. It needs a shared plugin newer than 0.6.0.
+**New in 0.7.0:** Hearthkyn Warriors (Blasters) are on sale, in the Hearthkyn Muster Hall beside the Hearthkyn Warriors: 340 requisition, no power, 15 seconds. They burn whole squads from close by and have nothing to buy; commanders can join them. Up to 0.6.0 no building made
+them. Computer players buy them too.
 
 ## Abilities
 
-*New in 0.6.0; it needs the shared plugin 0.6.0, so update both together. Tested in matches on 2026-12-30.* The Kin come for the ground and stay on it: they judge an
+*New in 0.6.0. Tested in matches on 2026-12-30.* The Kin come for the ground and stay on it: they judge an
 enemy, then shoot him down together, and what breaks gets repaired. The new abilities are built from abilities of the stock game (all factions) with own
-numbers, names and texts; their effects and sounds are stock. **New** ones are in bold.
+numbers, names and texts; their sounds and most of their effects are stock. Since 0.8.0 a unit glows while one of them runs, the faction's shots and hits have colours of their own, and damaged vehicles and buildings smoke and burn (`OwnEffects = false` in the plugin's config turns this off). **New** ones are in bold.
 
 | Who | Ability |
 |---|---|
 | Hearthkyn Salvagers | Weavefield Shroud (unseen from a distance); equipment: Salvage Rights (more Yield) or Medipack (lost members come back) |
 | Hearthkyn Warriors | Gravitic Grenades; **Judged Wanting**: enemies within 50 m take 15 % more damage for 10 s |
-| Hearthkyn Warriors (Blasters) (not in 0.6.0) | Gravitic Grenades; **Judged Wanting** |
+| Hearthkyn Warriors (Blasters) (new in 0.7.0) | Gravitic Grenades; **Judged Wanting** |
 | Cthonian Beserks (Axes) | **Stimm Surge**: +20 % damage and 25 % less damage taken for 8 s; can be traded for Salvagers with jump packs |
 | Hearthkyn Salvagers (Jump Packs) | Jump Packs |
 | Cthonian Beserks (Gauntlets) | **Shattering Blows** (always on): enemies within 15 m take a little damage and lose armour |
@@ -99,6 +99,12 @@ Upgrades, research, stratagems and abilities have pictures of the pack's own; no
 | Sentry Gun | `bdg_spm_turretsmall*` |
 | Bulwark Emplacement | `bdg_spm_turretlarge*` |
 
+**New in 0.9.0:** the Hearthkyn Muster Hall shows what it does. It is set down piece by piece under welding sparks; while it makes a squad or a walker its fans speed up, the skylights glow
+like a forge, two chimneys steam and the lamps beside the gate fill up with the progress; during an upgrade the skylights pulse in cyan; the gate opens with steam and warm light. Looks only,
+the other buildings are as before (`OwnEffects = false` in the plugin's config turns it off).
+
+[Hearthkyn Muster Hall: under construction, making a squad, the gate open for it, during an upgrade](https://github.com/narfman0/dow4-votann/blob/main/docs/muster-hall.jpg)
+
 **Resource: Yield.** A Kindred fights for what the ground holds: points taken and posts kept fill the ledger, kills hardly do.
 
 ## Squad leaders
@@ -119,9 +125,15 @@ Upgrades, research, stratagems and abilities have pictures of the pack's own; no
 
 1. Install the **DoW4 BepInEx Pack** from Nexus Mods and start the game once.
 2. Download `DoW4Votann-<version>.zip` from this repository's Releases page and unpack it into the game folder, next to
-   `DawnOfWar4.exe`. It holds the shared plugin and this pack (`BepInEx/plugins/DoW4Factions/packs/vot/`). The zips of
-   several factions go over each other; unpack the one with the highest version last, because each brings its own plugin.
+   `DawnOfWar4.exe`. Nothing else is needed: from 0.8.0 on the zip adds one folder, `BepInEx/plugins/DoW4Votann/`, with the faction and
+   its own copy of the shared plugin. With several factions the newest copy runs for all of them, so the order of unpacking does not
+   matter.
 3. Pick **Leagues of Votann** in the skirmish lobby's faction list.
+
+**Update:** unpack the new zip over the old one. Up to 0.7.0 all factions lay together in `BepInEx/plugins/DoW4Factions/`. They may stay
+there: of a faction that is there twice the newer one is used. Of zips up to 0.7.0 unpack the one with the highest version last.
+
+**Uninstall:** delete `BepInEx/plugins/DoW4Votann/`, and `BepInEx/plugins/DoW4Factions/packs/vot/` if it is there.
 
 ## Where the art comes from
 
@@ -186,4 +198,4 @@ is by KING Art Games.
 - **Known:** muzzle flashes of the infantry sit where the Space Marine unit's gun would be; Steeljacks and vehicles fire from their own barrels
   since 0.6.0. Some weapons dip into the ground in a swing. There is no advisor voice.
 
-Not tested: playing it by hand, voices by ear. Loading a save works: one made in 0.5.0 loaded in 0.6.0 on 2026-12-31.
+Not tested: voices by ear. Loading a save works: one made in 0.5.0 loaded in 0.6.0 on 2026-12-31.

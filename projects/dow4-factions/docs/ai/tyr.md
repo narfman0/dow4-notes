@@ -13,22 +13,22 @@ Ork rules. The table it plays by is [`pack/ai.json`](https://github.com/narfman0
 | opening | as the Ork computer player | 2 Hormagaunts, 1 Termagants; 3 Hormagaunts |
 | early | as the Ork computer player | 2 Hormagaunts, 1 Termagants; 3 Hormagaunts; 2 Termagants |
 | early mid game | as the Ork computer player | 3 Genestealers; 2 Hormagaunts, 1 Termagants; 2 Termagants; 2 Tyranid Warrior Brood, 1 Termagants |
-| mid game | as the Ork computer player | 3 Genestealers; 2 Tyranid Warrior Brood, 1 Termagants; 1 Tyranid Warriors, 1 Hormagaunts; 2 Raveners; 2 Hormagaunts, 1 Termagants; 1 Zoanthropes, 1 Termagants; 2 Termagants; 2 Spore Mines |
+| mid game | as the Ork computer player | 3 Genestealers; 2 Tyranid Warrior Brood, 1 Termagants; 1 Tyranid Warriors (Talons), 1 Hormagaunts; 1 Tyranid Warriors, 1 Hormagaunts; 2 Raveners; 2 Hormagaunts, 1 Termagants; 1 Zoanthropes, 1 Termagants; 2 Termagants; 2 Spore Mines |
 | from the late mid game | as the Ork computer player | one of the late armies below, every other list now and then |
 
 Late army, one of these by chance at the start of the match:
 
-- **beasts**: 1 Carnifex, 1 Hormagaunts; 1 Tyranid Warriors, 1 Hormagaunts; 1 Barbed Strangler Carnifex, 1 Termagants
-  - squad upgrades first: Bio-plasma, Call a Tyrant Guard, Strangler Cannon, Flamespurt
-  - research first: Sharpened Talons, Layered Carapace, Hardened Chitin, Frugal Warriors
+- **beasts**: 1 Carnifex, 1 Hormagaunts; 1 Norn Emissary, 1 Hormagaunts; 1 Tyrant Guard, 1 Termagants; 1 Tyranid Warriors (Talons), 1 Hormagaunts; 1 Barbed Strangler Carnifex, 1 Termagants; 1 Tyranid Warriors, 1 Hormagaunts
+  - squad upgrades first: Larger Brood, Teeming Brood, Bio-plasma, Crushing Claws
+  - research first: Sharpened Talons, Frugal Warriors, Hardened Chitin, Layered Carapace
   - stratagems, the first ones first: Unleash the Hive Mind, Mycetic Spore Drop, Spore Mine Drift
-- **swarm**: 3 Genestealers; 2 Hormagaunts, 1 Termagants; 3 Hormagaunts; 1 Carnifex, 1 Hormagaunts
+- **swarm**: 3 Genestealers; 2 Hormagaunts, 1 Termagants; 3 Hormagaunts; 1 Tyranid Warriors (Talons), 1 Hormagaunts; 1 Carnifex, 1 Hormagaunts
   - squad upgrades first: Larger Brood, Teeming Brood, Acid Maw, Brood Leader
   - research first: Sharpened Talons, Frugal Broods, Hardened Chitin, Piercing Claws
   - stratagems, the first ones first: Unleash the Hive Mind, Mycetic Spore Drop, Spore Mine Drift
-- **synapse**: 2 Tyranid Warrior Brood, 1 Termagants; 1 Tyranid Warriors, 1 Hormagaunts; 1 Barbed Strangler Carnifex, 1 Termagants; 1 Zoanthropes, 1 Termagants
+- **synapse**: 2 Tyranid Warrior Brood, 1 Termagants; 1 Tyranid Warriors, 1 Hormagaunts; 1 Barbed Strangler Carnifex, 1 Termagants; 1 Tyrant Guard, 1 Termagants; 1 Zoanthropes, 1 Termagants
   - squad upgrades first: Larger Brood, Teeming Brood, Spore Launcher, Impaler Cannon
-  - research first: Potent Bio-acid, Frugal Warriors, Sharpened Talons, Hardened Chitin
+  - research first: Frugal Warriors, Sharpened Talons, Potent Bio-acid, Hardened Chitin
   - stratagems, the first ones first: Spore Mine Drift, Mycetic Spore Drop, Unleash the Hive Mind
 
 ## Before: with the donor's build order
@@ -43,13 +43,15 @@ Abilities of its own it used: Battering Charge 25, Birth Spore Mines 9, Leaping 
 
 ## In matches with its own build order
 
-2 computer players, 30 minutes of play.
+Played before the Tyrant Guard and the Warriors with talons were added; for these see [passes/tyr.md](../passes/tyr.md#tyrant-guard-and-warriors-with-talons-carnifex-with-claws-for-090-task-85).
 
-Made: Spore Mines 48, Hormagaunts 45, Termagants 25, Rippers 14, Spore Mines 11, Genestealers 9, Raveners 7, Tyranid Warriors 6, Tyranid Warrior Brood 6, Carnifex 5, Lictor 4, Hive Tyrant 3, Barbed Strangler Carnifex 3, Zoanthropes 2.
+3 computer players, 45 minutes of play.
+
+Made: Spore Mines 72, Hormagaunts 62, Termagants 34, Genestealers 22, Rippers 16, Spore Mines 16, Tyranid Warriors 7, Raveners 7, Carnifex 6, Lictor 6, Tyranid Warrior Brood 6, Hive Tyrant 4, Barbed Strangler Carnifex 4, Zoanthropes 2, Norn Emissary 1.
 
 Never: none, it made every unit of its lists.
 
-Abilities of its own it used: Battering Charge 6, Birth Spore Mines 9, Leaping Assault 1, Restless Brood 248, Synaptic Web 12, Tearing Frenzy 21. That is all of them.
+Abilities of its own it used: Battering Charge 8, Birth Spore Mines 13, Leaping Assault 16, Restless Brood 392, Singular Purpose 3, Synaptic Web 13, Tearing Frenzy 79. That is all of them.
 
 ## Strength, in the simulator
 
@@ -57,9 +59,9 @@ Share of fights won against the armies the game's own factions have by their bui
 
 | Level | Build order | all | 3 min | 6 min | 10 min | 15 min | 20 min | Space Marines | Orks | Mechanicus | Necrons |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| medium | its own | **54 %** ±1 | 44 | 51 | 54 | 53 | 70 | 66 | 59 | 70 | 23 |
-| medium | before | **46 %** ±1 | 45 | 43 | 47 | 44 | 53 | 58 | 50 | 62 | 16 |
-| hard | its own | **48 %** ±1 | 40 | 46 | 42 | 51 | 62 | 56 | 61 | 64 | 12 |
-| hard | before | **40 %** ±1 | 42 | 36 | 35 | 42 | 46 | 49 | 47 | 59 | 6 |
-| insane | its own | **54 %** ±1 | 54 | 44 | 53 | 60 | 58 | 55 | 70 | 64 | 26 |
-| insane | before | **48 %** ±1 | 53 | 39 | 41 | 41 | 65 | 49 | 62 | 59 | 23 |
+| medium | its own | **52 %** ±1 | 47 | 47 | 53 | 53 | 59 | 60 | 59 | 67 | 21 |
+| medium | before | **46 %** ±1 | 46 | 42 | 46 | 43 | 51 | 59 | 46 | 62 | 15 |
+| hard | its own | **45 %** ±1 | 44 | 46 | 33 | 45 | 56 | 47 | 64 | 58 | 11 |
+| hard | before | **36 %** ±1 | 43 | 29 | 31 | 38 | 38 | 39 | 45 | 54 | 6 |
+| insane | its own | **52 %** ±1 | 49 | 37 | 52 | 61 | 59 | 53 | 65 | 64 | 25 |
+| insane | before | **48 %** ±1 | 49 | 36 | 48 | 43 | 66 | 49 | 61 | 63 | 20 |

@@ -119,6 +119,11 @@ For the Ultimate Apocalypse races DoW4 lacks, after Tyranids. Read with
   Chaos Space Marines' values were unmeasured when committed. `tools/pack_snapshot.py <dest>
   <repos>` makes test copies (`--tables <json>` only for trying other numbers).
   `[Test] Resources=false` for the comparison run.
+- **Retiring art or a unit leaves traces elsewhere.** The Ork meter's word is seven pictures: a pack without its own `hud/` set shows WAAAGH! while every text says otherwise
+  (`pack_check.py` section 10; `make_hud.py --local --game <DoW4>` makes them in a local conversion). `dropUnits` empties the build menus only: check stratagems that drop random
+  squads (`UnitsMustBeWhitelisted`, so keep the twin off the slot's production list), research, and the simulator's roster.
+- Lists of upgrades for the computer player need the pack's own copies too (`Ai.Copies`): a squad whose leader brings an ability offers the copy, not the twin.
+- A pack's `better_models.py` uses the `dow4-factions` checkout next to it. From a worktree set `DOW4_FACTIONS=<worktree>`, or the main checkout's tables are converted.
 - `pack/hud/<sprite name>.png`: replacement HUD sprites (own frame art, meter word), read with or
   without a `hud` recolour block. `testrun.sh` installs `pack/` only, so a test snapshot copies
   the art into its `pack/hud/`; art derived from game sprites stays out of the public repos.
@@ -351,26 +356,7 @@ are parked at x = -100,000,000 and drag the camera off the map).
 
 ## Parity check (one pack against the others)
 
-1. `/usr/bin/python3 scripts/pack_parity.py [race ...]` (this skill): commanders, models, clips, cards, schemes, voices, names, triangles side
-   by side. Compare with packs on the SAME donor first; then read the tables behind each number that stands out.
-2. From the tools checkout, for the pack and two siblings: `pack_check.py ../dow4-<race>` (with `SPEECH_ROOTS`), `aim_check.py ../dow4-<race>`,
-   `die_check.py ../dow4-<race>`, `sync_check.py <race>` (a bare name). A sibling with the same warning shows whether it is a fault or normal.
-3. Turrets: `aim_check.py` also catches a gun modelled facing backwards, which is easy to miss in still pictures. Settle it with a
-   front/side/top render, then `"front": 180` in that `aim` entry, in `sources.json` as well as `mapping.json`, or the next redraft drops it.
-   A whole model that walks tail first: pose its `.tyrm` and read where head and tail lie (`load`/`pose` in `tools/remake/tyrm.py`; import only
-   the part above its last loop, which expects tank joints). Head at +Z = already right, so no `yaw`; compare with a model known to be right.
-   Correct `yaw` in `mapping.json` AND `sources.json`, in every pack that borrowed the model. The census line `facing ... moves BACKWARDS`
-   compares the holder, `yaw` included, with the travel direction and never looks at the mesh: `yaw` 180 always reads about -1 and 0 about +1,
-   so it neither finds a backwards source nor proves a fix. Showcase photos follow the holder too and look right on a wrongly turned model.
-   Proof = the unit seen moving.
-4. Texts: compare `names.json` `prefixes` with a sibling's after replacing the pack id by a placeholder: keys only the sibling has, and names
-   still identical to the pack it was copied from.
-5. In-game half from existing logs, no new run: `decided` matches in `out/runs/*/match.md` (squads and kinds against same-donor packs with the
-   same enemy level), `STRIKE` lines with and without `SyncParent` (paired kills), `voices <id>: lines played`.
-   0 voice lines in one run is not a fault yet: see which units were on the field (some are mute on purpose) and read the pack's other runs.
-6. Only what no log answers gets a run, usually a commander's fall (`references/unit-film.md`, the tiny `hp` rule).
-7. Usual gaps of a new pack: leaders and weapon variants sharing the trooper's model, few voice sets, research and hero upgrade names, listening
-   post stages. Report them as gaps with the others' range; a fault found in ANOTHER released pack is reported, not changed on the side.
+Read `references/parity-check.md`: order of checks, donor word on the Ork meter, "did we regress?", adversarial review.
 
 ## Donor words left in a pack's texts
 
@@ -675,6 +661,9 @@ When the user asks which faction needs art work, or wants new sculpts, go in thi
    neither needs a new rig.
 5. One test unit, beside the current model and then in the game, before any batch.
 
+Slow with a large swarm: thinner meshes or LODs do not help, the processor is the limit and not the triangles (measured with 150 and 300 gaunts, `dow4-factions/docs/swarm-performance.md`, `tools/swarm_look.py`).
+Look at work per frame instead: skinning of models nobody sees, and whole-scene searches on a timer, which show as a regular stutter and not in the average. Report the longest frame beside the average.
+
 Tool: when he says "blender mcp", scripted headless Blender on `ai` (the monster-forge build kits) is the
 default, and say so; the MCP server needs an open Blender window, so it pays only when he wants to watch and
 adjust live on `mars`.
@@ -738,10 +727,6 @@ adjust live on `mars`.
   building, 12 squads of 6 kinds; `build sites confirmed 20 ..., 6 not` and the six are
   unexplained). Production-building upgrades by pack AIs work only in part (Chaos 1 of 3
   upgraded against the stock AI's 3 of 3).
-- Everything together (AI fixes and resources in one build), one fast sandbox match per pack: all
-  seven packs and the Tyranid pack won with no plugin fault; unit variety on the Ork-donor packs
-  rose from 4 kinds to 6-7. Two of those matches stalled on the first try and ran clean on the
-  rerun (`references/test-speed.md`).
 - Resource per pack, seen in matches on all three donors: Ork (Dark Eldar, Daemons, Tyranid pack),
   SpaceMarine (Sisters, Eldar, Inquisition) and AdeptusMechanicus (Tau, from time and buildings)
   grant by their tables with the donor's income skipped and no plugin fault. Reading the numbers: a command point grant is
@@ -755,9 +740,6 @@ adjust live on `mars`.
   AdMech donor, unit card pictures in the HUD (the summary's picture check reported nothing),
   stratagem and ability names on screen, objective texts (an Eldar match still said "Build a
   Thunderhawk Relay"), unit `cost`/`time` on build options, animations judged in motion.
-- `tools/ua_convert.py` options `--show`, `--hide`, `--clips` and the clipless-building export:
-  went through a 36-model build (Dark Eldar) with no failure and clean contact sheets.
-  `--allparts 0` is in the tables and still unexercised.
 
 ## The donor's look comes back
 
@@ -778,14 +760,23 @@ and from a player's log:
 - Comparison run: `SPEED=1 SECS=270 tools/boxmatch.sh <id> <out> KeepParked=<bool> DonorWatch=true FollowEvery=4` (the Follow camera leaves the
   base and returns). A clean result counts only when `came back into view` is well above 0.
 
+- Buildings are the exception to "a dead entity = let go": a lost or destroyed one has slot -100, but the game shows its object once more, and its collapse
+  is an object of its own (`bdg_..._destruction`, `StructureVisualWreck`, 5-8 s). Take the pack from the id (`Overlay.PackOf`), not from the slot.
+- Letting go of one donor object switches its hidden parts on again, also those the game has meanwhile moved to the next object (a building's crew):
+  hide the new object again right after (`Overlay.HideAgain`). A part "already hidden" at the first look is the sign.
+- `DonorWatch` names the parts and what the overlay knew; `KeepLost=false` is the old way. To see a collapse at will: `PlayerOrders` `raise`, `look`,
+  `raze`, `shot`. A run with ONE pack in all six slots can go to `mars`, one with several only runs on `ai`. Details: `docs/small-faults.md`.
+
+## Hints ("Build a ...", in the code: recommendations)
+
+- `RecommendationSystem.InitializeRecommendation` reads each hint's conditions for the local slot only, at the first tick; they hold donor ids. `plugin/Hints.cs`
+  gives it a copy with the pack's ids, and swaps `SelectActions` for a click. A click works only while the hint is on the screen.
+- Activation is latched, and "Upgrade Available" counts other players' buildings of the same id: the game's own, seen when players share a faction.
+- Any other place where the game reads a data asset with donor ids: walk a copy with `Graph.Walk` and a `Visitor.Asset` that maps through `ToTwin`.
+
 ## Effects, escorts, key lookup
 
-- Buildings and vehicles that leave the camera's view are NOT pooled: `StructureVisualInstance.Hide()`/`Show()` (and
-  `VehicleVisualPuppet`'s) switch the same root object off and on, and neither `OnRetrieveInstance` nor `RefreshID` fires on the
-  return. Treat "inactive" as gone only when the parent changed (`ModelInstance.Disable` reparents to the pool), the EntityId
-  changed or the entity is dead (`Overlay.IsParked`); else the donor shows until the 3 s scan. An object can also be handed out
-  while switched off (finished out of view): keep it waiting, do not drop it. Infantry is pooled. `[Test] DonorWatch=true` logs
-  every time a donor is drawn, `KeepParked=false` is the old way (owner confirmed the fix by playing; the watch was never run).
+- Buildings and vehicles out of view are switched off, not pooled (infantry is pooled): "The donor's look comes back" above. The owner confirmed that fix by playing.
 - Before copying a plugin DLL to mars compare the installed DLL's hash with every `dow4-factions*/build` DLL: other sessions install there too,
   and a build without their uncommitted change silently undoes it. No match: copy it here, decompile it and the nearest build with `ilspycmd`
   and diff (the informational version names its base commit). Build on that commit plus that session's `git diff`, and diff again: only your
@@ -799,7 +790,6 @@ and from a player's log:
   pose update hits nearly everything in view (up to 0.4.6 82-100 % of models were posed every 3rd frame). Since 0.4.7 (`Overlay.Smooth`): every frame,
   curves between the 30 fps keys, live blends (`Leave`). The log line `poses smooth: ...` gives models on screen, share skipped, camera distance;
   `[Test] Smooth=false` is the old way. Costs ~0.4 ms a frame for 55 models on the owner's machine. Clip loops are closed (one exception: Trygon walk).
-- Checking over ssh for a running game: the pattern matches the ssh command itself; send the script on stdin (`bash -s < file`).
 - Key lookup order for a clone's puppet: the DONOR model's keys decide. The clone's own name
   (`md_<pack>_<unit stem>...`, a squad leader is `..._1`) is looked at first only to say `"none"`,
   and otherwise last. Unit-stem keys (`<pack>_<stem>*`, which `draft_art.py` writes for every model)
@@ -927,8 +917,8 @@ Status per request, with cause and commit: `dow4-factions/docs/requests.md`. Usa
   "Did we update each faction? Should we?" has four layers, answered apart: the pack repos, the shared plugin (one change
   serves all packs), the public release, and the full zips in `dist/local`. Compare each with main (`git describe --tags`,
   `gh release list`, zip dates), then recommend an order; a release waits for his word.
-  Say apart what "in main" does not cover: release zips older than main, code that does nothing until its art exists, known faults,
-  nobody having played by hand. If he says push before the matches are done, push and say they are still running.
+  Say apart what "in main" does not cover: release zips older than main, code that does nothing until its art exists, known faults.
+  If he says push before the matches are done, push and say they are still running.
 - Status on request goes in ONE paste (paste skill): status, repo links, in-game screenshots (pictures
   committed under `img/<topic>/` of the scratchpad repo and linked by their Pages URL), open items. No host
   names or addresses in it.
@@ -1006,14 +996,16 @@ Release on GitHub, in this order (README text rides in the zips, so commit it fi
 2. Test the zips with `tools/release_test.sh <run> <zip> '<AutoPlay json>' key=value...`: a lobby start on a stock map
    with a pack actually picked (`LobbySlots=1:csm,4:csm`) and `Follow=<id>`, else the pictures show empty ground. It counts only with
    `phase Running`, a non-empty `dll.sha256` and `debug/<plugin>.log` showing the slots switched.
-   `release_test.sh` takes one zip: to test several, or one pack without art beside others with it, merge them into one file
-   and fail on any path whose content differs between them.
+   Several zips at once, in order, and the folder per faction since 0.8.0 (a leftover copy can run instead of yours): `references/zip-layout.md`.
 3. After any repackaging compare the zip file by file with the tested one: only README text may differ.
 4. Notes say what the zip holds (art and voices included, with credits), what is new, what was
    tested and what was not. Read each claim against the logs: the AI phase-data copy still falls back, so do not write
    that the AI plans in the pack's own ids. Search the READMEs for known problems the release fixes.
+   When you ask him for the go, send a short film of every new feature a player sees along with the question: he wants to see them before he says "publish".
 5. Push main, `gh release create vX.Y.Z <zip> --prerelease --target <head>` in every repo, download each asset again
    and `cmp` it, then update `docs/status.md`.
+   `gh release create` can fail with HTTP 5xx in the middle of the row: look with `gh release view` whether that repo got a release, draft or tag, then go on with the missing repos only. Call it
+   published when every repo shows the version and every downloaded asset is identical.
    When the push is refused, read what came in: README or docs only = rebase, pack again (the README rides in the zips), tests still count;
    anything under `plugin/` = build and test again.
    Changing the notes of an existing release: read the current body from GitHub and edit that. Other sessions add paragraphs and assets, and
@@ -1044,6 +1036,8 @@ Patch release (only the plugin, or the plugin and some packs, changed): release 
    six-pack match takes 11 min) and `release045.py`; build in a detached worktree of the version commit. `git fetch --tags` fails on an old local
    `v0.4.0` tag, so never chain the publish step behind it with `&&`; push "published" to `status.md` only after `gh release list` shows it.
 3. `release_test.sh` with the test zip and six packs in the lobby; choose packs whose HUD or cards have not been looked at yet.
-4. Publish with a copy of `release041.py` (plugin alone; `release042.py` extends it to a pack). Notes say to unpack the plugin zip LAST, since every
-   faction zip brings its own older plugin; put a "Newer:" line on top of the notes of the release it replaces.
+4. Publish with a copy of `release041.py` (plugin alone; `release042.py` extends it to a pack). Notes up to 0.7.0 say to unpack the plugin zip LAST
+   (since 0.8.0 the order does not matter); put a "Newer:" line on top of the notes of the release it replaces.
 5. Copy the DLL to `mars` when no game runs there; otherwise tell him it is still the old one.
+
+- **Never write "nobody has played it by hand", "not played by hand" or "not tested with a real mouse"** in READMEs, release notes or reports: the owner plays the builds himself (his word, 2026-12-31). "Not tested" lists only what neither he nor a run has covered, today Windows and online matches.

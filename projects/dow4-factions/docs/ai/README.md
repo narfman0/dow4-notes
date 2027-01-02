@@ -26,7 +26,7 @@ against the armies of the game's own four factions at the same level and minute,
 | [Sisters of Battle](sob.md) | 12 / 13 of 13 | 10 of 11 | 48 / **56 %** | 45 / **51 %** | 47 / **55 %** |
 | [Tau Empire](tau.md) | 10 / 10 of 10 | 8 of 8 | 31 / **50 %** | 35 / **44 %** | 39 / **41 %** |
 | [Thousand Sons](tso.md) | 12 / 13 of 13 | 12 of 12 | 40 / **56 %** | 39 / **42 %** | 49 / **58 %** |
-| [Tyranids](tyr.md) | 11 / 11 of 11 | 6 of 6 | 46 / **54 %** | 40 / **48 %** | 48 / **54 %** |
+| [Tyranids](tyr.md) | 11 / 12 of 12 | 7 of 7 | 46 / **52 %** | 36 / **45 %** | 48 / **52 %** |
 | [Leagues of Votann](vot.md) | 12 / 13 of 13 | 12 of 13 | 41 / **58 %** | 39 / **56 %** | 49 / **54 %** |
 | [World Eaters](wea.md) | 12 / 13 of 13 | 11 of 11 | 30 / **59 %** | 37 / **46 %** | 44 / **57 %** |
 
@@ -46,7 +46,7 @@ What the average hides:
 ## What is proven, and how
 
 - **Built and used in matches** (31 matches of 31 December without a window, `out/runs/ai46-*`; 0 plugin faults, except in the first two matches with the new stratagem code (w4, w5: 10 caught errors each), which was then repaired): every faction buys every squad of its lists. The unit counts on the
-  faction pages add up all of them, and most were played with earlier versions of the tables. The Tyranids count only the match with their new roster (`ai46-w12`: two of them, all 11 kinds bought). With the tables as they are now Chaos Space Marines, Thousand Sons, Inquisition and
+  faction pages add up all of them, and most were played with earlier versions of the tables. The Tyranids count only the matches with their new roster (`ai46-w12`: two of them, all 11 kinds bought; `norn08-ai`, with gifts: the Norn Emissary, who is in no download yet, bought once). With the tables as they are now Chaos Space Marines, Thousand Sons, Inquisition and
   Custodes have had at most one or two matches, in which about a third of their kinds of squad was not bought. In 23 matches everybody was given money (500 to 900
   requisition every half minute), because a match without gifts ends before a faction has bought 13 kinds of squad. The primarchs, Supreme Grand Master, Phoenix Lord
   and Archangel were bought too, the Archangel and the Supreme Grand Master also without gifts.
@@ -89,7 +89,8 @@ upgrades, research, stratagems, builders who wait or die. Votann, Tau and Death 
 - On "insane" some computer players end up with hardly any income on Scarred Land while they hold the most points: one Chaos slot and one stock Mechanicus slot
   in two matches. It happens to a stock faction too, so it is not the build order. The cause is not known.
 - A computer player that has lost its headquarters and its builders asks for an upgrade of a requisition point it cannot have, round after round. Harmless, it is beaten by then.
-- Loading squads into transports is a task of its own.
+- Transports: computer players load squads and let them out since 2027-01-01, for packs without an `ai.json` too
+  ([result](../transports-plan.md#result-of-step-5-the-computer-player)). The simulator does not know what carrying is worth.
 
 
 ## What the game gives us

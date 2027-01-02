@@ -1,0 +1,119 @@
+<!-- Copy of ~/workspace/dow4-factions/docs/own-art-plan.md. Edit the source, then run tools/sync.py. -->
+
+# Own art: replacing the borrowed unit models, one faction at a time
+
+Written 2027-01-01. Nothing here is in a pack yet. Marks: **[owner]** the owner's decision, **[Blender]** seen in Blender only, **[open]** not known yet.
+Tasks: label `own art` on the board; overview task 109, step 1 is task 96, step 2 is task 102.
+
+## Goal
+
+Most units are converted from Ultimate Apocalypse, the mods it carries and Dawn of War: Soulstorm, some from 3D-print sculpts ([pack credits](pack-credits.md)).
+They are to be replaced by models of our own. Counted on 2027-01-01 from the packs' tables: 435 entries without a model of ours, about 270 distinct models behind them.
+
+## Two ways, and what each is for
+
+| | New from our own description (Tripo) | Remake in Blender (`tools/remake`) with the miniature look |
+|---|---|---|
+| For | figures, creatures, giants, buildings of our own design | tanks and walkers that have to stay recognisable |
+| Result so far | the avatars of the five Chaos packs and their buildings, seen in matches | Predator, Vindicator, Rhino, Land Raider, Dreadnought, Leman Russ, Vanquisher **[Blender]** |
+| Failed at | five tries at a Predator, none usable | the Grey Knight: small gain, so no infantry this way |
+| Old credit | can go, once skeleton and animations are ours too | stays: shape, skeleton and animations follow the old model |
+
+- Written descriptions gave detailed models, rough drafts as input gave rough models back.
+- The miniature look: near-black coat, thin cold edge highlights, dark panel lines, aged gold borders, a little sculpted ornament, light grime. **[owner]** 2027-01-01, for the Chaos vehicles.
+- At the size of a tank in a match, a remake with grime alone is hard to tell from the old Chaos tank; the miniature look is a clear gain on Predator and Vindicator, smaller on the Rhino, little on the Leman Russ **[Blender]**.
+- The dark paint does not turn too black in the game's light: seen on the darkest map, see "Step 2".
+- A squad made the first way holds up in a match, seen on three maps, "Step 1" below. The technique is proven, the design was turned down.
+
+## Rules
+
+- Own designs from our own descriptions. No pictures of official miniatures, other games or the current models go into the generator.
+- Blender first, a match last. Every batch stops with a film and an old-beside-new sheet for the owner's yes.
+- A credit is dropped only when nothing of that maker is left in the zip, checked file by file. Voices and remade buildings keep theirs.
+- No release waits for this.
+
+## Rollout: a switch per faction, no branch
+
+**[owner]** 2027-01-01: one faction at a time. New models wait beside the old ones, switched off, until the whole faction is done; then all of them change over in one release, and one step back brings the old ones back.
+A branch would not do it: art is in no repository, and the pack tables change too often for a long-lived one.
+
+- Exists: `tools/pack_models.py` takes a remade model only when its name stands in the pack's `out/remake/accepted.txt`.
+- For new figures: `tools/own_art.py <pack repo> status | take | on | off`. The list and the waiting mapping lines are in the pack's `art/own-art.json`, in git; the finished files wait in `out/own/`. Neither is read by the plugin or packed into a zip.
+  "on" exchanges the lines in `pack/mapping.json`, the models, army colours and cards; "off" puts the old ones back. Checked on Chaos Space Marines: off, on, off again leaves every one of the pack's files byte for byte as it was.
+- No line for a new figure goes into `pack/mapping.json` on a pack's `main` before the faction changes over.
+- Tests and films use a copy of the pack with the switch on (`art/infantry/test_pack.py`).
+- Models shared by the Chaos packs change over pack by pack.
+
+## Where the art is kept
+
+**[owner]** 2027-01-01. Unapproved work stays on the work machine only. On his yes that version goes to the private store, a folder per unit and date, nothing overwritten: game model, Blender file, textures, Tripo original,
+sheet and film. In git: descriptions, scripts, the on/off list, the mapping lines. Paths are in the overview task.
+
+## Step 1: the Chaos Marine squad
+
+How it is made, what the next figures can take over and what was learned: [art/infantry](https://github.com/narfman0/dow4-factions/blob/main/art/infantry/README.md).
+
+- New: model, gun, skeleton (22 bones) and 11 clips (three idle, run, two shooting, two melee, three deaths). Nothing of the old model is in it, so this figure no longer needs its credit. The voices keep theirs.
+- **In the game** (three short matches on 2027-01-01, old and new squad together, plugin `2fdd283d`, no plugin fault and no stopped simulation in any): the squad stands, runs, shoots, fights Orks hand to hand
+  with the game's paired moves (31 blows logged for the new figures) and falls. Nothing tears or hovers in the pictures looked at; whether feet slide was measured in Blender only.
+- Beside the old one it is calmer: upright, rifle held close, small horns, so its outline says "Chaos" less loudly from the player's camera and the gold trim has to carry it. On snow by day the black armour reads well;
+  on the night maps only the trim does, and the old squad is as dark there.
+- Small things left: men who die in the same moment fall alike in pairs; the old leader beside them shows that he is of another make.
+- 15,900 triangles against the old one's 2,600, one 2K texture; the game's own infantry has 15,000 to 17,000. Not measured in a full match.
+- The squad's leader is a model of his own (`aspiring_champion`) and is still the old one; he belongs to step 4 to 6.
+- As tall as the old figure at the helmet when standing (2.15 to 2.18 m against 2.17 to 2.22 m), but much broader.
+- Checked without the game: no skin torn in the game's paired moves, feet and ground speed agree (3.7 m/s measured, 3.8 set). Running at the squad's 5.5 m/s the clip plays 1.45 times as fast as it was made.
+- Took: one morning of machine work and about 240 Tripo credits by the public price table (two models 60, parts 40, seven motions 140), plus the charge for textures, which the table does not give. The account's own figure was not readable from here.
+- To be done differently for the next 18: judge the outline (horns, pole, shoulders) at 40 pixels before a model is ordered; make a squad's leader together with his men; several figures in one match;
+  the snow map from the first take on (two of the three takes were on maps too dark to judge by); a fourth fall.
+- The next figure with a two-handed gun needs no new motions: about 100 credits plus textures.
+
+**[owner]** 2027-01-01, evening: no to this design. "Need more distinct chaos stuff and detail, more grimdark." A clean, upright, symmetrical marine in black and gold is not Chaos; a pair of horns more would not cure it.
+
+Second design, started the same evening: pictures first, nothing modelled until he has chosen.
+
+- Three descriptions of our own ([words](https://github.com/narfman0/dow4-factions/tree/main/art/infantry/design/chaos_marine)): A the trophy bearer (stakes with impaled helmets, flayed hide), B the gnawed one (flesh bursting out of the armour), C the iron apostle (iron star,
+  banner rags, tall horns). One picture each with front, back and the view from above, then one sheet beside both present figures, with the bare outlines at the size of the game's camera (a man is 57 to 85 pixels high at 1920 x 1080).
+- Seen on the sheet: what stands above the backpack makes the outline (stakes, star, rags); a swollen arm or shoulder is only a lump from there; horns vanish against the backpack unless they rise above it;
+  rust on black sinks into dark ground, so edges and gold have to be lighter than in the picture.
+- Proposed: A for the men, C's star on one man in the squad, B's maw on one. A pack gives each of the game's models one model of ours today, so different men in one squad need a small change of the plugin **[open]**, not tried.
+- Cost so far: no Tripo credits; nine pictures, 1.26 dollars.
+
+## Step 2: the Chaos vehicles in the miniature look
+
+Predator, Vindicator, Rhino, Land Raider, Dreadnought, and the Dreadnought with the plasma cannon it can buy (not on the list, but the upgrade would have brought the old model back).
+How it is made: [tools/remake/GUIDE.md](https://github.com/narfman0/dow4-factions/blob/main/tools/remake/GUIDE.md), last section. Seen in four short matches on 2027-01-01 (runs `oa2-dark`, `oa2-day2`, `oa2-close`,
+`oa2-close-guns`; script `tools/remake/recipes/chaos/match.sh`), in the sizes the owner chose that day. No plugin fault, no error line naming the pack. Waiting for his yes to film and sheet.
+
+- 28,000 to 34,000 triangles each, one 2K texture. Shape, skeleton, clips and credit stay the old model's.
+- Recipes in `tools/remake/recipes/chaos/`, the paint in `tools/remake/mini/`. Leman Russ and Vanquisher recipes wait in `recipes/guard/`. Models, sheet and Blender files: the private folder on the work machine.
+- **Too dark?** No. On the darkest map (HighStratum) today's Predator and three strengths of the lift stood in a row under the same light. Middle tone of the tank in the picture, of 255:
+  today 53, as painted 34, gamma .8 42, gamma .65 53, the ground beside it about 15. None turns black. Kept: .8, which shows the panel lines and still looks like black armour; .65 is as light as today's and looks grey.
+- **Blue glow, found in the match:** the rear track guards shone violet. Cause: the hidden donor is a grav tank with two to four strong blue lamps under its tail (2100FF, 10 m). Today's tanks get that light too, their dull
+  paint hides it. Cure: `"lamps": false` in the model's lines puts the donor's lamps out; seen gone in the next match.
+- **Guns:** turned and tilted over the whole arc, old beside new. The old models cut into themselves too. Cured: the Rhino's magazine in the roof star. New limits for guns that would still swing into the hull:
+  `"left"`, `"right"` and `"down"` in `aim` (Land Raider's side guns 15 degrees inwards, long barrels 7 to 15 down). They need the plugin change below. In the matches all shots of all six models started at most 7 cm from the end of their own barrel (`MuzzleCheck`); the new limits themselves were not provoked there. Left over: the Vindicator's barrel moves up to 12 cm in its
+  collar, as the old one's does up to 10; the Land Raider's hull gun touches its pit beyond about 40 degrees, as the old one's does.
+- **Army colours:** armour first colour, raised panels second, borders and signs third (`pack/paint.json`). Looked at in Alpha Legion, Emperor's Children, Iron Warriors and World Eaters; in a match Alpha Legion, Iron Warriors and World Eaters.
+- **Cards and cut-outs** are made from the new models. `render_portraits.py` used to draw the old model even when the remake was switched on.
+- **Sizes:** the remake keeps the old hull's scale, so a height in `pack/mapping.json` means the same for both. The size pass owns those numbers.
+- The wrecks fall and lie as the old ones do; Predator and Dreadnought also seen falling in a match.
+- Not measured: frame time with many of them, the new models in a whole match played by the computer.
+- **Not on `main` yet:** the plugin's gun limits, `"lamps"` and the card fix (the matches ran with them). They wait until 0.9.0 is out, because the release would have to test them.
+- To switch on, in step 7: names into `out/remake/accepted.txt`, the lines of `recipes/chaos/mapping.json` into `pack/mapping.json`, those of `recipes/chaos/paint.json` into `pack/paint.json`, then models, colours and cards. `testpack.py` does the same to a copy.
+
+## Steps
+
+| Step | What | State on 2027-01-01 |
+|---|---|---|
+| 1 | One unit: the Chaos Marine squad, from description to a match; the switch | technique, match and switch work; the design was turned down, three new ones wait for the owner's choice |
+| 2 | The five remade Chaos vehicles in the miniature look, the Predator through a match first | finished and seen in matches; film and sheet wait for the owner's yes |
+| 3 | Defiler | after the yes to 2 |
+| 4 to 6 | Chaos Space Marines: infantry (7 figures), elites and bikes (5), leaders (6) | after the yes to 1 |
+| 7 | Chaos Space Marines switched over | after 1 to 6 |
+| 8 to 11 | World Eaters (4 more models), Death Guard (9), Thousand Sons (8), Emperor's Children (7), each built and switched over by itself | after 7 |
+| 12 | The other factions, one at a time | order **[open]** |
+
+15 of the Chaos Space Marines' 19 figures are also used by the four legions.
+
+**[open]** for the owner, each before its step: do the credited models of named characters (Abaddon, Angron, Mortarion, Magnus, Fulgrim) stay? Are Custodes, Votann and Tyranids wanted at all?

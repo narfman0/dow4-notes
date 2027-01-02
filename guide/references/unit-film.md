@@ -32,6 +32,17 @@ Weapon in the wrong hand, slow-motion blows, resizing a unit, a melee film: `mel
   with 0.01 two commanders outlived the scene. No `died at` / `downed hero` line in `factions.log` = the take proves nothing about the fall.
 - `sandbox busy for 7200 s` in `<run>.film.log` = the run never started, while the summary line still counts frames of an OLD run in the same folder.
   Move the old folder away before queuing, and check the time stamps in `factions.log`.
+- A fault that lasts one frame: `[Test] FilmRate=0` films every frame of the game, `DonorWatch=true` logs the frame of every collapse with its film picture and saves the player's own
+  screen of that frame, `tools/film_frames.py <run> <out>` sheets the raw pictures and finds flashes. A film camera draws at once, so whatever it shows wrong may never reach
+  the player: compare with the game's own screen of the same frame before repairing the plugin.
+- An Ork-rules barracks that blows up takes what stands close with it (headquarters 29 m away, banner 12 m), and without its headquarters the slot has lost and the orders stop.
+  It is the distance, not the number of barracks: on OrkTest `raise` at `200 -300` and `140 -300` is far enough for slot 1, `166 -330` is not.
+- `DonorWatch=true` also writes a line "falls:" per collapse: our model drawn or not in every frame of the first half second. Count with that, a fireball hides too much in pictures.
+- Before a collapse film counts as proof, match the entity number and position of the building that was razed (log) with the one in the picture: with two banners standing, the film can show the
+  one that never fell, and "no fault seen" is then worthless. Take the "before" run with the old build in the same place, and check which build each run's log names.
+- The game swaps a building's object between standing and falling. Anything of ours that follows the old object has to stay drawn until the new one shows, on every rule set that takes that path, so
+  check one pack per donor faction, not only the pack where the gap was noticed.
+- Fog test: `spawn` a kind of unit the slot does not have yet, `look`, then `fell` it. `move <id>` takes the first unit of that id, usually a starting one, and the spawned one stays and keeps the view.
 - After a death the unit's own model goes back to the pool far away: a camera that follows it swings off. Aim at the fallen body's object.
 - A slot whose AI type is set to None (`UnitFilm`, `GroupShot`) gets NO headquarters, so nothing can be bought there. When the test needs
   the base, leave the AI on and skip `SkirmishAIPlanner.Plan` for that slot (`TwoHeroes.NoPlan`).
@@ -57,6 +68,15 @@ Weapon in the wrong hand, slow-motion blows, resizing a unit, a melee film: `mel
 - Encode off the display thread: copy the pixels, compress in plain .NET threads.
 - Before a plugin push: one full AI match of the changed pack and one of another pack. The AI may never build the unit you changed, so
   film that one as well, from the unpacked zip.
+
+## Which map for a film, and old beside new
+
+- Most skirmish maps are set at dusk or night (`SceneLightingAsInt` 4, 5 in the battlefield dump; `HiveCity_HighStratum_mp_2p_01` and `DesertWasteland_DeepDesert_mp_4P_01` are night): dark armour cannot be judged there.
+  Use snow: `Iceland_FrozenTombs_mp_4p_01`, slot 1 Space Marine rules, slot 3 Orks as `foes ... 3`, open strip from (-138;262) towards the game's camera. Ready script: `dow4-factions/art/infantry/film.sh`.
+- The game's camera looks as `film` heading 225 does: towards it is map (-x;+y), right on the screen is map (+x;+y). `zoom 0.25` shows two squads in full, `zoom 0` is too near, without `zoom` it is 100 m away.
+- Two squads 11 m apart across the screen, same orders at the same time, one picture: old left, new right. Raise health and lower damage in the test pack, or the fight is over before the film is.
+- `fell <id>` takes every unit of that id; a second `fell` of it waits 1600 ticks for nothing. Use `arrive`, not `wait`, before a scene that needs the squads in place.
+- Beside other heavy jobs on `ai` the film drops to 8 pictures a second: look at the load before judging movement from it.
 
 ## Films inside a script (`PlayerOrders`)
 
@@ -116,6 +136,9 @@ factory exit, squads beside it, a 20 m passage, selection rings. `tools/tank_siz
 - Strikes: the Combat Director stages close combat, and neither the donor's layers nor its weapons' states show it.
   `CodiMoves.cs` reads the action it plays (postfix of `SyncPuppet.UpdateFrame`) and starts one `melee` clip per strike action.
   `Rotation`/`Idle`/`Path` actions are not strikes: a unit the director turns for 9 s stands in idle; that is the game's choice.
+- "Is it ours or the game's?": play the same order script with the game's own unit first (`LobbySlots=` empty leaves slot 1 stock, orders and `film` still work) and log the clip in
+  the donor's animator. Jumps: `tools/jump_melee_test.sh` with and without `STOCK=1`, then `tools/jump_read.py`. A knock-back (`reaction_B/F_*`) ends a jump in mid-air in the
+  stock game too, so that is no fault of `Jumps.cs`. A film across a jump needs a fixed point as its aim, a camera that follows the squad loses it.
 - A model that walks backwards: `references/faction-packs.md` "Parity check" step 3. A white box for a card: there, "Stock units of another faction".
 - Unit panel: the donor's picture there is a filmed 3D portrait (`UIPortraitData`), no picture key, and `CutOutImage` is never drawn. Clear
   `PortraitData` after `InfoCardViewModel.RefreshPortraitData` and put an `Image` beside the `RawImage` of
@@ -133,6 +156,15 @@ factory exit, squads beside it, a 20 m passage, selection rings. `tools/tank_siz
 - `glb2tyrm.py` loops a clip only when its name contains idle, move, run or walk: rename a charge clip before converting.
 
 ## Jerky or cheap-looking animation
+
+**Before giving him ANY film** run `/usr/bin/python3 scripts/film_check.py <film.mp4> <sheet.jpg>` (this skill: decodes to the end, frames that jump away and back, contact sheet) and look at the sheet and at
+every listed second. A sheet alone misses what lasts one frame. Until the player's own screen of that moment was compared, say "seen in the film, not yet known whether players see it",
+never "a real fault" or "the released version has it too": our film cameras draw at other moments than the game's.
+
+**Buildings have to stand still:** he asks about everything that moves wrong, also when only the film shows it. `tools/still_check.py <run>` counts pictures in
+which a building jumps (orders `film` + `turns`, `[Test] FilmRate=0`) and compares with the player's own screen in successive frames. Found that way: a skinned model is drawn relative to
+`rootBone`; with a turning joint there (a fan) our film cameras turned the whole building. Repaired in `Overlay.Skin`; `docs/small-faults.md` 5. The game's own camera shakes by 1-2 pixels
+at a walker's steps, ground included: that is no fault.
 
 Look at how the plugin poses the models before touching the clips. In this order:
 
