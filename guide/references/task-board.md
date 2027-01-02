@@ -64,10 +64,10 @@ Read it when starting DoW4 modding work and when the user asks what is next.
   current rules and which are only Legends (`grimtable/data/wh40k-11e/*.json`), since that is what he judges the size by.
 - A new unit for an existing pack: count first what the building already sells and how many entries its panel shows (`offers` in `units.json` come on top of the donor's),
   and wait for that pack's faction pass, which changes the same tables.
-- An install on `mars` while it is off: get his yes first, then leave a waiting user service on `ai` (`systemd-run --user --unit=<name> --collect`) that tries every
+- An install on `mars` while it is off: get his yes first, then leave a waiting user service on `ryza` (`systemd-run --user --unit=<name> --collect`) that tries every
   2 minutes for a few days. The script checks `no-games`, a running game, the plugin folder and the checksum of the tested DLL, keeps the old DLL OUTSIDE the
   game folder (with two copies below `plugins/` BepInEx runs the one with the highest version and skips the rest, read in its code: a leftover can win), then reports to the room and closes the task. Try it on a local folder first; pattern:
-  `~/.cache/dow4-build/heads/install_all.sh`. It ends when `ai` restarts: say so. All he has to do is switch the PC on.
+  `~/.cache/dow4-build/heads/install_all.sh`. It ends when `ryza` restarts: say so. All he has to do is switch the PC on.
 - Tasks about the computer player cover the faction as a whole: own build order, every new unit, use of the new abilities, upgrades and stratagems. A task for one
   mechanic alone (loading transports) was too narrow for him. By default a pack's AI follows a copy of the donor's build order and never buys units the donor lacks.
 - Squads and heroes have other names in each pack: read `names.json` or `docs/passes/<pack>.md` before naming one as an example for a faction.

@@ -57,7 +57,7 @@ Rules for the shots:
 
 - `Resources.UnloadUnusedAssets` deletes any runtime texture without `HideFlags.DontUnloadUnusedAsset`, also ones made right after it.
 - Read frames with `GetWritableImageData(0)`, not `GetRawTextureData()`: the latter makes 6 MB of garbage per 1080p frame.
-  The game was killed for lack of memory on the 32 GB `ai` box during a long recording: film in segments that meet on camera cuts.
+  The game was killed for lack of memory on the 32 GB `ryza` box during a long recording: film in segments that meet on camera cuts.
 - Record with `Time.captureDeltaTime` and count frames; adding up float seconds gives one frame too many.
 - `boxrun.sh` in dow4-mods main stops waiting after 15 minutes while the game runs on, and copies half-written logs that look like a crash.
   The one in `dow4-mods-campaign` waits as long as `maxSeconds` allows and prints `STILL RUNNING` otherwise. Before calling a run crashed,

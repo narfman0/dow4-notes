@@ -2,8 +2,8 @@
 
 # Art from other games
 
-- Where the games are: Space Marine 2 and Battlesector on `mars` ONLY; the SM2 Mod Tools on `ai` only. Use existing converted outputs before looking for an install. For DoW III comparisons, check the pack's `out/dow3` and saved comparison sheets first (`references/dow3.md`); only a fresh extraction needs a source install.
-- Never delete `steamapps/common/DawnOfWar4` on `ai`: it is a link to the test sandbox's game (`~/dow4-test/game`). Proton Experimental and
+- Where the games are: Space Marine 2 and Battlesector on `mars` ONLY; the SM2 Mod Tools on `ryza` only. Use existing converted outputs before looking for an install. For DoW III comparisons, check the pack's `out/dow3` and saved comparison sheets first (`references/dow3.md`); only a fresh extraction needs a source install.
+- Never delete `steamapps/common/DawnOfWar4` on `ryza`: it is a link to the test sandbox's game (`~/dow4-test/game`). Proton Experimental and
   SteamLinuxRuntime_4 there run the sandbox too.
 
 - Video proof of units in the game: `references/unit-film.md`.
@@ -36,7 +36,7 @@
     heroes, LOD3 for line marines, LOD0 only for cutscenes: more is not visible at the game camera.
   - For asset names without the game, read `editor_prefabs.pak` in the Mod Tools.
   - MSBuild `-p:` breaks on the comma in the Mod Tools folder name: pass the path as an environment variable.
-  - Mod Tools (app 3856330, 2.7 GB, on `ai`): rigged Hormagaunt, Titus, marine kit and bolt rifle in
+  - Mod Tools (app 3856330, 2.7 GB, on `ryza`): rigged Hormagaunt, Titus, marine kit and bolt rifle in
     `ModelConverter/PremadeTemplates`; `dow4-notes/tools/sm2_counts.py` counts them. Render an assembled kit before
     trusting its count (the first marine had no thighs).
   - Chaos side: Thousand Sons (Rubric Marines, Scarab Terminators, sorcerers, Tzaangors), cultists, Chaos Spawn,
@@ -48,7 +48,7 @@
 - Warhammer 40,000: Battlesector (owned with the Khorne, Tau and Sisters DLC): local overrides
   for the Tau, Sisters and Daemon packs. Scripts may be in the repo, its art never (EULA 3.4; he was told).
   Usage, file layout and traps: `references/battlesector.md`.
-- Dawn of War II / III. Same rule as Battlesector: scripts may be in the repo, the art never. DoW III (app 285190, ~31 GB) is owned; the owner approved scripts only. See `references/dow3.md` for the private Eldar overrides. The owned DoW II Anniversary Edition (15620) includes the base game and Chaos Rising in one Linux install (`mars`, `steamapps/common/Dawn of War 2`, ~7.3 GiB). Chaos Rising (20570) shares those Linux depots. Retribution (56400) is a separate install on `ai`.
+- Dawn of War II / III. Same rule as Battlesector: scripts may be in the repo, the art never. DoW III (app 285190, ~31 GB) is owned; the owner approved scripts only. See `references/dow3.md` for the private Eldar overrides. The owned DoW II Anniversary Edition (15620) includes the base game and Chaos Rising in one Linux install (`mars`, `steamapps/common/Dawn of War 2`, ~7.3 GiB). Chaos Rising (20570) shares those Linux depots. Retribution (56400) is a separate install on `ryza`.
   - DoW3 licence: not in the game folder. Retail text = `store.steampowered.com/eula/285190_eula_1` (`_eula_0` is the beta's):
     6(e) forbids modifying, copying and derivative works; the modding terms cover mods for DoW3 only.
   - The install is the native Linux build: `share/data/dow3/archives/*.sga` in lower case; Windows has `DoW3/archives/Art*.sga`.
@@ -62,7 +62,7 @@
   - DoW3: `infinity-xhrh/DawnOfWar4-Assets` `assets/KillaKans/source/` reads `DoW3/archives/Art*.sga` (`extract.py`,
     `textures.py`), RGM meshes and BC1/3/7 textures (`relic.py`) and Havok 2014.2 clips (`hk.py`, `motion.py`). Offsets,
     file numbers and the 32-bone count are hard-coded for one unit, and it has NO licence: use it as a format reference, write own code.
-  - DoW2: use Retribution (56400, 6 GB, installed on `ai`); it carries the Tyranids. Own reader and converter on dow4-factions main, no Blender or
+  - DoW2: use Retribution (56400, 6 GB, installed on `ryza`); it carries the Tyranids. Own reader and converter on dow4-factions main, no Blender or
     Wine: `tools/dow2_files.py` (SGA v5, `.model`, Havok 4.5.1 clips), `dow2_glb.py list|show|convert`, `pack_dow2.py`, table `dow2.json`.
     Licence: `store.steampowered.com/eula/15620_eula_0`, Modding Terms 2: mods for that game only. For the shared installer, see Retribution-only packs below.
   - For the base game and Chaos Rising audit, use the same SGA v5 reader on `share/data/chaosrising/gameassets/archives`, but do not use the Retribution filename allowlist. Resolve Anniversary's `[data:common]` entries in `dow2.module` case-insensitively; lower `archive.N` wins. Hash the original `GameArt`/`GameDefault` layers separately from the effective expansion/patch stack (includes `_DELTA` and `200`–`240` archives), then compare uncompressed `.model` payloads with Retribution by path and by hash. Distinguish troop/vehicle paths from structures and loose wargear. A differing payload is an audit candidate, not proof of visible differences; compare assembled models and referenced clips/textures before publishing variants.
@@ -77,7 +77,7 @@
 - Comparing models: a Battlesector GLB falls apart in its bind pose; render it in an idle clip.
 - Render checks: `~/.cache/campaign-shots/blender-5.3.1-linux-x64/blender` under `env -i` (system Blender: no numpy).
 - Any owned game installs without a dialog: `steam +app_install <appid>` to a running, online Steam (over ssh: with
-  the session env copied from the steam process); done when `appmanifest_<appid>.acf` reads `StateFlags` 4. On `ai`
+  the session env copied from the steam process); done when `appmanifest_<appid>.acf` reads `StateFlags` 4. On `ryza`
   first wait until no sandbox match or match queue of another session runs, since Steam there must be restarted
   from isolated to online and that kills their matches; close Steam again afterwards. Launch no game for it.
 
@@ -146,7 +146,7 @@ Answer for the copy he plays, not for main or the zip. An `override` folder on t
    newer keys such as `dropUnits`, so a retired unit still on sale needs a Retribution model and a fitting name, not just a deleted file.
 5. Test it in the sandbox with his exact DLL (`RELEASE_ZIP=`), swap it in only when no game runs, and until then say that his copy is NOT clean yet.
 6. "Remove the old files" also raises backups, Trash, Downloads, archives and `out/`: list them with size, name the one an upgrade test still needs, and delete them only at his word.
-   Make the list complete BEFORE asking, or he has to say yes twice: search `mars` and `ai` by file name (`DoW4Tyranids*.zip`, a retired model's name) through `~/.cache/dow4-build`, every
+   Make the list complete BEFORE asking, or he has to say yes twice: search `mars` and `ryza` by file name (`DoW4Tyranids*.zip`, a retired model's name) through `~/.cache/dow4-build`, every
    `~/workspace/dow4-*/dist`, sibling worktrees, dated old-plugin folders and Trash.
 7. Before deleting an archive: does anything link into it (`find -type l -lname`), does it hold own scripts that no repo has (`git hash-object` + `git cat-file -e`; keep those), and does it hold
    something that is not old-mod art, such as a print sculpt he may want back? Name each such item to him. In install backups replace only the affected pack with the clean copy, so that undo still works.

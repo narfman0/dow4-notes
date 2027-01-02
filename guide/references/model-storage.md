@@ -18,7 +18,8 @@ and say in the report that it is done. Art never goes into a public repo, so wit
 
 **Exception, "Own art" tasks (owner, 2027-01-01): nothing to S3, and unapproved work stays on `ryza`.** It lives in `~/workspace/dow4-own-art/<faction>/<unit>/`; do not publish it. On his yes the approved version goes to
 `dow4_mods/<faction>/<unit>/<date>/` on the asset server (full path: `blender-away-helper.md` "Home addresses", private) (the owner's choice of name), checksums compared, older dates kept.
-Copy with `rsync -rtL`: figures share motion files through links, which are dead on `srv` and which a checksum list made with `find -type f` skips. Afterwards `find . -type l` there must print nothing. Details: overview task 109.
+Copy with `rsync -rtL`: figures share motion files through links, which are dead on `srv` and which a checksum list made with `find -type f` skips. Afterwards `find . -type l` there must print nothing. Several models of one set (buildings): a folder per model, and one for the recipes, films and sheets they share. Then refresh the index by hand
+(skill homelab-docker-services, its page on the asset server), else the viewer does not list them. Details: overview task 109.
 
 No Gitea or other git server for art: the owner turned that down. The asset server's `cooked/` is not in the offsite backup; the rest of that private disk goes to S3 every week.
 Finished faction not listed by the script: it needs a real `.git` folder, `pack/mapping.json` and `out/models`; worktrees are skipped on purpose.

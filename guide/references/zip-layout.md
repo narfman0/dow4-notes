@@ -59,6 +59,16 @@ that installs the plugin has to do one of these. Checkouts from before 2027-01-0
    link only, never the folder recursively. `cd` out of it first, or later commands start in a folder that is gone.
 7. Report: the link, what passed, what is not proven, the known fault, and which version lies on each of his machines.
 
+## Releasing one faction on a new plugin version, the others stay
+
+The other factions keep their version on GitHub and Nexus, but whoever has them beside the new one runs them on the NEW plugin, because the highest version wins. So this is a small upload, not a small test:
+
+1. Two zips: the faction with the new plugin inside, and the plugin alone for `dow4-factions`, so that source and DLL match and players without that faction get the repair too.
+2. Test the faction alone, and beside the PUBLISHED zips of all others (not their `main`): each once in the lobby and once in a match, 0 plugin faults.
+3. Notes: what the new plugin repairs reaches the player's other factions as well; online both sides need the same plugin version, so both install the new faction or neither does.
+4. Unfinished `plugin/` work of other tasks stays on a branch until this build has frozen `main`; tell those cards at once. Otherwise freeze the last reviewed commit.
+5. Nexus: only that faction's page. New pictures need his Firefox (`references/nexus.md`), so ask for that in the same message as the go.
+
 ## A preview in his own game before the zips exist
 
 When he wants to play before the release build is through ("install it now"), offer and use `tools/playtest.sh` (to `mars`), in two steps so that it can be checked in between:
@@ -111,7 +121,7 @@ When he wants to play before the release build is through ("install it now"), of
 - `RELEASE_ZIP="<a.zip> <b.zip> ..."` with `box_away.sh` / `release_test.sh` unpacks several in that order: releases of two versions, or an overlay zip with a
   save (`BepInEx/plugins/<folder>/packs/<id>/save.bytes`, `LoadSave=true`). The save has to lie in the copy of the pack that is used.
 - The run folder holds `zips.txt`, `dll.sha256` (every copy), `installed.txt` (packs with versions); `LogOutput.log` says which copy ran.
-- All 15 factions are gigabytes: `DOW4_BOX=~/dow4-test/box1` keeps that run on `ai`.
+- All 15 factions are gigabytes: `DOW4_BOX=~/dow4-test/box1` keeps that run on `ryza`.
 - Throwaway versions: copy the tree, change the version in the csproj AND `Plugin.cs`, build, run `package_pack.py` from the copy with a `dow4-mods` link
   beside it (text check). Never raise the version on `main` for a test.
 - The zip's name comes from the repository folder's name: pack worktrees must be called `dow4-<race>` (put them into a folder of their own).

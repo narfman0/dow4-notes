@@ -81,7 +81,7 @@ pack, no lobby), `LobbySlots=1:eld`, `HiveSkip=<kinds>`, `HiveTrace`, `Census`, 
   faction repo plus the plugin alone; exclude local conversions even when present in `out/`). Nexus pages, Discord posts: `references/nexus.md`.
   **Publishing on Nexus is his decision alone:** deliver the whole set (every faction, Tyranids too, with pictures); no warnings about takedowns, appeals or permissions.
   For Tyranids, document local Retribution conversion, omit asset-exclusion disclaimers and the licence-reading step, and link to `CREDITS.md` for attribution. Check the pack and shared docs, notes mirror and release bodies for duplicate wording; fix the source first. Leave the code licence and ZIP contents unchanged for wording-only edits and verify the published text. For in-game changes, show the commander, a unit and a building together in the pack's colours (`scripts/groupshots.sh`, `references/unit-film.md` "Group picture"). He wants subagents
-  coordinated per faction; the `ai` sandbox is shared and queued, and only the coordinator launches the game. Plan: `dow4-factions/docs/faction-plan.md`. Once he approves a plan he expects it
+  coordinated per faction; the `ryza` sandbox is shared and queued, and only the coordinator launches the game. Plan: `dow4-factions/docs/faction-plan.md`. Once he approves a plan he expects it
   executed to completion without a question per step; decisions he left open take the recommended
   option, stated in the report. "Keep going until it is fixed and merged" means just that: work off the whole open list, wait out the
   sandbox queue, merge and push. Do not stop at a list of remaining work you could do yourself. Asked "did you fix these?", say per item

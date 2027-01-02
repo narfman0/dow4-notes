@@ -27,7 +27,7 @@ Working code: `~/workspace/dow4-summoning/tools/{extract_audio,arrival_mix,audio
 - The master volume is multiplied into each category and the sandbox runs at 0 on purpose: a recording of a test run is pure silence.
   `dow4-campaign/tools/hear.sh` (needs `RUN=<name>`) puts only the named run on a silent sink, turns its mixer up and records it. The sandbox
   is shared: never touch a game without checking that it is your own run.
-- Voices: Qwen3-TTS 1.7B on the CPU of `ai`, about 5 s per second of speech in batches of at most 64 words (longer ones ran out of 11 GB).
+- Voices: Qwen3-TTS 1.7B on the CPU of `ryza`, about 5 s per second of speech in batches of at most 64 words (longer ones ran out of 11 GB).
   Do not install it on srv. Its speaker embedding rates different people 0.92-0.98 alike: useless to compare voices, use pitch.
 
 ## Unit voices for a pack without recorded speech

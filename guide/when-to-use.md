@@ -2,7 +2,7 @@
 
 # When to Use
 
-**Test runs and pictures: `dow4-factions/tools/box_away.sh`, without a window, on `ryza` or `mars`, whichever is free first.** Nothing with a window and
+**Test runs and pictures: `DIRECT=1 dow4-factions/tools/box_away.sh`, without a window, on `ryza` or `mars`, whichever is free first.** Nothing with a window and
 nothing in the installed game on `mars` unless he asks for it: he works and plays on that screen. Copying files or tidying plugins there over ssh is fine
 while no game runs. When a check seems to need it, look for a way on `ryza` first (another map, slot or start mode). Before every launch check that no other session's run
 is going. Which test where: `references/test-speed.md`. Faction numbers, pack or `units.json` key changed: run/update the simulator, `references/balance-arena.md`.

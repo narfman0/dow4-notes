@@ -76,7 +76,7 @@ Weapon in the wrong hand, slow-motion blows, resizing a unit, a melee film: `mel
 - The game's camera looks as `film` heading 225 does: towards it is map (-x;+y), right on the screen is map (+x;+y). `zoom 0.25` shows two squads in full, `zoom 0` is too near, without `zoom` it is 100 m away.
 - Two squads 11 m apart across the screen, same orders at the same time, one picture: old left, new right. Raise health and lower damage in the test pack, or the fight is over before the film is.
 - `fell <id>` takes every unit of that id; a second `fell` of it waits 1600 ticks for nothing. Use `arrive`, not `wait`, before a scene that needs the squads in place.
-- Beside other heavy jobs on `ai` the film drops to 8 pictures a second: look at the load before judging movement from it.
+- Beside other heavy jobs on `ryza` the film drops to 8 pictures a second: look at the load before judging movement from it.
 
 ## Films inside a script (`PlayerOrders`)
 

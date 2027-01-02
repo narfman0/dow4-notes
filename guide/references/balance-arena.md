@@ -133,7 +133,7 @@ shared sandbox free in between, so quote sandbox time and queue time apart. Plug
   unless its agent's `UtilityValue` is lifted.
 - Test fights of one leader against an army of his price: `tools/primarch_fights.py plan|report` (real game; the simulator leaves heroes out). Set `abilities 1` and
   `hands 1` in the list, else nobody casts anything and a hero reads far too weak; check the `ability uses` lines of the first minutes before trusting a batch.
-  Give each pack a run of its own: several packs in one arena run can only wait for `ai`, single ones also go to `mars`.
+  Give each pack a run of its own: several packs in one arena run can only wait for `ryza`, single ones also go to `mars`.
 
 ## Avatars
 

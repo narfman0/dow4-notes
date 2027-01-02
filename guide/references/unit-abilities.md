@@ -107,7 +107,7 @@ is merged; order per pack: table (now / fits / proposal) -> his yes -> build -> 
   Blind Rage (`abi_nec_skorpekhlduniq_madness`) on a squad: the computer player never uses it by the stock rule, `"auto": "gorkanaut_selfDmgBuff"` cures that. Measure with `PlayerOrders`
   `hurt <unit> 0.25` plus a `shot` of the panel every 40 ticks (`dow4-factions/out/passes/csm/heal.sh`).
 - Click and hotkey tests without a window: `xdotool` reaches the sandbox's own X server through `nsenter` into gamescope's namespaces
-  (`dow4-factions/out/passes/csm/click.sh`); hold a key for 0.2 s, a tap is missed. Only for runs on `ai`.
+  (`dow4-factions/out/passes/csm/click.sh`); hold a key for 0.2 s, a tap is missed. Only for runs on `ryza`.
 - Orders for slot 1 need a map whose slot 1 carries the pack: Space Marine rules `HiveCity_HighStratum_mp_2p_01` with `SLOT=1`.
 - Icon sculpts: a boolean cut needs closed solids (a slab open at the back turns the cut into an extra bar); a ring needs its last face left out, else it is a disc.
 - The simulator counts abilities that work unasked (own-side areas, members coming back), no clicked ones and no commanders. Set prices so that

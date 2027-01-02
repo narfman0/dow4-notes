@@ -1,6 +1,6 @@
 # Sources
 
-Written by `tools/sync.py` on 2027-01-01. 181 files, 2,706,311 bytes.
+Written by `tools/sync.py` on 2027-01-01. 181 files, 2,716,435 bytes.
 
 ## Project repos at sync time
 
@@ -15,11 +15,11 @@ Written by `tools/sync.py` on 2027-01-01. 181 files, 2,706,311 bytes.
 | `dow4-death-guard` | git@github.com:narfman0/dow4-death-guard.git | 7754402 The avatar: signs of his abilities in our colour, soft fog whe | 1 |
 | `dow4-eldar` | git@github.com:narfman0/dow4-eldar.git | a2d81e5 README: computer players use transports since 0.9.0 (dow4-fact | 1 |
 | `dow4-emperors-children` | git@github.com:narfman0/dow4-emperors-children.git | 9a42321 The avatar: signs of his abilities in our colour, soft fog whe | 1 |
-| `dow4-factions` | git@github.com:narfman0/dow4-factions.git | 942982e Hearthhold gate: the Trailmaster fits; door_test ways logs the | 82 |
+| `dow4-factions` | git@github.com:narfman0/dow4-factions.git | 5d6f658 Design pictures: monthly limit 15 dollars (owner, 2027-01-01) | 82 |
 | `dow4-guard` | git@github.com:narfman0/dow4-guard.git | c90a89d README: the computer player carries squads in the Chimera sinc | 1 |
 | `dow4-inquisition` | git@github.com:narfman0/dow4-inquisition.git | b12c047 README: computer players use transports since 0.9.0 (dow4-fact | 1 |
 | `dow4-map-editor` | git@github.com:narfman0/dow4-map-editor.git | 8607b4c Its own repository: layout, build and package scripts, README | 1 |
-| `dow4-mods` | git@github.com:narfman0/dow4-custom-maps.git | 0a5e1a1 boxrun.sh DIRECT=1: a sandbox run without Steam, on the game's | 2 |
+| `dow4-mods` | git@github.com:narfman0/dow4-custom-maps.git | 91f6960 DIRECT=1: no core dump of gamescope's crash at its exit, those | 2 |
 | `dow4-necromunda` | git@github.com:narfman0/dow4-necromunda.git | 7cddd53 Proof of concept 0.1.0: state and known fault | 3 |
 | `dow4-sisters` | git@github.com:narfman0/dow4-sisters.git | 2ed6ee4 Computer player buys the Rhino; README: computer players use t | 1 |
 | `dow4-sm2` | no remote | 0c4dbc0 The game PC is called mars now (was 9900x) | 1 |
@@ -34,7 +34,7 @@ Written by `tools/sync.py` on 2027-01-01. 181 files, 2,706,311 bytes.
 
 | File here | Source | Bytes |
 |---|---|---|
-| `guide/when-to-use.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "When to Use"` | 2,941 |
+| `guide/when-to-use.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "When to Use"` | 2,950 |
 | `guide/notes-archive.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Notes archive"` | 1,967 |
 | `guide/where-the-game-is.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Where the game is"` | 1,680 |
 | `guide/engine-facts.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Engine facts"` | 4,574 |
@@ -43,7 +43,7 @@ Written by `tools/sync.py` on 2027-01-01. 181 files, 2,706,311 bytes.
 | `guide/models-and-animations.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Models and animations"` | 4,608 |
 | `guide/dow1-art.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "DoW1 art (other packs and historical research only)"` | 259 |
 | `guide/other-ua-races.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Other UA races (survey done; shared pack plugin started)"` | 4,276 |
-| `guide/faction-packs-plugin.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Faction packs plugin (dow4-factions)"` | 24,844 |
+| `guide/faction-packs-plugin.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Faction packs plugin (dow4-factions)"` | 24,846 |
 | `guide/tooling-pitfalls.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Tooling pitfalls"` | 5,160 |
 | `guide/finding-mods-and-news.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Finding mods and news"` | 1,749 |
 | `guide/scenario-data.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Scenario data (dumped)"` | 10,524 |
@@ -53,47 +53,47 @@ Written by `tools/sync.py` on 2027-01-01. 181 files, 2,706,311 bytes.
 | `guide/multiplayer-constraint.md` | `~/.hermes/skills/software-development/dow4-modding/SKILL.md section "Multiplayer constraint"` | 862 |
 | `guide/references/ai-match-review.md` | `~/.hermes/skills/software-development/dow4-modding/references/ai-match-review.md` | 2,907 |
 | `guide/references/altars.md` | `~/.hermes/skills/software-development/dow4-modding/references/altars.md` | 10,589 |
-| `guide/references/army-painter.md` | `~/.hermes/skills/software-development/dow4-modding/references/army-painter.md` | 11,902 |
-| `guide/references/art-sources.md` | `~/.hermes/skills/software-development/dow4-modding/references/art-sources.md` | 25,780 |
-| `guide/references/balance-arena.md` | `~/.hermes/skills/software-development/dow4-modding/references/balance-arena.md` | 16,978 |
-| `guide/references/battlesector.md` | `~/.hermes/skills/software-development/dow4-modding/references/battlesector.md` | 4,633 |
-| `guide/references/blender-away.md` | `~/.hermes/skills/software-development/dow4-modding/references/blender-away.md` | 2,893 |
-| `guide/references/building-remakes.md` | `~/.hermes/skills/software-development/dow4-modding/references/building-remakes.md` | 22,166 |
-| `guide/references/campaigns.md` | `~/.hermes/skills/software-development/dow4-modding/references/campaigns.md` | 28,894 |
-| `guide/references/concept-review.md` | `~/.hermes/skills/software-development/dow4-modding/references/concept-review.md` | 17,330 |
-| `guide/references/cutscene-audio.md` | `~/.hermes/skills/software-development/dow4-modding/references/cutscene-audio.md` | 7,377 |
+| `guide/references/army-painter.md` | `~/.hermes/skills/software-development/dow4-modding/references/army-painter.md` | 11,904 |
+| `guide/references/art-sources.md` | `~/.hermes/skills/software-development/dow4-modding/references/art-sources.md` | 25,794 |
+| `guide/references/balance-arena.md` | `~/.hermes/skills/software-development/dow4-modding/references/balance-arena.md` | 16,980 |
+| `guide/references/battlesector.md` | `~/.hermes/skills/software-development/dow4-modding/references/battlesector.md` | 4,635 |
+| `guide/references/blender-away.md` | `~/.hermes/skills/software-development/dow4-modding/references/blender-away.md` | 2,907 |
+| `guide/references/building-remakes.md` | `~/.hermes/skills/software-development/dow4-modding/references/building-remakes.md` | 24,154 |
+| `guide/references/campaigns.md` | `~/.hermes/skills/software-development/dow4-modding/references/campaigns.md` | 28,898 |
+| `guide/references/concept-review.md` | `~/.hermes/skills/software-development/dow4-modding/references/concept-review.md` | 17,406 |
+| `guide/references/cutscene-audio.md` | `~/.hermes/skills/software-development/dow4-modding/references/cutscene-audio.md` | 7,379 |
 | `guide/references/dow3.md` | `~/.hermes/skills/software-development/dow4-modding/references/dow3.md` | 4,221 |
-| `guide/references/faction-packs.md` | `~/.hermes/skills/software-development/dow4-modding/references/faction-packs.md` | 99,615 |
-| `guide/references/lighting-effects.md` | `~/.hermes/skills/software-development/dow4-modding/references/lighting-effects.md` | 5,914 |
+| `guide/references/faction-packs.md` | `~/.hermes/skills/software-development/dow4-modding/references/faction-packs.md` | 99,635 |
+| `guide/references/lighting-effects.md` | `~/.hermes/skills/software-development/dow4-modding/references/lighting-effects.md` | 5,916 |
 | `guide/references/lighting.md` | `~/.hermes/skills/software-development/dow4-modding/references/lighting.md` | 3,997 |
 | `guide/references/map-drafts.md` | `~/.hermes/skills/software-development/dow4-modding/references/map-drafts.md` | 2,441 |
 | `guide/references/map-editor.md` | `~/.hermes/skills/software-development/dow4-modding/references/map-editor.md` | 5,300 |
 | `guide/references/melee-hands-and-blows.md` | `~/.hermes/skills/software-development/dow4-modding/references/melee-hands-and-blows.md` | 4,306 |
 | `guide/references/model-sizes.md` | `~/.hermes/skills/software-development/dow4-modding/references/model-sizes.md` | 2,743 |
-| `guide/references/model-storage.md` | `~/.hermes/skills/software-development/dow4-modding/references/model-storage.md` | 2,679 |
+| `guide/references/model-storage.md` | `~/.hermes/skills/software-development/dow4-modding/references/model-storage.md` | 2,922 |
 | `guide/references/multiplayer-slots.md` | `~/.hermes/skills/software-development/dow4-modding/references/multiplayer-slots.md` | 20,856 |
 | `guide/references/new-pack-stand-ins.md` | `~/.hermes/skills/software-development/dow4-modding/references/new-pack-stand-ins.md` | 1,861 |
 | `guide/references/nexus.md` | `~/.hermes/skills/software-development/dow4-modding/references/nexus.md` | 21,272 |
-| `guide/references/notes-archive.md` | `~/.hermes/skills/software-development/dow4-modding/references/notes-archive.md` | 3,768 |
-| `guide/references/own-infantry.md` | `~/.hermes/skills/software-development/dow4-modding/references/own-infantry.md` | 6,022 |
-| `guide/references/own-sculpts.md` | `~/.hermes/skills/software-development/dow4-modding/references/own-sculpts.md` | 21,784 |
+| `guide/references/notes-archive.md` | `~/.hermes/skills/software-development/dow4-modding/references/notes-archive.md` | 4,605 |
+| `guide/references/own-infantry.md` | `~/.hermes/skills/software-development/dow4-modding/references/own-infantry.md` | 6,302 |
+| `guide/references/own-sculpts.md` | `~/.hermes/skills/software-development/dow4-modding/references/own-sculpts.md` | 21,786 |
 | `guide/references/parity-check.md` | `~/.hermes/skills/software-development/dow4-modding/references/parity-check.md` | 5,285 |
 | `guide/references/print-kit-avatars.md` | `~/.hermes/skills/software-development/dow4-modding/references/print-kit-avatars.md` | 2,138 |
 | `guide/references/saved-games.md` | `~/.hermes/skills/software-development/dow4-modding/references/saved-games.md` | 2,053 |
 | `guide/references/sculpt-on-retribution-rig.md` | `~/.hermes/skills/software-development/dow4-modding/references/sculpt-on-retribution-rig.md` | 6,373 |
-| `guide/references/stl-models.md` | `~/.hermes/skills/software-development/dow4-modding/references/stl-models.md` | 38,311 |
+| `guide/references/stl-models.md` | `~/.hermes/skills/software-development/dow4-modding/references/stl-models.md` | 38,313 |
 | `guide/references/sync-kills.md` | `~/.hermes/skills/software-development/dow4-modding/references/sync-kills.md` | 14,372 |
-| `guide/references/task-board.md` | `~/.hermes/skills/software-development/dow4-modding/references/task-board.md` | 17,353 |
-| `guide/references/test-speed.md` | `~/.hermes/skills/software-development/dow4-modding/references/test-speed.md` | 46,428 |
+| `guide/references/task-board.md` | `~/.hermes/skills/software-development/dow4-modding/references/task-board.md` | 17,357 |
+| `guide/references/test-speed.md` | `~/.hermes/skills/software-development/dow4-modding/references/test-speed.md` | 51,387 |
 | `guide/references/transports.md` | `~/.hermes/skills/software-development/dow4-modding/references/transports.md` | 13,014 |
-| `guide/references/tripo-avatars.md` | `~/.hermes/skills/software-development/dow4-modding/references/tripo-avatars.md` | 9,391 |
-| `guide/references/ua-art.md` | `~/.hermes/skills/software-development/dow4-modding/references/ua-art.md` | 3,962 |
-| `guide/references/unit-abilities.md` | `~/.hermes/skills/software-development/dow4-modding/references/unit-abilities.md` | 23,167 |
-| `guide/references/unit-film.md` | `~/.hermes/skills/software-development/dow4-modding/references/unit-film.md` | 20,678 |
+| `guide/references/tripo-avatars.md` | `~/.hermes/skills/software-development/dow4-modding/references/tripo-avatars.md` | 9,393 |
+| `guide/references/ua-art.md` | `~/.hermes/skills/software-development/dow4-modding/references/ua-art.md` | 3,964 |
+| `guide/references/unit-abilities.md` | `~/.hermes/skills/software-development/dow4-modding/references/unit-abilities.md` | 23,169 |
+| `guide/references/unit-film.md` | `~/.hermes/skills/software-development/dow4-modding/references/unit-film.md` | 20,680 |
 | `guide/references/unit-upgrades.md` | `~/.hermes/skills/software-development/dow4-modding/references/unit-upgrades.md` | 4,166 |
 | `guide/references/unsold-units.md` | `~/.hermes/skills/software-development/dow4-modding/references/unsold-units.md` | 4,112 |
-| `guide/references/weapon-effects.md` | `~/.hermes/skills/software-development/dow4-modding/references/weapon-effects.md` | 9,499 |
-| `guide/references/zip-layout.md` | `~/.hermes/skills/software-development/dow4-modding/references/zip-layout.md` | 15,585 |
+| `guide/references/weapon-effects.md` | `~/.hermes/skills/software-development/dow4-modding/references/weapon-effects.md` | 9,507 |
+| `guide/references/zip-layout.md` | `~/.hermes/skills/software-development/dow4-modding/references/zip-layout.md` | 16,677 |
 | `projects/dow4-assets/README.md` | `~/workspace/dow4-assets/README.md` | 352 |
 | `projects/dow4-balance/README.md` | `~/workspace/dow4-balance/README.md` | 12,430 |
 | `projects/dow4-chaos/README.md` | `~/workspace/dow4-chaos/README.md` | 20,417 |
@@ -139,7 +139,7 @@ Written by `tools/sync.py` on 2027-01-01. 181 files, 2,706,311 bytes.
 | `projects/dow4-factions/docs/game-mechanics.md` | `~/workspace/dow4-factions/docs/game-mechanics.md` | 23,064 |
 | `projects/dow4-factions/docs/garrisons.md` | `~/workspace/dow4-factions/docs/garrisons.md` | 5,509 |
 | `projects/dow4-factions/docs/genestealer-cults-look.md` | `~/workspace/dow4-factions/docs/genestealer-cults-look.md` | 7,899 |
-| `projects/dow4-factions/docs/genestealer-cults-plan.md` | `~/workspace/dow4-factions/docs/genestealer-cults-plan.md` | 26,454 |
+| `projects/dow4-factions/docs/genestealer-cults-plan.md` | `~/workspace/dow4-factions/docs/genestealer-cults-plan.md` | 26,937 |
 | `projects/dow4-factions/docs/heads-check.md` | `~/workspace/dow4-factions/docs/heads-check.md` | 13,665 |
 | `projects/dow4-factions/docs/icons-plan.md` | `~/workspace/dow4-factions/docs/icons-plan.md` | 21,087 |
 | `projects/dow4-factions/docs/jump-packs.md` | `~/workspace/dow4-factions/docs/jump-packs.md` | 5,615 |
@@ -177,7 +177,7 @@ Written by `tools/sync.py` on 2027-01-01. 181 files, 2,706,311 bytes.
 | `projects/dow4-factions/docs/saved-games.md` | `~/workspace/dow4-factions/docs/saved-games.md` | 5,142 |
 | `projects/dow4-factions/docs/sisters-feedback.md` | `~/workspace/dow4-factions/docs/sisters-feedback.md` | 10,871 |
 | `projects/dow4-factions/docs/small-faults.md` | `~/workspace/dow4-factions/docs/small-faults.md` | 15,353 |
-| `projects/dow4-factions/docs/status.md` | `~/workspace/dow4-factions/docs/status.md` | 46,460 |
+| `projects/dow4-factions/docs/status.md` | `~/workspace/dow4-factions/docs/status.md` | 46,529 |
 | `projects/dow4-factions/docs/swarm-performance-tables.md` | `~/workspace/dow4-factions/docs/swarm-performance-tables.md` | 17,250 |
 | `projects/dow4-factions/docs/swarm-performance.md` | `~/workspace/dow4-factions/docs/swarm-performance.md` | 13,751 |
 | `projects/dow4-factions/docs/sync-kills.md` | `~/workspace/dow4-factions/docs/sync-kills.md` | 30,762 |

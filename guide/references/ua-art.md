@@ -2,7 +2,7 @@
 
 # Converting DoW1 Ultimate Apocalypse art (Tyranid prototype)
 
-Repo `~/workspace/dow4-tyranids` on `ai` (`src/`, `out/` git-ignored, never publish);
+Repo `~/workspace/dow4-tyranids` on `ryza` (`src/`, `out/` git-ignored, never publish);
 full write-up and exact commands in `notes/ua-tyranids.md`. Other races: SKILL.md "Other UA races".
 
 - Public credits name both the Tyranid Mod team and Ultimate Apocalypse for this art (`references/nexus.md` "Page text"). For a rebuild:

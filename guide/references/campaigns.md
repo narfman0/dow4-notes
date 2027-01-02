@@ -320,11 +320,11 @@ Nexus 46 Artificial Conquest (Dark Crusade-style conquest map, generated skirmis
 - The run scripts put the sandbox's plugins back afterwards; other sessions rely on that.
 - A waiting run compiles its mission only when it starts, so fixes committed meanwhile are in it. Missions with long films or a busy machine
   need `MAX=1700` (real seconds) in front of `boxtest.sh`; the default 900 cuts them off before the ending.
-- On `ai` only DesertWasteland and HiveCity maps exist: pick canvases there. `dow4-mods/tools/draw_map.py <id> out.png` shows the ground.
+- On `ryza` only DesertWasteland and HiveCity maps exist: pick canvases there. `dow4-mods/tools/draw_map.py <id> out.png` shows the ground.
 - A fresh worktree of dow4-campaign has no `build/`: run `tools/build.sh` before queueing a test, or the run waits its turn in the sandbox
   and then dies on the missing `DoW4Campaign.dll`.
 - Work in a dow4-mods worktree: `boxrun.sh` installs AutoPlay from its own checkout, so a changed main build lands in other sessions' runs.
 - Never edit a script in place while it runs (bash reads on from the old offset): write a new file and `mv` it.
 - A `pgrep -f` busy check matches your own shell when the command line holds the pattern: anchor it (`^bash [^ ]*tools/boxrun\.sh`).
-- "never started" right after a launch: read Steam's `console_log.txt`. Steam's launch option on `ai` must name an existing
+- "never started" right after a launch: read Steam's `console_log.txt`. Steam's launch option on `ryza` must name an existing
   `steam-wrap.sh` (now `~/workspace/dow4-mods/tools/steam-wrap.sh`).

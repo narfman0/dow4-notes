@@ -19,7 +19,7 @@ sharper textures alone do not (see `faction-packs.md`, "Raising model quality").
 - Before/after pictures of EVERY new model before anything is accepted. Nothing goes into a pack until he has said yes to
   that faction's full set; the in-game check comes after that.
 - Iterate in the asset server viewer, not in the game. The game is for frame rate and the final check.
-- One subagent per faction. "Blender MCP" = scripted headless Blender on `ai`; say so.
+- One subagent per faction. "Blender MCP" = scripted headless Blender on `ryza`; say so.
 - Sheets go to him faction by faction as they pass review, with a compare link, the biggest and smallest gain, what is
   being fixed and what changed on purpose.
 
@@ -206,6 +206,22 @@ Stage clips `build`, `make`, `work`, `study` (`K.part`, `K.key` in kit.py), `"wo
 - **Vehicles on a lift:** `"stages": {"door": "door", "lift": 1.1}` keeps the gate shut until 1.1 s of the unit's own coming-out clip are left; units without such a clip open it at once.
 - **Measure before modelling a gate:** `door_test.sh ways` gives each unit's path and floor height; take the vehicle's size from `docs/tank-sizes.md`. The hall may have to grow to the stock building's size, and a gate close to where units first appear cannot open in time: put it at the end of a tunnel, or let the leaves slide fast (0.6 s).
 - **Votann is the worked example for a whole pack:** `common_votann.py` (`pieces`, `lamps`, `study`, `bar`), all modes of `work_test.sh` (its header lists them).
+
+### Opening a solid front (Chaos HQ: roof and gable split into two jaws)
+
+- Sort what the recipe builds into a left and a right joint inside `emit`, and cut solids that lie across x = 0 with `bisect_plane` + `holes_fill`, a 2-3 cm joint between the halves. The recipe's own shapes stay unchanged, so the idle look does too (`HQ.half()` in `bld_hq.py`).
+- Bake with each half moved far aside on its own, or the hall behind it and the inner sides come out black.
+- After every build check two things by script on the GLB: triangles whose corners hang on different joints (welded parts tear open) and triangles inside the lane with the clip `door` at its end (`lane.py` beside that model does both).
+- `stages.py` can take its ground height from the sunken first frame of `build`: parts that wait below the ground then seem to stand there at 0 %. Measure in the rest pose before changing any `sink`.
+
+### Stage clips on a model that aims (posts, turrets)
+
+- `staged.SKit` keeps the old skeleton and puts the new joints beside it. Prove after each build that the fire clip has the same channels, times and values as the accepted GLB and that bind matrices, parents and the standing pose are equal: the pictures do not show a recoil that is off by 20 cm.
+- The nodes of an aim model stand in frame 1 of the fire clip, not in the rest pose (turret 12 cm forward). A build key on an old bone, and any joint hung under one (`K.under`), has to start from that pose.
+- Write stage clips at the scene's own frame rate (24 with imported clips), never a fixed 30, or they run 25 % long.
+- Glow or a cupola on the turning part needs `K.under(name, yaw)`, else it stays behind when the gun turns.
+- `audit.py` reads `~/workspace` whatever `DOW4_WS` says, and turns the yaw in the first clip: with a `build` clip every gun has size 0 there and it crashes. Use the fire clip.
+- Plates set round an empty middle show nothing between them: let a plain dark body rise first and bake it aside (`K.aside`).
 
 ### Staging building tests: what wasted runs
 

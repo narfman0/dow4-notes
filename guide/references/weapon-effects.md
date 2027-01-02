@@ -41,12 +41,12 @@ For the owner join the before/after clips into ONE film with the faction's name 
   Empty windows agree to 0.1 ms, battle windows differ by 1 to 5. One launch of 10 min settled what six battle runs did not. Compare the best round with the best empty window.
 - Measured that way: the LIGHT a fire on a vehicle throws 0.2 ms each (`"form": "light=0"`: flames look the same, cost nothing), the lascannon's burst as the hit of a beam 2.4 ms for 14 guns (take
   `weapon_beam_eyezofmork` as `hit`: 0.1), smoke 0.05 each, glow 0.02. The game's own guns are often dearer: ten zzap guns 10 ms, ten snazzguns 2.4.
-- Then prove it in battles on the OTHER machine (`mars`, one pack per run so that `box_away.sh` may go there, `effect_fights.py cost 4:tyr tyr-spm 4`): four pairs there spread 0.5 to 1 ms. On `ai` Blender jobs of
+- Then prove it in battles on the OTHER machine (`mars`, one pack per run so that `box_away.sh` may go there, `effect_fights.py cost 4:tyr tyr-spm 4`): four pairs there spread 0.5 to 1 ms. On `ryza` Blender jobs of
   other workers move a window by 5 ms. The Tyranids without their art are refused there (`NOART=1`): look at a picture that both armies stand there before believing a number.
 - Two to four packs WITH their models in one run on `mars`: `NOART=1` lets `box_away.sh` take several packs there; in a frozen copy of the checkout link each pack's `out/models` as `pack/models` and let `boxmatch.sh`
-  take `$repo/pack/models` when it is there. Three pairs for two battles take about 10 min. A window far above its neighbours (60 ms instead of 23) = the run landed on `ai` beside Blender or your own ffmpeg: repeat it.
+  take `$repo/pack/models` when it is there. Three pairs for two battles take about 10 min. A window far above its neighbours (60 ms instead of 23) = the run landed on `ryza` beside Blender or your own ffmpeg: repeat it.
 - A large orange flash every 5 s and yellow columns in the films are the game's own: count on the before side too before blaming a table.
-- In a battle the frame time is the main thread's (graphics card 45 % busy on `ai`).
+- In a battle the frame time is the main thread's (graphics card 45 % busy on `ryza`).
 - `own on` after `own table x` keeps table x: give the full table a name of its own when comparing several.
 - `"light": 0` on a shot (or `light=0` in a `form`) takes the light off its bolts and hits; that light was about half of the cost.
 - The Kustom Mega-Blasta's spit as a look for many guns is far over the limit (about +5 ms with 26 Tyranid units). Cheap shots that take any colour: `weapon_plasma_gun_Imp` (dart), `weapon_pistol_slugga` (round blob, good
@@ -54,7 +54,7 @@ For the owner join the before/after clips into ONE film with the faction's name 
 - Log the CPU load of other programs beside the windows and drop disturbed ones: Blender or ffmpeg on the machine doubles frame times. At least three clean pairs; one pair has shown "no cost" by luck.
 - `tools/effect_fights.py cost <slots> <pairs> <rounds> off,<table>,...` compares several tables (`pack/effects_<name>.json`) in one launch: the way to find WHICH pack costs the time.
 
-- **Large soft smoke is dear**: its price is the number of layers over each other (particles alive x area), not the effect's name. 19 clouds of the fog `a5384b1d...` at `rate=0.5 size=7` took 5 ms on `mars`, 17 on `ai`; `rate=0.036
+- **Large soft smoke is dear**: its price is the number of layers over each other (particles alive x area), not the effect's name. 19 clouds of the fog `a5384b1d...` at `rate=0.5 size=7` took 5 ms on `mars`, 17 on `ryza`; `rate=0.036
   size=9 alpha=2.9` at 15 places looks alike and takes 1. So raise `alpha`, lower `rate`, and MEASURE before choosing by looks. Small steam puffs are cheap and look like puffs at any setting.
 
 ## Signs of abilities (status effects)

@@ -87,7 +87,7 @@ copy with all eight packs; the real stage and its light were NOT seen, the test 
 - Schemes the player makes are saved with the faction value in the file. The game names them after the scheme they were copied
   from, so the id prefix `fac-<pack>-` tells the pack: set the value again after `RefreshSavedSchemes`.
 - Only the three main colours can carry over to pack models: decals, patterns and single-part painting have no counterpart.
-- The painter's scenes `AP_Common`/`AP_Highland_master` are in the `Highlands` biome. The test copy on `ai` has all biomes since
+- The painter's scenes `AP_Common`/`AP_Highland_master` are in the `Highlands` biome. The test copy on `ryza` has all biomes since
   2026-12-27 (`~/dow4-test/complete.sh`: online Steam, `steam://validate/2272360`; sent while Steam's shader download runs, the
   request skips the game). Without them `PainterTest` uses stand-ins: do not judge light or framing from those.
 - All painter pictures black: the painter was opened too soon after the title screen and its scenery never loads (`ECS SubScene loaded`

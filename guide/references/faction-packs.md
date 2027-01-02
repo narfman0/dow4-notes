@@ -75,7 +75,7 @@ For the Ultimate Apocalypse races DoW4 lacks, after Tyranids. Read with
   the AI has a barracks there about 20 s into play. Look at every pack as its PLAYER once: the AI matches
   never showed that each building was in the build menu twice (`Whitelists.BuildMenu` now hides the donor's) or that the unit bar kept
   its gold eagle (one LayeredStateImage on its own atlas, `HudBar.cs`).
-- `boxmatch.sh` refuses to start while an online Steam is open on `ai` (another session may have opened it to
+- `boxmatch.sh` refuses to start while an online Steam is open on `ryza` (another session may have opened it to
   install a game): wait for it to close, never close a Steam you did not start.
 - Tyranids are a pack like the others (standalone plugin dropped at the user's word, code at dow4-tyranids tag
   `v0.2.0`): `pack/`, id `tyr`, Ork donor, Biomass as a `resource` block, in every default pack list.
@@ -192,7 +192,7 @@ units the game ships without a skirmish faction, with their own models, weapons,
 FASTEST FIRST: for anything read from logs use `tools/box_away.sh <pack id> <out dir>` (sandbox, no
 window, speed 5, ~6 min a match, runs beside a mars queue); mars only when pictures matter. Rules, limits and
 the Steam trap: `references/test-speed.md`. A launch that "never started" (no autoplay.log, exit 1 after 5 min)
-is a Steam matter, not the mod: a Steam with a network open on `ai`, or Steam restarting.
+is a Steam matter, not the mod: a Steam with a network open on `ryza`, or Steam restarting.
 
 `tools/testrun.sh <scenario id> <seconds> <out dir> key=value...` installs the DLL and packs,
 runs AutoPlay, fetches `debug/` into `<out>/factions/`, removes only its own plugin.
@@ -217,7 +217,7 @@ runs AutoPlay, fetches `debug/` into `<out>/factions/`, removes only its own plu
   not a game fault.
 - Queue runs from a script file, never an inline guard: an inline `ps | grep "[s]howcase.sh"`
   matches the launching shell's own command line and always says busy (use `pgrep -f` in a file).
-  The queue loop: wait until no `autorun.sh`/`testrun.sh` on `ai` and no `DawnOfWar4.exe` on
+  The queue loop: wait until no `autorun.sh`/`testrun.sh` on `ryza` and no `DawnOfWar4.exe` on
   mars, sleep 25-45 s more, look again, launch with a short `WAIT`, retry on exit 3. That way
   the other session always goes first. Tell the user the host is contested and how much host
   time is needed instead of waiting silently. That loop is `scripts/showcase_queue.sh <prefix>
@@ -233,12 +233,12 @@ runs AutoPlay, fetches `debug/` into `<out>/factions/`, removes only its own plu
   `matchrun.sh` now exits 4 and writes "the game never started" in that case; retry once.
 - A launch Steam swallows: `console_log.txt` shows `ExecuteSteamURL: steam://rungameid/...` with
   no `GameAction ... LaunchApp` after it. Cause when it happened: another session had a normal
-  Steam open on `ai`, so mars answered each launch with a "stream it from ai" prompt, and that
+  Steam open on `ryza`, so mars answered each launch with a "stream it from ai" prompt, and that
   session then restarted Steam on mars to clear it (the restart also installed a pending client
   update, which is all the Steam logs show). It is not a plugin fault; run again once no Steam
-  with a network runs on `ai` (`ss -lnup | grep 27036` empty there).
+  with a network runs on `ryza` (`ss -lnup | grep 27036` empty there).
 - Before telling the user WHY a run failed, look at what else was using the machines: `ps` on
-  `ai` and mars, and the user's other sessions (`session_search`; they also write into this
+  `ryza` and mars, and the user's other sessions (`session_search`; they also write into this
   skill's references). A cause read from one log is a guess and is reported as one: "Steam
   updated itself" was said with confidence and was wrong.
 - Say a batch is "done" only after its output files are newer than its start: a job that waited on itself left
@@ -622,7 +622,7 @@ When the user asks which faction needs art work, or wants new sculpts, go in thi
    Converted UA models get theirs from `tools/pack_surface.py <repo>` (last step of `pack_convert.sh`; README "Surface
    maps"): one layout per model, normals from hard edges and painted relief, metal/shine/glow from the source's `.rsh`
    channels (1 specular, 3 self-illumination; the colour-only bake drops them), traced occlusion, holes. Whole pack
-   3-5 min on `ai`; the agent may run it (the user said "you run it all" for this work). Raise `SURFACE_VERSION` when
+   3-5 min on `ryza`; the agent may run it (the user said "you run it all" for this work). Raise `SURFACE_VERSION` when
    its result changes, and judge a change with an old/new showcase pair in the SAME sandbox settings (photos from
    mars are lit differently). Facts it rests on:
    - `DoW/Models` mask map: R metal, G occlusion, B GLOW (tinted by the base colour), A smoothness. `_ALPHATEST_ON`
@@ -653,7 +653,7 @@ When the user asks which faction needs art work, or wants new sculpts, go in thi
      same camera per model, `shots/base_*` the game camera. Keep the old `out/surface` WITH its `.stamp` files and
      `out/models` first: `pack_models.py` silently builds the plain model when a stamp is missing, and a copy whose
      `out/glb` is a symlink overwrites the real pack's `.tyrm.stamp` records.
-   - Long builds on `ai`: `systemd-run --user` with `taskset -c 0-3,5-15,17-23` (core 4 is faulty and resets the box;
+   - Long builds on `ryza`: `systemd-run --user` with `taskset -c 0-3,5-15,17-23` (core 4 is faulty and resets the box;
      a chat session's background job dies with it). After a reset look for empty files in `out/`.
 4. Reuse a rig instead of making one. Marine-shaped units: weight new armour to a DoW4 donor skeleton
    (`dow4-assets/out/glb/spacemarines/spm_asintercessor_chainswd.glb`: 117 joints, 440 clips). Other bodies:
@@ -664,7 +664,7 @@ When the user asks which faction needs art work, or wants new sculpts, go in thi
 Slow with a large swarm: thinner meshes or LODs do not help, the processor is the limit and not the triangles (measured with 150 and 300 gaunts, `dow4-factions/docs/swarm-performance.md`, `tools/swarm_look.py`).
 Look at work per frame instead: skinning of models nobody sees, and whole-scene searches on a timer, which show as a regular stutter and not in the average. Report the longest frame beside the average.
 
-Tool: when he says "blender mcp", scripted headless Blender on `ai` (the monster-forge build kits) is the
+Tool: when he says "blender mcp", scripted headless Blender on `ryza` (the monster-forge build kits) is the
 default, and say so; the MCP server needs an open Blender window, so it pays only when he wants to watch and
 adjust live on `mars`.
 
@@ -765,7 +765,7 @@ and from a player's log:
 - Letting go of one donor object switches its hidden parts on again, also those the game has meanwhile moved to the next object (a building's crew):
   hide the new object again right after (`Overlay.HideAgain`). A part "already hidden" at the first look is the sign.
 - `DonorWatch` names the parts and what the overlay knew; `KeepLost=false` is the old way. To see a collapse at will: `PlayerOrders` `raise`, `look`,
-  `raze`, `shot`. A run with ONE pack in all six slots can go to `mars`, one with several only runs on `ai`. Details: `docs/small-faults.md`.
+  `raze`, `shot`. A run with ONE pack in all six slots can go to `mars`, one with several only runs on `ryza`. Details: `docs/small-faults.md`.
 
 ## Hints ("Build a ...", in the code: recommendations)
 

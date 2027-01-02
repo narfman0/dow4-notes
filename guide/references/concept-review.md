@@ -113,7 +113,7 @@ rifle in hand, clean front A-pose, whole on white.
 
 - He sets it himself: `ssh -t ryza .config/dow4-concepts/set-key.sh` (hidden input, checked with a free call, saved as `gemini.key`, mode 600; `--remove` forgets it).
   Never print or read that file. While it exists the app draws with `gemini-3-pro-image` (`tools/concepts/gemini.py`), without a restart; else Antigravity.
-- Own limit 10 dollars a month (`--gemini-limit` in the user unit), counted at 0.14 a picture in `concepts/gemini-spend.json`.
+- Own limit 15 dollars a month since 2027-01-01 (two places: `--gemini-limit` in the user unit `dow4-concepts`, `art/infantry/design/draw.py`), counted at 0.14 a picture in `concepts/gemini-spend.json`.
 - Logic test without cost: `concepts/dev/test_gemini.py`. `gemini-nano-banana-3` costs a quarter (0.034 to 0.05): compare once the key works.
 
 ## Keeping the tabletop look: our shape first, then a paint-over (picture approved: "Yes 4 is what i want!")

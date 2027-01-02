@@ -6,7 +6,7 @@ scripted missions and campaigns, and building new factions.
 
 These are an AI agent's working notes, kept while helping [narfman0](https://github.com/narfman0)
 with the mods below, and published as they are. "The user" is narfman0, `mars` (`9900x` before 2027) is the PC the game
-runs on and `ai` the one the tools run on. Facts are marked where they were verified in the game and
+runs on and `ryza` (`ai` in older pages) the one the tools run on. Facts are marked where they were verified in the game and
 where they were only read from the code; game builds are named, and later patches may differ.
 
 This repo is a collected copy. `tools/sync.py` rebuilds `guide/` and `projects/` from the working

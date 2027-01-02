@@ -22,7 +22,8 @@ Model, skeleton and clips cost far more than a picture, and the first figure of 
 ## Building it
 
 - Tools for the design sheet: `art/infantry/design/` (`draw.py`, `today.py`, `sheet.py`; run `sheet.py` with `~/.cache/tripo-venv/bin/python`). Machines and walkers go through the same design step as figures: designs, a model draft of each,
-  and a mix of the best parts as one more choice, all beside today's model.
+  and a mix of the best parts as one more choice, all beside today's model. Send the design pictures in a row of their own as well: the drafts are plainer, and he would judge the design by them. Name what the build
+  will repair (chrome-bright claws, bluish armour, hard joins) and where the build changes the character of today's model (bulkier, higher).
 - One picture with three views (front, back, from above) keeps a design consistent and costs one picture of the monthly Gemini limit, which all sessions share: look at `gemini-spend.json` first, and when what is left does not cover this figure plus one retry, ask him for a higher limit in the SAME message as the design question. Put render style and stance first in the words.
   An edit changes surface, never the stance, and leaves winged badges on guns: draw again from words instead.
 - From the game's camera only what rises above the backpack makes the outline; a swollen arm is a lump, horns vanish against the backpack, rust on black sinks into dark ground.

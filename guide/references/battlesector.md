@@ -8,7 +8,7 @@ own Battlesector go in the repo, the art never. Touch only the base game (Tyrani
 
 ## Use
 
-- Game: `~/.local/share/Steam/steamapps/common/Warhammer 40000 Battlesector` on `ai`. Python with UnityPy:
+- Game: `~/.local/share/Steam/steamapps/common/Warhammer 40000 Battlesector` on `ryza`. Python with UnityPy:
   `~/.cache/unitypy-venv/bin/python`.
 - The tools and the plugin's map support are on `main` of `~/workspace/dow4-factions` (pushed).
 - `tools/pack_battlesector.py <pack repo> <game folder> [model...] [--dry]` -> `<repo>/out/override/models`.

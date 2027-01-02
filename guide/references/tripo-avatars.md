@@ -43,7 +43,7 @@ Tripo model". What holds for print kits holds here too (`print-kit-avatars.md`: 
   `PlayerOrders` `turns <name> 9 130` right before `fell`/`raze` writes a PNG of every frame (`factions/player_<name>_<frame>.png`); compare each with both neighbours. Found that way: a flash over the
   whole screen 6 s after every avatar's death that no film had shown, and an odd pose in the film that the game never draws.
 - What must be gone before the player sees it, although the game makes it after the plugin's turn: do it in `Canvas.willRenderCanvases` (`Stages.Late`). `Application.onBeforeRender` is stripped, a hook on `LateUpdate` has a jump in its first bytes.
-- Price of an effect that stands always: table files `effects_<x>.json` in a test copy, `own table x` switches them at once (no `load`), `frames` of 6 s over quiet ground on `ai`: windows differ by under 0.1 ms.
+- Price of an effect that stands always: table files `effects_<x>.json` in a test copy, `own table x` switches them at once (no `load`), `frames` of 6 s over quiet ground on `ryza`: windows differ by under 0.1 ms.
   Put `wait 4` between `frames` and `measured`, else the next window overwrites it. Large fires with light cost 0.5 ms each, without next to nothing and the same look from the game's camera: `"form": "light=0"`.
 - A standing effect on the avatar has to be looked for in the picture of the game's camera: smoke at `size=0.3` was in the log and could not be seen from anywhere.
   `"joint"` in an `aura` line lets a joint of the model carry it, so that it stays on the body in a blow.

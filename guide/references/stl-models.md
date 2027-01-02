@@ -97,7 +97,7 @@ heavy weapons, leaders, carriage crews. Known by file name only; long coats and 
 - VoD zips hold each part twice, the second with a leading `_` = with print supports: leave those out before rendering, or the sheet is unreadable.
 - An STL that imports with 0 faces and no error: compare the header's triangle count (bytes 80-83) with (file size - 84) / 50. Where they differ write
   the real count into the header of the COPY; Blender then loads it. Check the face count of every part before judging a kit.
-- Pull one kit at a time and delete it after its render: `ai` is nearly full and other sessions' runs swing its free space by 10 GB and more.
+- Pull one kit at a time and delete it after its render: `ryza` is nearly full and other sessions' runs swing its free space by 10 GB and more.
 - `kits.py` + `sheet.py`: give `sheet.py` an output name ending in `.png` and keep the json beside it as `<name>.png.json`, else saving fails.
 
 Short, stocky figures on a human rig (`dow4-votann/art/`, public, own README; Hearthkyn pilot): choose the scale so that the kit's LEG is as long as the

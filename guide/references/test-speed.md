@@ -6,6 +6,11 @@
 speed only while something is filmed or a tooltip is read, and closes the game 20 s of game time after the last order. So no `SLOW`, no `SPEED=1`, no reckoned `SECS`; idle orders such as
 `wait 1500` at the end only cost time. `Pace=false` for a run that has to play on. Measured on the Dark Eldar panels: launch to closed game 3 min 13 s instead of 6 min on `mars`,
 all 93 pictures and 62 tooltips the same. A film of 18 abilities ends after 6 min of battle, not after the 640 s that were asked for. Needs a checkout from e57dd7a on.
+- **First prove that the pack was in the match, then read `match.md`.** When the plugin refuses a pack, the match is played by the stock donor faction to a clean end, and `match.md` still says "plugin faults: 0" because nothing was hooked.
+  `factions/factions.log` has to show the plugin version you meant, `pack <id> "..."` with its models, and `lobby: slot N switched to faction ...` (with a `LobbySlots` run); `packs: 0`, `no packs: nothing hooked` or a log of a few hundred bytes =
+  nothing of ours was tested. Same check before calling a change to the test tools proven "with a pack".
+- **Build the plugin in every new worktree (`DOW4_SCRATCH=~/.cache/dow4-dump tools/build.sh`), never copy `build/` from the main checkout:** nobody builds there, so its DLL can be several releases old and refuse today's packs. `build.txt` only
+  gives a checksum; the version stands in `LogOutput.log` (`Loading [DoW4 Factions x.y.z]`).
 - **Panels, menus and tooltips: `PICTURE="1920x1080 low"`.** Text and icons are as sharp as with `medium`, and two such runs fit side by side on `mars` (14.8 of 15.9 GB of graphics
   memory). `medium` only for looks: of those only one runs there at a time, and until 2026-12-30 that left the second place empty while seven runs waited.
 - At speed 5 several orders fall into one frame. `PlayerOrders` therefore waits for the screen after `select`, `look` and `shot`; without that four pictures were missing and
@@ -16,25 +21,40 @@ all 93 pictures and 62 tooltips the same. A film of 18 abilities ends after 6 mi
 - `raze <id>` destroys the FIRST building of that id slot 1 owns, usually a starting one, not the one you just `raise`d (`raze <id>#2` takes the second). Film the building that falls:
   compare the entity number in the log's `raze` line with `spawns.tsv`, and see it fall in the picture. A film of a banner that merely stood there was once handed in as proof.
 - Orders after a `UnitFilm`: give their first tick later than the film's end (16 scenes: about 6700), else the film's clean-up removes the squads of the same kind (`W=`) you just spawned.
-- **Memory:** `boxrun.sh` closes a game above 17 GB (`ai`) or 20 GB (`mars`), log line `MEMORY: ...`. That is a finding: a stratagem whose data is missing filled 60 GB
-  in half a minute and `mars` had to be restarted. Never go round the guard, `ai` has half the memory and runs Hermes itself.
-- "The game never started" on `ai` and the last Steam line is `waiting for user response to ShowGameArgs`: Steam hung between two runs that followed each other closely. Not the pack's fault; the same run queued again played.
+- **Memory:** `boxrun.sh` closes a game above 17 GB (`ryza`) or 20 GB (`mars`), log line `MEMORY: ...`. That is a finding: a stratagem whose data is missing filled 60 GB
+  in half a minute and `mars` had to be restarted. Never go round the guard, `ryza` has half the memory and runs Hermes itself.
+- "The game never started" on `ryza` and the last Steam line is `waiting for user response to ShowGameArgs`: Steam hung between two runs that followed each other closely. Not the pack's fault; the same run queued again played.
 - A place that is `free` while runs end in "could not start" there: a leftover process keeps the service's name (`systemctl --user kill dow4-away.service` on mars). `box_away.sh` does that itself now.
 
 ## Steam: what it costs, and a run without it (DIRECT=1, works 2027-01-01)
 
-**A test match needs no Steam client: `DIRECT=1` in the environment of `tools/boxrun.sh`, `boxmatch.sh` or `box_away.sh`** (owner's decision 2027-01-01: the game's own program is taken out of the wrapper for the sandboxes; no emulator). `DawnOfWar4.exe` is wrapped in Valve's DRM: its code section is encrypted and a stub starts in its place which only lets a process through that Steam launched (started by hand the game dies before Unity writes one line of `Player.log`; no file of the game imports `steam_api64.dll`, it is loaded at run time). `dow4-mods/tools/unwrap_dow4.py dump` copies the decrypted code section out of ANY Steam-started run on the machine (reads `/proc/<pid>/mem` only; one image per game build under `~/.cache/dow4-unwrap/<exe sha256>/`), `build` writes an exe that starts on its own (same file, code section from memory, entry point `0x1264` for build 27447005, wrapper section zeroed), and `boxrun.sh` with `DIRECT=1` puts it into the sandbox for the run and the shipped exe back afterwards. Started that way the game finds no Steam API, logs `InvalidOperationException: Steamworks is not initialized` once and plays: a lobby run reached `phase Running` 90 s after launch (43 spawns, 5 shots, clean exit), and `DIRECT=1 tools/box_away.sh tyr ...` ran the same way through the queue.
+**A test match needs no Steam client: `DIRECT=1` in the environment of `tools/boxrun.sh`, `boxmatch.sh` or `box_away.sh`** (owner's decision 2027-01-01: the game's own program is taken out of the wrapper for the sandboxes; no emulator). `DawnOfWar4.exe` is wrapped in Valve's DRM: its code section is encrypted and a stub starts in its place which only lets a process through that Steam launched (started by hand the game dies before Unity writes one line of `Player.log`; no file of the game imports `steam_api64.dll`, it is loaded at run time). `dow4-mods/tools/unwrap_dow4.py dump` copies the decrypted code section out of ANY Steam-started run on the machine (reads `/proc/<pid>/mem` only; one image per game build under `~/.cache/dow4-unwrap/<exe sha256>/`), `build` writes an exe that starts on its own (same file, code section from memory, entry point `0x1264` for build 27447005, wrapper section zeroed), and `boxrun.sh` with `DIRECT=1` puts it into the sandbox for the run and the shipped exe back afterwards. Started that way the game finds no Steam API, logs `InvalidOperationException: Steamworks is not initialized` once and plays: lobby runs reached `phase Running` and closed cleanly on `ryza` and `mars`.
 
 - A new game build needs one dump more and its own entry point in `ENTRY` (the MSVC start thunk in the decrypted `.text`: `sub rsp,28h; call; add rsp,28h; jmp`, in `.pdata`, referred to by nothing). A wrong entry point hangs at Wine's process start (one thread, no `Player.log`), it does not crash. `box_away.sh` sends the dump to the other machine with the run.
-- **`DIRECT=1` only for runs that stay on `ai` (`DOW4_BOX=~/dow4-test/box1`), as long as `grep -n 'dow4-test/game' dow4-mods/tools/boxrun.sh` finds the fixed path:** it takes the shipped exe from `~/dow4-test/game`, and on `mars` the game lies in
-  the Steam folder. Sign: `box_away.sh` ends with exit 1 after some 12 s, `FileNotFoundError ... DawnOfWar4.exe` in the `.out` file. Cure: the same run without `DIRECT`, or take the path from the sandbox's links in `boxrun.sh`.
+- **The task pipeline ("the factory") runs without Steam since 2027-01-01, and so should every other session:** its rules (`~/.hermes/scripts/task-pipeline/dow4.md`) tell each worker to put `DIRECT=1` in front. The scripts themselves still take
+  Steam when it is missing, and workers started before that evening do not know the rule. Before saying which way runs go, look (`tr '\0' '\n' </proc/<pid>/environ | grep ^DIRECT`). Back to Steam only for the online lobby, `RestartScenario`, and a game build that `unwrap_dow4.py` does not know yet.
+  Proven with a pack in the match: Tyranids on `ryza` and on `mars`, the released Tau zip through `release_test.sh` on `mars`, each offline and with its results complete, those on `mars` beside a Steam run. It is as fast as with Steam: 6 to 7 fps late in a fast match is the map and the units, so compare a suspicious rate with a Steam run of the same pack, map, machine and minute of the match before blaming the way it was started.
+  Only the Steam client goes: Proton and the Linux runtime from the Steam folder, and a graphics card, are still needed.
+- **The dow4-mods checkout that the run uses needs `tools/no-net.sh` (464e174), the dow4-factions one bdb087f.** Older scripts break on `mars` or go online. What a run without Steam needs, and they lack:
+  - the shipped exe from the folder that the sandbox's `DoW4Test_Data` link names, not from a fixed `~/dow4-test/game`: on `mars` the game lies in the Steam folder. Sign: exit 1 after some 12 s, `FileNotFoundError ... DawnOfWar4.exe` in the `.out` file;
+  - no line in `~/.config/dow4-test/next`: a `steam-wrap.sh` at work for another sandbox reads it and would start the same sandbox a second time;
+  - the unwrapped exe built straight into its own sandbox: two runs side by side would overwrite a shared copy;
+  - no network (`no-net.sh`): only Steam's namespace kept the game offline. Without it the game calls Unity and Deep Silver at every start, and two games want the same debug port. Check: `Curl error 6: Could not resolve host` in `Player.log` is the good sign;
+  - a guard in every script that starts Steam itself (`grep -ln steam-isolated tools/*.sh`), `release_test.sh` and `determinism.sh` among them.
+- On `mars` gamescope crashes (exit 139 or 134, in its own `CVulkanDevice` clean-up) whenever its program has closed, without any game too: `boxrun.sh` shows `Segmentation fault` after `quit`, the results are whole. Since 91f6960 no core dump is kept of it, those of the game still are. Not seen on `ryza`.
+- Judge frames a second only against a run through Steam of the same map, machine and minute: on `Custom_OrkTest_6P` both fall to 6-7 late in the match.
 - The unwrapped exe is a modified copy of the game's program: it stays on the test machines and goes into no repository, zip or release.
-- Not seen yet with DIRECT: `RestartScenario`, the online lobby tests, the fast start's lobby rows, several DIRECT runs side by side (graphics memory is the limit: 3.98 of 8.2 GB per run at 720p low on `ai`).
+- Not seen yet with DIRECT: `RestartScenario`, the online lobby tests, `determinism.sh`, two DIRECT games at the same time (graphics memory is the limit: 3.98 of 8.2 GB per run at 720p low on `ryza`). Two runs queued together usually play one AFTER the other, because each takes
+  the first place that comes free: before calling "side by side" proven, compare the place and the `launch`/`quit` times of both in `matchrun.log`.
+- **On `mars` gamescope crashes in its own clean-up each time a DIRECT run closes** (`Segmentation fault` in `matchrun.log`, `CVulkanDevice` destructor in `coredumpctl info`). The game has quit by then and the results are complete, so it is no finding about the pack. It happens with no game at all
+  (`gamescope --backend headless -- sleep 1`). Each crash stores a dump of 5 to 15 MB unless the checkout's `boxrun.sh` has the `ulimit -S -c 0` / `prlimit --core=unlimited:` pair (`grep prlimit tools/boxrun.sh`): the limit is for gamescope only, the game below it must keep its dumps, they are needed for "The game is gone without a word".
+- **Try a change to the launch chain without the game first:** `tools/no-net.sh gamescope --backend headless -W 1280 -H 720 -- sh -c 'echo $DISPLAY; sleep 4'` on the machine in question, two at once for clashes, takes seconds and no place in the line. Then ONE real match before pushing, because every worker uses the
+  shared `dow4-mods` checkout.
 - A direct start of the SHIPPED exe is not harmless: its relaunch request (`console_log.txt`: `ExecuteSteamURL "steam://run/2272360//<args>"`) parks the headless client on a `ShowGameArgs` dialog that nobody clicks, and every later `-applaunch` is ignored, so the whole queue stands. Sign: `LaunchApp waiting for user response to ShowGameArgs` and no game while waiters ask. Cure: `tools/steam-isolated.sh stop own` then `start` (about 16 s); a waiting `boxrun.sh` survives that if no 15 s ask falls into the gap.
 - Memory: the client is 0.56 GB RSS idle and 0.59 GB while a game runs, 430 MB of it the `steamwebhelper` UI; there is no supported start without that UI. The game itself takes 4-10 GB: Steam is about 5 % of a run.
 - Time: with the client up, 0-1 s from `-applaunch` to the game process (`GameAction ... DelayLaunch` to `CreatingProcess` in `console_log.txt`). A client started fresh needs 16-60 s, and its first launch waits about 26 s at `ShowInterstitials`/`ProcessingShaderCache`. `box_away` on `mars` starts and closes a client for every run, 45-90 s of a 5-6 min run: the only Steam cost worth removing, and keeping the client up there needs the owner's word, because his own Steam on `mars` wants it gone (`~/.steam/steam.pid`).
 - The game's own way to the battle (25-40 s to the menu, 110-150 s to the scenario with `fast`) is four to ten times Steam's share: the lever for runtime is `RestartScenario` in a running game ("Without graphics"), not Steam.
-- Graphics memory is the limit on a second game, not Steam: read `/sys/class/drm/card*/device/mem_info_vram_used` during a run before deciding (3.98 of 8.2 GB on `ai` at 720p low, 1.5 min into a run; the 7.3 GB figure came from other settings).
+- Graphics memory is the limit on a second game, not Steam: read `/sys/class/drm/card*/device/mem_info_vram_used` during a run before deciding (3.98 of 8.2 GB on `ryza` at 720p low, 1.5 min into a run; the 7.3 GB figure came from other settings).
 - To copy a real launch (for a probe that must run outside `boxrun.sh`): the command stands in `logs/gameprocess_log.txt`, the variables in `/proc/<pid of the steam-wrap.sh process>/environ` while a game runs. Start such a probe under `systemd-run --user`, only after `. tools/box_wait.sh; box_wait` has given you the box, and leave `BepInEx/autoplay/` of a running game alone (deleting its `status.json`/`autoplay.log` there costs another session its run). Afterwards watch the next waiter's game come up (`ps -eo args | grep '^[A-Z]:.*DoW4Test'`) before you leave.
 
 ## A play version for the owner, before any release
@@ -63,18 +83,18 @@ without his word, do not go round it with `testrun.sh`, `matchrun.sh` or `showca
 says why and what has to be done first.
 
 Start every match with `tools/box_away.sh <pack id> <out dir> [key=value...]` (same arguments and env as `boxmatch.sh`; `--status` = who is free,
-what runs, who waits). It waits in line for both machines and takes the first free one: `ai`, or `mars`, where runs are allowed ONLY without a
-window (owner, 2026-12-29). Several packs stay on `ai` unless `NOART=1` (tables only, donor looks: right for matches between computer players); `SPIKE` and `DOW4_BOX` stay on `ai`.
+what runs, who waits). It waits in line for both machines and takes the first free one: `ryza`, or `mars`, where runs are allowed ONLY without a
+window (owner, 2026-12-29). Several packs stay on `ryza` unless `NOART=1` (tables only, donor looks: right for matches between computer players); `SPIKE` and `DOW4_BOX` stay on `ryza`.
 TWO matches fit side by side on `mars` (places 1 and 2: sandboxes `box1`/`box2`, folders `away`/`away2`, services `dow4-away`/`dow4-away2`, one shared Steam that the
 last one closes), measured 2026-12-30: both keep 5.0x, 177 s against 172 s alone; graphics memory 13.0 of 16.3 GB at 720p, 16.2 with two at 1080p medium, so only one
-run with a `medium` `PICTURE` at a time. `ai` (8 GB, 7.3 in use by one game) takes one.
-`ONLY_AWAY=1` while the owner plays: the run keeps the first place in line, never uses `ai`, and nobody behind it gets `ai` either (27 min lost, 2026-12-31). Use it only when `--status` shows the desktop free.
+run with a `medium` `PICTURE` at a time. `ryza` (8 GB, 7.3 in use by one game) takes one.
+`ONLY_AWAY=1` while the owner plays: the run keeps the first place in line, never uses `ryza`, and nobody behind it gets `ryza` either (27 min lost, 2026-12-31). Use it only when `--status` shows the desktop free.
 What one more place needs, on any machine: x86 with Proton, about 7.3 GB of graphics memory of its own at low settings (cards do not pool: a second card means a second place, not a
 bigger one), about 10 GB of RAM with peaks to 18, about 4.5 CPU cores, a sandbox on disk. `srv` has no GPU, so it can take builds and offline checks, not matches. Steam starts a game only once: a later copy is started by the running `steam-wrap.sh`, which
 reads `~/.config/dow4-test/next` again. After a game update run `sandbox.sh setup` for BOTH boxes there, else place 2 stays shut ("another game build"). A run from a
 checkout older than b5a997d has mars to itself. Testing these scripts: a queue of your own (`XDG_RUNTIME_DIR=<dir>`, `ONLY_AWAY=1`), or a pretended game stops workers' runs. There it uses the sandbox `~/dow4-test/box1` and a Steam without a
 network that it closes after the run. Free = no Steam, no game, 20 GB of memory; `~/.config/dow4/no-games` there switches it off, a run in progress
-too. When he opens Steam or a game the run stops and starts again on `ai`, at its old place in the line. A lost connection does not end the run.
+too. When he opens Steam or a game the run stops and starts again on `ryza`, at its old place in the line. A lost connection does not end the run.
 The run there is the user service `dow4-away`; `build.txt` in the results names the machine and the plugin's checksum. The GPUs differ: keep runs you
 compare picture by picture, or for determinism, on one machine. A checkout whose `tools/box_wait.sh` has no `box_join` is older and jumps the line: rebase it.
 **The owner works off `main`:** push a finished change that builds and passes the offline tests at once, then run the matches and repair on `main`. Worktrees only keep sessions apart, they are no place to hold work back.
@@ -92,7 +112,7 @@ runs and that no other session tests there, close it with `ssh mars 'bash -s' < 
 a game runs), confirm with `--status`, and tell him that you closed it and how to keep runs off. Without his word leave it open, but ask for that word as soon as `--status` shows "Steam is open there" with runs waiting:
 it costs two of the three test places and, through `away_up.sh`, the extra workers.
 Never close a Steam under somebody else's game: other sessions start the installed game through whatever Steam is open. First-time dialogs
-(telemetry, painter tutorial) cover lobby and painter pictures there: judge those from the log or on `ai`.
+(telemetry, painter tutorial) cover lobby and painter pictures there: judge those from the log or on `ryza`.
 Deaths on film need a pack copy with tiny squad health and several enemy shooters; look for the body, not only for the log's "dying" count.
 
 Code: dow4-mods main (the `fast` branch was merged and deleted; the helper scripts in `~/dow4-test/` point at
@@ -128,7 +148,7 @@ Worked example, public `narfman0/dow4-necromunda` (`core/`, from the repo folder
 
 Numbers to tune: `core/rules.json`; no rebuild needed. It needs a .NET SDK, not the game.
 
-Measured on `ai`, 2026-12-27 (game: three sandbox runs of a 20-man fight at speed 1, 1080p medium):
+Measured on `ryza`, 2026-12-27 (game: three sandbox runs of a 20-man fight at speed 1, 1080p medium):
 
 | | Game | Rules only |
 |---|---|---|
@@ -152,7 +172,7 @@ not have game speed 5: those runs were at speed 1 for the pictures.
 | BepInEx does not preload the interop assemblies | `PreloadIL2CPPInteropAssemblies = false`; set in the sandbox, `FAST=1` in `autorun.sh` | 43 s |
 | Game speed 5 | `"speed": 5`, `SPEED=5` | shortens the fight only: really about 3.8x early, 2x late |
 
-The costs were measured on `mars` at a normal start (~190 s to the battle), the table above on `ai`: do not subtract one from the other. A
+The costs were measured on `mars` at a normal start (~190 s to the battle), the table above on `ryza`: do not subtract one from the other. A
 same-machine run with and without the tweaks has not been made.
 
 What the time does not buy: the fight in there (`QuickFight.cs`) is a stand-in. No map, cover, movement, ranges or real weapon numbers, and
@@ -166,7 +186,7 @@ called by us). It would save the launch for every fight after the first, not the
 ## Which machine for which test (the default way to test)
 
 - Anything read from LOGS (what a pack's AI builds, resources, errors, texts, voices counted, crashes): the
-  sandbox on `ai`, `dow4-factions/tools/boxmatch.sh <pack id> <out dir> [key=value...]`. Same arguments, same
+  sandbox on `ryza`, `dow4-factions/tools/boxmatch.sh <pack id> <out dir> [key=value...]`. Same arguments, same
   `match.md` as `matchrun.sh`. Measured: 6 min 20 s launch to closed game for a whole pack match (Tau, Chaos),
   ~140 s to the battle on a first run, game speed 5 really 2.0-1.7x late in a match. It needs nothing from
   mars, so it runs BESIDE a mars queue: two machines halve a batch, and a fix can be tried the minute it
@@ -185,7 +205,7 @@ called by us). It would save the launch for every fight after the first, not the
   merge to main first. Give an ABSOLUTE out dir under the main checkout's `out/runs/`: a worktree has no `out/`,
   (a relative path fails at once), and results written inside a worktree are deleted with it (one Tyranid match's
   logs were lost that way).
-- One sandbox = one run at a time (`ai` has one, `mars` two); `boxmatch.sh` waits for a running one. Queue several with this skill's
+- One sandbox = one run at a time (`ryza` has one, `mars` two); `boxmatch.sh` waits for a running one. Queue several with this skill's
   `scripts/box_queue.sh <checkout> <prefix> <pack id>...` (`background=true` + notify; one digest per pack).
   `boxmatch.sh` and `release_test.sh` take their turn through `tools/box_wait.sh` (look and claim in one step under
   `flock`), so several callers, other sessions included, can wait at once; a script that launches the sandbox any
@@ -240,7 +260,7 @@ called by us). It would save the launch for every fight after the first, not the
   in the run log and `status.json` with a phase. A start that dies in its first second (missing out dir, busy
   host, wrong path) otherwise gets reported as a run in progress.
 
-## On ai, without a window (works)
+## On ryza, without a window (works)
 
     tools/steam-isolated.sh start          # Steam offline and without a network (not with DIRECT=1: a run needs no client, see "Steam: what it costs")
     tools/boxrun.sh <name> '<request json>'  # results in ~/dow4-test/runs/<name>
@@ -251,15 +271,15 @@ pack match on mars at normal speed). Sandbox: `~/dow4-test/box1`, own BepInEx, p
 Battle maps: only what is in `~/dow4-test/game/biomes`.
 
 - `steam-isolated.sh stop` closes EVERY Steam of the user, `stop own` only the one without a network: on `mars` always `stop own`.
-- NEVER have a normal Steam running on ai while tests run on mars. Steam there sees that ai has the game and answers
+- NEVER have a normal Steam running on ryza while tests run on mars. Steam there sees that ryza has the game and answers
   each launch with a "Steam Remote Play: stream it from ai" prompt: nothing starts, the run ends `exit 1` after 5 min
-  with no autoplay.log. Cost another session two matches. Remote Play off on ai does not stop the announcements;
+  with no autoplay.log. Cost another session two matches. Remote Play off on ryza does not stop the announcements;
   the network namespace does. A plain `steam -applaunch` misses the isolated Steam and starts a second, visible one:
-  use `steam-isolated.sh launch`. Check: `ss -lnup | grep 27036` on ai must be empty.
+  use `steam-isolated.sh launch`. Check: `ss -lnup | grep 27036` on ryza must be empty.
 - A run that ends with `the match did not start within 5 minutes`, 0 ticks, and `Could not open file ns:` lines in its `Player.log` (none in good runs): the game hung while loading, seen on `mars` four
   times, cause unknown, twice two games had started in the same seconds. The place stays taken for 30 minutes: look at `status.json` there after 7 minutes, send TERM to your own `box_away.sh` (it cleans up) and start again;
-  `DOW4_BOX=$HOME/dow4-test/box1` keeps the repeat on `ai`. Do not queue two runs of your own within seconds of each other.
-- Queueing two own runs for `ai` within seconds can also end one at once (`Steam is not running`).
+  `DOW4_BOX=$HOME/dow4-test/box1` keeps the repeat on `ryza`. Do not queue two runs of your own within seconds of each other.
+- Queueing two own runs for `ryza` within seconds can also end one at once (`Steam is not running`).
 - `determinism.sh`: `GRANT` and `ORDERS` are ONE list carried out strictly in turn. A late `GRANT` order holds back every `ORDERS` line behind it: keep the last `GRANT` tick before the first order.
 - A stuck Steam prompt on mars clears with a Steam restart; look with a spectacle screenshot over ssh.
 - After a FAST start the lobby makes its player rows only when the match starts, on BOTH machines (online mars
@@ -281,14 +301,14 @@ Battle maps: only what is in `~/dow4-test/game/biomes`.
 - A fast match can STALL late on: autoplay.log `speed: 0 s of game time in 30 s = 0.0x` with the frame rate falling
   (16, 12, 5 fps), the run ends at the real-time limit with `match decided: NO`, Player.log grows to 100,000+
   lines of one engine error (`[SpatialGrid] Rejected spatial-grid bounds outlier` 22,000 times, or `failed to mark
-  Member ... already marked for death`). Seen in 2 of 12 fast matches on ai (Eldar and Sisters, back to back) and
+  Member ... already marked for death`). Seen in 2 of 12 fast matches on ryza (Eldar and Sisters, back to back) and
   probably once on mars; the same packs, build and speed ran clean on the rerun, and a speed-1 sandbox match had
   149 of the spatial-grid errors without stalling. Cause unknown (not tied to a pack, to resources or to the AI
   upgrade fix). Rule: a fast match without a result is rerun once before anything is read into it; count stalls
   (`scripts/box_queue.sh` prints a `STALLED` line). A run with `SPEED=1 MAXREAL=1500` is the normal-speed check.
 - Eldar matches sometimes end without a result screen, at normal speed too (m03-eld); AutoPlay takes 25 s of ending
   sequence as finished.
-- Speed 5 is about 4.3x early and 2.6x late in a match on `ai` (2.7x and 1.7x before 2026-12-29), 5x to 3.4x on `mars`: a whole match takes 5.5 min
+- Speed 5 is about 4.3x early and 2.6x late in a match on `ryza` (2.7x and 1.7x before 2026-12-29), 5x to 3.4x on `mars`: a whole match takes 5.5 min
   and 3.5 to 4 min from launch to closed game, 2 min and 80 s of it the start. The `speed:`
   lines in autoplay.log give the real figure. The game cuts every frame down to one tick (`LocalCommandHandler.Update`); AutoPlay's `ticksPerFrame`
   (8 with `speed`) hands the rest back through `Game.Update` and poses the units once a frame (posing after every tick logs thousands of `Failed to update beam-target`). What is left is the simulation itself, 7 ms a tick early and 14 ms late.
@@ -300,6 +320,9 @@ Battle maps: only what is in `~/dow4-test/game/biomes`.
 - What a unit or building costs a frame: orders `units <words>` / `buildings <words>` + `perf` (`plugin/SwarmPerf.cs`, `BuildPerf.cs`; `tools/swarm_cost.sh`, `docs/swarm-performance.md`). A "now" window between every two
   ways, 3 rounds; read the LONGEST frame too: the middle one hid a 45-100 ms stutter every 3 s (`Overlay.Scan`). Leave `wait 10` between `perf` and `measured`, else a window is lost or a `load` is ignored and the
   script stands still. At 1080p medium the processor is the limit: fewer triangles, thinner levels or no shadows gain nothing for swarms or buildings.
+- **"We copy from donors" means two separate things; keep them apart in plans and answers.** Data (health, weapons, abilities, prices) cloned from a stock unit: writing them ourselves protects against other mods and patches,
+  but saves no frame time. Looks: the game makes the stock unit, we hide it and draw ours over it. Only this second one is why the plugin has to hear of or search for every object, why a donor can show through and why we pose
+  models each frame. It ends only when the game draws our own prefab (`docs/native-faction.md`): read from the files, so call it possible, not proven, until a unit has walked, fought and died that way.
 - What the main thread does: `perf record -e cycles:u -F 299 -t <pid of DoW4Test.exe>`; names of `GameAssembly.dll` from `addrmap/addr.tsv`, of
   `UnityPlayer.dll` from Unity's symbol server (`http://symbolserver.unity3d.com/<pdb>/<GUID+age>/<pdb>`, both stand behind `RSDS` in the dll).
 - Steam's UI stalls at CreatingProcess while the monitor sleeps: `kscreen-doctor --dpms on` first.
@@ -357,14 +380,14 @@ drawn and which weapons are on; `match_read.py <run>` sums it up; `clips.py` che
 ## Disk space: old runs
 
 A film run (`UnitFilm=`) leaves 7 to 12 GB of raw frames: make the film with `tools/ability_film.py` at once and delete your own run's `uf_*.rgbz`, else four packs
-side by side fill the disk of `ai`. `match.md` and the `.out` file are there minutes before the frames are: build the film only when the `box_away.sh` process has ended.
+side by side fill the disk of `ryza`. `match.md` and the `.out` file are there minutes before the frames are: build the film only when the `box_away.sh` process has ended.
 In order scripts a squad changes its id when it buys another weapon (`unit_x_eliminator_boltsniper_default` becomes `unit_x_eliminator_lasfusil`): address it by the new id
 afterwards. The old one is waited for 800 ticks per order, and the enemies are dead before the script goes on.
 Pictures and raw film frames (`.rgbz`) are about 96 % of a run's size. A timer deletes them from runs untouched for 24 hours (`~/.hermes/scripts/task-pipeline/clean_runs.py`, `--dry-run` lists;
 skill `hermes-host-admin`, `references/disk-cleanup.md`). Logs, dumps, tables, JPGs and mp4 stay, so an old run folder WITHOUT pictures is normal. Need a run's pictures longer: put a file `.keep`
 into its folder, or name the run in the open task, the card or a file under git. Make the film and the JPG sheet the same day. `pack_check.py` needs the `dump_<Faction>.txt` files in there: never remove whole folders.
 
-The age limit does not protect a day with several film runs side by side (2 to 10 GB of `.rgbz` each), and a full disk on `ai` also endangers Hermes and its workers:
+The age limit does not protect a day with several film runs side by side (2 to 10 GB of `.rgbz` each), and a full disk on `ryza` also endangers Hermes and its workers:
 
 1. Before a film run `df -h ~` has to show at least 40 GB free; else clear old frames first or film less.
 2. Delete the frames of your own run as soon as its film is made, those of failed and repeated takes too.
