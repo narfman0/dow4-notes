@@ -29,6 +29,7 @@ project that asks not to be linked and the story of an unreleased campaign are k
 | Models and animation in battle | [Models and animation](guide/models-and-animations.md), [model injection](projects/dow4-tyranids/notes/model-injection.md), [art sources](guide/references/art-sources.md) |
 | Historical art experiments | [DoW1/UA survey](guide/other-ua-races.md), [converting DoW1 art](guide/references/ua-art.md), [Tyranid prototype](projects/dow4-tyranids/notes/ua-tyranids.md), [Space Marine 2 research](projects/dow4-tyranids/research/sm2-poly-counts.md) |
 | Other mods and tools | [DoW4 ModKit review](projects/dow4-factions/docs/modkit.md), [mods and news](guide/finding-mods-and-news.md) |
+| Planetary Conquest (Nexus 49) with our factions: test, problems, proposals | `projects/dow4-factions/docs/planetary-conquest.md` |
 
 ## The mods
 
